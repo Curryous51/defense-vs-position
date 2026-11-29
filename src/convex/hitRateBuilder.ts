@@ -1013,6 +1013,7 @@ export async function buildHitRateBoard(
       tipoff: line.tipoff,
       l5: summarize(outcomes.slice(0, 5)),
       l10: summarize(outcomes.slice(0, 10)),
+      season: summarize(outcomes),
       h2h: summarize(againstOpponent),
       rank,
       injuryStatus: injuries.get(player.id) ?? null,

@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 
-type Window = "l5" | "l10" | "h2h";
+type Window = "l5" | "l10" | "season" | "h2h";
 
 /**
  * Chart filters. Every field is optional: an empty box means no bound, so the
@@ -112,8 +112,16 @@ function RangeField({
 const WINDOWS: Array<{ key: Window; label: string }> = [
   { key: "l5", label: "Last 5" },
   { key: "l10", label: "Last 10" },
+  { key: "season", label: "Season" },
   { key: "h2h", label: "vs opponent" },
 ];
+
+/** ESPN's season year runs one past the calendar year the season tips off in. */
+function seasonOf(iso: string): number {
+  const date = new Date(iso);
+  const month = date.getUTCMonth();
+  return month >= 8 ? date.getUTCFullYear() + 1 : date.getUTCFullYear();
+}
 
 function tipoffLabel(iso: string): string {
   return new Intl.DateTimeFormat("en-US", {
@@ -195,8 +203,13 @@ export default function PlayerProfile() {
     if (window === "h2h") {
       return ordered.filter((game) => game.opponentId === row?.opponentId);
     }
+    if (window === "season") {
+      // The log also carries older H2H meetings, so the season view keeps only
+      // games from the season the board is built for.
+      return ordered.filter((game) => seasonOf(game.date) === currentSeason);
+    }
     return ordered.slice(-(window === "l5" ? 5 : 10));
-  }, [games, row?.opponentId, window]);
+  }, [currentSeason, games, row?.opponentId, window]);
 
   const shown = useMemo(() => {
     /** Today's rank for the defense this game was played against. */
@@ -218,6 +231,8 @@ export default function PlayerProfile() {
   }, [windowed, filters, row, board.context]);
 
   const line = row?.line ?? 0;
+  const seasonSample = row?.season ?? { hits: 0, n: 0 };
+  const windowSample = window === "season" ? seasonSample : row[window];
   const tonight = row
     ? {
         opponentId: row.opponentId,
@@ -422,7 +437,7 @@ export default function PlayerProfile() {
               ) : null}
             </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
               <Sample
                 label="Last 5"
                 sample={row.l5}
@@ -436,6 +451,13 @@ export default function PlayerProfile() {
                 caption="vs line"
                 active={window === "l10"}
                 onClick={() => setWindow("l10")}
+              />
+              <Sample
+                label="Season"
+                sample={seasonSample}
+                caption="vs line"
+                active={window === "season"}
+                onClick={() => setWindow("season")}
               />
               <Sample
                 label={`vs ${row.opponentAbbr}`}
@@ -454,17 +476,19 @@ export default function PlayerProfile() {
                     ? `vs ${row.opponentAbbr}`
                     : window === "l5"
                       ? "last 5"
-                      : "last 10"}
+                      : window === "season"
+                        ? "this season"
+                        : "last 10"}
                 </p>
                 <p
                   className={cn(
                     "text-sm font-medium tabular-nums",
-                    hitRateTone(row[window]),
+                    hitRateTone(windowSample),
                   )}
                 >
-                  {hitRateLabel(row[window])}{" "}
+                  {hitRateLabel(windowSample)}{" "}
                   <span className="text-[10px] font-normal text-muted-foreground">
-                    {row[window].hits}/{row[window].n}
+                    {windowSample.hits}/{windowSample.n}
                   </span>
                 </p>
               </div>

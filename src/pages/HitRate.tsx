@@ -8,6 +8,7 @@ import {
   hitRateLabel,
   hitRateTone,
   matchupGrade,
+  priceDecimal,
   priceLabel,
   type HitRateRow,
 } from "@/lib/hit-rate";
@@ -25,13 +26,22 @@ import { cn } from "@/lib/utils";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 
-type SortKey = "player" | "line" | "l5" | "l10" | "h2h" | "matchup" | "dvp";
+type SortKey =
+  | "player"
+  | "line"
+  | "l5"
+  | "l10"
+  | "season"
+  | "h2h"
+  | "matchup"
+  | "dvp";
 
 const COLUMNS: Array<{ key: SortKey; label: string }> = [
   { key: "player", label: "Player" },
   { key: "line", label: "Line" },
   { key: "l5", label: "L5" },
   { key: "l10", label: "L10" },
+  { key: "season", label: "Season" },
   { key: "h2h", label: "H2H" },
   { key: "matchup", label: "Matchup" },
   { key: "dvp", label: "DvP" },
@@ -43,6 +53,7 @@ const DEFAULT_DIRECTION: Record<SortKey, "asc" | "desc"> = {
   line: "desc",
   l5: "desc",
   l10: "desc",
+  season: "desc",
   h2h: "desc",
   matchup: "desc",
   dvp: "desc",
@@ -68,6 +79,7 @@ interface SavedFilters {
   l5Max: string;
   h2hMin: string;
   h2hMax: string;
+  minOdds: string;
   grades: string[];
 }
 
@@ -122,9 +134,12 @@ function throughLabel(iso: string | null): string {
   }).format(new Date(iso));
 }
 
-function rate(row: HitRateRow, key: "l5" | "l10" | "h2h"): number {
-  const sample = row[key];
-  return sample.n ? sample.hits / sample.n : -1;
+function rate(
+  row: HitRateRow,
+  key: "l5" | "l10" | "season" | "h2h",
+): number {
+  const sample = key === "season" ? row.season : row[key];
+  return sample && sample.n ? sample.hits / sample.n : -1;
 }
 
 function sortValue(row: HitRateRow, key: SortKey): number | string {
@@ -394,6 +409,15 @@ export default function HitRate() {
   const [grades, setGrades] = useState<string[]>(
     Array.isArray(saved?.grades) ? saved.grades : [],
   );
+  const [minOdds, setMinOdds] = useState(saved?.minOdds ?? "");
+  // American odds are stored but the board displays decimal odds, so the
+  // filter converts before comparing. An empty box means no bound at all.
+  const minOddsNumeric = useMemo(() => {
+    const trimmed = minOdds.trim();
+    if (trimmed === "") return null;
+    const parsed = Number(trimmed);
+    return Number.isFinite(parsed) ? parsed : null;
+  }, [minOdds]);
 
   useEffect(() => {
     saveFilters({
@@ -407,6 +431,7 @@ export default function HitRate() {
       l5Max,
       h2hMin,
       h2hMax,
+      minOdds,
       grades,
     });
   }, [
@@ -420,6 +445,7 @@ export default function HitRate() {
     l5Max,
     h2hMin,
     h2hMax,
+    minOdds,
     grades,
   ]);
 
@@ -445,6 +471,10 @@ export default function HitRate() {
       if (!inRange(pct(row.l5), l5Min, l5Max)) return false;
       if (!inRange(pct(row.h2h), h2hMin, h2hMax)) return false;
       if (grades.length && !grades.includes(matchupGrade(row.rank))) return false;
+      if (minOddsNumeric !== null) {
+        const price = priceDecimal(row.overPrice);
+        if (price === null || price < minOddsNumeric) return false;
+      }
       if (!needle) return true;
       return [row.name, row.teamAbbr, row.opponentAbbr, row.position].some(
         (value) => value.toLowerCase().includes(needle),
@@ -469,6 +499,7 @@ export default function HitRate() {
     hideOut,
     l5Max,
     l5Min,
+    minOddsNumeric,
     query,
     sort,
     stat,
@@ -484,6 +515,7 @@ export default function HitRate() {
     l5Max.trim() !== "" ||
     h2hMin.trim() !== "" ||
     h2hMax.trim() !== "" ||
+    minOdds.trim() !== "" ||
     grades.length > 0;
 
   const reset = () => {
@@ -495,6 +527,7 @@ export default function HitRate() {
     setL5Max("");
     setH2hMin("");
     setH2hMax("");
+    setMinOdds("");
     setGrades([]);
     setSort("l10");
     setDirection("desc");
@@ -687,6 +720,26 @@ export default function HitRate() {
                 </div>
               </details>
 
+              {/* Rows store American odds but display them as decimal, so this filter
+                  compares the decimal price; rows with no quoted price drop out when a
+                  minimum is set. */}
+              <label
+                className="flex items-center gap-1"
+                title="Minimum decimal odds on the quoted line (e.g. 1.90)"
+              >
+                <span className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                  Min odds
+                </span>
+                <input
+                  value={minOdds}
+                  onChange={(event) => setMinOdds(event.target.value)}
+                  inputMode="decimal"
+                  placeholder="1.90"
+                  aria-label="Minimum decimal odds"
+                  className="h-8 w-12 rounded-[3px] border border-border bg-transparent px-1 text-center text-[11px] tabular-nums outline-none placeholder:text-muted-foreground/60 focus:border-foreground/40"
+                />
+              </label>
+
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
@@ -721,8 +774,8 @@ export default function HitRate() {
           </div>
 
           <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-            <div className="min-w-[780px]">
-              <div className="grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 border-b border-border pb-2 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+            <div className="min-w-[840px]">
+              <div className="grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 border-b border-border pb-2 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
                 {COLUMNS.map((column) => (
                   <button
                     key={column.key}
@@ -753,7 +806,7 @@ export default function HitRate() {
                       key={`${row.playerId}-${row.stat}`}
                       to={`/hit-rate/player/${row.playerId}`}
                       title={`Open ${row.name}'s profile`}
-                      className="group grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 py-2.5 transition-colors hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none"
+                      className="group grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 py-2.5 transition-colors hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <span className="inline-flex h-6 w-9 shrink-0 items-center justify-center rounded-[3px] border border-border text-[9px] font-semibold tracking-[0.06em] text-muted-foreground">
@@ -797,6 +850,13 @@ export default function HitRate() {
 
                       <Sample value={row.l5} />
                       <Sample value={row.l10} />
+                      {row.season ? (
+                        <Sample value={row.season} />
+                      ) : (
+                        <span className="text-[12px] tabular-nums text-muted-foreground">
+                          —
+                        </span>
+                      )}
                       <Sample value={row.h2h} />
 
                       <span
@@ -831,9 +891,9 @@ export default function HitRate() {
           </div>
 
           <div className="border-t border-border pt-5 text-[10px] leading-5 text-muted-foreground">
-            L5 and L10 count this season's completed games against today's line;
-            pushes are dropped from the sample. H2H reaches back across this
-            season and the previous two. Matchup grade comes from the opponent's
+            L5, L10 and Season count this season's completed games against
+            today's line; pushes are dropped from the sample. H2H reaches back
+            across this season and the previous two. Matchup grade comes from the opponent's
             defense-vs-position rank (30 = softest, 1 = toughest). Lines are a
             consensus of the major books. {live ? "Live board" : "Snapshot"} ·
             data through {throughLabel(board.meta.throughDate)} · {board.meta.source}.

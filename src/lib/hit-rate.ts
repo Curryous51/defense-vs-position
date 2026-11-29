@@ -20,6 +20,9 @@ export interface HitRateRow {
   tipoff: string;
   l5: { hits: number; n: number };
   l10: { hits: number; n: number };
+  /** Every completed game this season against today's line. Missing on boards
+   *  written before the season sample was added. */
+  season?: { hits: number; n: number };
   h2h: { hits: number; n: number };
   /** Opponent's defense-vs-position rank (1 = fewest allowed, 30 = most). */
   rank: number;
@@ -166,11 +169,19 @@ export function hitRateLabel(sample: { hits: number; n: number }): string {
   return `${Math.round((sample.hits / sample.n) * 100)}%`;
 }
 
-/** American odds are stored; the board shows decimal odds. */
+/**
+ * American odds are stored; the board shows and filters decimal odds. Returns
+ * null when there is no usable price, so a filter can tell "no price" apart
+ * from a genuine quote.
+ */
+export function priceDecimal(price: number): number | null {
+  if (!Number.isFinite(price) || price === 0) return null;
+  return price > 0 ? 1 + price / 100 : 1 + 100 / Math.abs(price);
+}
+
 export function priceLabel(price: number): string {
-  if (!Number.isFinite(price) || price === 0) return "—";
-  const decimal = price > 0 ? 1 + price / 100 : 1 + 100 / Math.abs(price);
-  return decimal.toFixed(2);
+  const decimal = priceDecimal(price);
+  return decimal === null ? "—" : decimal.toFixed(2);
 }
 
 /** Percent colouring: green above 60, red below 40, neutral in between. */

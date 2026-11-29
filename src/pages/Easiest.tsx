@@ -121,19 +121,19 @@ export default function Easiest() {
               Position
             </span>
             <div className="flex flex-wrap items-center gap-2">
-              {tabs.map((tab) => (
+              {tabs.map((option) => (
                 <button
-                  key={tab.key}
+                  key={option.key}
                   type="button"
-                  onClick={() => setTab(tab.key)}
-                  title={tab.label}
+                  onClick={() => setTab(option.key)}
+                  title={option.label}
                   className={`inline-flex min-w-[2.75rem] items-center gap-1 rounded-[6px] px-3 py-1.5 text-[12px] font-medium tracking-[0.06em] transition-colors border ${
-                    tab.key === tab
+                    option.key === tab
                       ? "border-foreground/30 bg-muted text-foreground"
                       : "border-transparent text-muted-foreground hover:border-foreground/25 hover:text-foreground"
                   }`}
                 >
-                  {tab.short === "ALL" ? (
+                  {option.short === "ALL" ? (
                     <span className="flex flex-col leading-none">
                       <span className="text-[13px] leading-none">ALL</span>
                       <span className="text-[8px] opacity-70 uppercase tracking-[0.14em]">
@@ -142,9 +142,9 @@ export default function Easiest() {
                     </span>
                   ) : (
                     <span className="flex flex-col leading-none">
-                      <span className="text-[13px] leading-none">{tab.short}</span>
+                      <span className="text-[13px] leading-none">{option.short}</span>
                       <span className="text-[8px] opacity-70 uppercase tracking-[0.14em]">
-                        {tab.short[0]}
+                        {option.short[0]}
                       </span>
                     </span>
                   )}
