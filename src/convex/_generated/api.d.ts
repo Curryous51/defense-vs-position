@@ -15,6 +15,7 @@ import type * as hitRateActions from "../hitRateActions.js";
 import type * as hitRateBuilder from "../hitRateBuilder.js";
 import type * as hitRates from "../hitRates.js";
 import type * as http from "../http.js";
+import type * as lineups from "../lineups.js";
 import type * as nba from "../nba.js";
 import type * as nbaActions from "../nbaActions.js";
 import type * as nbaBuilder from "../nbaBuilder.js";
@@ -34,6 +35,7 @@ declare const fullApi: ApiFromModules<{
   hitRateBuilder: typeof hitRateBuilder;
   hitRates: typeof hitRates;
   http: typeof http;
+  lineups: typeof lineups;
   nba: typeof nba;
   nbaActions: typeof nbaActions;
   nbaBuilder: typeof nbaBuilder;
