@@ -184,11 +184,46 @@ export function priceLabel(price: number): string {
   return decimal === null ? "—" : decimal.toFixed(2);
 }
 
+/**
+ * How strong a prop looks, 0-100, so the board can rank 408 rows at a glance.
+ *
+ * Each hit rate is shrunk toward 50% first — four games at 100% is not the same
+ * evidence as ten — then the windows are blended with the last 10 games
+ * weighted highest. The opponent's rank shifts the result by up to six points
+ * either way, so a soft defense breaks a tie in the offense's favour.
+ */
+export function edgeScore(row: HitRateRow): number {
+  const windows: Array<[{ hits: number; n: number } | undefined, number]> = [
+    [row.l10, 0.45],
+    [row.season, 0.3],
+    [row.h2h, 0.25],
+  ];
+  let weighted = 0;
+  let total = 0;
+  for (const [sample, weight] of windows) {
+    if (!sample?.n) continue;
+    // Beta(2,2) prior: 4-for-4 reads as 67%, 20-for-20 as 92%.
+    weighted += weight * ((sample.hits + 2) / (sample.n + 4));
+    total += weight;
+  }
+  const sampleScore = total ? (weighted / total) * 100 : 50;
+  // Rank 30 (softest) is +6, rank 1 (stingiest) is -6.
+  const matchup = ((row.rank - 15.5) / 14.5) * 6;
+  return Math.max(0, Math.min(100, Math.round(sampleScore + matchup)));
+}
+
 /** Percent colouring: green above 60, red below 40, neutral in between. */
 export function hitRateTone(sample: { hits: number; n: number }): string {
   const rate = hitRate(sample);
   if (rate === null) return "text-muted-foreground";
   if (rate >= 0.6) return "text-match-favorable-strong";
   if (rate <= 0.4) return "text-match-tough-strong";
+  return "text-foreground";
+}
+
+/** Edge colouring: 65 and up reads as a strong play, 40 and below as weak. */
+export function edgeTone(score: number): string {
+  if (score >= 65) return "text-match-favorable-strong";
+  if (score <= 40) return "text-match-tough-strong";
   return "text-foreground";
 }

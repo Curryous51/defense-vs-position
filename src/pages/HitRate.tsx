@@ -4,6 +4,8 @@ import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
 import { useLiveAction } from "@/hooks/use-live-query";
 import { CATEGORY_LABELS, STATS, gameTime, type StatKey } from "@/lib/dvp";
 import {
+  edgeScore,
+  edgeTone,
   gradeTone,
   hitRateLabel,
   hitRateTone,
@@ -33,6 +35,7 @@ type SortKey =
   | "l10"
   | "season"
   | "h2h"
+  | "edge"
   | "matchup"
   | "dvp";
 
@@ -43,6 +46,7 @@ const COLUMNS: Array<{ key: SortKey; label: string }> = [
   { key: "l10", label: "L10" },
   { key: "season", label: "Season" },
   { key: "h2h", label: "H2H" },
+  { key: "edge", label: "Edge" },
   { key: "matchup", label: "Matchup" },
   { key: "dvp", label: "DvP" },
 ];
@@ -55,6 +59,7 @@ const DEFAULT_DIRECTION: Record<SortKey, "asc" | "desc"> = {
   l10: "desc",
   season: "desc",
   h2h: "desc",
+  edge: "desc",
   matchup: "desc",
   dvp: "desc",
 };
@@ -148,6 +153,8 @@ function sortValue(row: HitRateRow, key: SortKey): number | string {
       return row.name;
     case "line":
       return row.line;
+    case "edge":
+      return edgeScore(row);
     case "matchup":
     case "dvp":
       return row.rank;
@@ -188,6 +195,88 @@ function Sample({ value }: { value: { hits: number; n: number } }) {
       <span className="text-[9px] tabular-nums text-muted-foreground">
         {value.n ? `${value.hits}/${value.n}` : "—"}
       </span>
+    </div>
+  );
+}
+
+/**
+ * The best-looking props on whatever the board is currently showing. Small
+ * samples are left out: a 2-for-3 start is not a play yet, and the table still
+ * has the row for anyone who wants it.
+ */
+const TOP_PLAYS = 5;
+
+function TopPlays({ rows }: { rows: HitRateRow[] }) {
+  const plays = useMemo(() => {
+    const ranked = [...rows]
+      .filter((row) => row.injuryStatus !== "Out" && row.l10.n >= 8)
+      .sort((a, b) => edgeScore(b) - edgeScore(a));
+    // One card per player: their best prop, so five names make the strip.
+    const seen = new Set<string>();
+    const picked: HitRateRow[] = [];
+    for (const row of ranked) {
+      if (seen.has(row.playerId)) continue;
+      seen.add(row.playerId);
+      picked.push(row);
+      if (picked.length === TOP_PLAYS) break;
+    }
+    return picked;
+  }, [rows]);
+  if (plays.length < 2) return null;
+
+  return (
+    <div>
+      <div className="flex items-center gap-3">
+        <span className="h-px w-8 bg-foreground/30" />
+        <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          Top plays
+        </p>
+        <p className="text-[10px] text-muted-foreground/80">
+          Best blend of hit rates and matchup
+        </p>
+      </div>
+      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-5">
+        {plays.map((row) => {
+          const score = edgeScore(row);
+          return (
+            <Link
+              key={`${row.playerId}-${row.stat}`}
+              to={`/hit-rate/player/${row.playerId}?stat=${row.stat}`}
+              title={`Open ${row.name}'s ${CATEGORY_LABELS[row.stat]} profile`}
+              className="group flex flex-col gap-2 border border-border px-3 py-2.5 transition-colors hover:border-foreground/40"
+            >
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="truncate text-[12px] font-medium leading-tight group-hover:underline group-hover:underline-offset-2">
+                  {row.name}
+                </span>
+                <span
+                  className={cn(
+                    "text-lg font-medium leading-none tabular-nums",
+                    edgeTone(score),
+                  )}
+                >
+                  {score}
+                </span>
+              </div>
+              <p className="truncate text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+                {CATEGORY_LABELS[row.stat]} o{row.line} · {row.teamAbbr} vs{" "}
+                {row.opponentAbbr}
+              </p>
+              <div className="flex items-center justify-between text-[10px] tabular-nums">
+                <span className={hitRateTone(row.l10)}>
+                  {hitRateLabel(row.l10)}{" "}
+                  <span className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+                    L10
+                  </span>
+                </span>
+                <span className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+                  {matchupGrade(row.rank)} vs {row.position}
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -621,6 +710,8 @@ export default function HitRate() {
             ) : null}
           </div>
 
+          <TopPlays rows={rows} />
+
           <div className="flex flex-col gap-3 border-y border-border py-4">
             <div className="flex flex-wrap items-center gap-1.5">
               <button
@@ -774,8 +865,8 @@ export default function HitRate() {
           </div>
 
           <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-            <div className="min-w-[840px]">
-              <div className="grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 border-b border-border pb-2 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+            <div className="min-w-[900px]">
+              <div className="grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 border-b border-border pb-2 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
                 {COLUMNS.map((column) => (
                   <button
                     key={column.key}
@@ -806,7 +897,7 @@ export default function HitRate() {
                       key={`${row.playerId}-${row.stat}`}
                       to={`/hit-rate/player/${row.playerId}?stat=${row.stat}`}
                       title={`Open ${row.name}'s ${CATEGORY_LABELS[row.stat]} profile`}
-                      className="group grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 py-2.5 transition-colors hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none"
+                      className="group grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 py-2.5 transition-colors hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <span className="inline-flex h-6 w-9 shrink-0 items-center justify-center rounded-[3px] border border-border text-[9px] font-semibold tracking-[0.06em] text-muted-foreground">
@@ -860,6 +951,16 @@ export default function HitRate() {
                       <Sample value={row.h2h} />
 
                       <span
+                        title="Blended L10, season and H2H hit rates, adjusted for the matchup rank"
+                        className={cn(
+                          "text-[12px] font-medium tabular-nums",
+                          edgeTone(edgeScore(row)),
+                        )}
+                      >
+                        {edgeScore(row)}
+                      </span>
+
+                      <span
                         className={cn(
                           "inline-flex h-6 min-w-6 items-center justify-center rounded-[3px] px-1 text-[10px] font-medium",
                           gradeTone(row.rank) === "soft"
@@ -893,7 +994,9 @@ export default function HitRate() {
           <div className="border-t border-border pt-5 text-[10px] leading-5 text-muted-foreground">
             L5, L10 and Season count this season's completed games against
             today's line; pushes are dropped from the sample. H2H reaches back
-            across this season and the previous two. Matchup grade comes from the opponent's
+            across this season and the previous two. Edge blends L10 (45%),
+            season (30%) and H2H (25%), shrinks small samples toward 50%, then
+            shifts up to six points on the matchup rank. Matchup grade comes from the opponent's
             defense-vs-position rank (30 = softest, 1 = toughest). Lines are a
             consensus of the major books. {live ? "Live board" : "Snapshot"} ·
             data through {throughLabel(board.meta.throughDate)} · {board.meta.source}.
