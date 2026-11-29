@@ -2,10 +2,12 @@
  * Pulls the two tracking numbers the player profile can't compute from a box
  * score: potential assists and rebound chances.
  *
- * stats.nba.com refuses cloud IPs (Convex, GitHub Actions and this sandbox all
- * time out or 403), but it answers ordinary home connections. So this script
- * runs on your own machine, writes public/tracking.json, and the site reads
- * that file at runtime — no API key, no server, nothing to pay for.
+ * Two gates stand in the way of the download: stats.nba.com drops cloud and
+ * datacenter IPs, and its Akamai bot protection rejects the TLS handshake that
+ * fetch and curl both produce — headers alone never get through, so every
+ * request goes out through impit with a real Chrome fingerprint. Running it
+ * needs a home connection, but no key and no server; the script writes
+ * public/tracking.json and the site reads that file at runtime.
  *
  * Usage: bun scripts/sync-tracking.ts [--force] [--limit=N]
  *
@@ -70,6 +72,9 @@ interface PlayerRow {
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let curlUsed = false;
+let impitUsed = false;
+let impitClient: { fetch: (url: string, init?: never) => Promise<unknown> } | null;
+let impitLoadError: string | undefined;
 
 /** NBA schedules games by US Eastern date; our log carries UTC tip-off times. */
 function easternDate(iso: string): string {
@@ -105,10 +110,35 @@ function nameKey(name: string): string {
 }
 
 /**
- * stats.nba.com's edge sometimes stalls a Node/Bun TLS handshake while a plain
- * curl request from the same machine succeeds, so the system curl is the
- * fallback whenever fetch times out.
+ * The only client that gets past Akamai: impit speaks Chrome's TLS fingerprint.
+ * It ships prebuilt binaries for every platform, so there is nothing to build.
  */
+async function impitJson(url: string): Promise<unknown> {
+  if (!impitClient) {
+    const { Impit } = await import("impit");
+    impitClient = new Impit({ browser: "chrome" }) as unknown as {
+      fetch: (url: string, init?: never) => Promise<unknown>;
+    };
+  }
+  const response = (await impitClient.fetch(url, {
+    timeout: 30_000,
+    headers: HEADERS,
+  } as never)) as { ok: boolean; status: number; json: () => Promise<unknown> };
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return await response.json();
+}
+
+/** Plain fetch — kept only for the day stats.nba.com relaxes its fingerprinting. */
+async function fetchJson(url: string): Promise<unknown> {
+  const response = await fetch(url, {
+    headers: HEADERS,
+    signal: AbortSignal.timeout(25_000),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return (await response.json()) as unknown;
+}
+
+/** System curl, the last resort when the native impit bindings cannot load. */
 async function curlJson(url: string): Promise<unknown> {
   const args = [
     "-sS",
@@ -182,33 +212,31 @@ async function fetchMeasure(
     const set = (body as { resultSets?: ResultSet[] }).resultSets?.[0];
     if (!set) throw new Error(`no resultSets for ${measure} on ${date}`);
     if (via === "curl") curlUsed = true;
+    if (via === "impit") impitUsed = true;
     return set;
   };
 
-  let lastError: unknown;
-  try {
-    const response = await fetch(url, {
-      headers: HEADERS,
-      signal: AbortSignal.timeout(25_000),
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status} for ${measure} on ${date}`);
-    }
-    return accept(await response.json(), "fetch");
-  } catch (error) {
-    lastError = error;
-  }
+  const attempts: Array<[string, () => Promise<unknown>]> = [];
+  if (!impitLoadError) attempts.push(["impit", () => impitJson(url)]);
+  attempts.push(["fetch", () => fetchJson(url)]);
+  attempts.push(["curl", () => curlJson(url)]);
 
-  try {
-    return accept(await curlJson(url), "curl");
-  } catch (error) {
-    const reason = [lastError, error]
-      .map((item) => (item instanceof Error ? item.message : String(item)))
-      .join(" / ");
-    throw new Error(
-      `fetch and curl both failed for ${measure} on ${date} (${reason})`,
-    );
+  const errors: string[] = [];
+  for (const [via, request] of attempts) {
+    try {
+      return accept(await request(), via);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      errors.push(`${via}: ${message}`);
+      if (via === "impit" && /impit|native|binding|load/i.test(message)) {
+        impitLoadError = message;
+        errors.push("run `bun add impit` so the browser fingerprint is available");
+      }
+    }
   }
+  throw new Error(
+    `every client failed for ${measure} on ${date} (${errors.join(" / ")})`,
+  );
 }
 
 function column(set: ResultSet, name: string): number {
@@ -359,12 +387,19 @@ for (const [index, date] of todo.entries()) {
     console.log(`failed · ${reason}`);
     if (/403|Access Denied/i.test(reason)) {
       console.log(
-        "\nstats.nba.com refused this network (403). It needs an ordinary home connection —\nturn off any VPN and try again from your laptop or desktop.",
+        "\nstats.nba.com refused this network (403). It only answers home connections —\nturn off any VPN and try again from your laptop or desktop.",
       );
       break;
     }
   }
   await sleep(700);
+}
+
+if (!Object.keys(players).length) {
+  console.log(
+    "\nNothing came back, so public/tracking.json was left untouched — nothing empty to commit.",
+  );
+  process.exit(1);
 }
 
 const output: TrackingFile = {
@@ -384,9 +419,9 @@ const output: TrackingFile = {
 await mkdir(path.dirname(OUT_FILE), { recursive: true });
 await writeFile(OUT_FILE, `${JSON.stringify(output)}\n`);
 
-if (curlUsed) {
+if (impitUsed && curlUsed) {
   console.log(
-    "\nNode's fetch stalled, so those requests went through the system curl instead — that is expected and harmless.",
+    "\nSome dates needed the system curl fallback; harmless, just slower.",
   );
 }
 
@@ -401,9 +436,8 @@ if (failed.length) {
     `\n${failed.length} date(s) failed: ${failed.join(", ")}. Run the script again to retry just those.`,
   );
   if (timeouts === failed.length) {
-    const curl = process.platform === "win32" ? "curl.exe" : "curl";
     console.log(
-      `\nEvery request timed out, from both fetch and curl. That usually means the network\nitself cannot reach stats.nba.com: turn off any VPN, private DNS or ad blocker and\ntry again. To see whether the host answers at all, run:\n\n  ${curl} -s -m 25 -o ${process.platform === "win32" ? "NUL" : "/dev/null"} -w "http=%{http_code} time=%{time_total}" "${ENDPOINT}?LeagueID=00&PerMode=Totals&PlayerOrTeam=Player&PtMeasureType=Passing&Season=${season}&SeasonType=Regular%20Season&DateFrom=11/21/2026&DateTo=11/21/2026&LastNGames=0&Month=0&TeamID=0&OpponentTeamID=0&Period=0"`,
+      `\nEvery request timed out. stats.nba.com drops cloud, VPN and datacenter IPs, so run\nthis on your home internet. If you are already at home, check that the fingerprint\nclient is installed:\n\n  bun add impit\n`,
     );
   }
   process.exit(1);
