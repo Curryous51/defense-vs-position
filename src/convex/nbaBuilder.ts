@@ -12,6 +12,8 @@
  * box scores.
  */
 
+import { fetchVerifiedLineups, type LineupPosition } from "./lineups";
+
 export const POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;
 export const STATS = ["pts", "reb", "ast", "tpm"] as const;
 
@@ -220,8 +222,32 @@ interface RosterPlayer extends PlayerAggregate {
   mpg: number;
 }
 
-/** Max-minutes assignment of five players to five position slots. */
-function buildLineup(roster: RosterPlayer[]): Partial<Record<Position, RosterPlayer>> {
+/** The verified starting five, once every slot is filled from a real box score. */
+function pinnedLineup(
+  roster: RosterPlayer[],
+  verified?: Map<string, LineupPosition>,
+): Partial<Record<Position, RosterPlayer>> | null {
+  if (!verified?.size) return null;
+  const byId = new Map(roster.map((player) => [player.id, player]));
+  const chosen: Partial<Record<Position, RosterPlayer>> = {};
+  for (const [id, slot] of verified) {
+    const player = byId.get(id);
+    if (!player || chosen[slot]) continue;
+    chosen[slot] = player;
+  }
+  return POSITIONS.every((slot) => chosen[slot]) ? chosen : null;
+}
+
+/**
+ * Five position slots: the verified starting five when the last two box scores
+ * give one, otherwise the max-minutes assignment below.
+ */
+function buildLineup(
+  roster: RosterPlayer[],
+  verified?: Map<string, LineupPosition>,
+): Partial<Record<Position, RosterPlayer>> {
+  const pinned = pinnedLineup(roster, verified);
+  if (pinned) return pinned;
   const pool = roster.slice(0, 14);
   const weightOf = (p: RosterPlayer) => p.starts * 100 + p.mpg;
   const memo = new Map<string, number>();
@@ -524,13 +550,19 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
     }
   }
 
+  log("Reading the last two starting lineups");
+  const verifiedByTeam = await fetchVerifiedLineups(
+    teams.map((team) => team.id),
+    { season, before: now, onProgress: log },
+  );
+
   const lineups: Record<string, BuiltStarter[]> = {};
   for (const team of teams) {
     const roster: RosterPlayer[] = [...players.values()]
       .filter((p) => p.teamId === team.id && p.games > 0)
       .map((p) => ({ ...p, mpg: p.minutes / p.games }))
       .sort((a, b) => b.starts - a.starts || b.mpg - a.mpg);
-    const lineup = buildLineup(roster);
+    const lineup = buildLineup(roster, verifiedByTeam.get(team.id));
     lineups[team.id] = POSITIONS.flatMap((pos) => {
       const player = lineup[pos];
       if (!player) return [];

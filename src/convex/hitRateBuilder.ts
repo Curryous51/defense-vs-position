@@ -7,11 +7,13 @@
  *  - ESPN public API: team rosters, per-player game logs, injury report.
  *  - nbadepthcharts.com and ESPN's club depth charts: the lineups teams have
  *    actually been running, in PG/SG/SF/PF/C order.
+ *  - ESPN box scores: who actually started each team's last two games.
  *  - Sleeper player list: PG/SG/SF/PF/C eligibility (ESPN only exposes G/F/C).
  *
- * A player's position follows his recent lineup slot first, with ESPN's coarse
- * G/F/C role deciding between the multi-position slots a chart lists for him;
- * stale season-long listings are only the last resort.
+ * A player's position follows the verified starting five first, then his recent
+ * lineup slot, with ESPN's coarse G/F/C role deciding between the
+ * multi-position slots a chart lists for him; stale season-long listings are
+ * only the last resort.
  *
  * L5 and L10 are over-rates against today's line; H2H is the same against the
  * opponent this player faces tonight. Pushes are dropped from the denominator.
@@ -23,6 +25,7 @@ import type {
   HitRateRow,
 } from "../lib/hit-rate";
 import type { BuiltSnapshot, Position, StatKey } from "./nbaBuilder";
+import { fetchVerifiedLineups, type LineupPosition } from "./lineups";
 
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
 const ESPN_WEB =
@@ -833,6 +836,19 @@ export async function buildHitRateBoard(
   });
   log(`ESPN depth charts: ${espnDepth.size} teams`);
 
+  // Who actually started the last two games beats any projection, so the
+  // verified box scores decide a player's slot before the depth charts do.
+  let verifiedLineups = new Map<string, Map<string, LineupPosition>>();
+  try {
+    verifiedLineups = await fetchVerifiedLineups([...slateTeamIds], {
+      season: currentSeason,
+      before: now,
+      onProgress: log,
+    });
+  } catch (err) {
+    log(`verified lineups failed: ${(err as Error).message}`);
+  }
+
   let eligibilityByName = new Map<string, string[]>();
   try {
     const sleeper = await getJson<
@@ -977,6 +993,7 @@ export async function buildHitRateBoard(
     const starterSlot =
       depthEntry?.depth === 0 ? depthEntry.slot : undefined;
     const position =
+      verifiedLineups.get(teamId)?.get(player.id) ??
       starterSlot ??
       pickSlot(depthEntry?.positions ?? [], player.coarse) ??
       pickSlot(chartSlots, player.coarse) ??
