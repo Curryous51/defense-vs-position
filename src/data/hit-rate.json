@@ -1,10 +1,10 @@
 {
   "meta": {
-    "generatedAt": "2026-11-29T05:19:45.643Z",
+    "generatedAt": "2026-11-29T06:06:27.840Z",
     "season": "2026-27",
     "slateDate": "2026-11-29",
     "games": 10,
-    "props": 341,
+    "props": 380,
     "source": "PropLine · ESPN",
     "throughDate": "2026-11-29T01:30Z"
   },
@@ -40,6 +40,38 @@
       },
       "rank": 17,
       "injuryStatus": "Out"
+    },
+    {
+      "playerId": "5105565",
+      "name": "Donovan Clingan",
+      "teamId": "22",
+      "teamAbbr": "POR",
+      "opponentId": "3",
+      "opponentAbbr": "NO",
+      "position": "C",
+      "stat": "ast",
+      "line": 1.5,
+      "overPrice": -192,
+      "gameId": "837530",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 5,
+        "n": 5
+      },
+      "l10": {
+        "hits": 9,
+        "n": 10
+      },
+      "season": {
+        "hits": 12,
+        "n": 19
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 6
+      },
+      "rank": 25,
+      "injuryStatus": null
     },
     {
       "playerId": "4397136",
@@ -83,7 +115,7 @@
       "position": "SF",
       "stat": "ast",
       "line": 5.5,
-      "overPrice": -153,
+      "overPrice": -148,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -170,6 +202,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "5107199",
+      "name": "Daniss Jenkins",
+      "teamId": "8",
+      "teamAbbr": "DET",
+      "opponentId": "19",
+      "opponentAbbr": "ORL",
+      "position": "PG",
+      "stat": "reb",
+      "line": 3.5,
+      "overPrice": -155,
+      "gameId": "852587",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 8,
+        "n": 10
+      },
+      "season": {
+        "hits": 10,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 5
+      },
+      "rank": 16,
+      "injuryStatus": null
+    },
+    {
       "playerId": "5037871",
       "name": "Dylan Harper",
       "teamId": "24",
@@ -179,7 +243,7 @@
       "position": "SG",
       "stat": "pts",
       "line": 13.5,
-      "overPrice": -109,
+      "overPrice": -104,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -202,6 +266,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4869342",
+      "name": "Dyson Daniels",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "SF",
+      "stat": "reb",
+      "line": 7.5,
+      "overPrice": 100,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 8,
+        "n": 10
+      },
+      "season": {
+        "hits": 11,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 2,
+        "n": 8
+      },
+      "rank": 27,
+      "injuryStatus": null
+    },
+    {
       "playerId": "4065648",
       "name": "Jayson Tatum",
       "teamId": "2",
@@ -211,7 +307,7 @@
       "position": "PF",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": -135,
+      "overPrice": -125,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -266,6 +362,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4395723",
+      "name": "Keldon Johnson",
+      "teamId": "24",
+      "teamAbbr": "SA",
+      "opponentId": "2",
+      "opponentAbbr": "BOS",
+      "position": "SG",
+      "stat": "ast",
+      "line": 1.5,
+      "overPrice": -135,
+      "gameId": "852580",
+      "tipoff": "2026-11-29T21:00:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 8,
+        "n": 10
+      },
+      "season": {
+        "hits": 13,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 2,
+        "n": 4
+      },
+      "rank": 7,
+      "injuryStatus": "Day-To-Day"
+    },
+    {
       "playerId": "4397424",
       "name": "Neemias Queta",
       "teamId": "2",
@@ -275,7 +403,7 @@
       "position": "C",
       "stat": "ast",
       "line": 1.5,
-      "overPrice": -155,
+      "overPrice": -165,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -307,7 +435,7 @@
       "position": "SF",
       "stat": "pts",
       "line": 13.5,
-      "overPrice": -110,
+      "overPrice": -125,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -339,7 +467,7 @@
       "position": "SF",
       "stat": "ast",
       "line": 1.5,
-      "overPrice": -170,
+      "overPrice": -155,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -371,7 +499,7 @@
       "position": "PF",
       "stat": "ast",
       "line": 0.5,
-      "overPrice": -220,
+      "overPrice": -230,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -426,6 +554,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4397183",
+      "name": "Aaron Wiggins",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "SG",
+      "stat": "ast",
+      "line": 1.5,
+      "overPrice": -165,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 8,
+        "n": 10
+      },
+      "season": {
+        "hits": 13,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 3
+      },
+      "rank": 1,
+      "injuryStatus": null
+    },
+    {
       "playerId": "4433083",
       "name": "Cam Spencer",
       "teamId": "29",
@@ -467,7 +627,7 @@
       "position": "PG",
       "stat": "pts",
       "line": 14.5,
-      "overPrice": -115,
+      "overPrice": -120,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -499,7 +659,7 @@
       "position": "SG",
       "stat": "ast",
       "line": 1.5,
-      "overPrice": -150,
+      "overPrice": -155,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -563,7 +723,7 @@
       "position": "C",
       "stat": "pts",
       "line": 13.5,
-      "overPrice": -110,
+      "overPrice": -115,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -595,7 +755,7 @@
       "position": "C",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -170,
+      "overPrice": -150,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -627,7 +787,7 @@
       "position": "C",
       "stat": "reb",
       "line": 7.5,
-      "overPrice": -125,
+      "overPrice": -120,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -659,7 +819,7 @@
       "position": "SG",
       "stat": "pts",
       "line": 11.5,
-      "overPrice": -125,
+      "overPrice": -135,
       "gameId": "852586",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -787,7 +947,7 @@
       "position": "SF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -170,
+      "overPrice": -165,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -874,6 +1034,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "3155942",
+      "name": "Domantas Sabonis",
+      "teamId": "23",
+      "teamAbbr": "SAC",
+      "opponentId": "16",
+      "opponentAbbr": "MIN",
+      "position": "C",
+      "stat": "pts",
+      "line": 14.5,
+      "overPrice": 100,
+      "gameId": "852588",
+      "tipoff": "2026-11-30T02:00:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 7,
+        "n": 10
+      },
+      "season": {
+        "hits": 10,
+        "n": 17
+      },
+      "h2h": {
+        "hits": 5,
+        "n": 6
+      },
+      "rank": 10,
+      "injuryStatus": null
+    },
+    {
       "playerId": "5105565",
       "name": "Donovan Clingan",
       "teamId": "22",
@@ -947,7 +1139,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 1.5,
-      "overPrice": 116,
+      "overPrice": 115,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -979,7 +1171,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": 142,
+      "overPrice": 140,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -1010,8 +1202,8 @@
       "opponentAbbr": "NY",
       "position": "C",
       "stat": "reb",
-      "line": 8.5,
-      "overPrice": 105,
+      "line": 7.5,
+      "overPrice": -125,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -1027,7 +1219,7 @@
         "n": 18
       },
       "h2h": {
-        "hits": 5,
+        "hits": 6,
         "n": 8
       },
       "rank": 5,
@@ -1075,7 +1267,7 @@
       "position": "C",
       "stat": "reb",
       "line": 10.5,
-      "overPrice": 102,
+      "overPrice": 104,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -1105,41 +1297,9 @@
       "opponentId": "18",
       "opponentAbbr": "NY",
       "position": "SG",
-      "stat": "pts",
-      "line": 10.5,
-      "overPrice": -120,
-      "gameId": "852583",
-      "tipoff": "2026-11-29T23:00:00Z",
-      "l5": {
-        "hits": 3,
-        "n": 5
-      },
-      "l10": {
-        "hits": 7,
-        "n": 10
-      },
-      "season": {
-        "hits": 12,
-        "n": 18
-      },
-      "h2h": {
-        "hits": 1,
-        "n": 3
-      },
-      "rank": 7,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "4397183",
-      "name": "Aaron Wiggins",
-      "teamId": "1",
-      "teamAbbr": "ATL",
-      "opponentId": "18",
-      "opponentAbbr": "NY",
-      "position": "SG",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": 130,
+      "overPrice": 164,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -1203,7 +1363,7 @@
       "position": "SG",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -110,
+      "overPrice": 100,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -1299,7 +1459,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": -140,
+      "overPrice": -150,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -1331,7 +1491,7 @@
       "position": "PG",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": -140,
+      "overPrice": -135,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -1363,7 +1523,7 @@
       "position": "PG",
       "stat": "reb",
       "line": 2.5,
-      "overPrice": 135,
+      "overPrice": 131,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -1386,6 +1546,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4278039",
+      "name": "Nickeil Alexander-Walker",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "SG",
+      "stat": "pts",
+      "line": 19.5,
+      "overPrice": -125,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 7,
+        "n": 10
+      },
+      "season": {
+        "hits": 11,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 3,
+        "n": 5
+      },
+      "rank": 7,
+      "injuryStatus": null
+    },
+    {
       "playerId": "4066354",
       "name": "Payton Pritchard",
       "teamId": "2",
@@ -1395,7 +1587,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 3.5,
-      "overPrice": -138,
+      "overPrice": -137,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -1521,38 +1713,6 @@
       "opponentId": "24",
       "opponentAbbr": "SA",
       "position": "SF",
-      "stat": "pts",
-      "line": 7.5,
-      "overPrice": 106,
-      "gameId": "852580",
-      "tipoff": "2026-11-29T21:00:00Z",
-      "l5": {
-        "hits": 3,
-        "n": 5
-      },
-      "l10": {
-        "hits": 7,
-        "n": 10
-      },
-      "season": {
-        "hits": 12,
-        "n": 19
-      },
-      "h2h": {
-        "hits": 3,
-        "n": 3
-      },
-      "rank": 1,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "4065804",
-      "name": "Sam Hauser",
-      "teamId": "2",
-      "teamAbbr": "BOS",
-      "opponentId": "24",
-      "opponentAbbr": "SA",
-      "position": "SF",
       "stat": "tpm",
       "line": 1.5,
       "overPrice": -150,
@@ -1575,6 +1735,38 @@
         "n": 3
       },
       "rank": 10,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4065804",
+      "name": "Sam Hauser",
+      "teamId": "2",
+      "teamAbbr": "BOS",
+      "opponentId": "24",
+      "opponentAbbr": "SA",
+      "position": "SF",
+      "stat": "pts",
+      "line": 7.5,
+      "overPrice": 106,
+      "gameId": "852580",
+      "tipoff": "2026-11-29T21:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 7,
+        "n": 10
+      },
+      "season": {
+        "hits": 12,
+        "n": 19
+      },
+      "h2h": {
+        "hits": 3,
+        "n": 3
+      },
+      "rank": 1,
       "injuryStatus": null
     },
     {
@@ -1619,7 +1811,7 @@
       "position": "C",
       "stat": "ast",
       "line": 1.5,
-      "overPrice": 110,
+      "overPrice": 123,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -1651,7 +1843,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": 120,
+      "overPrice": 125,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -1715,7 +1907,7 @@
       "position": "PG",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": -136,
+      "overPrice": -125,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -1747,7 +1939,7 @@
       "position": "PF",
       "stat": "ast",
       "line": 1.5,
-      "overPrice": -113,
+      "overPrice": -117,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -1779,7 +1971,7 @@
       "position": "C",
       "stat": "pts",
       "line": 20.5,
-      "overPrice": -114,
+      "overPrice": -110,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -1811,7 +2003,7 @@
       "position": "C",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -115,
+      "overPrice": -120,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -1843,7 +2035,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 6.5,
-      "overPrice": -125,
+      "overPrice": -110,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -1866,6 +2058,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "5149077",
+      "name": "Kingston Flemings",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "PG",
+      "stat": "ast",
+      "line": 3.5,
+      "overPrice": -150,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 7,
+        "n": 10
+      },
+      "season": {
+        "hits": 9,
+        "n": 14
+      },
+      "h2h": {
+        "hits": 0,
+        "n": 0
+      },
+      "rank": 14,
+      "injuryStatus": null
+    },
+    {
       "playerId": "5041951",
       "name": "Meleek Thomas",
       "teamId": "5",
@@ -1875,7 +2099,7 @@
       "position": "PG",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 100,
+      "overPrice": 105,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -1896,6 +2120,38 @@
       },
       "rank": 29,
       "injuryStatus": null
+    },
+    {
+      "playerId": "3934719",
+      "name": "OG Anunoby",
+      "teamId": "18",
+      "teamAbbr": "NY",
+      "opponentId": "1",
+      "opponentAbbr": "ATL",
+      "position": "SF",
+      "stat": "ast",
+      "line": 1.5,
+      "overPrice": -110,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 7,
+        "n": 10
+      },
+      "season": {
+        "hits": 10,
+        "n": 15
+      },
+      "h2h": {
+        "hits": 4,
+        "n": 7
+      },
+      "rank": 14,
+      "injuryStatus": "Out"
     },
     {
       "playerId": "4397688",
@@ -1939,7 +2195,7 @@
       "position": "SF",
       "stat": "pts",
       "line": 5.5,
-      "overPrice": -125,
+      "overPrice": -122,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -2122,6 +2378,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4683021",
+      "name": "Deni Avdija",
+      "teamId": "22",
+      "teamAbbr": "POR",
+      "opponentId": "3",
+      "opponentAbbr": "NO",
+      "position": "PF",
+      "stat": "pts",
+      "line": 25.5,
+      "overPrice": -125,
+      "gameId": "837530",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 6,
+        "n": 10
+      },
+      "season": {
+        "hits": 8,
+        "n": 17
+      },
+      "h2h": {
+        "hits": 4,
+        "n": 8
+      },
+      "rank": 19,
+      "injuryStatus": null
+    },
+    {
       "playerId": "4395630",
       "name": "Devin Vassell",
       "teamId": "24",
@@ -2163,7 +2451,7 @@
       "position": "C",
       "stat": "ast",
       "line": 0.5,
-      "overPrice": -205,
+      "overPrice": -210,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -2194,8 +2482,8 @@
       "opponentAbbr": "DEN",
       "position": "C",
       "stat": "reb",
-      "line": 8.5,
-      "overPrice": 110,
+      "line": 7.5,
+      "overPrice": -150,
       "gameId": "852586",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -2227,7 +2515,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 4.5,
-      "overPrice": 105,
+      "overPrice": 100,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -2250,6 +2538,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "3908845",
+      "name": "John Collins",
+      "teamId": "8",
+      "teamAbbr": "DET",
+      "opponentId": "19",
+      "opponentAbbr": "ORL",
+      "position": "PF",
+      "stat": "reb",
+      "line": 5.5,
+      "overPrice": 105,
+      "gameId": "852587",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 6,
+        "n": 10
+      },
+      "season": {
+        "hits": 10,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 3
+      },
+      "rank": 24,
+      "injuryStatus": null
+    },
+    {
       "playerId": "3147657",
       "name": "Mikal Bridges",
       "teamId": "18",
@@ -2259,7 +2579,7 @@
       "position": "SG",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -115,
+      "overPrice": 105,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -2291,7 +2611,7 @@
       "position": "PF",
       "stat": "ast",
       "line": 2.5,
-      "overPrice": -150,
+      "overPrice": -154,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -2346,6 +2666,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4278039",
+      "name": "Nickeil Alexander-Walker",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "SG",
+      "stat": "ast",
+      "line": 2.5,
+      "overPrice": -114,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 6,
+        "n": 10
+      },
+      "season": {
+        "hits": 11,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 2,
+        "n": 5
+      },
+      "rank": 1,
+      "injuryStatus": null
+    },
+    {
       "playerId": "4397014",
       "name": "Quentin Grimes",
       "teamId": "13",
@@ -2355,7 +2707,7 @@
       "position": "SG",
       "stat": "ast",
       "line": 2.5,
-      "overPrice": 137,
+      "overPrice": 133,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -2387,7 +2739,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 2.5,
-      "overPrice": 100,
+      "overPrice": 105,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -2442,6 +2794,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "3133602",
+      "name": "Svi Mykhailiuk",
+      "teamId": "26",
+      "teamAbbr": "UTAH",
+      "opponentId": "21",
+      "opponentAbbr": "PHX",
+      "position": "SF",
+      "stat": "tpm",
+      "line": 1.5,
+      "overPrice": -165,
+      "gameId": "852582",
+      "tipoff": "2026-11-29T22:00:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 6,
+        "n": 10
+      },
+      "season": {
+        "hits": 8,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 4,
+        "n": 6
+      },
+      "rank": 13,
+      "injuryStatus": "Day-To-Day"
+    },
+    {
       "playerId": "4431736",
       "name": "Toumani Camara",
       "teamId": "22",
@@ -2451,7 +2835,7 @@
       "position": "SF",
       "stat": "reb",
       "line": 4.5,
-      "overPrice": -105,
+      "overPrice": -110,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -2483,7 +2867,7 @@
       "position": "SF",
       "stat": "ast",
       "line": 1.5,
-      "overPrice": -140,
+      "overPrice": -148,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -2547,7 +2931,7 @@
       "position": "PF",
       "stat": "pts",
       "line": 13.5,
-      "overPrice": -114,
+      "overPrice": -110,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -2579,7 +2963,7 @@
       "position": "SG",
       "stat": "pts",
       "line": 16.5,
-      "overPrice": -113,
+      "overPrice": -115,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -2611,7 +2995,7 @@
       "position": "SG",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -178,
+      "overPrice": -170,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -2643,7 +3027,7 @@
       "position": "PG",
       "stat": "pts",
       "line": 10.5,
-      "overPrice": -105,
+      "overPrice": -110,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -2675,7 +3059,7 @@
       "position": "PG",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": 102,
+      "overPrice": 105,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -2707,7 +3091,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 4.5,
-      "overPrice": -114,
+      "overPrice": 100,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -2739,7 +3123,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 8.5,
-      "overPrice": -113,
+      "overPrice": -110,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -2771,7 +3155,7 @@
       "position": "SF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -155,
+      "overPrice": -150,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -2803,7 +3187,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 4.5,
-      "overPrice": 112,
+      "overPrice": 115,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -2867,7 +3251,7 @@
       "position": "PF",
       "stat": "pts",
       "line": 11.5,
-      "overPrice": -105,
+      "overPrice": -102,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -2899,7 +3283,7 @@
       "position": "PF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -155,
+      "overPrice": -150,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -2929,9 +3313,9 @@
       "opponentId": "16",
       "opponentAbbr": "MIN",
       "position": "C",
-      "stat": "pts",
-      "line": 15.5,
-      "overPrice": -120,
+      "stat": "ast",
+      "line": 4.5,
+      "overPrice": -104,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -2943,14 +3327,14 @@
         "n": 10
       },
       "season": {
-        "hits": 8,
+        "hits": 11,
         "n": 17
       },
       "h2h": {
-        "hits": 5,
+        "hits": 1,
         "n": 6
       },
-      "rank": 10,
+      "rank": 23,
       "injuryStatus": null
     },
     {
@@ -3027,7 +3411,7 @@
       "position": "SF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -120,
+      "overPrice": -115,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -3059,7 +3443,7 @@
       "position": "SF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -105,
+      "overPrice": 100,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -3082,6 +3466,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "3908845",
+      "name": "John Collins",
+      "teamId": "8",
+      "teamAbbr": "DET",
+      "opponentId": "19",
+      "opponentAbbr": "ORL",
+      "position": "PF",
+      "stat": "tpm",
+      "line": 1.5,
+      "overPrice": 145,
+      "gameId": "852587",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 6,
+        "n": 10
+      },
+      "season": {
+        "hits": 8,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 2,
+        "n": 3
+      },
+      "rank": 17,
+      "injuryStatus": null
+    },
+    {
       "playerId": "4278402",
       "name": "Jordan Goodwin",
       "teamId": "21",
@@ -3091,7 +3507,7 @@
       "position": "PG",
       "stat": "reb",
       "line": 4.5,
-      "overPrice": 122,
+      "overPrice": 120,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -3123,7 +3539,7 @@
       "position": "SF",
       "stat": "ast",
       "line": 1.5,
-      "overPrice": 114,
+      "overPrice": 108,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -3155,7 +3571,7 @@
       "position": "SF",
       "stat": "pts",
       "line": 9.5,
-      "overPrice": 105,
+      "overPrice": 104,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -3187,7 +3603,7 @@
       "position": "SF",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": 118,
+      "overPrice": 120,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -3274,6 +3690,38 @@
       "injuryStatus": "Day-To-Day"
     },
     {
+      "playerId": "4397020",
+      "name": "Luguentz Dort",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "SG",
+      "stat": "reb",
+      "line": 2.5,
+      "overPrice": -140,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 6,
+        "n": 10
+      },
+      "season": {
+        "hits": 11,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 2,
+        "n": 4
+      },
+      "rank": 1,
+      "injuryStatus": null
+    },
+    {
       "playerId": "3907498",
       "name": "Matisse Thybulle",
       "teamId": "13",
@@ -3283,7 +3731,7 @@
       "position": "SF",
       "stat": "pts",
       "line": 5.5,
-      "overPrice": -136,
+      "overPrice": -125,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -3315,7 +3763,7 @@
       "position": "SF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 115,
+      "overPrice": 125,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -3347,7 +3795,7 @@
       "position": "SF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -140,
+      "overPrice": -135,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -3434,18 +3882,18 @@
       "injuryStatus": null
     },
     {
-      "playerId": "5107157",
-      "name": "Ryan Conwell",
-      "teamId": "14",
-      "teamAbbr": "MIA",
-      "opponentId": "5",
-      "opponentAbbr": "CLE",
-      "position": "SG",
+      "playerId": "4431679",
+      "name": "Precious Achiuwa",
+      "teamId": "23",
+      "teamAbbr": "SAC",
+      "opponentId": "16",
+      "opponentAbbr": "MIN",
+      "position": "PF",
       "stat": "pts",
-      "line": 8.5,
-      "overPrice": -128,
-      "gameId": "852584",
-      "tipoff": "2026-11-29T20:30:00Z",
+      "line": 6.5,
+      "overPrice": 100,
+      "gameId": "852588",
+      "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
         "hits": 3,
         "n": 5
@@ -3455,14 +3903,14 @@
         "n": 10
       },
       "season": {
-        "hits": 6,
-        "n": 16
+        "hits": 10,
+        "n": 15
       },
       "h2h": {
-        "hits": 1,
-        "n": 1
+        "hits": 4,
+        "n": 6
       },
-      "rank": 24,
+      "rank": 2,
       "injuryStatus": null
     },
     {
@@ -3475,7 +3923,7 @@
       "position": "SF",
       "stat": "reb",
       "line": 4.5,
-      "overPrice": -150,
+      "overPrice": -135,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -3507,7 +3955,7 @@
       "position": "PF",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": 105,
+      "overPrice": 110,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -3527,6 +3975,38 @@
         "n": 4
       },
       "rank": 28,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "3136196",
+      "name": "Trey Lyles",
+      "teamId": "16",
+      "teamAbbr": "MIN",
+      "opponentId": "23",
+      "opponentAbbr": "SAC",
+      "position": "PF",
+      "stat": "pts",
+      "line": 7.5,
+      "overPrice": -112,
+      "gameId": "852588",
+      "tipoff": "2026-11-30T02:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 6,
+        "n": 10
+      },
+      "season": {
+        "hits": 9,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 0,
+        "n": 0
+      },
+      "rank": 21,
       "injuryStatus": null
     },
     {
@@ -3658,6 +4138,38 @@
       "injuryStatus": "Day-To-Day"
     },
     {
+      "playerId": "4397183",
+      "name": "Aaron Wiggins",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "SG",
+      "stat": "pts",
+      "line": 11.5,
+      "overPrice": 100,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 6,
+        "n": 10
+      },
+      "season": {
+        "hits": 11,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 3
+      },
+      "rank": 7,
+      "injuryStatus": null
+    },
+    {
       "playerId": "4873138",
       "name": "Ace Bailey",
       "teamId": "26",
@@ -3687,6 +4199,38 @@
         "n": 4
       },
       "rank": 12,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4684742",
+      "name": "Ausar Thompson",
+      "teamId": "8",
+      "teamAbbr": "DET",
+      "opponentId": "19",
+      "opponentAbbr": "ORL",
+      "position": "SF",
+      "stat": "reb",
+      "line": 7.5,
+      "overPrice": -140,
+      "gameId": "852587",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 6,
+        "n": 10
+      },
+      "season": {
+        "hits": 10,
+        "n": 17
+      },
+      "h2h": {
+        "hits": 3,
+        "n": 7
+      },
+      "rank": 1,
       "injuryStatus": null
     },
     {
@@ -3754,6 +4298,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4869342",
+      "name": "Dyson Daniels",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "SF",
+      "stat": "ast",
+      "line": 5.5,
+      "overPrice": -114,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 6,
+        "n": 10
+      },
+      "season": {
+        "hits": 7,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 2,
+        "n": 8
+      },
+      "rank": 9,
+      "injuryStatus": null
+    },
+    {
       "playerId": "3934672",
       "name": "Jalen Brunson",
       "teamId": "18",
@@ -3762,8 +4338,8 @@
       "opponentAbbr": "ATL",
       "position": "PG",
       "stat": "pts",
-      "line": 26.5,
-      "overPrice": -110,
+      "line": 25.5,
+      "overPrice": -118,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -3795,7 +4371,7 @@
       "position": "PG",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": -115,
+      "overPrice": -125,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -3815,6 +4391,38 @@
         "n": 7
       },
       "rank": 2,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "5149077",
+      "name": "Kingston Flemings",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "PG",
+      "stat": "pts",
+      "line": 8.5,
+      "overPrice": 100,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 6,
+        "n": 10
+      },
+      "season": {
+        "hits": 6,
+        "n": 14
+      },
+      "h2h": {
+        "hits": 0,
+        "n": 0
+      },
+      "rank": 3,
       "injuryStatus": null
     },
     {
@@ -3891,7 +4499,7 @@
       "position": "PF",
       "stat": "tpm",
       "line": 0.5,
-      "overPrice": -140,
+      "overPrice": -155,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -3987,7 +4595,7 @@
       "position": "SF",
       "stat": "reb",
       "line": 5.5,
-      "overPrice": 124,
+      "overPrice": 130,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -4019,7 +4627,7 @@
       "position": "PF",
       "stat": "reb",
       "line": 6.5,
-      "overPrice": -120,
+      "overPrice": -125,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -4083,7 +4691,7 @@
       "position": "PF",
       "stat": "reb",
       "line": 9.5,
-      "overPrice": 114,
+      "overPrice": 116,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -4115,7 +4723,7 @@
       "position": "PF",
       "stat": "reb",
       "line": 7.5,
-      "overPrice": -110,
+      "overPrice": -105,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -4135,6 +4743,38 @@
         "n": 3
       },
       "rank": 15,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "3908845",
+      "name": "John Collins",
+      "teamId": "8",
+      "teamAbbr": "DET",
+      "opponentId": "19",
+      "opponentAbbr": "ORL",
+      "position": "PF",
+      "stat": "pts",
+      "line": 11.5,
+      "overPrice": -105,
+      "gameId": "852587",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 8,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 2,
+        "n": 3
+      },
+      "rank": 30,
       "injuryStatus": null
     },
     {
@@ -4202,6 +4842,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4684742",
+      "name": "Ausar Thompson",
+      "teamId": "8",
+      "teamAbbr": "DET",
+      "opponentId": "19",
+      "opponentAbbr": "ORL",
+      "position": "SF",
+      "stat": "pts",
+      "line": 11.5,
+      "overPrice": -105,
+      "gameId": "852587",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 6,
+        "n": 17
+      },
+      "h2h": {
+        "hits": 2,
+        "n": 7
+      },
+      "rank": 23,
+      "injuryStatus": null
+    },
+    {
       "playerId": "4397002",
       "name": "Ayo Dosunmu",
       "teamId": "16",
@@ -4211,7 +4883,7 @@
       "position": "SG",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": 145,
+      "overPrice": 154,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -4275,7 +4947,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 6.5,
-      "overPrice": 104,
+      "overPrice": 102,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -4337,38 +5009,6 @@
       "opponentId": "3",
       "opponentAbbr": "NO",
       "position": "PF",
-      "stat": "pts",
-      "line": 26.5,
-      "overPrice": -105,
-      "gameId": "837530",
-      "tipoff": "2026-11-29T23:00:00Z",
-      "l5": {
-        "hits": 3,
-        "n": 5
-      },
-      "l10": {
-        "hits": 5,
-        "n": 10
-      },
-      "season": {
-        "hits": 6,
-        "n": 17
-      },
-      "h2h": {
-        "hits": 2,
-        "n": 8
-      },
-      "rank": 19,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "4683021",
-      "name": "Deni Avdija",
-      "teamId": "22",
-      "teamAbbr": "POR",
-      "opponentId": "3",
-      "opponentAbbr": "NO",
-      "position": "PF",
       "stat": "tpm",
       "line": 2.5,
       "overPrice": 132,
@@ -4403,7 +5043,7 @@
       "position": "SF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -140,
+      "overPrice": -135,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -4435,7 +5075,7 @@
       "position": "C",
       "stat": "reb",
       "line": 12.5,
-      "overPrice": -106,
+      "overPrice": -104,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -4467,7 +5107,7 @@
       "position": "SG",
       "stat": "pts",
       "line": 4.5,
-      "overPrice": -120,
+      "overPrice": -125,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -4531,7 +5171,7 @@
       "position": "PG",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": -140,
+      "overPrice": -135,
       "gameId": "852586",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -4563,7 +5203,7 @@
       "position": "SF",
       "stat": "ast",
       "line": 3.5,
-      "overPrice": -130,
+      "overPrice": -125,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -4627,7 +5267,7 @@
       "position": "PF",
       "stat": "tpm",
       "line": 0.5,
-      "overPrice": -165,
+      "overPrice": -150,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -4659,7 +5299,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 6.5,
-      "overPrice": -122,
+      "overPrice": -120,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -4746,6 +5386,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "5112087",
+      "name": "Jaylen Wells",
+      "teamId": "29",
+      "teamAbbr": "MEM",
+      "opponentId": "13",
+      "opponentAbbr": "LAL",
+      "position": "SF",
+      "stat": "reb",
+      "line": 2.5,
+      "overPrice": -170,
+      "gameId": "852581",
+      "tipoff": "2026-11-29T21:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 11,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 4,
+        "n": 7
+      },
+      "rank": 22,
+      "injuryStatus": null
+    },
+    {
       "playerId": "4278402",
       "name": "Jordan Goodwin",
       "teamId": "21",
@@ -4755,7 +5427,7 @@
       "position": "PG",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 104,
+      "overPrice": 115,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -4775,6 +5447,134 @@
         "n": 5
       },
       "rank": 15,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4432811",
+      "name": "Josh Green",
+      "teamId": "26",
+      "teamAbbr": "UTAH",
+      "opponentId": "21",
+      "opponentAbbr": "PHX",
+      "position": "SG",
+      "stat": "pts",
+      "line": 5.5,
+      "overPrice": -110,
+      "gameId": "852582",
+      "tipoff": "2026-11-29T22:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 8,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 5
+      },
+      "rank": 26,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "5149077",
+      "name": "Kingston Flemings",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "PG",
+      "stat": "reb",
+      "line": 2.5,
+      "overPrice": -115,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 7,
+        "n": 14
+      },
+      "h2h": {
+        "hits": 0,
+        "n": 0
+      },
+      "rank": 21,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4397020",
+      "name": "Luguentz Dort",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "SG",
+      "stat": "pts",
+      "line": 8.5,
+      "overPrice": -115,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 9,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 3,
+        "n": 4
+      },
+      "rank": 7,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4397020",
+      "name": "Luguentz Dort",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "SG",
+      "stat": "tpm",
+      "line": 1.5,
+      "overPrice": -135,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 8,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 4,
+        "n": 4
+      },
+      "rank": 12,
       "injuryStatus": null
     },
     {
@@ -4819,7 +5619,7 @@
       "position": "SF",
       "stat": "ast",
       "line": 0.5,
-      "overPrice": -220,
+      "overPrice": -210,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -4842,6 +5642,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "3147657",
+      "name": "Mikal Bridges",
+      "teamId": "18",
+      "teamAbbr": "NY",
+      "opponentId": "1",
+      "opponentAbbr": "ATL",
+      "position": "SG",
+      "stat": "pts",
+      "line": 11.5,
+      "overPrice": -110,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 7,
+        "n": 19
+      },
+      "h2h": {
+        "hits": 6,
+        "n": 8
+      },
+      "rank": 18,
+      "injuryStatus": null
+    },
+    {
       "playerId": "3934719",
       "name": "OG Anunoby",
       "teamId": "18",
@@ -4851,7 +5683,7 @@
       "position": "SF",
       "stat": "reb",
       "line": 4.5,
-      "overPrice": -150,
+      "overPrice": -120,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -4883,7 +5715,7 @@
       "position": "C",
       "stat": "pts",
       "line": 6.5,
-      "overPrice": -115,
+      "overPrice": -120,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -4970,6 +5802,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "5107157",
+      "name": "Ryan Conwell",
+      "teamId": "14",
+      "teamAbbr": "MIA",
+      "opponentId": "5",
+      "opponentAbbr": "CLE",
+      "position": "SG",
+      "stat": "pts",
+      "line": 9.5,
+      "overPrice": 102,
+      "gameId": "852584",
+      "tipoff": "2026-11-29T20:30:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 5,
+        "n": 16
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 1
+      },
+      "rank": 24,
+      "injuryStatus": null
+    },
+    {
       "playerId": "5081727",
       "name": "Sidy Cissoko",
       "teamId": "22",
@@ -5043,7 +5907,7 @@
       "position": "SF",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": 120,
+      "overPrice": 125,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -5171,7 +6035,7 @@
       "position": "PF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -166,
+      "overPrice": -160,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -5235,7 +6099,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": 100,
+      "overPrice": 103,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -5267,7 +6131,7 @@
       "position": "SG",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -155,
+      "overPrice": -163,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -5299,7 +6163,7 @@
       "position": "SG",
       "stat": "pts",
       "line": 19.5,
-      "overPrice": -115,
+      "overPrice": -114,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -5319,6 +6183,38 @@
         "n": 1
       },
       "rank": 13,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4592492",
+      "name": "Bones Hyland",
+      "teamId": "16",
+      "teamAbbr": "MIN",
+      "opponentId": "23",
+      "opponentAbbr": "SAC",
+      "position": "PG",
+      "stat": "tpm",
+      "line": 2.5,
+      "overPrice": -112,
+      "gameId": "852588",
+      "tipoff": "2026-11-30T02:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 8,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 0,
+        "n": 2
+      },
+      "rank": 18,
       "injuryStatus": null
     },
     {
@@ -5386,6 +6282,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "5107199",
+      "name": "Daniss Jenkins",
+      "teamId": "8",
+      "teamAbbr": "DET",
+      "opponentId": "19",
+      "opponentAbbr": "ORL",
+      "position": "PG",
+      "stat": "tpm",
+      "line": 2.5,
+      "overPrice": 145,
+      "gameId": "852587",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 6,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 0,
+        "n": 5
+      },
+      "rank": 11,
+      "injuryStatus": null
+    },
+    {
       "playerId": "5041955",
       "name": "Darryn Peterson",
       "teamId": "26",
@@ -5395,7 +6323,7 @@
       "position": "SG",
       "stat": "pts",
       "line": 17.5,
-      "overPrice": -112,
+      "overPrice": -110,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -5418,6 +6346,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4066259",
+      "name": "De'Aaron Fox",
+      "teamId": "24",
+      "teamAbbr": "SA",
+      "opponentId": "2",
+      "opponentAbbr": "BOS",
+      "position": "PG",
+      "stat": "ast",
+      "line": 4.5,
+      "overPrice": -160,
+      "gameId": "852580",
+      "tipoff": "2026-11-29T21:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 10,
+        "n": 17
+      },
+      "h2h": {
+        "hits": 3,
+        "n": 3
+      },
+      "rank": 10,
+      "injuryStatus": null
+    },
+    {
       "playerId": "3078576",
       "name": "Derrick White",
       "teamId": "2",
@@ -5427,7 +6387,7 @@
       "position": "PG",
       "stat": "pts",
       "line": 12.5,
-      "overPrice": -105,
+      "overPrice": -103,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -5459,7 +6419,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 5.5,
-      "overPrice": 126,
+      "overPrice": 128,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -5523,7 +6483,7 @@
       "position": "SF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 175,
+      "overPrice": 168,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -5587,7 +6547,7 @@
       "position": "C",
       "stat": "tpm",
       "line": 0.5,
-      "overPrice": -115,
+      "overPrice": -110,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -5619,7 +6579,7 @@
       "position": "PF",
       "stat": "ast",
       "line": 5.5,
-      "overPrice": -132,
+      "overPrice": -138,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -5651,7 +6611,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 5.5,
-      "overPrice": -120,
+      "overPrice": -110,
       "gameId": "852586",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -5682,8 +6642,8 @@
       "opponentAbbr": "TOR",
       "position": "PG",
       "stat": "pts",
-      "line": 23.5,
-      "overPrice": -125,
+      "line": 24.5,
+      "overPrice": -105,
       "gameId": "852586",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -5715,7 +6675,7 @@
       "position": "PF",
       "stat": "ast",
       "line": 2.5,
-      "overPrice": -122,
+      "overPrice": -120,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -5747,7 +6707,7 @@
       "position": "PG",
       "stat": "pts",
       "line": 7.5,
-      "overPrice": -125,
+      "overPrice": -120,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -5866,6 +6826,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "3147657",
+      "name": "Mikal Bridges",
+      "teamId": "18",
+      "teamAbbr": "NY",
+      "opponentId": "1",
+      "opponentAbbr": "ATL",
+      "position": "SG",
+      "stat": "reb",
+      "line": 3.5,
+      "overPrice": 120,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 9,
+        "n": 19
+      },
+      "h2h": {
+        "hits": 3,
+        "n": 8
+      },
+      "rank": 24,
+      "injuryStatus": null
+    },
+    {
       "playerId": "3112335",
       "name": "Nikola Jokic",
       "teamId": "7",
@@ -5875,7 +6867,7 @@
       "position": "C",
       "stat": "pts",
       "line": 25.5,
-      "overPrice": -110,
+      "overPrice": -105,
       "gameId": "852586",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -5907,7 +6899,7 @@
       "position": "C",
       "stat": "ast",
       "line": 2.5,
-      "overPrice": -136,
+      "overPrice": -135,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -5939,7 +6931,7 @@
       "position": "SF",
       "stat": "reb",
       "line": 4.5,
-      "overPrice": -150,
+      "overPrice": -143,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -6033,38 +7025,6 @@
       "opponentId": "24",
       "opponentAbbr": "SA",
       "position": "PG",
-      "stat": "tpm",
-      "line": 2.5,
-      "overPrice": 125,
-      "gameId": "852580",
-      "tipoff": "2026-11-29T21:00:00Z",
-      "l5": {
-        "hits": 2,
-        "n": 5
-      },
-      "l10": {
-        "hits": 5,
-        "n": 10
-      },
-      "season": {
-        "hits": 8,
-        "n": 19
-      },
-      "h2h": {
-        "hits": 0,
-        "n": 2
-      },
-      "rank": 9,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "4066354",
-      "name": "Payton Pritchard",
-      "teamId": "2",
-      "teamAbbr": "BOS",
-      "opponentId": "24",
-      "opponentAbbr": "SA",
-      "position": "PG",
       "stat": "reb",
       "line": 3.5,
       "overPrice": 138,
@@ -6087,6 +7047,38 @@
         "n": 2
       },
       "rank": 19,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4066354",
+      "name": "Payton Pritchard",
+      "teamId": "2",
+      "teamAbbr": "BOS",
+      "opponentId": "24",
+      "opponentAbbr": "SA",
+      "position": "PG",
+      "stat": "tpm",
+      "line": 2.5,
+      "overPrice": 130,
+      "gameId": "852580",
+      "tipoff": "2026-11-29T21:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 8,
+        "n": 19
+      },
+      "h2h": {
+        "hits": 0,
+        "n": 2
+      },
+      "rank": 9,
       "injuryStatus": null
     },
     {
@@ -6131,7 +7123,7 @@
       "position": "SF",
       "stat": "reb",
       "line": 4.5,
-      "overPrice": -135,
+      "overPrice": -131,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -6195,7 +7187,7 @@
       "position": "SG",
       "stat": "ast",
       "line": 1.5,
-      "overPrice": -112,
+      "overPrice": -110,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -6227,7 +7219,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 2.5,
-      "overPrice": -106,
+      "overPrice": -105,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -6291,7 +7283,7 @@
       "position": "SG",
       "stat": "ast",
       "line": 3.5,
-      "overPrice": -125,
+      "overPrice": -118,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -6323,7 +7315,7 @@
       "position": "C",
       "stat": "pts",
       "line": 12.5,
-      "overPrice": -105,
+      "overPrice": -125,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -6343,6 +7335,38 @@
         "n": 4
       },
       "rank": 9,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4397183",
+      "name": "Aaron Wiggins",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "SG",
+      "stat": "reb",
+      "line": 3.5,
+      "overPrice": 142,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 1,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 9,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 2,
+        "n": 3
+      },
+      "rank": 1,
       "injuryStatus": null
     },
     {
@@ -6474,6 +7498,70 @@
       "injuryStatus": null
     },
     {
+      "playerId": "5041955",
+      "name": "Darryn Peterson",
+      "teamId": "26",
+      "teamAbbr": "UTAH",
+      "opponentId": "21",
+      "opponentAbbr": "PHX",
+      "position": "SG",
+      "stat": "tpm",
+      "line": 1.5,
+      "overPrice": -185,
+      "gameId": "852582",
+      "tipoff": "2026-11-29T22:00:00Z",
+      "l5": {
+        "hits": 0,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 11,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 0,
+        "n": 1
+      },
+      "rank": 29,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "3133602",
+      "name": "Svi Mykhailiuk",
+      "teamId": "26",
+      "teamAbbr": "UTAH",
+      "opponentId": "21",
+      "opponentAbbr": "PHX",
+      "position": "SF",
+      "stat": "pts",
+      "line": 9.5,
+      "overPrice": -115,
+      "gameId": "852582",
+      "tipoff": "2026-11-29T22:00:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 4,
+        "n": 10
+      },
+      "season": {
+        "hits": 5,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 4,
+        "n": 6
+      },
+      "rank": 10,
+      "injuryStatus": "Day-To-Day"
+    },
+    {
       "playerId": "5104157",
       "name": "Victor Wembanyama",
       "teamId": "24",
@@ -6515,7 +7603,7 @@
       "position": "PF",
       "stat": "pts",
       "line": 11.5,
-      "overPrice": -105,
+      "overPrice": -110,
       "gameId": "852586",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -6579,7 +7667,7 @@
       "position": "SG",
       "stat": "ast",
       "line": 4.5,
-      "overPrice": 115,
+      "overPrice": 114,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -6611,7 +7699,7 @@
       "position": "SG",
       "stat": "pts",
       "line": 9.5,
-      "overPrice": -115,
+      "overPrice": -110,
       "gameId": "852586",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -6675,7 +7763,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": 115,
+      "overPrice": 110,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -6771,7 +7859,7 @@
       "position": "SF",
       "stat": "pts",
       "line": 20.5,
-      "overPrice": -102,
+      "overPrice": 100,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -6835,7 +7923,7 @@
       "position": "SG",
       "stat": "pts",
       "line": 15.5,
-      "overPrice": 100,
+      "overPrice": 102,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -6963,7 +8051,7 @@
       "position": "SG",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 114,
+      "overPrice": 116,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -6995,7 +8083,7 @@
       "position": "SG",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 120,
+      "overPrice": 130,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -7027,7 +8115,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 2.5,
-      "overPrice": 124,
+      "overPrice": 120,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -7050,6 +8138,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4432811",
+      "name": "Josh Green",
+      "teamId": "26",
+      "teamAbbr": "UTAH",
+      "opponentId": "21",
+      "opponentAbbr": "PHX",
+      "position": "SG",
+      "stat": "tpm",
+      "line": 1.5,
+      "overPrice": 155,
+      "gameId": "852582",
+      "tipoff": "2026-11-29T22:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 4,
+        "n": 10
+      },
+      "season": {
+        "hits": 4,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 5
+      },
+      "rank": 29,
+      "injuryStatus": null
+    },
+    {
       "playerId": "4594327",
       "name": "Keegan Murray",
       "teamId": "23",
@@ -7059,7 +8179,7 @@
       "position": "PF",
       "stat": "pts",
       "line": 13.5,
-      "overPrice": -112,
+      "overPrice": -110,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -7090,8 +8210,8 @@
       "opponentAbbr": "MIN",
       "position": "PF",
       "stat": "reb",
-      "line": 5.5,
-      "overPrice": 110,
+      "line": 4.5,
+      "overPrice": -132,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -7123,7 +8243,7 @@
       "position": "PF",
       "stat": "reb",
       "line": 6.5,
-      "overPrice": 105,
+      "overPrice": 100,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -7219,7 +8339,7 @@
       "position": "C",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 135,
+      "overPrice": 145,
       "gameId": "852586",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -7251,7 +8371,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": -146,
+      "overPrice": -148,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -7379,7 +8499,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 2.5,
-      "overPrice": -105,
+      "overPrice": 100,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -7411,7 +8531,7 @@
       "position": "PG",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": 110,
+      "overPrice": 115,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -7475,7 +8595,7 @@
       "position": "PG",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": 110,
+      "overPrice": 105,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -7507,7 +8627,7 @@
       "position": "PF",
       "stat": "ast",
       "line": 2.5,
-      "overPrice": -108,
+      "overPrice": -114,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -7562,17 +8682,17 @@
       "injuryStatus": null
     },
     {
-      "playerId": "5105565",
-      "name": "Donovan Clingan",
-      "teamId": "22",
-      "teamAbbr": "POR",
-      "opponentId": "3",
-      "opponentAbbr": "NO",
-      "position": "C",
-      "stat": "ast",
-      "line": 2.5,
-      "overPrice": 150,
-      "gameId": "837530",
+      "playerId": "4869342",
+      "name": "Dyson Daniels",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "SF",
+      "stat": "pts",
+      "line": 9.5,
+      "overPrice": -110,
+      "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
         "hits": 2,
@@ -7583,14 +8703,14 @@
         "n": 10
       },
       "season": {
-        "hits": 6,
-        "n": 19
+        "hits": 7,
+        "n": 18
       },
       "h2h": {
-        "hits": 0,
-        "n": 6
+        "hits": 6,
+        "n": 8
       },
-      "rank": 25,
+      "rank": 16,
       "injuryStatus": null
     },
     {
@@ -7603,7 +8723,7 @@
       "position": "PF",
       "stat": "pts",
       "line": 29.5,
-      "overPrice": -113,
+      "overPrice": -105,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -7827,7 +8947,7 @@
       "position": "PG",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": 110,
+      "overPrice": 100,
       "gameId": "852586",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -7859,7 +8979,7 @@
       "position": "SF",
       "stat": "pts",
       "line": 10.5,
-      "overPrice": -104,
+      "overPrice": -101,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -7879,38 +8999,6 @@
         "n": 7
       },
       "rank": 2,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "5112087",
-      "name": "Jaylen Wells",
-      "teamId": "29",
-      "teamAbbr": "MEM",
-      "opponentId": "13",
-      "opponentAbbr": "LAL",
-      "position": "SF",
-      "stat": "reb",
-      "line": 3.5,
-      "overPrice": 130,
-      "gameId": "852581",
-      "tipoff": "2026-11-29T21:00:00Z",
-      "l5": {
-        "hits": 2,
-        "n": 5
-      },
-      "l10": {
-        "hits": 4,
-        "n": 10
-      },
-      "season": {
-        "hits": 8,
-        "n": 20
-      },
-      "h2h": {
-        "hits": 1,
-        "n": 7
-      },
-      "rank": 22,
       "injuryStatus": null
     },
     {
@@ -8019,7 +9107,7 @@
       "position": "SG",
       "stat": "pts",
       "line": 16.5,
-      "overPrice": -110,
+      "overPrice": -105,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -8051,7 +9139,7 @@
       "position": "PG",
       "stat": "pts",
       "line": 16.5,
-      "overPrice": -125,
+      "overPrice": -115,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -8115,7 +9203,7 @@
       "position": "SG",
       "stat": "tpm",
       "line": 0.5,
-      "overPrice": -115,
+      "overPrice": -105,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -8147,7 +9235,7 @@
       "position": "PG",
       "stat": "pts",
       "line": 21.5,
-      "overPrice": -104,
+      "overPrice": -105,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -8179,7 +9267,7 @@
       "position": "PG",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": 112,
+      "overPrice": 115,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -8275,7 +9363,7 @@
       "position": "SF",
       "stat": "reb",
       "line": 2.5,
-      "overPrice": 132,
+      "overPrice": 130,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -8305,9 +9393,9 @@
       "opponentId": "1",
       "opponentAbbr": "ATL",
       "position": "SG",
-      "stat": "pts",
-      "line": 12.5,
-      "overPrice": -105,
+      "stat": "ast",
+      "line": 2.5,
+      "overPrice": 116,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -8319,14 +9407,14 @@
         "n": 10
       },
       "season": {
-        "hits": 4,
+        "hits": 8,
         "n": 19
       },
       "h2h": {
         "hits": 6,
         "n": 8
       },
-      "rank": 18,
+      "rank": 10,
       "injuryStatus": null
     },
     {
@@ -8339,7 +9427,7 @@
       "position": "PF",
       "stat": "pts",
       "line": 13.5,
-      "overPrice": -105,
+      "overPrice": -106,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -8371,7 +9459,7 @@
       "position": "SF",
       "stat": "ast",
       "line": 3.5,
-      "overPrice": 104,
+      "overPrice": 121,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -8467,7 +9555,7 @@
       "position": "SF",
       "stat": "pts",
       "line": 12.5,
-      "overPrice": -120,
+      "overPrice": -115,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -8485,6 +9573,38 @@
       "h2h": {
         "hits": 6,
         "n": 8
+      },
+      "rank": 4,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "3136196",
+      "name": "Trey Lyles",
+      "teamId": "16",
+      "teamAbbr": "MIN",
+      "opponentId": "23",
+      "opponentAbbr": "SAC",
+      "position": "PF",
+      "stat": "reb",
+      "line": 4.5,
+      "overPrice": 108,
+      "gameId": "852588",
+      "tipoff": "2026-11-30T02:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 4,
+        "n": 10
+      },
+      "season": {
+        "hits": 8,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 0,
+        "n": 0
       },
       "rank": 4,
       "injuryStatus": null
@@ -8531,7 +9651,7 @@
       "position": "C",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": 139,
+      "overPrice": 130,
       "gameId": "852580",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -8595,7 +9715,7 @@
       "position": "SG",
       "stat": "ast",
       "line": 4.5,
-      "overPrice": 112,
+      "overPrice": -110,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -8682,38 +9802,6 @@
       "injuryStatus": null
     },
     {
-      "playerId": "4066259",
-      "name": "De'Aaron Fox",
-      "teamId": "24",
-      "teamAbbr": "SA",
-      "opponentId": "2",
-      "opponentAbbr": "BOS",
-      "position": "PG",
-      "stat": "ast",
-      "line": 5.5,
-      "overPrice": 120,
-      "gameId": "852580",
-      "tipoff": "2026-11-29T21:00:00Z",
-      "l5": {
-        "hits": 1,
-        "n": 5
-      },
-      "l10": {
-        "hits": 4,
-        "n": 10
-      },
-      "season": {
-        "hits": 9,
-        "n": 17
-      },
-      "h2h": {
-        "hits": 2,
-        "n": 3
-      },
-      "rank": 10,
-      "injuryStatus": null
-    },
-    {
       "playerId": "3908809",
       "name": "Donovan Mitchell",
       "teamId": "5",
@@ -8723,7 +9811,7 @@
       "position": "SG",
       "stat": "ast",
       "line": 4.5,
-      "overPrice": -135,
+      "overPrice": -136,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -8851,7 +9939,7 @@
       "position": "C",
       "stat": "reb",
       "line": 13.5,
-      "overPrice": -104,
+      "overPrice": 112,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -8883,7 +9971,7 @@
       "position": "PG",
       "stat": "pts",
       "line": 34.5,
-      "overPrice": -120,
+      "overPrice": -110,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -8915,7 +10003,7 @@
       "position": "PF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -105,
+      "overPrice": 100,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -9002,18 +10090,18 @@
       "injuryStatus": null
     },
     {
-      "playerId": "5107157",
-      "name": "Ryan Conwell",
-      "teamId": "14",
-      "teamAbbr": "MIA",
-      "opponentId": "5",
-      "opponentAbbr": "CLE",
-      "position": "SG",
+      "playerId": "4431679",
+      "name": "Precious Achiuwa",
+      "teamId": "23",
+      "teamAbbr": "SAC",
+      "opponentId": "16",
+      "opponentAbbr": "MIN",
+      "position": "PF",
       "stat": "reb",
-      "line": 2.5,
-      "overPrice": 147,
-      "gameId": "852584",
-      "tipoff": "2026-11-29T20:30:00Z",
+      "line": 4.5,
+      "overPrice": 115,
+      "gameId": "852588",
+      "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
         "hits": 1,
         "n": 5
@@ -9023,14 +10111,14 @@
         "n": 10
       },
       "season": {
-        "hits": 4,
-        "n": 16
+        "hits": 8,
+        "n": 15
       },
       "h2h": {
-        "hits": 1,
-        "n": 1
+        "hits": 5,
+        "n": 6
       },
-      "rank": 23,
+      "rank": 6,
       "injuryStatus": null
     },
     {
@@ -9043,7 +10131,7 @@
       "position": "PF",
       "stat": "reb",
       "line": 4.5,
-      "overPrice": 114,
+      "overPrice": 115,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -9075,7 +10163,7 @@
       "position": "PG",
       "stat": "pts",
       "line": 22.5,
-      "overPrice": -105,
+      "overPrice": -108,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -9128,6 +10216,70 @@
       },
       "rank": 16,
       "injuryStatus": "Day-To-Day"
+    },
+    {
+      "playerId": "4433137",
+      "name": "Ziaire Williams",
+      "teamId": "13",
+      "teamAbbr": "LAL",
+      "opponentId": "29",
+      "opponentAbbr": "MEM",
+      "position": "SF",
+      "stat": "ast",
+      "line": 1.5,
+      "overPrice": 163,
+      "gameId": "852581",
+      "tipoff": "2026-11-29T21:00:00Z",
+      "l5": {
+        "hits": 1,
+        "n": 5
+      },
+      "l10": {
+        "hits": 4,
+        "n": 10
+      },
+      "season": {
+        "hits": 7,
+        "n": 16
+      },
+      "h2h": {
+        "hits": 2,
+        "n": 3
+      },
+      "rank": 13,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "5107199",
+      "name": "Daniss Jenkins",
+      "teamId": "8",
+      "teamAbbr": "DET",
+      "opponentId": "19",
+      "opponentAbbr": "ORL",
+      "position": "PG",
+      "stat": "pts",
+      "line": 17.5,
+      "overPrice": -102,
+      "gameId": "852587",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 0,
+        "n": 5
+      },
+      "l10": {
+        "hits": 4,
+        "n": 10
+      },
+      "season": {
+        "hits": 5,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 5
+      },
+      "rank": 7,
+      "injuryStatus": null
     },
     {
       "playerId": "5061589",
@@ -9194,38 +10346,6 @@
       "injuryStatus": null
     },
     {
-      "playerId": "3155942",
-      "name": "Domantas Sabonis",
-      "teamId": "23",
-      "teamAbbr": "SAC",
-      "opponentId": "16",
-      "opponentAbbr": "MIN",
-      "position": "C",
-      "stat": "ast",
-      "line": 5.5,
-      "overPrice": -105,
-      "gameId": "852588",
-      "tipoff": "2026-11-30T02:00:00Z",
-      "l5": {
-        "hits": 3,
-        "n": 5
-      },
-      "l10": {
-        "hits": 3,
-        "n": 10
-      },
-      "season": {
-        "hits": 8,
-        "n": 17
-      },
-      "h2h": {
-        "hits": 0,
-        "n": 6
-      },
-      "rank": 23,
-      "injuryStatus": null
-    },
-    {
       "playerId": "3062679",
       "name": "Josh Hart",
       "teamId": "18",
@@ -9235,7 +10355,7 @@
       "position": "PF",
       "stat": "pts",
       "line": 9.5,
-      "overPrice": -120,
+      "overPrice": -110,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -9258,6 +10378,38 @@
       "injuryStatus": "Day-To-Day"
     },
     {
+      "playerId": "3062679",
+      "name": "Josh Hart",
+      "teamId": "18",
+      "teamAbbr": "NY",
+      "opponentId": "1",
+      "opponentAbbr": "ATL",
+      "position": "PF",
+      "stat": "reb",
+      "line": 7.5,
+      "overPrice": -120,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 3,
+        "n": 10
+      },
+      "season": {
+        "hits": 6,
+        "n": 16
+      },
+      "h2h": {
+        "hits": 5,
+        "n": 6
+      },
+      "rank": 25,
+      "injuryStatus": "Day-To-Day"
+    },
+    {
       "playerId": "3995",
       "name": "Jrue Holiday",
       "teamId": "22",
@@ -9267,7 +10419,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 6.5,
-      "overPrice": 100,
+      "overPrice": 105,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -9331,7 +10483,7 @@
       "position": "PG",
       "stat": "pts",
       "line": 14.5,
-      "overPrice": -110,
+      "overPrice": -115,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -9383,6 +10535,38 @@
         "n": 2
       },
       "rank": 21,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "5107199",
+      "name": "Daniss Jenkins",
+      "teamId": "8",
+      "teamAbbr": "DET",
+      "opponentId": "19",
+      "opponentAbbr": "ORL",
+      "position": "PG",
+      "stat": "ast",
+      "line": 7.5,
+      "overPrice": 102,
+      "gameId": "852587",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 3,
+        "n": 10
+      },
+      "season": {
+        "hits": 3,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 5
+      },
+      "rank": 13,
       "injuryStatus": null
     },
     {
@@ -9491,7 +10675,7 @@
       "position": "PF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 118,
+      "overPrice": 125,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -9587,7 +10771,7 @@
       "position": "PF",
       "stat": "pts",
       "line": 16.5,
-      "overPrice": 100,
+      "overPrice": 102,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -9607,6 +10791,38 @@
         "n": 2
       },
       "rank": 21,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4432811",
+      "name": "Josh Green",
+      "teamId": "26",
+      "teamAbbr": "UTAH",
+      "opponentId": "21",
+      "opponentAbbr": "PHX",
+      "position": "SG",
+      "stat": "reb",
+      "line": 2.5,
+      "overPrice": 115,
+      "gameId": "852582",
+      "tipoff": "2026-11-29T22:00:00Z",
+      "l5": {
+        "hits": 2,
+        "n": 5
+      },
+      "l10": {
+        "hits": 3,
+        "n": 10
+      },
+      "season": {
+        "hits": 5,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 3,
+        "n": 5
+      },
+      "rank": 7,
       "injuryStatus": null
     },
     {
@@ -9651,7 +10867,7 @@
       "position": "PG",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": 115,
+      "overPrice": 120,
       "gameId": "837530",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -9683,7 +10899,7 @@
       "position": "SG",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -128,
+      "overPrice": -120,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -9715,7 +10931,7 @@
       "position": "SG",
       "stat": "ast",
       "line": 2.5,
-      "overPrice": 116,
+      "overPrice": 114,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -9770,6 +10986,70 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4684742",
+      "name": "Ausar Thompson",
+      "teamId": "8",
+      "teamAbbr": "DET",
+      "opponentId": "19",
+      "opponentAbbr": "ORL",
+      "position": "SF",
+      "stat": "ast",
+      "line": 5.5,
+      "overPrice": -115,
+      "gameId": "852587",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 1,
+        "n": 5
+      },
+      "l10": {
+        "hits": 3,
+        "n": 10
+      },
+      "season": {
+        "hits": 5,
+        "n": 17
+      },
+      "h2h": {
+        "hits": 3,
+        "n": 7
+      },
+      "rank": 22,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4592492",
+      "name": "Bones Hyland",
+      "teamId": "16",
+      "teamAbbr": "MIN",
+      "opponentId": "23",
+      "opponentAbbr": "SAC",
+      "position": "PG",
+      "stat": "ast",
+      "line": 4.5,
+      "overPrice": 110,
+      "gameId": "852588",
+      "tipoff": "2026-11-30T02:00:00Z",
+      "l5": {
+        "hits": 1,
+        "n": 5
+      },
+      "l10": {
+        "hits": 3,
+        "n": 10
+      },
+      "season": {
+        "hits": 4,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 2
+      },
+      "rank": 25,
+      "injuryStatus": null
+    },
+    {
       "playerId": "4278585",
       "name": "Collin Gillespie",
       "teamId": "21",
@@ -9779,7 +11059,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 3.5,
-      "overPrice": -115,
+      "overPrice": -110,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -9843,7 +11123,7 @@
       "position": "PG",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": 142,
+      "overPrice": 140,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -9962,38 +11242,6 @@
       "injuryStatus": null
     },
     {
-      "playerId": "4278039",
-      "name": "Nickeil Alexander-Walker",
-      "teamId": "1",
-      "teamAbbr": "ATL",
-      "opponentId": "18",
-      "opponentAbbr": "NY",
-      "position": "SG",
-      "stat": "pts",
-      "line": 20.5,
-      "overPrice": -105,
-      "gameId": "852583",
-      "tipoff": "2026-11-29T23:00:00Z",
-      "l5": {
-        "hits": 1,
-        "n": 5
-      },
-      "l10": {
-        "hits": 3,
-        "n": 10
-      },
-      "season": {
-        "hits": 7,
-        "n": 18
-      },
-      "h2h": {
-        "hits": 3,
-        "n": 5
-      },
-      "rank": 7,
-      "injuryStatus": null
-    },
-    {
       "playerId": "4601023",
       "name": "Oso Ighodaro",
       "teamId": "21",
@@ -10003,7 +11251,7 @@
       "position": "C",
       "stat": "reb",
       "line": 5.5,
-      "overPrice": -102,
+      "overPrice": 100,
       "gameId": "852582",
       "tipoff": "2026-11-29T22:00:00Z",
       "l5": {
@@ -10067,7 +11315,7 @@
       "position": "C",
       "stat": "pts",
       "line": 9.5,
-      "overPrice": -125,
+      "overPrice": -120,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -10099,7 +11347,7 @@
       "position": "C",
       "stat": "reb",
       "line": 10.5,
-      "overPrice": -115,
+      "overPrice": -125,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -10131,7 +11379,7 @@
       "position": "SG",
       "stat": "pts",
       "line": 8.5,
-      "overPrice": -120,
+      "overPrice": -125,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -10186,102 +11434,6 @@
       "injuryStatus": null
     },
     {
-      "playerId": "4433137",
-      "name": "Ziaire Williams",
-      "teamId": "13",
-      "teamAbbr": "LAL",
-      "opponentId": "29",
-      "opponentAbbr": "MEM",
-      "position": "SF",
-      "stat": "ast",
-      "line": 2.5,
-      "overPrice": 475,
-      "gameId": "852581",
-      "tipoff": "2026-11-29T21:00:00Z",
-      "l5": {
-        "hits": 1,
-        "n": 5
-      },
-      "l10": {
-        "hits": 3,
-        "n": 10
-      },
-      "season": {
-        "hits": 5,
-        "n": 16
-      },
-      "h2h": {
-        "hits": 2,
-        "n": 3
-      },
-      "rank": 13,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "5041955",
-      "name": "Darryn Peterson",
-      "teamId": "26",
-      "teamAbbr": "UTAH",
-      "opponentId": "21",
-      "opponentAbbr": "PHX",
-      "position": "SG",
-      "stat": "tpm",
-      "line": 2.5,
-      "overPrice": 140,
-      "gameId": "852582",
-      "tipoff": "2026-11-29T22:00:00Z",
-      "l5": {
-        "hits": 0,
-        "n": 5
-      },
-      "l10": {
-        "hits": 3,
-        "n": 10
-      },
-      "season": {
-        "hits": 8,
-        "n": 20
-      },
-      "h2h": {
-        "hits": 0,
-        "n": 1
-      },
-      "rank": 29,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "4066259",
-      "name": "De'Aaron Fox",
-      "teamId": "24",
-      "teamAbbr": "SA",
-      "opponentId": "2",
-      "opponentAbbr": "BOS",
-      "position": "PG",
-      "stat": "tpm",
-      "line": 0.5,
-      "overPrice": -242,
-      "gameId": "852580",
-      "tipoff": "2026-11-29T21:00:00Z",
-      "l5": {
-        "hits": 0,
-        "n": 5
-      },
-      "l10": {
-        "hits": 3,
-        "n": 10
-      },
-      "season": {
-        "hits": 8,
-        "n": 17
-      },
-      "h2h": {
-        "hits": 3,
-        "n": 3
-      },
-      "rank": 4,
-      "injuryStatus": null
-    },
-    {
       "playerId": "4433247",
       "name": "Jonathan Kuminga",
       "teamId": "16",
@@ -10291,7 +11443,7 @@
       "position": "PF",
       "stat": "reb",
       "line": 6.5,
-      "overPrice": 106,
+      "overPrice": 110,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -10309,6 +11461,38 @@
       "h2h": {
         "hits": 1,
         "n": 2
+      },
+      "rank": 4,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4431680",
+      "name": "Onyeka Okongwu",
+      "teamId": "1",
+      "teamAbbr": "ATL",
+      "opponentId": "18",
+      "opponentAbbr": "NY",
+      "position": "C",
+      "stat": "ast",
+      "line": 2.5,
+      "overPrice": 122,
+      "gameId": "852583",
+      "tipoff": "2026-11-29T23:00:00Z",
+      "l5": {
+        "hits": 0,
+        "n": 5
+      },
+      "l10": {
+        "hits": 3,
+        "n": 10
+      },
+      "season": {
+        "hits": 6,
+        "n": 18
+      },
+      "h2h": {
+        "hits": 2,
+        "n": 8
       },
       "rank": 4,
       "injuryStatus": null
@@ -10387,7 +11571,7 @@
       "position": "PF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 105,
+      "overPrice": 110,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -10407,70 +11591,6 @@
         "n": 2
       },
       "rank": 28,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "3062679",
-      "name": "Josh Hart",
-      "teamId": "18",
-      "teamAbbr": "NY",
-      "opponentId": "1",
-      "opponentAbbr": "ATL",
-      "position": "PF",
-      "stat": "reb",
-      "line": 8.5,
-      "overPrice": 110,
-      "gameId": "852583",
-      "tipoff": "2026-11-29T23:00:00Z",
-      "l5": {
-        "hits": 2,
-        "n": 5
-      },
-      "l10": {
-        "hits": 2,
-        "n": 10
-      },
-      "season": {
-        "hits": 3,
-        "n": 16
-      },
-      "h2h": {
-        "hits": 3,
-        "n": 6
-      },
-      "rank": 25,
-      "injuryStatus": "Day-To-Day"
-    },
-    {
-      "playerId": "4594326",
-      "name": "Kris Murray",
-      "teamId": "29",
-      "teamAbbr": "MEM",
-      "opponentId": "13",
-      "opponentAbbr": "LAL",
-      "position": "SF",
-      "stat": "reb",
-      "line": 3.5,
-      "overPrice": -150,
-      "gameId": "852581",
-      "tipoff": "2026-11-29T21:00:00Z",
-      "l5": {
-        "hits": 2,
-        "n": 5
-      },
-      "l10": {
-        "hits": 2,
-        "n": 10
-      },
-      "season": {
-        "hits": 3,
-        "n": 16
-      },
-      "h2h": {
-        "hits": 3,
-        "n": 6
-      },
-      "rank": 22,
       "injuryStatus": null
     },
     {
@@ -10515,7 +11635,7 @@
       "position": "C",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 165,
+      "overPrice": 160,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -10538,6 +11658,70 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4592492",
+      "name": "Bones Hyland",
+      "teamId": "16",
+      "teamAbbr": "MIN",
+      "opponentId": "23",
+      "opponentAbbr": "SAC",
+      "position": "PG",
+      "stat": "pts",
+      "line": 14.5,
+      "overPrice": 100,
+      "gameId": "852588",
+      "tipoff": "2026-11-30T02:00:00Z",
+      "l5": {
+        "hits": 1,
+        "n": 5
+      },
+      "l10": {
+        "hits": 2,
+        "n": 10
+      },
+      "season": {
+        "hits": 4,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 2
+      },
+      "rank": 23,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4592492",
+      "name": "Bones Hyland",
+      "teamId": "16",
+      "teamAbbr": "MIN",
+      "opponentId": "23",
+      "opponentAbbr": "SAC",
+      "position": "PG",
+      "stat": "reb",
+      "line": 2.5,
+      "overPrice": -118,
+      "gameId": "852588",
+      "tipoff": "2026-11-30T02:00:00Z",
+      "l5": {
+        "hits": 1,
+        "n": 5
+      },
+      "l10": {
+        "hits": 2,
+        "n": 10
+      },
+      "season": {
+        "hits": 3,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 2
+      },
+      "rank": 22,
+      "injuryStatus": null
+    },
+    {
       "playerId": "3062679",
       "name": "Josh Hart",
       "teamId": "18",
@@ -10547,7 +11731,7 @@
       "position": "PF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 115,
+      "overPrice": 160,
       "gameId": "852583",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -10611,7 +11795,7 @@
       "position": "PF",
       "stat": "reb",
       "line": 6.5,
-      "overPrice": -135,
+      "overPrice": -125,
       "gameId": "852586",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -10675,7 +11859,7 @@
       "position": "SF",
       "stat": "reb",
       "line": 2.5,
-      "overPrice": 145,
+      "overPrice": 135,
       "gameId": "852581",
       "tipoff": "2026-11-29T21:00:00Z",
       "l5": {
@@ -10730,6 +11914,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4066259",
+      "name": "De'Aaron Fox",
+      "teamId": "24",
+      "teamAbbr": "SA",
+      "opponentId": "2",
+      "opponentAbbr": "BOS",
+      "position": "PG",
+      "stat": "tpm",
+      "line": 1.5,
+      "overPrice": 182,
+      "gameId": "852580",
+      "tipoff": "2026-11-29T21:00:00Z",
+      "l5": {
+        "hits": 0,
+        "n": 5
+      },
+      "l10": {
+        "hits": 2,
+        "n": 10
+      },
+      "season": {
+        "hits": 5,
+        "n": 17
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 3
+      },
+      "rank": 4,
+      "injuryStatus": null
+    },
+    {
       "playerId": "3908809",
       "name": "Donovan Mitchell",
       "teamId": "5",
@@ -10739,7 +11955,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 4.5,
-      "overPrice": -110,
+      "overPrice": -105,
       "gameId": "852584",
       "tipoff": "2026-11-29T20:30:00Z",
       "l5": {
@@ -10803,7 +12019,7 @@
       "position": "SG",
       "stat": "ast",
       "line": 5.5,
-      "overPrice": 100,
+      "overPrice": -102,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -10826,6 +12042,38 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4594326",
+      "name": "Kris Murray",
+      "teamId": "29",
+      "teamAbbr": "MEM",
+      "opponentId": "13",
+      "opponentAbbr": "LAL",
+      "position": "SF",
+      "stat": "reb",
+      "line": 4.5,
+      "overPrice": 134,
+      "gameId": "852581",
+      "tipoff": "2026-11-29T21:00:00Z",
+      "l5": {
+        "hits": 1,
+        "n": 5
+      },
+      "l10": {
+        "hits": 1,
+        "n": 10
+      },
+      "season": {
+        "hits": 1,
+        "n": 16
+      },
+      "h2h": {
+        "hits": 3,
+        "n": 6
+      },
+      "rank": 22,
+      "injuryStatus": null
+    },
+    {
       "playerId": "3064290",
       "name": "Aaron Gordon",
       "teamId": "7",
@@ -10835,7 +12083,7 @@
       "position": "PF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 170,
+      "overPrice": 175,
       "gameId": "852586",
       "tipoff": "2026-11-29T23:00:00Z",
       "l5": {
@@ -10867,7 +12115,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 4.5,
-      "overPrice": -120,
+      "overPrice": -115,
       "gameId": "852588",
       "tipoff": "2026-11-30T02:00:00Z",
       "l5": {
@@ -14553,6 +15801,297 @@
         "127-125 OT"
       ]
     ],
+    "3133602": [
+      [
+        "2026-11-28T02:30:00.000+00:00",
+        "7",
+        "DEN",
+        1,
+        28,
+        18,
+        2,
+        0,
+        4,
+        7,
+        12,
+        8,
+        0,
+        0,
+        "120-107"
+      ],
+      [
+        "2026-11-24T03:00:00.000+00:00",
+        "13",
+        "LAL",
+        0,
+        25,
+        4,
+        3,
+        2,
+        0,
+        1,
+        7,
+        6,
+        2,
+        2,
+        "109-94"
+      ],
+      [
+        "2026-11-23T00:00:00.000+00:00",
+        "6",
+        "DAL",
+        1,
+        32,
+        39,
+        5,
+        3,
+        10,
+        12,
+        23,
+        15,
+        5,
+        5,
+        "116-114"
+      ],
+      [
+        "2026-11-21T02:30:00.000+00:00",
+        "21",
+        "PHX",
+        1,
+        28,
+        11,
+        7,
+        2,
+        3,
+        4,
+        6,
+        4,
+        0,
+        0,
+        "111-101"
+      ],
+      [
+        "2026-11-19T03:00:00.000+00:00",
+        "13",
+        "LAL",
+        0,
+        34,
+        15,
+        3,
+        5,
+        4,
+        4,
+        10,
+        10,
+        3,
+        4,
+        "109-97"
+      ],
+      [
+        "2026-11-18T03:30:00.000+00:00",
+        "12",
+        "LAC",
+        0,
+        33,
+        8,
+        7,
+        5,
+        2,
+        3,
+        7,
+        5,
+        0,
+        0,
+        "132-107"
+      ],
+      [
+        "2026-11-15T22:00:00.000+00:00",
+        "24",
+        "SA",
+        1,
+        21,
+        6,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        0,
+        0,
+        "110-102"
+      ],
+      [
+        "2026-11-14T01:30:00.000+00:00",
+        "10",
+        "HOU",
+        0,
+        7,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        "125-118"
+      ],
+      [
+        "2026-11-12T02:00:00.000+00:00",
+        "19",
+        "ORL",
+        1,
+        20,
+        3,
+        0,
+        2,
+        1,
+        1,
+        3,
+        3,
+        0,
+        0,
+        "123-108"
+      ],
+      [
+        "2026-11-11T02:00:00.000+00:00",
+        "14",
+        "MIA",
+        1,
+        21,
+        7,
+        2,
+        3,
+        1,
+        3,
+        8,
+        5,
+        0,
+        0,
+        "115-109"
+      ],
+      [
+        "2026-11-09T00:00:00.000+00:00",
+        "16",
+        "MIN",
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        "115-100"
+      ],
+      [
+        "2026-11-07T01:00:00.000+00:00",
+        "6",
+        "DAL",
+        0,
+        14,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        "112-100"
+      ],
+      [
+        "2026-03-29T02:00:00.000+00:00",
+        "21",
+        "PHX",
+        0,
+        9,
+        14,
+        2,
+        1,
+        4,
+        5,
+        7,
+        5,
+        0,
+        0,
+        "134-109"
+      ],
+      [
+        "2025-11-01T02:00:00.000+00:00",
+        "21",
+        "PHX",
+        0,
+        23,
+        0,
+        3,
+        1,
+        0,
+        0,
+        5,
+        5,
+        0,
+        0,
+        "118-96"
+      ],
+      [
+        "2025-10-28T01:00:00.000+00:00",
+        "21",
+        "PHX",
+        1,
+        37,
+        11,
+        3,
+        3,
+        2,
+        4,
+        8,
+        5,
+        1,
+        1,
+        "138-134 OT"
+      ],
+      [
+        "2025-02-08T03:00:00.000+00:00",
+        "21",
+        "PHX",
+        0,
+        23,
+        9,
+        3,
+        3,
+        2,
+        2,
+        9,
+        8,
+        3,
+        4,
+        "135-127 OT"
+      ],
+      [
+        "2025-01-11T22:00:00.000+00:00",
+        "21",
+        "PHX",
+        0,
+        19,
+        13,
+        4,
+        7,
+        1,
+        6,
+        15,
+        8,
+        0,
+        0,
+        "114-106"
+      ]
+    ],
     "3134908": [
       [
         "2026-11-28T00:30:00.000+00:00",
@@ -15424,6 +16963,212 @@
         3,
         6,
         "108-100"
+      ]
+    ],
+    "3136196": [
+      [
+        "2026-11-28T01:30:00.000+00:00",
+        "29",
+        "MEM",
+        1,
+        23,
+        5,
+        3,
+        2,
+        1,
+        1,
+        3,
+        2,
+        2,
+        2,
+        "114-109"
+      ],
+      [
+        "2026-11-26T00:30:00.000+00:00",
+        "25",
+        "OKC",
+        0,
+        23,
+        9,
+        10,
+        1,
+        3,
+        3,
+        6,
+        6,
+        0,
+        0,
+        "113-106"
+      ],
+      [
+        "2026-11-24T00:30:00.000+00:00",
+        "17",
+        "BKN",
+        1,
+        24,
+        9,
+        3,
+        2,
+        0,
+        3,
+        5,
+        2,
+        3,
+        3,
+        "142-116"
+      ],
+      [
+        "2026-11-22T01:00:00.000+00:00",
+        "29",
+        "MEM",
+        1,
+        12,
+        3,
+        3,
+        1,
+        1,
+        1,
+        3,
+        3,
+        0,
+        0,
+        "104-95"
+      ],
+      [
+        "2026-11-20T01:00:00.000+00:00",
+        "18",
+        "NY",
+        1,
+        16,
+        8,
+        5,
+        1,
+        2,
+        3,
+        5,
+        4,
+        0,
+        0,
+        "102-99"
+      ],
+      [
+        "2026-11-18T01:00:00.000+00:00",
+        "22",
+        "POR",
+        1,
+        31,
+        8,
+        7,
+        4,
+        2,
+        2,
+        5,
+        5,
+        2,
+        4,
+        "106-105"
+      ],
+      [
+        "2026-11-17T01:00:00.000+00:00",
+        "22",
+        "POR",
+        1,
+        19,
+        9,
+        3,
+        1,
+        2,
+        3,
+        5,
+        3,
+        1,
+        2,
+        "106-98"
+      ],
+      [
+        "2026-11-15T01:00:00.000+00:00",
+        "4",
+        "CHI",
+        1,
+        19,
+        5,
+        1,
+        2,
+        0,
+        1,
+        4,
+        3,
+        3,
+        4,
+        "117-106"
+      ],
+      [
+        "2026-11-13T01:00:00.000+00:00",
+        "6",
+        "DAL",
+        1,
+        15,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        "133-94"
+      ],
+      [
+        "2026-11-09T00:00:00.000+00:00",
+        "26",
+        "UTAH",
+        1,
+        21,
+        9,
+        6,
+        2,
+        1,
+        3,
+        6,
+        3,
+        2,
+        3,
+        "115-100"
+      ],
+      [
+        "2026-11-07T01:00:00.000+00:00",
+        "3",
+        "NO",
+        0,
+        29,
+        5,
+        13,
+        2,
+        0,
+        2,
+        7,
+        4,
+        1,
+        2,
+        "115-109"
+      ],
+      [
+        "2026-11-05T01:30:00.000+00:00",
+        "10",
+        "HOU",
+        0,
+        20,
+        5,
+        2,
+        0,
+        1,
+        2,
+        3,
+        2,
+        0,
+        0,
+        "117-107"
       ]
     ],
     "3138196": [
@@ -17102,6 +18847,246 @@
         1,
         1,
         "122-113"
+      ]
+    ],
+    "3908845": [
+      [
+        "2026-11-28T00:30:00.000+00:00",
+        "15",
+        "MIL",
+        1,
+        25,
+        12,
+        8,
+        1,
+        1,
+        5,
+        8,
+        3,
+        1,
+        3,
+        "113-98"
+      ],
+      [
+        "2026-11-25T00:00:00.000+00:00",
+        "19",
+        "ORL",
+        0,
+        26,
+        12,
+        4,
+        0,
+        2,
+        3,
+        5,
+        4,
+        4,
+        5,
+        "104-86"
+      ],
+      [
+        "2026-11-22T20:30:00.000+00:00",
+        "1",
+        "ATL",
+        0,
+        22,
+        18,
+        6,
+        0,
+        4,
+        6,
+        9,
+        5,
+        2,
+        2,
+        "107-97"
+      ],
+      [
+        "2026-11-21T00:30:00.000+00:00",
+        "28",
+        "TOR",
+        1,
+        20,
+        3,
+        6,
+        1,
+        0,
+        1,
+        4,
+        2,
+        1,
+        1,
+        "105-102"
+      ],
+      [
+        "2026-11-19T01:00:00.000+00:00",
+        "3",
+        "NO",
+        0,
+        30,
+        20,
+        7,
+        2,
+        4,
+        6,
+        10,
+        6,
+        4,
+        4,
+        "122-109"
+      ],
+      [
+        "2026-11-18T01:00:00.000+00:00",
+        "24",
+        "SA",
+        0,
+        23,
+        11,
+        1,
+        0,
+        1,
+        3,
+        5,
+        1,
+        4,
+        4,
+        "105-93"
+      ],
+      [
+        "2026-11-15T01:00:00.000+00:00",
+        "14",
+        "MIA",
+        0,
+        26,
+        8,
+        7,
+        0,
+        2,
+        3,
+        13,
+        7,
+        0,
+        0,
+        "137-117"
+      ],
+      [
+        "2026-11-13T00:00:00.000+00:00",
+        "27",
+        "WSH",
+        0,
+        25,
+        10,
+        4,
+        0,
+        2,
+        3,
+        8,
+        3,
+        2,
+        2,
+        "144-140 2OT"
+      ],
+      [
+        "2026-11-10T00:00:00.000+00:00",
+        "27",
+        "WSH",
+        1,
+        28,
+        24,
+        10,
+        3,
+        2,
+        9,
+        13,
+        3,
+        4,
+        4,
+        "122-111"
+      ],
+      [
+        "2026-11-08T23:00:00.000+00:00",
+        "13",
+        "LAL",
+        1,
+        32,
+        8,
+        4,
+        1,
+        1,
+        3,
+        7,
+        2,
+        1,
+        2,
+        "121-116"
+      ],
+      [
+        "2026-11-05T00:00:00.000+00:00",
+        "20",
+        "PHI",
+        1,
+        26,
+        16,
+        1,
+        0,
+        0,
+        7,
+        9,
+        1,
+        2,
+        2,
+        "112-106"
+      ],
+      [
+        "2026-11-03T00:30:00.000+00:00",
+        "30",
+        "CHA",
+        0,
+        19,
+        4,
+        3,
+        1,
+        0,
+        1,
+        4,
+        1,
+        2,
+        2,
+        "124-91"
+      ],
+      [
+        "2025-11-21T00:00:00.000+00:00",
+        "19",
+        "ORL",
+        0,
+        25,
+        9,
+        4,
+        0,
+        0,
+        4,
+        8,
+        1,
+        1,
+        2,
+        "129-101"
+      ],
+      [
+        "2025-02-01T22:00:00.000+00:00",
+        "19",
+        "ORL",
+        1,
+        33,
+        19,
+        6,
+        0,
+        2,
+        8,
+        9,
+        2,
+        1,
+        1,
+        "113-99"
       ]
     ],
     "3934672": [
@@ -24674,6 +26659,280 @@
         "121-116"
       ]
     ],
+    "4397020": [
+      [
+        "2026-11-28T01:00:00.000+00:00",
+        "2",
+        "BOS",
+        0,
+        29,
+        14,
+        2,
+        1,
+        2,
+        4,
+        9,
+        6,
+        4,
+        6,
+        "87-86"
+      ],
+      [
+        "2026-11-22T20:30:00.000+00:00",
+        "8",
+        "DET",
+        1,
+        31,
+        16,
+        7,
+        1,
+        2,
+        4,
+        10,
+        7,
+        6,
+        6,
+        "107-97"
+      ],
+      [
+        "2026-11-21T00:00:00.000+00:00",
+        "30",
+        "CHA",
+        1,
+        23,
+        2,
+        1,
+        0,
+        0,
+        1,
+        5,
+        2,
+        0,
+        0,
+        "111-97"
+      ],
+      [
+        "2026-11-19T01:00:00.000+00:00",
+        "25",
+        "OKC",
+        0,
+        31,
+        16,
+        3,
+        0,
+        3,
+        6,
+        11,
+        6,
+        1,
+        2,
+        "117-112"
+      ],
+      [
+        "2026-11-16T01:00:00.000+00:00",
+        "15",
+        "MIL",
+        0,
+        18,
+        3,
+        4,
+        0,
+        0,
+        1,
+        4,
+        3,
+        1,
+        2,
+        "113-106"
+      ],
+      [
+        "2026-11-14T01:00:00.000+00:00",
+        "4",
+        "CHI",
+        0,
+        20,
+        10,
+        1,
+        2,
+        1,
+        4,
+        10,
+        3,
+        1,
+        2,
+        "125-117 OT"
+      ],
+      [
+        "2026-11-10T00:00:00.000+00:00",
+        "13",
+        "LAL",
+        1,
+        18,
+        4,
+        3,
+        2,
+        1,
+        1,
+        6,
+        6,
+        1,
+        2,
+        "124-114"
+      ],
+      [
+        "2026-11-08T00:30:00.000+00:00",
+        "17",
+        "BKN",
+        1,
+        20,
+        3,
+        2,
+        1,
+        1,
+        1,
+        6,
+        3,
+        0,
+        0,
+        "124-121"
+      ],
+      [
+        "2026-11-07T00:00:00.000+00:00",
+        "27",
+        "WSH",
+        1,
+        32,
+        25,
+        7,
+        4,
+        5,
+        9,
+        15,
+        7,
+        2,
+        3,
+        "139-132"
+      ],
+      [
+        "2026-11-05T00:00:00.000+00:00",
+        "27",
+        "WSH",
+        0,
+        31,
+        6,
+        3,
+        3,
+        2,
+        2,
+        10,
+        6,
+        0,
+        0,
+        "120-105"
+      ],
+      [
+        "2026-11-03T00:30:00.000+00:00",
+        "11",
+        "IND",
+        0,
+        31,
+        14,
+        2,
+        0,
+        4,
+        5,
+        10,
+        6,
+        0,
+        0,
+        "108-104"
+      ],
+      [
+        "2026-10-31T23:00:00.000+00:00",
+        "3",
+        "NO",
+        0,
+        29,
+        11,
+        3,
+        0,
+        1,
+        3,
+        9,
+        7,
+        4,
+        5,
+        "121-99"
+      ],
+      [
+        "2026-03-29T23:30:00.000+00:00",
+        "18",
+        "NY",
+        1,
+        27,
+        12,
+        2,
+        1,
+        2,
+        4,
+        7,
+        5,
+        2,
+        2,
+        "111-100"
+      ],
+      [
+        "2026-03-05T00:00:00.000+00:00",
+        "18",
+        "NY",
+        0,
+        33,
+        16,
+        4,
+        1,
+        3,
+        4,
+        9,
+        8,
+        5,
+        6,
+        "103-100"
+      ],
+      [
+        "2025-01-11T00:30:00.000+00:00",
+        "18",
+        "NY",
+        0,
+        23,
+        6,
+        5,
+        2,
+        2,
+        2,
+        5,
+        3,
+        0,
+        0,
+        "126-101"
+      ],
+      [
+        "2025-01-04T01:00:00.000+00:00",
+        "18",
+        "NY",
+        1,
+        33,
+        11,
+        2,
+        1,
+        3,
+        4,
+        7,
+        5,
+        0,
+        0,
+        "117-107"
+      ]
+    ],
     "4397136": [
       [
         "2026-11-28T02:30:00.000+00:00",
@@ -25993,6 +28252,314 @@
         "115-104"
       ]
     ],
+    "4431679": [
+      [
+        "2026-11-26T03:00:00.000+00:00",
+        "9",
+        "GS",
+        0,
+        17,
+        11,
+        4,
+        2,
+        1,
+        5,
+        7,
+        2,
+        0,
+        0,
+        "129-110"
+      ],
+      [
+        "2026-11-24T03:00:00.000+00:00",
+        "24",
+        "SA",
+        1,
+        10,
+        9,
+        3,
+        0,
+        0,
+        4,
+        7,
+        1,
+        1,
+        2,
+        "123-107"
+      ],
+      [
+        "2026-11-22T03:00:00.000+00:00",
+        "2",
+        "BOS",
+        1,
+        22,
+        5,
+        7,
+        1,
+        0,
+        2,
+        2,
+        0,
+        1,
+        2,
+        "97-96"
+      ],
+      [
+        "2026-11-19T03:00:00.000+00:00",
+        "21",
+        "PHX",
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        "128-107"
+      ],
+      [
+        "2026-11-11T03:00:00.000+00:00",
+        "19",
+        "ORL",
+        1,
+        14,
+        10,
+        3,
+        0,
+        1,
+        3,
+        6,
+        2,
+        3,
+        3,
+        "107-100"
+      ],
+      [
+        "2026-11-09T02:00:00.000+00:00",
+        "14",
+        "MIA",
+        1,
+        36,
+        7,
+        14,
+        2,
+        0,
+        3,
+        5,
+        0,
+        1,
+        2,
+        "114-108"
+      ],
+      [
+        "2026-11-07T03:00:00.000+00:00",
+        "24",
+        "SA",
+        1,
+        22,
+        9,
+        4,
+        0,
+        1,
+        4,
+        10,
+        2,
+        0,
+        0,
+        "124-109"
+      ],
+      [
+        "2026-11-05T03:00:00.000+00:00",
+        "13",
+        "LAL",
+        1,
+        17,
+        7,
+        3,
+        1,
+        1,
+        3,
+        7,
+        2,
+        0,
+        0,
+        "116-103"
+      ],
+      [
+        "2026-11-03T01:00:00.000+00:00",
+        "6",
+        "DAL",
+        0,
+        27,
+        6,
+        10,
+        3,
+        0,
+        2,
+        3,
+        0,
+        2,
+        3,
+        "115-100"
+      ],
+      [
+        "2026-11-01T00:00:00.000+00:00",
+        "29",
+        "MEM",
+        0,
+        25,
+        6,
+        5,
+        1,
+        0,
+        2,
+        6,
+        0,
+        2,
+        4,
+        "136-105"
+      ],
+      [
+        "2026-10-30T00:00:00.000+00:00",
+        "3",
+        "NO",
+        0,
+        41,
+        24,
+        9,
+        2,
+        0,
+        12,
+        17,
+        2,
+        0,
+        1,
+        "132-120"
+      ],
+      [
+        "2026-10-28T00:00:00.000+00:00",
+        "24",
+        "SA",
+        0,
+        14,
+        4,
+        1,
+        0,
+        0,
+        2,
+        6,
+        1,
+        0,
+        0,
+        "130-103"
+      ],
+      [
+        "2025-12-15T00:00:00.000+00:00",
+        "16",
+        "MIN",
+        0,
+        27,
+        17,
+        6,
+        0,
+        1,
+        7,
+        7,
+        1,
+        2,
+        4,
+        "117-103"
+      ],
+      [
+        "2025-11-25T03:00:00.000+00:00",
+        "16",
+        "MIN",
+        1,
+        34,
+        10,
+        8,
+        0,
+        0,
+        5,
+        8,
+        1,
+        0,
+        0,
+        "117-112 OT"
+      ],
+      [
+        "2025-11-15T01:00:00.000+00:00",
+        "16",
+        "MIN",
+        0,
+        20,
+        4,
+        3,
+        0,
+        0,
+        2,
+        4,
+        1,
+        0,
+        1,
+        "124-110"
+      ],
+      [
+        "2025-11-10T02:00:00.000+00:00",
+        "16",
+        "MIN",
+        1,
+        29,
+        12,
+        10,
+        0,
+        0,
+        5,
+        7,
+        1,
+        2,
+        3,
+        "144-117"
+      ],
+      [
+        "2025-01-18T00:30:00.000+00:00",
+        "16",
+        "MIN",
+        1,
+        36,
+        6,
+        9,
+        3,
+        0,
+        3,
+        10,
+        0,
+        0,
+        0,
+        "116-99"
+      ],
+      [
+        "2024-12-20T02:30:00.000+00:00",
+        "16",
+        "MIN",
+        0,
+        28,
+        13,
+        10,
+        2,
+        1,
+        6,
+        9,
+        1,
+        0,
+        0,
+        "133-107"
+      ]
+    ],
     "4431680": [
       [
         "2026-11-28T01:00:00.000+00:00",
@@ -27104,6 +29671,280 @@
         2,
         2,
         "115-103"
+      ]
+    ],
+    "4432811": [
+      [
+        "2026-11-28T02:30:00.000+00:00",
+        "7",
+        "DEN",
+        1,
+        24,
+        0,
+        3,
+        1,
+        0,
+        0,
+        7,
+        5,
+        0,
+        0,
+        "120-107"
+      ],
+      [
+        "2026-11-24T03:00:00.000+00:00",
+        "13",
+        "LAL",
+        0,
+        19,
+        8,
+        2,
+        1,
+        2,
+        3,
+        4,
+        3,
+        0,
+        0,
+        "109-94"
+      ],
+      [
+        "2026-11-23T00:00:00.000+00:00",
+        "6",
+        "DAL",
+        1,
+        23,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        "116-114"
+      ],
+      [
+        "2026-11-21T02:30:00.000+00:00",
+        "21",
+        "PHX",
+        1,
+        29,
+        8,
+        4,
+        0,
+        2,
+        2,
+        3,
+        3,
+        2,
+        4,
+        "111-101"
+      ],
+      [
+        "2026-11-19T03:00:00.000+00:00",
+        "13",
+        "LAL",
+        0,
+        28,
+        11,
+        2,
+        2,
+        2,
+        4,
+        4,
+        2,
+        1,
+        1,
+        "109-97"
+      ],
+      [
+        "2026-11-18T03:30:00.000+00:00",
+        "12",
+        "LAC",
+        0,
+        13,
+        9,
+        1,
+        0,
+        1,
+        4,
+        5,
+        1,
+        0,
+        0,
+        "132-107"
+      ],
+      [
+        "2026-11-15T22:00:00.000+00:00",
+        "24",
+        "SA",
+        1,
+        15,
+        6,
+        1,
+        1,
+        2,
+        2,
+        5,
+        4,
+        0,
+        0,
+        "110-102"
+      ],
+      [
+        "2026-11-14T01:30:00.000+00:00",
+        "10",
+        "HOU",
+        0,
+        14,
+        2,
+        0,
+        0,
+        0,
+        1,
+        4,
+        2,
+        0,
+        0,
+        "125-118"
+      ],
+      [
+        "2026-11-12T02:00:00.000+00:00",
+        "19",
+        "ORL",
+        1,
+        26,
+        3,
+        2,
+        1,
+        1,
+        1,
+        4,
+        3,
+        0,
+        0,
+        "123-108"
+      ],
+      [
+        "2026-11-11T02:00:00.000+00:00",
+        "14",
+        "MIA",
+        1,
+        30,
+        2,
+        5,
+        4,
+        0,
+        1,
+        5,
+        3,
+        0,
+        0,
+        "115-109"
+      ],
+      [
+        "2026-11-09T00:00:00.000+00:00",
+        "16",
+        "MIN",
+        0,
+        28,
+        10,
+        0,
+        1,
+        1,
+        3,
+        6,
+        3,
+        3,
+        5,
+        "115-100"
+      ],
+      [
+        "2026-11-07T01:00:00.000+00:00",
+        "6",
+        "DAL",
+        0,
+        24,
+        3,
+        3,
+        1,
+        1,
+        1,
+        4,
+        1,
+        0,
+        0,
+        "112-100"
+      ],
+      [
+        "2026-04-02T23:00:00.000+00:00",
+        "21",
+        "PHX",
+        1,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        "127-107"
+      ],
+      [
+        "2026-03-09T02:00:00.000+00:00",
+        "21",
+        "PHX",
+        0,
+        14,
+        3,
+        0,
+        1,
+        1,
+        1,
+        3,
+        2,
+        0,
+        0,
+        "111-99"
+      ],
+      [
+        "2025-01-13T02:00:00.000+00:00",
+        "21",
+        "PHX",
+        0,
+        30,
+        2,
+        7,
+        0,
+        0,
+        1,
+        4,
+        3,
+        0,
+        0,
+        "120-113"
+      ],
+      [
+        "2025-01-08T00:00:00.000+00:00",
+        "21",
+        "PHX",
+        1,
+        13,
+        5,
+        6,
+        0,
+        1,
+        1,
+        3,
+        2,
+        2,
+        2,
+        "115-104"
       ]
     ],
     "4432847": [
@@ -29744,6 +32585,246 @@
         "116-103"
       ]
     ],
+    "4592492": [
+      [
+        "2026-11-28T01:30:00.000+00:00",
+        "29",
+        "MEM",
+        1,
+        28,
+        16,
+        4,
+        4,
+        4,
+        6,
+        11,
+        7,
+        0,
+        0,
+        "114-109"
+      ],
+      [
+        "2026-11-26T00:30:00.000+00:00",
+        "25",
+        "OKC",
+        0,
+        17,
+        9,
+        1,
+        2,
+        1,
+        4,
+        10,
+        5,
+        0,
+        0,
+        "113-106"
+      ],
+      [
+        "2026-11-24T00:30:00.000+00:00",
+        "17",
+        "BKN",
+        1,
+        16,
+        14,
+        2,
+        6,
+        4,
+        5,
+        7,
+        5,
+        0,
+        0,
+        "142-116"
+      ],
+      [
+        "2026-11-22T01:00:00.000+00:00",
+        "29",
+        "MEM",
+        1,
+        16,
+        7,
+        0,
+        4,
+        1,
+        3,
+        8,
+        5,
+        0,
+        0,
+        "104-95"
+      ],
+      [
+        "2026-11-20T01:00:00.000+00:00",
+        "18",
+        "NY",
+        1,
+        15,
+        6,
+        1,
+        1,
+        1,
+        2,
+        5,
+        4,
+        1,
+        1,
+        "102-99"
+      ],
+      [
+        "2026-11-18T01:00:00.000+00:00",
+        "22",
+        "POR",
+        1,
+        17,
+        13,
+        2,
+        1,
+        3,
+        4,
+        9,
+        6,
+        2,
+        3,
+        "106-105"
+      ],
+      [
+        "2026-11-17T01:00:00.000+00:00",
+        "22",
+        "POR",
+        1,
+        13,
+        5,
+        1,
+        5,
+        0,
+        2,
+        9,
+        5,
+        1,
+        1,
+        "106-98"
+      ],
+      [
+        "2026-11-15T01:00:00.000+00:00",
+        "4",
+        "CHI",
+        1,
+        21,
+        12,
+        1,
+        2,
+        3,
+        3,
+        7,
+        5,
+        3,
+        3,
+        "117-106"
+      ],
+      [
+        "2026-11-13T01:00:00.000+00:00",
+        "6",
+        "DAL",
+        1,
+        23,
+        24,
+        3,
+        8,
+        5,
+        7,
+        10,
+        6,
+        5,
+        6,
+        "133-94"
+      ],
+      [
+        "2026-11-09T00:00:00.000+00:00",
+        "26",
+        "UTAH",
+        1,
+        13,
+        14,
+        2,
+        2,
+        1,
+        4,
+        8,
+        5,
+        5,
+        6,
+        "115-100"
+      ],
+      [
+        "2026-11-07T01:00:00.000+00:00",
+        "3",
+        "NO",
+        0,
+        10,
+        4,
+        1,
+        0,
+        1,
+        1,
+        7,
+        5,
+        1,
+        2,
+        "115-109"
+      ],
+      [
+        "2026-11-05T01:30:00.000+00:00",
+        "10",
+        "HOU",
+        0,
+        16,
+        19,
+        2,
+        4,
+        4,
+        7,
+        13,
+        7,
+        1,
+        2,
+        "117-107"
+      ],
+      [
+        "2025-12-15T00:00:00.000+00:00",
+        "23",
+        "SAC",
+        1,
+        36,
+        18,
+        3,
+        5,
+        1,
+        6,
+        10,
+        4,
+        5,
+        5,
+        "117-103"
+      ],
+      [
+        "2025-11-10T02:00:00.000+00:00",
+        "23",
+        "SAC",
+        0,
+        6,
+        4,
+        1,
+        0,
+        0,
+        2,
+        3,
+        1,
+        0,
+        0,
+        "144-117"
+      ]
+    ],
     "4592691": [
       [
         "2026-11-28T02:30:00.000+00:00",
@@ -32312,6 +35393,314 @@
         "121-119"
       ]
     ],
+    "4684742": [
+      [
+        "2026-11-28T00:30:00.000+00:00",
+        "15",
+        "MIL",
+        1,
+        26,
+        12,
+        6,
+        4,
+        0,
+        6,
+        12,
+        0,
+        0,
+        1,
+        "113-98"
+      ],
+      [
+        "2026-11-25T00:00:00.000+00:00",
+        "19",
+        "ORL",
+        0,
+        31,
+        6,
+        10,
+        7,
+        0,
+        3,
+        3,
+        0,
+        0,
+        0,
+        "104-86"
+      ],
+      [
+        "2026-11-22T20:30:00.000+00:00",
+        "1",
+        "ATL",
+        0,
+        38,
+        18,
+        12,
+        5,
+        0,
+        7,
+        10,
+        0,
+        4,
+        4,
+        "107-97"
+      ],
+      [
+        "2026-11-21T00:30:00.000+00:00",
+        "28",
+        "TOR",
+        1,
+        33,
+        13,
+        6,
+        3,
+        0,
+        6,
+        9,
+        1,
+        1,
+        2,
+        "105-102"
+      ],
+      [
+        "2026-11-19T01:00:00.000+00:00",
+        "3",
+        "NO",
+        0,
+        34,
+        10,
+        7,
+        4,
+        0,
+        4,
+        6,
+        0,
+        2,
+        2,
+        "122-109"
+      ],
+      [
+        "2026-11-18T01:00:00.000+00:00",
+        "24",
+        "SA",
+        0,
+        29,
+        14,
+        9,
+        12,
+        0,
+        7,
+        13,
+        1,
+        0,
+        0,
+        "105-93"
+      ],
+      [
+        "2026-11-15T01:00:00.000+00:00",
+        "14",
+        "MIA",
+        0,
+        18,
+        10,
+        8,
+        5,
+        0,
+        5,
+        8,
+        0,
+        0,
+        0,
+        "137-117"
+      ],
+      [
+        "2026-11-13T00:00:00.000+00:00",
+        "27",
+        "WSH",
+        0,
+        43,
+        17,
+        11,
+        11,
+        0,
+        8,
+        15,
+        1,
+        1,
+        2,
+        "144-140 2OT"
+      ],
+      [
+        "2026-11-10T00:00:00.000+00:00",
+        "27",
+        "WSH",
+        1,
+        28,
+        8,
+        5,
+        4,
+        0,
+        3,
+        8,
+        0,
+        2,
+        2,
+        "122-111"
+      ],
+      [
+        "2026-11-08T23:00:00.000+00:00",
+        "13",
+        "LAL",
+        1,
+        24,
+        7,
+        11,
+        3,
+        0,
+        3,
+        9,
+        0,
+        1,
+        2,
+        "121-116"
+      ],
+      [
+        "2026-11-05T00:00:00.000+00:00",
+        "20",
+        "PHI",
+        1,
+        34,
+        11,
+        17,
+        3,
+        0,
+        4,
+        10,
+        0,
+        3,
+        4,
+        "112-106"
+      ],
+      [
+        "2026-11-03T00:30:00.000+00:00",
+        "30",
+        "CHA",
+        0,
+        26,
+        14,
+        6,
+        4,
+        0,
+        5,
+        7,
+        0,
+        4,
+        5,
+        "124-91"
+      ],
+      [
+        "2026-04-06T23:00:00.000+00:00",
+        "19",
+        "ORL",
+        0,
+        31,
+        8,
+        3,
+        6,
+        0,
+        4,
+        5,
+        0,
+        0,
+        0,
+        "123-107"
+      ],
+      [
+        "2026-03-01T23:00:00.000+00:00",
+        "19",
+        "ORL",
+        0,
+        21,
+        9,
+        11,
+        3,
+        0,
+        4,
+        5,
+        0,
+        1,
+        2,
+        "106-92"
+      ],
+      [
+        "2025-11-29T00:30:00.000+00:00",
+        "19",
+        "ORL",
+        1,
+        23,
+        8,
+        7,
+        2,
+        0,
+        3,
+        7,
+        0,
+        2,
+        4,
+        "112-109"
+      ],
+      [
+        "2025-10-29T23:00:00.000+00:00",
+        "19",
+        "ORL",
+        1,
+        29,
+        12,
+        11,
+        6,
+        1,
+        4,
+        14,
+        3,
+        3,
+        4,
+        "135-116"
+      ],
+      [
+        "2025-01-26T00:00:00.000+00:00",
+        "19",
+        "ORL",
+        0,
+        30,
+        16,
+        5,
+        1,
+        0,
+        6,
+        8,
+        0,
+        4,
+        4,
+        "121-113"
+      ],
+      [
+        "2025-01-02T00:00:00.000+00:00",
+        "19",
+        "ORL",
+        1,
+        25,
+        6,
+        5,
+        1,
+        0,
+        3,
+        9,
+        2,
+        0,
+        2,
+        "105-96"
+      ]
+    ],
     "4684806": [
       [
         "2026-11-28T01:30:00.000+00:00",
@@ -33132,6 +36521,314 @@
         4,
         4,
         "116-103"
+      ]
+    ],
+    "4869342": [
+      [
+        "2026-11-28T01:00:00.000+00:00",
+        "2",
+        "BOS",
+        0,
+        37,
+        5,
+        6,
+        5,
+        1,
+        2,
+        5,
+        2,
+        0,
+        2,
+        "87-86"
+      ],
+      [
+        "2026-11-22T20:30:00.000+00:00",
+        "8",
+        "DET",
+        1,
+        39,
+        5,
+        14,
+        8,
+        0,
+        2,
+        9,
+        3,
+        1,
+        2,
+        "107-97"
+      ],
+      [
+        "2026-11-21T00:00:00.000+00:00",
+        "30",
+        "CHA",
+        1,
+        35,
+        11,
+        8,
+        10,
+        1,
+        5,
+        10,
+        3,
+        0,
+        0,
+        "111-97"
+      ],
+      [
+        "2026-11-19T01:00:00.000+00:00",
+        "25",
+        "OKC",
+        0,
+        37,
+        10,
+        10,
+        4,
+        0,
+        5,
+        9,
+        2,
+        0,
+        0,
+        "117-112"
+      ],
+      [
+        "2026-11-16T01:00:00.000+00:00",
+        "15",
+        "MIL",
+        0,
+        27,
+        9,
+        10,
+        5,
+        0,
+        4,
+        9,
+        1,
+        1,
+        2,
+        "113-106"
+      ],
+      [
+        "2026-11-14T01:00:00.000+00:00",
+        "4",
+        "CHI",
+        0,
+        36,
+        6,
+        9,
+        4,
+        0,
+        3,
+        5,
+        0,
+        0,
+        0,
+        "125-117 OT"
+      ],
+      [
+        "2026-11-10T00:00:00.000+00:00",
+        "13",
+        "LAL",
+        1,
+        31,
+        10,
+        6,
+        8,
+        1,
+        4,
+        4,
+        1,
+        1,
+        2,
+        "124-114"
+      ],
+      [
+        "2026-11-08T00:30:00.000+00:00",
+        "17",
+        "BKN",
+        1,
+        31,
+        9,
+        10,
+        7,
+        0,
+        4,
+        9,
+        0,
+        1,
+        2,
+        "124-121"
+      ],
+      [
+        "2026-11-07T00:00:00.000+00:00",
+        "27",
+        "WSH",
+        1,
+        35,
+        13,
+        9,
+        12,
+        0,
+        6,
+        9,
+        1,
+        1,
+        1,
+        "139-132"
+      ],
+      [
+        "2026-11-05T00:00:00.000+00:00",
+        "27",
+        "WSH",
+        0,
+        34,
+        8,
+        16,
+        8,
+        0,
+        4,
+        13,
+        4,
+        0,
+        0,
+        "120-105"
+      ],
+      [
+        "2026-11-03T00:30:00.000+00:00",
+        "11",
+        "IND",
+        0,
+        31,
+        6,
+        9,
+        4,
+        0,
+        3,
+        10,
+        1,
+        0,
+        0,
+        "108-104"
+      ],
+      [
+        "2026-10-31T23:00:00.000+00:00",
+        "3",
+        "NO",
+        0,
+        27,
+        8,
+        4,
+        3,
+        0,
+        3,
+        6,
+        2,
+        2,
+        3,
+        "121-99"
+      ],
+      [
+        "2026-04-06T23:00:00.000+00:00",
+        "18",
+        "NY",
+        1,
+        38,
+        11,
+        12,
+        3,
+        1,
+        4,
+        11,
+        3,
+        2,
+        4,
+        "108-105"
+      ],
+      [
+        "2026-01-03T00:30:00.000+00:00",
+        "18",
+        "NY",
+        0,
+        38,
+        11,
+        6,
+        8,
+        0,
+        5,
+        8,
+        1,
+        1,
+        2,
+        "111-99"
+      ],
+      [
+        "2025-12-28T01:00:00.000+00:00",
+        "18",
+        "NY",
+        1,
+        39,
+        13,
+        8,
+        9,
+        0,
+        5,
+        8,
+        1,
+        3,
+        4,
+        "128-125"
+      ],
+      [
+        "2025-04-05T19:00:00.000+00:00",
+        "18",
+        "NY",
+        1,
+        27,
+        12,
+        2,
+        1,
+        1,
+        5,
+        8,
+        2,
+        1,
+        2,
+        "121-105"
+      ],
+      [
+        "2025-02-13T00:30:00.000+00:00",
+        "18",
+        "NY",
+        0,
+        36,
+        23,
+        4,
+        4,
+        2,
+        10,
+        15,
+        3,
+        1,
+        2,
+        "149-148 OT"
+      ],
+      [
+        "2025-01-20T20:00:00.000+00:00",
+        "18",
+        "NY",
+        0,
+        31,
+        10,
+        4,
+        3,
+        0,
+        5,
+        7,
+        1,
+        0,
+        0,
+        "119-110"
       ]
     ],
     "4873138": [
@@ -35636,6 +39333,280 @@
         "138-117"
       ]
     ],
+    "5107199": [
+      [
+        "2026-11-28T00:30:00.000+00:00",
+        "15",
+        "MIL",
+        1,
+        28,
+        13,
+        2,
+        3,
+        3,
+        5,
+        12,
+        9,
+        0,
+        0,
+        "113-98"
+      ],
+      [
+        "2026-11-25T00:00:00.000+00:00",
+        "19",
+        "ORL",
+        0,
+        35,
+        15,
+        4,
+        10,
+        1,
+        6,
+        16,
+        6,
+        2,
+        2,
+        "104-86"
+      ],
+      [
+        "2026-11-22T20:30:00.000+00:00",
+        "1",
+        "ATL",
+        0,
+        38,
+        11,
+        4,
+        3,
+        1,
+        4,
+        12,
+        6,
+        2,
+        2,
+        "107-97"
+      ],
+      [
+        "2026-11-21T00:30:00.000+00:00",
+        "28",
+        "TOR",
+        1,
+        39,
+        14,
+        4,
+        1,
+        2,
+        5,
+        14,
+        4,
+        2,
+        2,
+        "105-102"
+      ],
+      [
+        "2026-11-19T01:00:00.000+00:00",
+        "3",
+        "NO",
+        0,
+        36,
+        17,
+        4,
+        9,
+        3,
+        7,
+        16,
+        5,
+        0,
+        0,
+        "122-109"
+      ],
+      [
+        "2026-11-18T01:00:00.000+00:00",
+        "24",
+        "SA",
+        0,
+        38,
+        25,
+        5,
+        5,
+        3,
+        11,
+        21,
+        7,
+        0,
+        0,
+        "105-93"
+      ],
+      [
+        "2026-11-15T01:00:00.000+00:00",
+        "14",
+        "MIA",
+        0,
+        35,
+        10,
+        1,
+        5,
+        1,
+        4,
+        14,
+        5,
+        1,
+        2,
+        "137-117"
+      ],
+      [
+        "2026-11-13T00:00:00.000+00:00",
+        "27",
+        "WSH",
+        0,
+        42,
+        21,
+        6,
+        0,
+        3,
+        6,
+        11,
+        5,
+        6,
+        6,
+        "144-140 2OT"
+      ],
+      [
+        "2026-11-10T00:00:00.000+00:00",
+        "27",
+        "WSH",
+        1,
+        36,
+        22,
+        6,
+        8,
+        2,
+        7,
+        16,
+        6,
+        6,
+        6,
+        "122-111"
+      ],
+      [
+        "2026-11-08T23:00:00.000+00:00",
+        "13",
+        "LAL",
+        1,
+        32,
+        31,
+        5,
+        4,
+        8,
+        9,
+        17,
+        15,
+        5,
+        5,
+        "121-116"
+      ],
+      [
+        "2026-11-05T00:00:00.000+00:00",
+        "20",
+        "PHI",
+        1,
+        21,
+        5,
+        1,
+        4,
+        1,
+        2,
+        6,
+        4,
+        0,
+        0,
+        "112-106"
+      ],
+      [
+        "2026-11-03T00:30:00.000+00:00",
+        "30",
+        "CHA",
+        0,
+        23,
+        2,
+        1,
+        7,
+        0,
+        1,
+        4,
+        2,
+        0,
+        0,
+        "124-91"
+      ],
+      [
+        "2026-04-06T23:00:00.000+00:00",
+        "19",
+        "ORL",
+        0,
+        34,
+        18,
+        2,
+        7,
+        1,
+        6,
+        11,
+        3,
+        5,
+        5,
+        "123-107"
+      ],
+      [
+        "2026-03-01T23:00:00.000+00:00",
+        "19",
+        "ORL",
+        0,
+        11,
+        2,
+        0,
+        0,
+        0,
+        1,
+        6,
+        2,
+        0,
+        0,
+        "106-92"
+      ],
+      [
+        "2025-11-29T00:30:00.000+00:00",
+        "19",
+        "ORL",
+        1,
+        8,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        "112-109"
+      ],
+      [
+        "2025-10-29T23:00:00.000+00:00",
+        "19",
+        "ORL",
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        "135-116"
+      ]
+    ],
     "5112087": [
       [
         "2026-11-28T01:30:00.000+00:00",
@@ -36422,6 +40393,212 @@
         6,
         6,
         "125-117"
+      ]
+    ],
+    "5149077": [
+      [
+        "2026-11-28T01:00:00.000+00:00",
+        "2",
+        "BOS",
+        0,
+        25,
+        2,
+        3,
+        2,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        "87-86"
+      ],
+      [
+        "2026-11-22T20:30:00.000+00:00",
+        "8",
+        "DET",
+        1,
+        27,
+        10,
+        5,
+        6,
+        1,
+        3,
+        10,
+        4,
+        3,
+        4,
+        "107-97"
+      ],
+      [
+        "2026-11-14T01:00:00.000+00:00",
+        "4",
+        "CHI",
+        0,
+        17,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        "125-117 OT"
+      ],
+      [
+        "2026-11-10T00:00:00.000+00:00",
+        "13",
+        "LAL",
+        1,
+        24,
+        8,
+        3,
+        4,
+        1,
+        2,
+        5,
+        2,
+        3,
+        4,
+        "124-114"
+      ],
+      [
+        "2026-11-08T00:30:00.000+00:00",
+        "17",
+        "BKN",
+        1,
+        27,
+        10,
+        2,
+        1,
+        0,
+        5,
+        8,
+        2,
+        0,
+        0,
+        "124-121"
+      ],
+      [
+        "2026-11-07T00:00:00.000+00:00",
+        "27",
+        "WSH",
+        1,
+        25,
+        11,
+        1,
+        6,
+        1,
+        5,
+        9,
+        2,
+        0,
+        0,
+        "139-132"
+      ],
+      [
+        "2026-11-05T00:00:00.000+00:00",
+        "27",
+        "WSH",
+        0,
+        23,
+        14,
+        3,
+        4,
+        2,
+        6,
+        9,
+        2,
+        0,
+        0,
+        "120-105"
+      ],
+      [
+        "2026-10-31T23:00:00.000+00:00",
+        "3",
+        "NO",
+        0,
+        25,
+        12,
+        2,
+        6,
+        1,
+        4,
+        8,
+        2,
+        3,
+        3,
+        "121-99"
+      ],
+      [
+        "2026-10-30T00:00:00.000+00:00",
+        "5",
+        "CLE",
+        1,
+        16,
+        2,
+        1,
+        5,
+        0,
+        1,
+        4,
+        1,
+        0,
+        0,
+        "114-111"
+      ],
+      [
+        "2026-10-28T23:00:00.000+00:00",
+        "14",
+        "MIA",
+        1,
+        28,
+        23,
+        5,
+        5,
+        3,
+        9,
+        12,
+        5,
+        2,
+        3,
+        "129-117"
+      ],
+      [
+        "2026-10-27T00:30:00.000+00:00",
+        "10",
+        "HOU",
+        0,
+        18,
+        6,
+        1,
+        4,
+        0,
+        3,
+        4,
+        1,
+        0,
+        1,
+        "120-110"
+      ],
+      [
+        "2026-10-25T00:30:00.000+00:00",
+        "10",
+        "HOU",
+        1,
+        15,
+        2,
+        1,
+        2,
+        0,
+        1,
+        4,
+        2,
+        0,
+        0,
+        "121-114"
       ]
     ],
     "5175647": [
