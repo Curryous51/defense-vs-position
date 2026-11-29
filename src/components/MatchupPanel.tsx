@@ -9,6 +9,7 @@ import {
   type Team,
 } from "@/lib/dvp";
 import { cn } from "@/lib/utils";
+import { Link } from "react-router";
 
 /**
  * One half of the board: a team's starters on the left, the opposing defense's
@@ -83,9 +84,13 @@ export function MatchupPanel({
                     {player.slot}
                   </td>
                   <td className="max-w-0 border-t border-border/80 py-2 pl-1 pr-2 align-middle">
-                    <span className="block truncate text-sm leading-tight font-medium text-foreground">
+                    <Link
+                      to={`/hit-rate/player/${player.id}`}
+                      title={`Open ${player.name}'s profile`}
+                      className="block truncate text-sm leading-tight font-medium text-foreground underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none"
+                    >
                       {player.name}
-                    </span>
+                    </Link>
                   </td>
                   {STATS.map((stat) => {
                     const rank = defenseRow.ranks[stat];

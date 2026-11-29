@@ -1,9 +1,20 @@
 import { AppShell } from "@/components/AppShell";
 import { PlayerHistoryChart } from "@/components/PlayerHistoryChart";
+import { useDvpSnapshot } from "@/hooks/use-dvp-snapshot";
 import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
 import { usePlayerHistory } from "@/hooks/use-player-history";
 import { useTracking } from "@/hooks/use-tracking";
-import { CATEGORY_LABELS, STATS, gameTime, type StatKey } from "@/lib/dvp";
+import {
+  CATEGORY_LABELS,
+  STATS,
+  formatStat,
+  gameTime,
+  ordinal,
+  rankTone,
+  teamById,
+  upcomingMatchups,
+  type StatKey,
+} from "@/lib/dvp";
 import {
   gradeTone,
   hitRateLabel,
@@ -14,7 +25,7 @@ import {
 } from "@/lib/hit-rate";
 import { cn } from "@/lib/utils";
 import { useMemo, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 
 type Window = "l5" | "l10" | "season" | "h2h";
 
@@ -172,8 +183,16 @@ function Sample({
 export default function PlayerProfile() {
   const { playerId } = useParams<{ playerId: string }>();
   const { data: board } = useHitRateBoard();
+  const { data: dvp } = useDvpSnapshot();
   const tracking = useTracking();
-  const [picked, setPicked] = useState<StatKey | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  // The dashboard links straight to the prop that was clicked, so the assists
+  // row opens assists instead of whichever prop happens to sort first.
+  const requested = searchParams.get("stat");
+  const picked =
+    requested && (STATS as readonly string[]).includes(requested)
+      ? (requested as StatKey)
+      : null;
   const [window, setWindow] = useState<Window>("l10");
   const [filters, setFilters] = useState<ChartFilters>(NO_FILTERS);
 
@@ -189,6 +208,34 @@ export default function PlayerProfile() {
     rows.find((candidate) => candidate.stat === picked) ??
     rows.find((candidate) => candidate.stat === "pts") ??
     rows[0];
+
+  /**
+   * Players without a prop tonight still have a page: the DvP snapshot carries
+   * their season line and tonight's matchup, which is everything the matchup
+   * board was showing when the name was clicked.
+   */
+  const starter = useMemo(() => {
+    if (rows.length) return null;
+    for (const [teamId, lineup] of Object.entries(dvp.lineups)) {
+      const player = lineup.find((entry) => entry.id === playerId);
+      if (!player) continue;
+      const game = upcomingMatchups(dvp, Date.now()).find(
+        (option) => option.home === teamId || option.away === teamId,
+      );
+      const opponentId = game
+        ? game.home === teamId
+          ? game.away
+          : game.home
+        : undefined;
+      return {
+        player,
+        team: teamById(dvp, teamId),
+        game,
+        opponent: teamById(dvp, opponentId),
+      };
+    }
+    return null;
+  }, [dvp, playerId, rows.length]);
 
   const currentSeason = 2000 + Number(board.meta.season.slice(-2));
   const { games, loading } = usePlayerHistory(
@@ -251,7 +298,87 @@ export default function PlayerProfile() {
           ← Hit rate dashboard
         </Link>
 
-        {!row ? (
+        {!row && starter ? (
+          <div className="mt-6">
+            <div className="flex flex-col gap-6 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  {starter.player.slot}
+                  {starter.team ? ` · ${starter.team.abbr}` : ""}
+                </p>
+                <h1 className="mt-2 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">
+                  {starter.player.name}
+                </h1>
+                <p className="mt-2 text-[11px] text-muted-foreground">
+                  {starter.team && starter.opponent && starter.game
+                    ? `${starter.team.abbr} vs ${starter.opponent.abbr} · ${tipoffLabel(starter.game.date)} · ${gameTime(starter.game.date)}`
+                    : "No game left on the board"}
+                </p>
+              </div>
+
+              <div className="flex items-end gap-5">
+                <div>
+                  <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                    Starts
+                  </p>
+                  <p className="mt-1 text-xl font-medium tabular-nums">
+                    {starter.player.starts}
+                    <span className="text-[11px] font-normal text-muted-foreground">
+                      {" "}
+                      of {starter.player.games}
+                    </span>
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                    Minutes
+                  </p>
+                  <p className="mt-1 text-xl font-medium tabular-nums">
+                    {starter.player.mpg.toFixed(1)}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {STATS.map((stat) => {
+                const rank = starter.opponent?.season[starter.player.slot]?.ranks[stat];
+                const onDark = rank !== undefined && (rank <= 6 || rank > 24);
+                return (
+                  <div key={stat} className="border border-border px-3 py-2.5">
+                    <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                      {CATEGORY_LABELS[stat]}
+                    </p>
+                    <p className="mt-1 text-lg font-medium tabular-nums">
+                      {formatStat(starter.player[stat])}
+                    </p>
+                    <p className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+                      season avg
+                    </p>
+                    {rank !== undefined ? (
+                      <span
+                        className={cn(
+                          "mt-2 inline-flex h-6 items-center rounded-[3px] px-1.5 text-[10px] font-medium tabular-nums",
+                          rankTone(rank),
+                          onDark ? "text-white" : "text-foreground",
+                        )}
+                      >
+                        {ordinal(rank)} vs {starter.player.slot}s
+                      </span>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+
+            <p className="mt-5 border-t border-border pt-4 text-[10px] leading-5 text-muted-foreground">
+              No prop line for this player on the current board, so there are no
+              hit rates or game log to grade. The averages are his season line
+              from the DvP snapshot; the rank is where the opposing defense sits
+              in that category against his position.
+            </p>
+          </div>
+        ) : !row ? (
           <div className="mt-10 border-t border-border pt-8">
             <h1 className="text-2xl font-medium tracking-[-0.02em]">
               Not on tonight's board
@@ -335,7 +462,17 @@ export default function PlayerProfile() {
                 </span>
                 <select
                   value={row.stat}
-                  onChange={(event) => setPicked(event.target.value as StatKey)}
+                  onChange={(event) => {
+                    const next = event.target.value;
+                    setSearchParams(
+                      (current) => {
+                        const params = new URLSearchParams(current);
+                        params.set("stat", next);
+                        return params;
+                      },
+                      { replace: true },
+                    );
+                  }}
                   className="h-8 rounded-[3px] border border-border bg-background px-2 text-[11px] text-foreground outline-none focus:border-foreground/40"
                 >
                   {rows.map((option) => (

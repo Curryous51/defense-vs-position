@@ -804,8 +804,8 @@ export default function HitRate() {
                   return (
                     <Link
                       key={`${row.playerId}-${row.stat}`}
-                      to={`/hit-rate/player/${row.playerId}`}
-                      title={`Open ${row.name}'s profile`}
+                      to={`/hit-rate/player/${row.playerId}?stat=${row.stat}`}
+                      title={`Open ${row.name}'s ${CATEGORY_LABELS[row.stat]} profile`}
                       className="group grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 py-2.5 transition-colors hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
