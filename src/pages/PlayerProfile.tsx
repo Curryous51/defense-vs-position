@@ -1,4 +1,5 @@
 import { AppShell } from "@/components/AppShell";
+import { PlayTypeBreakdown } from "@/components/PlayTypeBreakdown";
 import { PlayerHistoryChart } from "@/components/PlayerHistoryChart";
 import { useDvpSnapshot } from "@/hooks/use-dvp-snapshot";
 import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
@@ -303,6 +304,18 @@ export default function PlayerProfile() {
       return true;
     });
   }, [windowed, filters, row, board.context]);
+
+  /** Box-score averages for this season, the play-type table's denominators. */
+  const seasonAverages = useMemo(() => {
+    const played = games.filter((game) => seasonOf(game.date) === currentSeason);
+    if (!played.length) return { pts: 0, ftm: 0 };
+    const average = (pick: (game: (typeof played)[number]) => number) =>
+      played.reduce((sum, game) => sum + pick(game), 0) / played.length;
+    return {
+      pts: average((game) => game.pts),
+      ftm: average((game) => game.ftm),
+    };
+  }, [currentSeason, games]);
 
   const line = row?.line ?? 0;
   const seasonSample = row?.season ?? { hits: 0, n: 0 };
@@ -681,6 +694,13 @@ export default function PlayerProfile() {
                 </p>
               )}
             </div>
+
+            <PlayTypeBreakdown
+              playerId={row.playerId}
+              opponentAbbr={row.opponentAbbr}
+              seasonPoints={seasonAverages.pts}
+              freeThrowPoints={seasonAverages.ftm}
+            />
 
             <div className="mt-5 border-t border-border pt-4 text-[10px] leading-5 text-muted-foreground">
               Plot filters narrow the bars only; the hit rates above stay the
