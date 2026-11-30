@@ -696,10 +696,7 @@ export async function buildHitRateBoard(
 
   log(`Slate: ${games.length} games, ${slateTeamIds.size} teams`);
 
-  log("Fetching prop lines (PropLine)");
   const propsUrl = `${PROPS}?markets=${PROP_MARKETS}&bookmakers=${BOOKS}&apiKey=${apiKey}`;
-  const propEvents = await getJson<PropEvent[] | { data?: PropEvent[] }>(propsUrl);
-  const events = Array.isArray(propEvents) ? propEvents : propEvents.data ?? [];
 
   const eventTeams = (event: PropEvent) => ({
     home: teamIdByName.get(normalizeName(event.home_team ?? "")),
@@ -713,8 +710,6 @@ export async function buildHitRateBoard(
     if (new Date(event.commence_time).getTime() <= now) return false;
     return slateTeamIds.has(home) && slateTeamIds.has(away);
   };
-  const slateEvents = events.filter(onSlate);
-  log(`PropLine: ${events.length} events, ${slateEvents.length} on this slate`);
 
   /** Books with actual markets, per game. */
   const booksFor = (list: PropEvent[]) => {
@@ -731,49 +726,94 @@ export async function buildHitRateBoard(
     }
     return map;
   };
-  let coverage = booksFor(slateEvents);
-  const unquoted = () =>
-    games.filter(
-      (game) => !coverage.get(gamePair(game.home, game.away))?.size,
-    );
+  /** How many of the slate's games have at least one book quoting them. */
+  const gamesQuoted = (map: Map<string, Set<string>>) =>
+    games.filter((game) => map.get(gamePair(game.home, game.away))?.size).length;
 
-  // The big US books post props late, and a game none of them quote yet is
-  // dropped from the reply entirely while offshore and exchange books already
-  // have it. Those games get a second, unfiltered pull (`bookmakers` omitted
-  // returns every book) so the board shows the whole slate.
-  const missing = unquoted();
-  const extraEvents: PropEvent[] = [];
-  if (missing.length) {
-    const labels = missing.map((game) => {
-      const home = teamById.get(game.home)?.abbr ?? game.home;
-      const away = teamById.get(game.away)?.abbr ?? game.away;
-      return `${away} @ ${home}`;
-    });
-    log(`No lines from ${BOOKS} for ${labels.join(", ")} — asking every book`);
-    try {
-      const wide = await getJson<PropEvent[] | { data?: PropEvent[] }>(
-        `${PROPS}?markets=${PROP_MARKETS}&apiKey=${apiKey}`,
-      );
-      const wideEvents = Array.isArray(wide) ? wide : wide.data ?? [];
-      const wanted = new Set(missing.map((game) => gamePair(game.home, game.away)));
-      for (const event of wideEvents) {
-        const { home, away } = eventTeams(event);
-        if (!home || !away) continue;
-        const key = gamePair(home, away);
-        // Only games still short of lines, and only from this slate.
-        if (!wanted.has(key) || !onSlate(event)) continue;
-        const books = booksFor([event]).get(key);
-        if (!books?.size) continue;
-        extraEvents.push(event);
-        wanted.delete(key);
+  let slateEvents: PropEvent[] = [];
+  let extraEvents: PropEvent[] = [];
+  let coverage = new Map<string, Set<string>>();
+  let quotedGames = 0;
+
+  // The feed only lists a game once one of its books has posted props, and the
+  // books do that through the day — an early pull can see two games of a seven
+  // game slate. Each pass asks again, so a gap that closes within a few minutes
+  // does not cost the board a game.
+  const PROPS_PASSES = 3;
+  const PASS_WAIT_MS = 60_000;
+
+  for (let pass = 1; pass <= PROPS_PASSES; pass++) {
+    log(`Fetching prop lines (PropLine, pass ${pass}/${PROPS_PASSES})`);
+    const propEvents = await getJson<PropEvent[] | { data?: PropEvent[] }>(propsUrl);
+    const events = Array.isArray(propEvents) ? propEvents : propEvents.data ?? [];
+    const passEvents = events.filter(onSlate);
+    const passExtra: PropEvent[] = [];
+    let passCoverage = booksFor(passEvents);
+
+    // The big US books post props late, and a game none of them quote yet is
+    // dropped from the reply entirely while offshore and exchange books already
+    // have it. Those games get a second, unfiltered pull (`bookmakers` omitted
+    // returns every book) so the board shows the whole slate.
+    const missing = games.filter(
+      (game) => !passCoverage.get(gamePair(game.home, game.away))?.size,
+    );
+    if (missing.length) {
+      const labels = missing.map((game) => {
+        const home = teamById.get(game.home)?.abbr ?? game.home;
+        const away = teamById.get(game.away)?.abbr ?? game.away;
+        return `${away} @ ${home}`;
+      });
+      log(`No lines from ${BOOKS} for ${labels.join(", ")} — asking every book`);
+      try {
+        const wide = await getJson<PropEvent[] | { data?: PropEvent[] }>(
+          `${PROPS}?markets=${PROP_MARKETS}&apiKey=${apiKey}`,
+        );
+        const wideEvents = Array.isArray(wide) ? wide : wide.data ?? [];
+        const wanted = new Set(missing.map((game) => gamePair(game.home, game.away)));
+        for (const event of wideEvents) {
+          const { home, away } = eventTeams(event);
+          if (!home || !away) continue;
+          const key = gamePair(home, away);
+          // Only games still short of lines, and only from this slate.
+          if (!wanted.has(key) || !onSlate(event)) continue;
+          const books = booksFor([event]).get(key);
+          if (!books?.size) continue;
+          passExtra.push(event);
+          wanted.delete(key);
+        }
+        passCoverage = booksFor([...passEvents, ...passExtra]);
+        log(
+          `Every-book request: ${wideEvents.length} events, ${passExtra.length} of ${missing.length} games recovered`,
+        );
+      } catch (err) {
+        log(`Every-book request failed: ${(err as Error).message}`);
       }
-      coverage = booksFor([...slateEvents, ...extraEvents]);
-      log(
-        `Every-book request: ${wideEvents.length} events, ${extraEvents.length} of ${missing.length} games recovered`,
-      );
-    } catch (err) {
-      log(`Every-book request failed: ${(err as Error).message}`);
     }
+
+    const quoted = gamesQuoted(passCoverage);
+    log(
+      `PropLine pass ${pass}: ${events.length} events, ${passEvents.length} on this slate, ${quoted}/${games.length} games quoted`,
+    );
+    // A thin reply never replaces a fuller one.
+    if (quoted >= quotedGames) {
+      quotedGames = quoted;
+      slateEvents = passEvents;
+      extraEvents = passExtra;
+      coverage = passCoverage;
+    }
+    if (quoted >= games.length) break;
+    if (pass < PROPS_PASSES) {
+      log(
+        `${games.length - quoted} game(s) still unquoted — waiting ${Math.round(PASS_WAIT_MS / 1000)}s and asking again`,
+      );
+      await new Promise((resolve) => setTimeout(resolve, PASS_WAIT_MS));
+    }
+  }
+
+  if (quotedGames < games.length) {
+    log(
+      `Only ${quotedGames} of ${games.length} games are quoted by the feed. Books post player props through the day, so a later refresh fills the rest — nothing in the code can force a game the books have not priced.`,
+    );
   }
 
   // Says, per game, which books actually had lines — so an empty game is

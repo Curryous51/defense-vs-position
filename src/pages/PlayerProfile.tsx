@@ -238,7 +238,12 @@ export default function PlayerProfile() {
    */
   const starter = useMemo(() => {
     if (rows.length) return null;
-    for (const [teamId, lineup] of Object.entries(dvp.lineups)) {
+    // Bench players are on the board too, so their profiles resolve as well.
+    const lists = [
+      ...Object.entries(dvp.lineups),
+      ...Object.entries(dvp.bench ?? {}),
+    ];
+    for (const [teamId, lineup] of lists) {
       const player = lineup.find((entry) => entry.id === playerId);
       if (!player) continue;
       const game = upcomingMatchups(dvp, Date.now()).find(

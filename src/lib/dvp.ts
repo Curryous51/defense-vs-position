@@ -81,6 +81,8 @@ export interface Snapshot {
   };
   teams: Team[];
   lineups: Record<string, Starter[]>;
+  /** Bench players averaging more than 15 minutes; absent on older snapshots. */
+  bench?: Record<string, Starter[]>;
   leagueAverage: Record<Position, Record<StatKey, number>>;
   matchups: Matchup[];
 }
@@ -95,6 +97,10 @@ export function teamById(data: Snapshot, id: string | undefined): Team | undefin
 
 export function startersFor(data: Snapshot, teamId: string): Starter[] {
   return data.lineups[teamId] ?? [];
+}
+
+export function benchFor(data: Snapshot, teamId: string): Starter[] {
+  return data.bench?.[teamId] ?? [];
 }
 
 export function ordinal(value: number): string {

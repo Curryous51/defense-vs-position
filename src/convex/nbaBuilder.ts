@@ -26,6 +26,8 @@ const FP_TABLE =
 // Games are treated as still relevant for this long after tip-off. The picker
 // uses the same window on the client so a finished game disappears right away.
 export const LIVE_WINDOW_MS = 3.5 * 60 * 60 * 1000;
+// Bench players earn a row on the matchup board at this many minutes a game.
+export const BENCH_MIN_MPG = 15;
 
 export interface BuiltTeam {
   id: string;
@@ -68,6 +70,8 @@ export interface BuiltSnapshot {
   };
   teams: BuiltTeam[];
   lineups: Record<string, BuiltStarter[]>;
+  /** The rest of the rotation: bench players above the minutes cutoff. */
+  bench: Record<string, BuiltStarter[]>;
   leagueAverage: Record<Position, Record<StatKey, number>>;
   matchups: BuiltMatchup[];
 }
@@ -236,6 +240,37 @@ function pinnedLineup(
     chosen[slot] = player;
   }
   return POSITIONS.every((slot) => chosen[slot]) ? chosen : null;
+}
+
+/**
+ * Whether a slot fits ESPN's coarse role for the player. Rosters use G/F/C,
+ * sometimes with a second role ("F-C"), so any listed role may match.
+ */
+function fitsRole(position: Position, coarse: string): boolean {
+  return coarse
+    .toUpperCase()
+    .split("-")
+    .some((role) =>
+      role === "G"
+        ? position === "PG" || position === "SG"
+        : role === "F"
+          ? position === "SF" || position === "PF"
+          : role === "C"
+            ? position === "C"
+            : false,
+    );
+}
+
+/** A bench player's natural slot, narrowed by his listed eligibility. */
+function benchSlot(player: RosterPlayer): Position {
+  const eligible = player.eligibility.filter((slot): slot is Position =>
+    (POSITIONS as readonly string[]).includes(slot),
+  );
+  return (
+    eligible.find((slot) => fitsRole(slot, player.coarse)) ??
+    eligible[0] ??
+    (player.coarse === "C" ? "C" : player.coarse === "G" ? "SG" : "SF")
+  );
 }
 
 /**
@@ -556,32 +591,39 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
     { season, before: now, onProgress: log },
   );
 
+  const toStarter = (slot: Position, player: RosterPlayer): BuiltStarter => ({
+    slot,
+    id: player.id,
+    name: player.name,
+    positions: player.eligibility,
+    games: player.games,
+    starts: player.starts,
+    mpg: round(player.mpg),
+    pts: round(player.perGame.pts),
+    reb: round(player.perGame.reb),
+    ast: round(player.perGame.ast),
+    tpm: round(player.perGame.tpm),
+  });
+
   const lineups: Record<string, BuiltStarter[]> = {};
+  const bench: Record<string, BuiltStarter[]> = {};
   for (const team of teams) {
     const roster: RosterPlayer[] = [...players.values()]
       .filter((p) => p.teamId === team.id && p.games > 0)
       .map((p) => ({ ...p, mpg: p.minutes / p.games }))
       .sort((a, b) => b.starts - a.starts || b.mpg - a.mpg);
     const lineup = buildLineup(roster, verifiedByTeam.get(team.id));
-    lineups[team.id] = POSITIONS.flatMap((pos) => {
+    const starters = POSITIONS.flatMap((pos) => {
       const player = lineup[pos];
-      if (!player) return [];
-      return [
-        {
-          slot: pos,
-          id: player.id,
-          name: player.name,
-          positions: player.eligibility,
-          games: player.games,
-          starts: player.starts,
-          mpg: round(player.mpg),
-          pts: round(player.perGame.pts),
-          reb: round(player.perGame.reb),
-          ast: round(player.perGame.ast),
-          tpm: round(player.perGame.tpm),
-        },
-      ];
+      return player ? [toStarter(pos, player)] : [];
     });
+    lineups[team.id] = starters;
+    const starterIds = new Set(starters.map((player) => player.id));
+    // The rest of the rotation, most minutes first, at each player's own slot.
+    bench[team.id] = roster
+      .filter((player) => !starterIds.has(player.id) && player.mpg > BENCH_MIN_MPG)
+      .sort((a, b) => b.mpg - a.mpg)
+      .map((player) => toStarter(benchSlot(player), player));
   }
 
   const matchups = games
@@ -624,6 +666,7 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
       };
     }),
     lineups,
+    bench,
     leagueAverage,
     matchups,
   };

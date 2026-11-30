@@ -1,5 +1,6 @@
 import { MatchupPanel } from "@/components/MatchupPanel";
 import {
+  benchFor,
   startersFor,
   teamById,
   type Matchup,
@@ -39,11 +40,13 @@ export function MatchupBoard({
         offense={away}
         defense={home}
         starters={startersFor(data, away.id)}
+        bench={benchFor(data, away.id)}
       />
       <MatchupPanel
         offense={home}
         defense={away}
         starters={startersFor(data, home.id)}
+        bench={benchFor(data, home.id)}
       />
     </div>
   );
