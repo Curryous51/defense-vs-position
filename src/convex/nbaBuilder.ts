@@ -620,8 +620,14 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
     lineups[team.id] = starters;
     const starterIds = new Set(starters.map((player) => player.id));
     // The rest of the rotation, most minutes first, at each player's own slot.
+    // Five games keeps a two-game cameo from reading as a rotation role.
     bench[team.id] = roster
-      .filter((player) => !starterIds.has(player.id) && player.mpg > BENCH_MIN_MPG)
+      .filter(
+        (player) =>
+          !starterIds.has(player.id) &&
+          player.games >= 5 &&
+          player.mpg > BENCH_MIN_MPG,
+      )
       .sort((a, b) => b.mpg - a.mpg)
       .map((player) => toStarter(benchSlot(player), player));
   }
