@@ -4,8 +4,6 @@ import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
 import { useLiveAction } from "@/hooks/use-live-query";
 import { CATEGORY_LABELS, STATS, gameTime, type StatKey } from "@/lib/dvp";
 import {
-  edgeScore,
-  edgeTone,
   gradeTone,
   hitRateLabel,
   hitRateTone,
@@ -190,89 +188,6 @@ function Sample({ value }: { value: { hits: number; n: number } }) {
       <span className="text-[9px] tabular-nums text-muted-foreground">
         {value.n ? `${value.hits}/${value.n}` : "—"}
       </span>
-    </div>
-  );
-}
-
-/**
- * The best-looking props on whatever the board is currently showing. Small
- * samples are left out: a 2-for-3 start is not a play yet, and the table still
- * has the row for anyone who wants it.
- */
-const TOP_PLAYS = 5;
-
-function TopPlays({ rows }: { rows: HitRateRow[] }) {
-  const plays = useMemo(() => {
-    const ranked = [...rows]
-      .filter((row) => row.injuryStatus !== "Out" && row.l10.n >= 8)
-      .sort((a, b) => edgeScore(b) - edgeScore(a));
-    // One card per player: their best prop, so five names make the strip.
-    const seen = new Set<string>();
-    const picked: HitRateRow[] = [];
-    for (const row of ranked) {
-      if (seen.has(row.playerId)) continue;
-      seen.add(row.playerId);
-      picked.push(row);
-      if (picked.length === TOP_PLAYS) break;
-    }
-    return picked;
-  }, [rows]);
-  if (plays.length < 2) return null;
-
-  return (
-    <div>
-      <div className="flex items-center gap-3">
-        <span className="h-px w-8 bg-foreground/30" />
-        <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-          Top plays
-        </p>
-        <p className="text-[10px] text-muted-foreground/80">
-          Best blend of hit rates and matchup
-        </p>
-      </div>
-      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-5">
-        {plays.map((row) => {
-          const score = edgeScore(row);
-          return (
-            <Link
-              key={`${row.playerId}-${row.stat}`}
-              to={`/hit-rate/player/${row.playerId}?stat=${row.stat}`}
-              state={{ from: "/hit-rate" }}
-              title={`Open ${row.name}'s ${CATEGORY_LABELS[row.stat]} profile`}
-              className="group flex flex-col gap-2 border border-border px-3 py-2.5 transition-colors hover:border-foreground/40"
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="truncate text-[12px] font-medium leading-tight group-hover:underline group-hover:underline-offset-2">
-                  {row.name}
-                </span>
-                <span
-                  className={cn(
-                    "text-lg font-medium leading-none tabular-nums",
-                    edgeTone(score),
-                  )}
-                >
-                  {score}
-                </span>
-              </div>
-              <p className="truncate text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
-                {CATEGORY_LABELS[row.stat]} o{row.line} · {row.teamAbbr} vs{" "}
-                {row.opponentAbbr}
-              </p>
-              <div className="flex items-center justify-between text-[10px] tabular-nums">
-                <span className={hitRateTone(row.l10)}>
-                  {hitRateLabel(row.l10)}{" "}
-                  <span className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
-                    L10
-                  </span>
-                </span>
-                <span className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
-                  {matchupGrade(row.rank)} vs {row.position}
-                </span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
     </div>
   );
 }
@@ -705,8 +620,6 @@ export default function HitRate() {
               </p>
             ) : null}
           </div>
-
-          <TopPlays rows={rows} />
 
           <div className="flex flex-col gap-3 border-y border-border py-4">
             <div className="flex flex-wrap items-center gap-1.5">

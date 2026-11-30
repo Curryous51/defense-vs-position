@@ -97,11 +97,27 @@ export function PlayerHistoryChart({
   }
 
   const values = games.map((game) => game[stat]);
+  // NBA tracking puts a ceiling on a game: potential assists and rebound
+  // chances. Only assists and rebounds have one, and only for games the local
+  // sync has seen, so most bars carry no ghost. The ghost is only worth drawing
+  // when the ceiling is above what the player actually recorded.
+  const potentialOf = (game: GameLineFields): number | null => {
+    const sample = tracking?.[game.date];
+    if (!sample) return null;
+    const total = stat === "ast" ? sample[0] : stat === "reb" ? sample[1] : 0;
+    return total > game[stat] ? total : null;
+  };
+  const potentials = games.map(potentialOf);
   // A readable y-axis per market: points in fives, assists and rebounds in
   // twos, threes in ones. Bars and the line are then just value / axisMax of
   // the plot height, so a bar under the line is always drawn under it.
   const step = stat === "pts" ? 5 : stat === "tpm" ? 1 : 2;
-  const top = Math.max(line, ...values, 1);
+  const top = Math.max(
+    line,
+    ...values,
+    ...potentials.filter((value): value is number => value !== null),
+    1,
+  );
   const axisMax = Math.max(step, Math.ceil((top * 1.05) / step) * step);
   const ticks: number[] = [];
   for (let tick = 0; tick <= axisMax; tick += step) ticks.push(tick);
@@ -187,6 +203,7 @@ export function PlayerHistoryChart({
             value > line ? "favourable" : value < line ? "tough" : "push";
           const isActive = active === index;
           const height = Math.max((value / axisMax) * PLOT_HEIGHT, 2);
+          const potential = potentials[index];
           return (
             <button
               key={`${game.date}-${game.opponentId}`}
@@ -199,6 +216,23 @@ export function PlayerHistoryChart({
               aria-label={`${fullDayLabel(game.date)} ${game.home ? "vs" : "at"} ${game.opponentAbbr}: ${value} ${statLabel} against a line of ${line}`}
               className="group relative flex h-full flex-1 cursor-pointer items-end justify-center outline-none"
             >
+              {potential ? (
+                <span
+                  className="pointer-events-none absolute bottom-0 left-1/2 w-full max-w-10 -translate-x-1/2 border-x border-t border-dashed border-foreground/35"
+                  style={{ height: (potential / axisMax) * PLOT_HEIGHT }}
+                >
+                  <span
+                    className={cn(
+                      "absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full border border-dotted px-1 text-[9px] leading-4 tabular-nums",
+                      isActive
+                        ? "border-foreground/60 bg-background text-foreground"
+                        : "border-muted-foreground/60 text-muted-foreground",
+                    )}
+                  >
+                    {potential}
+                  </span>
+                </span>
+              ) : null}
               <span
                 className={cn(
                   "pointer-events-none absolute left-1/2 -translate-x-1/2 text-[10px] font-medium tabular-nums transition-colors",
@@ -454,6 +488,12 @@ export function PlayerHistoryChart({
           ? "Hover a bar for the box score and matchup · click to pin"
           : "Pinned · click the bar again to release"}
       </p>
+      {tracking && (stat === "ast" || stat === "reb") ? (
+        <p className="mt-1 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+          Dashed outline · that game's{" "}
+          {stat === "ast" ? "potential assists" : "rebound chances"}
+        </p>
+      ) : null}
     </div>
   );
 }
