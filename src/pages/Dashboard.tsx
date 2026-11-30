@@ -20,7 +20,8 @@ import {
   teamById,
   upcomingMatchups,
 } from "@/lib/dvp";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router";
 
 const LEGEND = [
   { className: "bg-match-tough-strong", label: "Toughest" },
@@ -35,11 +36,24 @@ export default function Dashboard() {
   const now = useNow();
   const matchups = useMemo(() => upcomingMatchups(data, now), [data, now]);
   const groups = useMemo(() => groupedMatchups(matchups), [matchups]);
-  const [gameId, setGameId] = useState<string | null>(null);
+  // The chosen game lives in the URL, so a profile opened from this board comes
+  // back to the same matchup — from the back link or the browser's back button.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const gameId = searchParams.get("game");
   const game = useMemo(
     () => matchups.find((g) => g.id === gameId) ?? matchups[0],
     [matchups, gameId],
   );
+  const selectGame = (id: string) => {
+    setSearchParams(
+      (current) => {
+        const params = new URLSearchParams(current);
+        params.set("game", id);
+        return params;
+      },
+      { replace: true },
+    );
+  };
 
   if (!game) {
     return (
@@ -105,7 +119,7 @@ export default function Dashboard() {
               <span className="text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
                 Upcoming games
               </span>
-              <Select value={game.id} onValueChange={setGameId}>
+              <Select value={game.id} onValueChange={selectGame}>
                 <SelectTrigger className="h-9 w-full rounded-[3px] border-border bg-background text-[13px] shadow-none focus-visible:ring-1">
                   <SelectValue />
                 </SelectTrigger>

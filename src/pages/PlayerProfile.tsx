@@ -25,7 +25,7 @@ import {
 } from "@/lib/hit-rate";
 import { cn } from "@/lib/utils";
 import { useMemo, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router";
+import { Link, useLocation, useParams, useSearchParams } from "react-router";
 
 type Window = "l5" | "l10" | "season" | "h2h";
 
@@ -180,8 +180,30 @@ function Sample({
   );
 }
 
+/**
+ * The profile is opened from more than one board, so the back link follows
+ * wherever this visit started instead of always pointing at the hit rate page.
+ * A direct visit has no origin, and falls back to the hit rate dashboard.
+ */
+function backTarget(from?: string): { to: string; label: string } {
+  if (from?.startsWith("/hit-rate")) {
+    return { to: "/hit-rate", label: "Hit rate dashboard" };
+  }
+  if (from?.startsWith("/dashboard")) {
+    return { to: from, label: "Matchup board" };
+  }
+  if (from === "/") {
+    return { to: "/", label: "Home" };
+  }
+  return { to: "/hit-rate", label: "Hit rate dashboard" };
+}
+
 export default function PlayerProfile() {
   const { playerId } = useParams<{ playerId: string }>();
+  const location = useLocation();
+  const back = backTarget(
+    (location.state as { from?: string } | null)?.from,
+  );
   const { data: board } = useHitRateBoard();
   const { data: dvp } = useDvpSnapshot();
   const tracking = useTracking();
@@ -292,10 +314,10 @@ export default function PlayerProfile() {
     <AppShell season={board.meta.season}>
       <main className="mx-auto w-full max-w-[64rem] px-5 py-10 sm:px-8 sm:py-12">
         <Link
-          to="/hit-rate"
+          to={back.to}
           className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
         >
-          ← Hit rate dashboard
+          ← {back.label}
         </Link>
 
         {!row && starter ? (

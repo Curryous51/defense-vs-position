@@ -35,7 +35,6 @@ type SortKey =
   | "l10"
   | "season"
   | "h2h"
-  | "edge"
   | "matchup"
   | "dvp";
 
@@ -46,7 +45,6 @@ const COLUMNS: Array<{ key: SortKey; label: string }> = [
   { key: "l10", label: "L10" },
   { key: "season", label: "Season" },
   { key: "h2h", label: "H2H" },
-  { key: "edge", label: "Edge" },
   { key: "matchup", label: "Matchup" },
   { key: "dvp", label: "DvP" },
 ];
@@ -59,7 +57,6 @@ const DEFAULT_DIRECTION: Record<SortKey, "asc" | "desc"> = {
   l10: "desc",
   season: "desc",
   h2h: "desc",
-  edge: "desc",
   matchup: "desc",
   dvp: "desc",
 };
@@ -153,8 +150,6 @@ function sortValue(row: HitRateRow, key: SortKey): number | string {
       return row.name;
     case "line":
       return row.line;
-    case "edge":
-      return edgeScore(row);
     case "matchup":
     case "dvp":
       return row.rank;
@@ -242,6 +237,7 @@ function TopPlays({ rows }: { rows: HitRateRow[] }) {
             <Link
               key={`${row.playerId}-${row.stat}`}
               to={`/hit-rate/player/${row.playerId}?stat=${row.stat}`}
+              state={{ from: "/hit-rate" }}
               title={`Open ${row.name}'s ${CATEGORY_LABELS[row.stat]} profile`}
               className="group flex flex-col gap-2 border border-border px-3 py-2.5 transition-colors hover:border-foreground/40"
             >
@@ -866,7 +862,7 @@ export default function HitRate() {
 
           <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
             <div className="min-w-[900px]">
-              <div className="grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 border-b border-border pb-2 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+              <div className="grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 border-b border-border pb-2 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
                 {COLUMNS.map((column) => (
                   <button
                     key={column.key}
@@ -896,8 +892,9 @@ export default function HitRate() {
                     <Link
                       key={`${row.playerId}-${row.stat}`}
                       to={`/hit-rate/player/${row.playerId}?stat=${row.stat}`}
+                      state={{ from: "/hit-rate" }}
                       title={`Open ${row.name}'s ${CATEGORY_LABELS[row.stat]} profile`}
-                      className="group grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 py-2.5 transition-colors hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none"
+                      className="group grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 py-2.5 transition-colors hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <span className="inline-flex h-6 w-9 shrink-0 items-center justify-center rounded-[3px] border border-border text-[9px] font-semibold tracking-[0.06em] text-muted-foreground">
@@ -949,16 +946,6 @@ export default function HitRate() {
                         </span>
                       )}
                       <Sample value={row.h2h} />
-
-                      <span
-                        title="Blended L10, season and H2H hit rates, adjusted for the matchup rank"
-                        className={cn(
-                          "text-[12px] font-medium tabular-nums",
-                          edgeTone(edgeScore(row)),
-                        )}
-                      >
-                        {edgeScore(row)}
-                      </span>
 
                       <span
                         className={cn(

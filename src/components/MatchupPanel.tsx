@@ -9,7 +9,7 @@ import {
   type Team,
 } from "@/lib/dvp";
 import { cn } from "@/lib/utils";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 /**
  * One half of the board: a team's starters on the left, the opposing defense's
@@ -27,6 +27,10 @@ export function MatchupPanel({
   starters: Starter[];
   className?: string;
 }) {
+  // Handed to the profile so its back link returns to this exact board.
+  const location = useLocation();
+  const from = `${location.pathname}${location.search}`;
+
   return (
     <section className={cn("px-4 py-6 sm:px-7 sm:py-7", className)}>
       <header className="flex items-start justify-between gap-3">
@@ -86,6 +90,7 @@ export function MatchupPanel({
                   <td className="max-w-0 border-t border-border/80 py-2 pl-1 pr-2 align-middle">
                     <Link
                       to={`/hit-rate/player/${player.id}`}
+                      state={{ from }}
                       title={`Open ${player.name}'s profile`}
                       className="block truncate text-sm leading-tight font-medium text-foreground underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none"
                     >
