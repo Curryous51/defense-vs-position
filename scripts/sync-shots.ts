@@ -10,8 +10,9 @@
  * a home connection; it needs no key and no server.
  *
  * These are season snapshots, not per-game rows, so a weekly run is plenty.
- * Expect roughly 90 requests and a couple of minutes: one shot chart per player
- * on the board, one per defense, and two league-wide shot-type pulls.
+ * Expect roughly 90 requests: one shot chart per player on the board, one per
+ * defense, and two league-wide shot-type pulls. They are paced about a second
+ * apart because stats.nba.com starts answering HTTP 500 once a burst gets long.
  *
  * Usage: bun scripts/sync-shots.ts
  *
@@ -70,6 +71,38 @@ interface Counts {
 
 const execFileAsync = promisify(execFile);
 
+/** stats.nba.com throttles bursts: past a few dozen quick calls it answers 500. */
+const REQUEST_GAP_MS = 800;
+/** Waits before retrying the same request — long enough to outlast a throttle. */
+const RETRY_WAITS_MS = [2_500, 6_000];
+
+/** An HTTP answer, kept apart from a transport failure so the code can tell them apart. */
+class HttpError extends Error {
+  readonly status: number;
+
+  constructor(status: number) {
+    super(`HTTP ${status}`);
+    this.status = status;
+  }
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/** 5xx and 429 mean "slow down"; a 4xx means the request itself is wrong. */
+function retryable(error: unknown): boolean {
+  return error instanceof HttpError
+    ? error.status === 429 || error.status >= 500
+    : true;
+}
+
+function firstSet(body: unknown, via: string): ResultSet {
+  const set = (body as { resultSets?: ResultSet[] }).resultSets?.[0];
+  if (!set?.headers?.length) throw new Error(`no resultSets (${via})`);
+  return set;
+}
+
 let impitClient: { fetch: (url: string, init?: never) => Promise<unknown> } | null;
 let impitLoadError: string | undefined;
 
@@ -97,7 +130,7 @@ async function impitJson(url: string): Promise<unknown> {
     timeout: 30_000,
     headers: HEADERS,
   } as never)) as { ok: boolean; status: number; json: () => Promise<unknown> };
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  if (!response.ok) throw new HttpError(response.status);
   return await response.json();
 }
 
@@ -107,7 +140,7 @@ async function fetchJson(url: string): Promise<unknown> {
     headers: HEADERS,
     signal: AbortSignal.timeout(25_000),
   });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  if (!response.ok) throw new HttpError(response.status);
   return (await response.json()) as unknown;
 }
 
@@ -138,28 +171,51 @@ async function curlJson(url: string): Promise<unknown> {
 }
 
 async function fetchSet(url: string, label: string): Promise<ResultSet> {
-  const attempts: Array<[string, () => Promise<unknown>]> = [];
-  if (!impitLoadError) attempts.push(["impit", () => impitJson(url)]);
-  attempts.push(["fetch", () => fetchJson(url)]);
-  attempts.push(["curl", () => curlJson(url)]);
-
   const errors: string[] = [];
-  for (const [via, request] of attempts) {
+
+  // impit is the only client that gets past Akamai, so it carries the retries:
+  // a throttled run recovers on the next call instead of losing the section.
+  if (!impitLoadError) {
+    for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt += 1) {
+      await sleep(attempt === 0 ? REQUEST_GAP_MS : RETRY_WAITS_MS[attempt - 1]);
+      try {
+        return firstSet(await impitJson(url), "impit");
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        errors.push(`impit: ${message}`);
+        if (/impit|native|binding|load/i.test(message)) {
+          impitLoadError = message;
+          errors.push("run `bun add impit` so the browser fingerprint is available");
+          break;
+        }
+        if (!retryable(error)) break;
+      }
+    }
+
+    // An HTTP answer proves the request reached stats.nba.com and was turned
+    // away there; fetch and curl hit the same wall, so retrying through them
+    // only adds a minute of timeouts per call to the same failure.
+    if (errors.some((line) => /^impit: HTTP \d/.test(line))) {
+      throw new Error(
+        `every client failed for ${label}: ${[...new Set(errors)].join(" / ")}`,
+      );
+    }
+  }
+
+  for (const [via, request] of [
+    ["fetch", () => fetchJson(url)],
+    ["curl", () => curlJson(url)],
+  ] as const) {
     try {
-      const body = (await request()) as { resultSets?: ResultSet[] };
-      const set = body.resultSets?.[0];
-      if (!set?.headers?.length) throw new Error(`no resultSets (${via})`);
-      return set;
+      return firstSet(await request(), via);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       errors.push(`${via}: ${message}`);
-      if (via === "impit" && /impit|native|binding|load/i.test(message)) {
-        impitLoadError = message;
-        errors.push("run `bun add impit` so the browser fingerprint is available");
-      }
     }
   }
-  throw new Error(`every client failed for ${label}: ${errors.join(" / ")}`);
+  throw new Error(
+    `every client failed for ${label}: ${[...new Set(errors)].join(" / ")}`,
+  );
 }
 
 function column(set: ResultSet, ...names: string[]): number {
@@ -432,6 +488,10 @@ const boardPlayers = [
 
 console.log(`Shot charts · ${boardPlayers.length} players on the board`);
 
+/** A run of failures means a block, not a bad player: stop early instead. */
+const FAILURE_STREAK_LIMIT = 5;
+let failureStreak = 0;
+
 for (const [index, [playerId, player]] of boardPlayers.entries()) {
   process.stdout.write(
     `[${index + 1}/${boardPlayers.length}] ${player.name} … `,
@@ -445,6 +505,7 @@ for (const [index, [playerId, player]] of boardPlayers.entries()) {
   boardIdByNba.set(nbaId, playerId);
   try {
     const set = await shotChart(season, { playerId: nbaId });
+    failureStreak = 0;
     const zones = withShares(countsByZone(set));
     if (!zones.arc3 && !zones.rim && !zones.mid) {
       console.log("no shots");
@@ -454,11 +515,15 @@ for (const [index, [playerId, player]] of boardPlayers.entries()) {
     console.log(`${zones.rim?.fga ?? 0} rim / ${zones.arc3?.fga ?? 0} arc attempts`);
   } catch (error) {
     failed.push(player.name);
+    failureStreak += 1;
     const reason = error instanceof Error ? error.message : String(error);
     console.log(`failed · ${reason}`);
-    if (/403|Access Denied|timed out|ETIMEDOUT/i.test(reason)) {
+    if (
+      /403|Access Denied/i.test(reason) ||
+      failureStreak >= FAILURE_STREAK_LIMIT
+    ) {
       console.log(
-        "\nstats.nba.com refused this network. It only answers home connections —\nturn off any VPN and try again from your laptop or desktop.",
+        `\nstats.nba.com stopped answering after ${failureStreak} failed call(s) in a row:\nit throttles long runs and only answers home connections. Turn off any VPN and\nrun \`bun run sync:shots\` again — it now paces each call and retries it.`,
       );
       break;
     }
@@ -488,18 +553,35 @@ const defenses: ShotProfileFile["defenses"] = {};
 if (teams.length) {
   console.log(`\nDefensive shot charts · ${teams.length} teams`);
   const allowed = new Map<string, Record<string, Counts>>();
+  const empty: string[] = [];
+  const broken: string[] = [];
+  let defensiveStreak = 0;
 
   for (const [index, team] of teams.entries()) {
     process.stdout.write(`[${index + 1}/${teams.length}] ${team.abbr} … `);
     try {
       const set = await shotChart(season, { opponentTeamId: team.id });
       const counts = countsByZone(set);
-      allowed.set(team.abbr, counts);
       const fga = Object.values(counts).reduce((sum, zone) => sum + zone.fga, 0);
+      if (!fga) {
+        empty.push(team.abbr);
+        console.log("no shots");
+        continue;
+      }
+      allowed.set(team.abbr, counts);
+      defensiveStreak = 0;
       console.log(`${fga} attempts faced`);
     } catch (error) {
+      broken.push(team.abbr);
+      defensiveStreak += 1;
       const reason = error instanceof Error ? error.message : String(error);
       console.log(`failed · ${reason}`);
+      if (defensiveStreak >= FAILURE_STREAK_LIMIT) {
+        console.log(
+          `\nstats.nba.com stopped answering; skipped the last ${teams.length - index - 1} defensive chart(s).`,
+        );
+        break;
+      }
     }
   }
 
@@ -530,6 +612,26 @@ if (teams.length) {
       });
     }
   }
+
+  if (broken.length) {
+    console.log(
+      `\n${broken.length} defensive chart(s) failed: ${broken.join(", ")}.`,
+    );
+  }
+  if (empty.length) {
+    console.log(
+      `\n${empty.length} defensive chart(s) came back with no shots: ${empty.join(", ")}.`,
+    );
+  }
+  if (!Object.keys(defenses).length) {
+    console.log(
+      "\nNo opponent-zone ranks were written, so the Shooting zones column stays N/A.\nRun `bun run sync:shots` again — the script now paces and retries each call.",
+    );
+  }
+} else {
+  console.log(
+    "\nNo teams in src/data/dvp.json, so the opponent-zone ranks were skipped.",
+  );
 }
 
 /** Catch-and-shoot and pull-up splits: the only shot types the feed tracks. */
@@ -582,6 +684,12 @@ for (const [measure, key] of SHOT_TYPES) {
     const reason = error instanceof Error ? error.message : String(error);
     console.log(`failed · ${reason}`);
   }
+}
+
+if (!Object.values(players).some((player) => player.types)) {
+  console.log(
+    "\nNo catch-and-shoot or pull-up splits were written, so those two tiles stay empty.",
+  );
 }
 
 const output: ShotProfileFile = {
