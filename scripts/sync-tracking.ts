@@ -9,6 +9,12 @@
  * needs a home connection, but no key and no server; the script writes
  * public/tracking.json and the site reads that file at runtime.
  *
+ * Names are matched against the whole-league DvP rosters, not just today's prop
+ * board: the board only carries the players in tonight's games, so a board-only
+ * registry left every other slate untracked. Dates already in the file are
+ * refetched whenever the registry can now name more of their games, which
+ * backfills those gaps without needing --force.
+ *
  * Usage: bun scripts/sync-tracking.ts [--force] [--limit=N]
  *
  *   --force    refetch dates that are already in public/tracking.json
@@ -25,6 +31,8 @@ import type { GameLine, HitRateBoard } from "../src/lib/hit-rate";
 const ENDPOINT = "https://stats.nba.com/stats/leaguedashptstats";
 const OUT_FILE = path.resolve("public/tracking.json");
 const SOURCE_FILE = path.resolve("src/data/hit-rate.json");
+/** Whole-league rosters, so a player can be named on any slate, not just today's. */
+const DVP_FILE = path.resolve("src/data/dvp.json");
 const FORCE = process.argv.includes("--force");
 const LIMIT = (() => {
   const arg = process.argv.find((value) => value.startsWith("--limit="));
@@ -52,6 +60,12 @@ export interface TrackingFile {
     dates: string[];
     games: number;
     source: string;
+    /**
+     * Eastern date -> how many logged games we could name when it was fetched.
+     * A date is refetched once the registry can name more of its games than
+     * that, so tracking fills in as players come onto the board.
+     */
+    known?: Record<string, number>;
   };
   /** playerId -> game start (ISO, as it appears in the game log) -> numbers. */
   players: Record<string, Record<string, TrackingRow>>;
@@ -67,6 +81,12 @@ const execFileAsync = promisify(execFile);
 interface PlayerRow {
   playerId: string;
   teamAbbr: string;
+}
+
+interface DvpFile {
+  teams?: Record<string, { abbr?: string }>;
+  lineups?: Record<string, Array<{ id?: string; name?: string }>>;
+  bench?: Record<string, Array<{ id?: string; name?: string }>>;
 }
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -266,13 +286,38 @@ if (!Object.keys(history).length) {
 
 /** name -> candidates, so an ambiguous name can be split by team. */
 const byName = new Map<string, PlayerRow[]>();
-for (const row of board.rows) {
-  const key = nameKey(row.name);
+
+function remember(playerId: string, name: string, teamAbbr: string): void {
+  const key = nameKey(name);
+  if (!key || !playerId) return;
   const list = byName.get(key) ?? [];
-  if (!list.some((entry) => entry.playerId === row.playerId)) {
-    list.push({ playerId: row.playerId, teamAbbr: row.teamAbbr });
+  if (!list.some((entry) => entry.playerId === playerId)) {
+    list.push({ playerId, teamAbbr });
+    byName.set(key, list);
   }
-  byName.set(key, list);
+}
+
+// Today's board first: it carries the freshest team for anyone who moved.
+for (const row of board.rows) remember(row.playerId, row.name, row.teamAbbr);
+
+// Then every roster in the DvP snapshot, which is what makes players outside
+// tonight's slate matchable at all.
+try {
+  const dvp = JSON.parse(await readFile(DVP_FILE, "utf8")) as DvpFile;
+  const rosters = [
+    ...Object.entries(dvp.lineups ?? {}),
+    ...Object.entries(dvp.bench ?? {}),
+  ];
+  for (const [teamId, roster] of rosters) {
+    const abbr = dvp.teams?.[teamId]?.abbr ?? "";
+    for (const player of roster) {
+      remember(String(player.id ?? ""), String(player.name ?? ""), abbr);
+    }
+  }
+} catch {
+  console.log(
+    `No DvP snapshot at ${path.relative(process.cwd(), DVP_FILE)} — matching today's board only.`,
+  );
 }
 
 function matchPlayer(name: string, teamAbbr: string): string | null {
@@ -306,9 +351,25 @@ try {
   existing = undefined;
 }
 
-const done = new Set(FORCE ? [] : (existing?.meta.dates ?? []));
+/** Player ids the registry can name, and so the games a date could cover. */
+const knownIds = new Set<string>();
+for (const list of byName.values()) {
+  for (const entry of list) knownIds.add(entry.playerId);
+}
+
+function expectedOn(date: string): number {
+  return (gamesByDate.get(date) ?? []).filter((game) => knownIds.has(game.playerId))
+    .length;
+}
+
+const covered = new Set<string>(FORCE ? [] : (existing?.meta.dates ?? []));
+const recorded: Record<string, number> = FORCE
+  ? {}
+  : { ...(existing?.meta.known ?? {}) };
 const todo = [...gamesByDate.keys()]
-  .filter((date) => !done.has(date))
+  // A date already fetched is only worth another call once the registry can
+  // name games it did not cover, so gaps backfill themselves.
+  .filter((date) => !covered.has(date) || (recorded[date] ?? 0) < expectedOn(date))
   .sort()
   .slice(-LIMIT);
 
@@ -319,7 +380,6 @@ if (LIMIT !== Infinity) {
 const players: Record<string, Record<string, TrackingRow>> = FORCE
   ? {}
   : { ...(existing?.players ?? {}) };
-const covered = new Set<string>(FORCE ? [] : (existing?.meta.dates ?? []));
 const failed: string[] = [];
 let timeouts = 0;
 
@@ -379,6 +439,7 @@ for (const [index, date] of todo.entries()) {
     }
     matched += hits;
     covered.add(date);
+    recorded[date] = expectedOn(date);
     console.log(`ok · ${hits}/${games.length} matched`);
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
@@ -412,6 +473,9 @@ const output: TrackingFile = {
       0,
     ),
     source: "stats.nba.com leaguedashptstats (Passing, Rebounding)",
+    known: Object.fromEntries(
+      [...covered].sort().map((date) => [date, recorded[date] ?? 0]),
+    ),
   },
   players,
 };

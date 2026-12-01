@@ -488,7 +488,7 @@ export function PlayerHistoryChart({
           ? "Hover a bar for the box score and matchup · click to pin"
           : "Pinned · click the bar again to release"}
       </p>
-      {tracking && (stat === "ast" || stat === "reb") ? (
+      {potentials.some((value) => value !== null) ? (
         <p className="mt-1 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
           Dashed outline · that game's{" "}
           {stat === "ast" ? "potential assists" : "rebound chances"}
