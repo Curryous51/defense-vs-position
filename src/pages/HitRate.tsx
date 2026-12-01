@@ -10,6 +10,7 @@ import {
   matchupGrade,
   priceDecimal,
   priceLabel,
+  similarMatchups,
   type HitRateRow,
 } from "@/lib/hit-rate";
 import { LIVE_MODE } from "@/lib/live-mode";
@@ -30,17 +31,21 @@ type SortKey =
   | "player"
   | "line"
   | "l5"
-  | "l10"
+  | "sm"
   | "season"
   | "h2h"
   | "matchup"
   | "dvp";
 
-const COLUMNS: Array<{ key: SortKey; label: string }> = [
+const COLUMNS: Array<{ key: SortKey; label: string; hint?: string }> = [
   { key: "player", label: "Player" },
   { key: "line", label: "Line" },
   { key: "l5", label: "L5" },
-  { key: "l10", label: "L10" },
+  {
+    key: "sm",
+    label: "S.M.",
+    hint: "Sort by similar matchups",
+  },
   { key: "season", label: "Season" },
   { key: "h2h", label: "H2H" },
   { key: "matchup", label: "Matchup" },
@@ -52,7 +57,7 @@ const DEFAULT_DIRECTION: Record<SortKey, "asc" | "desc"> = {
   player: "asc",
   line: "desc",
   l5: "desc",
-  l10: "desc",
+  sm: "desc",
   season: "desc",
   h2h: "desc",
   matchup: "desc",
@@ -142,7 +147,11 @@ function rate(
   return sample && sample.n ? sample.hits / sample.n : -1;
 }
 
-function sortValue(row: HitRateRow, key: SortKey): number | string {
+function sortValue(
+  row: HitRateRow,
+  key: SortKey,
+  similar: { hits: number; n: number },
+): number | string {
   switch (key) {
     case "player":
       return row.name;
@@ -151,6 +160,8 @@ function sortValue(row: HitRateRow, key: SortKey): number | string {
     case "matchup":
     case "dvp":
       return row.rank;
+    case "sm":
+      return similar.n ? similar.hits / similar.n : -1;
     default:
       return rate(row, key);
   }
@@ -393,7 +404,7 @@ export default function HitRate() {
   const [hideOut, setHideOut] = useState(saved?.hideOut ?? true);
   const [sort, setSort] = useState<SortKey>(() => {
     const found = COLUMNS.find((column) => column.key === saved?.sort);
-    return found ? found.key : "l10";
+    return found ? found.key : "sm";
   });
   const [direction, setDirection] = useState<"asc" | "desc">(
     saved?.direction === "asc" ? "asc" : "desc",
@@ -462,6 +473,23 @@ export default function HitRate() {
     return [...byId.values()].sort((a, b) => a.tipoff.localeCompare(b.tipoff));
   }, [board.rows]);
 
+  // Similar matchups are computed per player/stat from the board's game log, so
+  // a new slate needs no extra data pull: it reads the same history the profile
+  // chart draws.
+  const similarSamples = useMemo(() => {
+    const map = new Map<string, { hits: number; n: number }>();
+    for (const row of board.rows) {
+      map.set(
+        `${row.playerId}|${row.stat}`,
+        similarMatchups(row, board.history?.[row.playerId], board.context),
+      );
+    }
+    return map;
+  }, [board.rows, board.history, board.context]);
+
+  const similarOf = (row: HitRateRow) =>
+    similarSamples.get(`${row.playerId}|${row.stat}`) ?? { hits: 0, n: 0 };
+
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const filtered = board.rows.filter((row) => {
@@ -482,8 +510,8 @@ export default function HitRate() {
     });
     const factor = direction === "asc" ? 1 : -1;
     return [...filtered].sort((a, b) => {
-      const left = sortValue(a, sort);
-      const right = sortValue(b, sort);
+      const left = sortValue(a, sort, similarOf(a));
+      const right = sortValue(b, sort, similarOf(b));
       if (typeof left === "string" || typeof right === "string") {
         return factor * String(left).localeCompare(String(right));
       }
@@ -501,6 +529,7 @@ export default function HitRate() {
     l5Min,
     minOddsNumeric,
     query,
+    similarOf,
     sort,
     stat,
   ]);
@@ -529,7 +558,7 @@ export default function HitRate() {
     setH2hMax("");
     setMinOdds("");
     setGrades([]);
-    setSort("l10");
+    setSort("sm");
     setDirection("desc");
   };
 
@@ -611,8 +640,10 @@ export default function HitRate() {
             </div>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
               Every prop on tonight's board, graded against today's line over the
-              last five and ten games, head to head against the opponent across
-              three seasons, and against that defense's position rank.
+              last five games, in similar matchups — this season's games against
+              defenses ranked within three places of tonight's — head to head
+              against the opponent across three seasons, and against that
+              defense's position rank.
             </p>
             {refreshError ? (
               <p className="mt-3 max-w-2xl border-l-2 border-match-tough-strong pl-2.5 text-[11px] leading-5 text-match-tough-strong">
@@ -781,7 +812,7 @@ export default function HitRate() {
                     key={column.key}
                     type="button"
                     onClick={() => changeSort(column.key)}
-                    title={`Sort by ${column.label}`}
+                    title={column.hint ?? `Sort by ${column.label}`}
                     className={cn(
                       "flex items-center gap-1 text-left uppercase tracking-[0.14em] transition-colors hover:text-foreground",
                       sort === column.key && "text-foreground",
@@ -850,7 +881,7 @@ export default function HitRate() {
                       </div>
 
                       <Sample value={row.l5} />
-                      <Sample value={row.l10} />
+                      <Sample value={similarOf(row)} />
                       {row.season ? (
                         <Sample value={row.season} />
                       ) : (
@@ -892,14 +923,17 @@ export default function HitRate() {
           </div>
 
           <div className="border-t border-border pt-5 text-[10px] leading-5 text-muted-foreground">
-            L5, L10 and Season count this season's completed games against
-            today's line; pushes are dropped from the sample. H2H reaches back
-            across this season and the previous two. Edge blends L10 (45%),
-            season (30%) and H2H (25%), shrinks small samples toward 50%, then
-            shifts up to six points on the matchup rank. Matchup grade comes from the opponent's
-            defense-vs-position rank (30 = softest, 1 = toughest). Lines are a
-            consensus of the major books. {live ? "Live board" : "Snapshot"} ·
-            data through {throughLabel(board.meta.throughDate)} · {board.meta.source}.
+            L5 and Season count this season's completed games against today's
+            line; pushes are dropped from the sample. S.M. (similar matchups) is
+            the same line over this season's games against defenses ranked within
+            three places of tonight's opponent for this position and stat. H2H
+            reaches back across this season and the previous two. Edge blends L10
+            (45%), season (30%) and H2H (25%), shrinks small samples toward 50%,
+            then shifts up to six points on the matchup rank. Matchup grade comes
+            from the opponent's defense-vs-position rank (30 = softest, 1 =
+            toughest). Lines are a consensus of the major books.{" "}
+            {live ? "Live board" : "Snapshot"} · data through{" "}
+            {throughLabel(board.meta.throughDate)} · {board.meta.source}.
           </div>
         </div>
       </main>

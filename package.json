@@ -10,6 +10,7 @@
     "format": "prettier --write .",
     "preview": "vite preview",
     "sync:tracking": "bun scripts/sync-tracking.ts",
+    "sync:shots": "bun scripts/sync-shots.ts",
     "sync:play-types": "bun scripts/sync-play-types.ts"
   },
   "dependencies": {

@@ -137,6 +137,42 @@ export interface HitRateBoard {
 }
 
 /**
+ * How close another defense's rank has to be to tonight's, in rank places.
+ * Three either way is the window the profile's chart filter uses too.
+ */
+export const SIMILAR_RANK_SPAN = 3;
+
+/** Where each market sits in a {@link GameLine} tuple. */
+const STAT_INDEX: Record<StatKey, number> = { pts: 5, reb: 6, ast: 7, tpm: 8 };
+
+/**
+ * Tonight's matchup, faced before: the hit rate over this season's games
+ * against defenses whose rank against this position and stat is within three
+ * places of the opponent's. Pushes are dropped, exactly like every other
+ * window on the board.
+ */
+export function similarMatchups(
+  row: HitRateRow,
+  history: GameLine[] | undefined,
+  context: HitRateContext | undefined,
+): { hits: number; n: number } {
+  if (!history?.length || !context) return { hits: 0, n: 0 };
+  const index = STAT_INDEX[row.stat];
+  let hits = 0;
+  let n = 0;
+  for (const game of history) {
+    const rank = context.ranks[game[1]]?.[row.position]?.[row.stat];
+    if (typeof rank !== "number") continue;
+    if (Math.abs(rank - row.rank) > SIMILAR_RANK_SPAN) continue;
+    const value = Number(game[index]);
+    if (value === row.line) continue;
+    n += 1;
+    if (value > row.line) hits += 1;
+  }
+  return { hits, n };
+}
+
+/**
  * Defense-vs-position rank turned into a matchup grade. Rank 30 allows the
  * most, so it is the softest matchup for the offense.
  */

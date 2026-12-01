@@ -1,5 +1,6 @@
 import { AppShell } from "@/components/AppShell";
 import { PlayTypeBreakdown } from "@/components/PlayTypeBreakdown";
+import { ShootingZones, ShotTypeAnalysis } from "@/components/ShotProfile";
 import { PlayerHistoryChart } from "@/components/PlayerHistoryChart";
 import { useDvpSnapshot } from "@/hooks/use-dvp-snapshot";
 import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
@@ -22,6 +23,7 @@ import {
   hitRateTone,
   matchupGrade,
   priceLabel,
+  SIMILAR_RANK_SPAN,
   type HitRateRow,
 } from "@/lib/hit-rate";
 import { cn } from "@/lib/utils";
@@ -299,7 +301,7 @@ export default function PlayerProfile() {
       if (!inRange(rank, filters.rankMin, filters.rankMax)) return false;
       if (filters.similar) {
         if (rank === null || !row) return false;
-        if (Math.abs(rank - row.rank) > 3) return false;
+        if (Math.abs(rank - row.rank) > SIMILAR_RANK_SPAN) return false;
       }
       return true;
     });
@@ -592,7 +594,7 @@ export default function PlayerProfile() {
                 title={
                   window === "h2h"
                     ? "Every game here is already against tonight's opponent"
-                    : `Only defenses ranked ${Math.max(1, row.rank - 3)}-${Math.min(30, row.rank + 3)}`
+                    : `Only defenses ranked ${Math.max(1, row.rank - SIMILAR_RANK_SPAN)}-${Math.min(30, row.rank + SIMILAR_RANK_SPAN)}`
                 }
                 className={cn(
                   "h-7 rounded-[3px] border px-2 text-[9px] uppercase tracking-[0.12em] transition-colors disabled:opacity-40",
@@ -601,7 +603,7 @@ export default function PlayerProfile() {
                     : "border-border text-muted-foreground hover:text-foreground",
                 )}
               >
-                Similar matchups ±3
+                Similar matchups ±{SIMILAR_RANK_SPAN}
               </button>
               {filtersActive(filters) ? (
                 <button
@@ -701,6 +703,9 @@ export default function PlayerProfile() {
               seasonPoints={seasonAverages.pts}
               freeThrowPoints={seasonAverages.ftm}
             />
+
+            <ShootingZones playerId={row.playerId} opponentAbbr={row.opponentAbbr} />
+            <ShotTypeAnalysis playerId={row.playerId} opponentAbbr={row.opponentAbbr} />
 
             <div className="mt-5 border-t border-border pt-4 text-[10px] leading-5 text-muted-foreground">
               Plot filters narrow the bars only; the hit rates above stay the
