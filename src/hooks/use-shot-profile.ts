@@ -31,6 +31,8 @@ export interface ShotProfileFile {
     season: string;
     zones: string[];
     source: string;
+    /** NBA player id → board id, so a league-wide snapshot answers the board. */
+    boardIds?: Record<string, string>;
   };
   players: Record<
     string,
@@ -47,9 +49,24 @@ export interface ShotProfileFile {
  */
 let pending: Promise<ShotProfileFile | null> | null = null;
 
+/**
+ * The sync stores every player in the league under his NBA id, but the board
+ * asks with its own (ESPN) ids, so each board player is aliased to his row here.
+ */
+function withBoardIds(file: ShotProfileFile): ShotProfileFile {
+  for (const [nbaId, boardId] of Object.entries(file.meta.boardIds ?? {})) {
+    const line = file.players[nbaId];
+    if (line && !file.players[boardId]) file.players[boardId] = line;
+  }
+  return file;
+}
+
 function loadShotProfile(): Promise<ShotProfileFile | null> {
   pending ??= fetch(`${import.meta.env.BASE_URL}shot-profile.json`)
-    .then((response) => (response.ok ? (response.json() as Promise<ShotProfileFile>) : null))
+    .then((response) =>
+      response.ok ? (response.json() as Promise<ShotProfileFile>) : null,
+    )
+    .then((file) => (file ? withBoardIds(file) : null))
     .catch(() => null);
   return pending;
 }
