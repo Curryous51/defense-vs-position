@@ -280,61 +280,171 @@ const teams = await (async () => {
   }
 })();
 
-/** name -> candidates, so an ambiguous name can be split by team. */
-const byName = new Map<string, Array<{ playerId: string; teamAbbr: string }>>();
+/**
+ * NBA stats ids by normalised name. The board's player ids come from ESPN, so
+ * they must never reach stats.nba.com: a shot chart asked for ESPN's id for
+ * Haliburton answers with an empty set, not an error.
+ */
+const nbaByName = new Map<string, Array<{ playerId: string; teamAbbr: string }>>();
 
-function remember(name: string, playerId: string, teamAbbr: string): void {
+function rememberNba(name: string, playerId: string, teamAbbr: string): void {
   if (!name || !playerId) return;
   const key = nameKey(name);
-  const list = byName.get(key) ?? [];
+  const list = nbaByName.get(key) ?? [];
   if (!list.some((entry) => entry.playerId === playerId)) {
     list.push({ playerId, teamAbbr });
   }
-  byName.set(key, list);
+  nbaByName.set(key, list);
 }
 
-for (const row of board.rows) remember(row.name, row.playerId, row.teamAbbr);
-
-try {
-  const dvp = JSON.parse(await readFile(DVP_FILE, "utf8")) as {
-    lineups?: Record<string, Array<{ id: string; name: string }>>;
-    bench?: Record<string, Array<{ id: string; name: string }>>;
-  };
-  const abbrById = new Map(teams.map((team) => [team.id, team.abbr]));
-  for (const [teamId, list] of [
-    ...Object.entries(dvp.lineups ?? {}),
-    ...Object.entries(dvp.bench ?? {}),
-  ]) {
-    for (const player of list) {
-      remember(player.name, player.id, abbrById.get(teamId) ?? "");
-    }
-  }
-} catch {
-  // The DvP snapshot is optional; the board alone still maps the slate.
-}
-
-function matchPlayer(name: string, teamAbbr: string): string | null {
-  const candidates = byName.get(nameKey(name));
+/** One name, two candidates: the team breaks the tie, otherwise no match. */
+function pickByName(
+  index: Map<string, Array<{ playerId: string; teamAbbr: string }>>,
+  name: string,
+  teamAbbr: string,
+): string | null {
+  const candidates = index.get(nameKey(name));
   if (!candidates?.length) return null;
   if (candidates.length === 1) return candidates[0].playerId;
   const byTeam = candidates.find((entry) => entry.teamAbbr === teamAbbr);
   return byTeam?.playerId ?? null;
 }
 
+const ROSTER_SOURCES: Array<{
+  label: string;
+  endpoint: string;
+  params: Record<string, string>;
+  idHeaders: string[];
+  nameHeaders: string[];
+}> = [
+  {
+    label: "leaguedashplayerstats",
+    endpoint: "https://stats.nba.com/stats/leaguedashplayerstats",
+    params: {
+      LeagueID: "00",
+      PerMode: "Totals",
+      MeasureType: "Base",
+      PlusMinus: "N",
+      PaceAdjust: "N",
+      Rank: "N",
+      Season: season,
+      SeasonType: "Regular Season",
+      PlayerOrTeam: "P",
+      TeamID: "0",
+      Month: "0",
+      Period: "0",
+      LastNGames: "0",
+      OpponentTeamID: "0",
+    },
+    idHeaders: ["PLAYER_ID"],
+    nameHeaders: ["PLAYER_NAME"],
+  },
+  {
+    label: "commonallplayers",
+    endpoint: "https://stats.nba.com/stats/commonallplayers",
+    params: { LeagueID: "00", Season: season, IsOnlyCurrentSeason: "1" },
+    idHeaders: ["PERSON_ID"],
+    nameHeaders: ["DISPLAY_FIRST_LAST", "DISPLAY_LAST_COMMA_FIRST"],
+  },
+];
+
+let rosterError: string | undefined;
+for (const source of ROSTER_SOURCES) {
+  process.stdout.write(`Player index · ${source.label} … `);
+  try {
+    const params = new URLSearchParams(source.params);
+    const set = await fetchSet(
+      `${source.endpoint}?${params.toString()}`,
+      source.label,
+    );
+    const idIndex = column(set, ...source.idHeaders);
+    const nameIndex = column(set, ...source.nameHeaders);
+    const teamIndex = column(set, "TEAM_ABBREVIATION");
+    if (idIndex < 0 || nameIndex < 0) {
+      throw new Error(`no player id or name · headers: ${set.headers.join(", ")}`);
+    }
+    for (const row of set.rowSet) {
+      rememberNba(
+        text(set, row, nameIndex),
+        text(set, row, idIndex),
+        text(set, row, teamIndex),
+      );
+    }
+    console.log(`${set.rowSet.length} players`);
+    rosterError = undefined;
+    break;
+  } catch (error) {
+    rosterError = error instanceof Error ? error.message : String(error);
+    console.log(`failed · ${rosterError}`);
+  }
+}
+
+if (!nbaByName.size) {
+  console.log(
+    `\nCould not load the NBA player index (${rosterError ?? "empty"}), and every shot chart\nneeds an NBA player id. Nothing was written.`,
+  );
+  process.exit(1);
+}
+
+/** The slate's own names, so the tracking feed still lands on the board's id. */
+const boardByName = new Map<string, Array<{ playerId: string; teamAbbr: string }>>();
+
+function rememberBoard(name: string, playerId: string, teamAbbr: string): void {
+  if (!name || !playerId) return;
+  const key = nameKey(name);
+  const list = boardByName.get(key) ?? [];
+  if (!list.some((entry) => entry.playerId === playerId)) {
+    list.push({ playerId, teamAbbr });
+  }
+  boardByName.set(key, list);
+}
+
+for (const row of board.rows) rememberBoard(row.name, row.playerId, row.teamAbbr);
+
+/** Board id (ESPN) by NBA id, so both feeds write the same key. */
+const boardIdByNba = new Map<string, string>();
+
+function matchPlayer(
+  name: string,
+  teamAbbr: string,
+  nbaId: string | null,
+): string | null {
+  if (nbaId) {
+    const mapped = boardIdByNba.get(nbaId);
+    if (mapped) return mapped;
+  }
+  return pickByName(boardByName, name, teamAbbr);
+}
+
 const players: ShotProfileFile["players"] = {};
 const failed: string[] = [];
+const missed: string[] = [];
 
 /** Tonight's board, one shot chart per player, newest props first. */
 const boardPlayers = [
-  ...new Map(board.rows.map((row) => [row.playerId, row.name])).entries(),
+  ...new Map(
+    board.rows.map((row) => [
+      row.playerId,
+      { name: row.name, teamAbbr: row.teamAbbr },
+    ]),
+  ).entries(),
 ];
 
 console.log(`Shot charts · ${boardPlayers.length} players on the board`);
 
-for (const [index, [playerId, name]] of boardPlayers.entries()) {
-  process.stdout.write(`[${index + 1}/${boardPlayers.length}] ${name} … `);
+for (const [index, [playerId, player]] of boardPlayers.entries()) {
+  process.stdout.write(
+    `[${index + 1}/${boardPlayers.length}] ${player.name} … `,
+  );
+  const nbaId = pickByName(nbaByName, player.name, player.teamAbbr);
+  if (!nbaId) {
+    missed.push(player.name);
+    console.log("no NBA id");
+    continue;
+  }
+  boardIdByNba.set(nbaId, playerId);
   try {
-    const set = await shotChart(season, { playerId });
+    const set = await shotChart(season, { playerId: nbaId });
     const zones = withShares(countsByZone(set));
     if (!zones.arc3 && !zones.rim && !zones.mid) {
       console.log("no shots");
@@ -343,7 +453,7 @@ for (const [index, [playerId, name]] of boardPlayers.entries()) {
     players[playerId] = { zones };
     console.log(`${zones.rim?.fga ?? 0} rim / ${zones.arc3?.fga ?? 0} arc attempts`);
   } catch (error) {
-    failed.push(name);
+    failed.push(player.name);
     const reason = error instanceof Error ? error.message : String(error);
     console.log(`failed · ${reason}`);
     if (/403|Access Denied|timed out|ETIMEDOUT/i.test(reason)) {
@@ -356,6 +466,16 @@ for (const [index, [playerId, name]] of boardPlayers.entries()) {
 }
 
 if (!Object.keys(players).length) {
+  if (missed.length) {
+    console.log(
+      `\n${missed.length} board player(s) had no NBA id: ${missed.slice(0, 10).join(", ")}${missed.length > 10 ? " …" : ""}.`,
+    );
+  }
+  if (!failed.length) {
+    console.log(
+      "\nEvery shot chart came back empty. That is the signature of player ids that do\nnot exist on stats.nba.com — nothing was written.",
+    );
+  }
   console.log(
     "\nNothing came back, so public/shot-profile.json was left untouched — nothing empty to commit.",
   );
@@ -434,6 +554,7 @@ for (const [measure, key] of SHOT_TYPES) {
     const set = await fetchSet(`${TYPES_ENDPOINT}?${params.toString()}`, measure);
     const nameIndex = column(set, "PLAYER_NAME");
     const teamIndex = column(set, "TEAM_ABBREVIATION");
+    const idIndex = column(set, "PLAYER_ID");
     const fgaIndex = column(set, "FGA");
     const pctIndex = column(set, "FG_PCT");
     if (pctIndex < 0) {
@@ -445,6 +566,7 @@ for (const [measure, key] of SHOT_TYPES) {
       const playerId = matchPlayer(
         text(set, row, nameIndex),
         text(set, row, teamIndex),
+        text(set, row, idIndex) || null,
       );
       if (!playerId) continue;
       const line: ShotTypeLine = {
@@ -480,6 +602,12 @@ const size = (JSON.stringify(output).length / 1024).toFixed(0);
 console.log(
   `\nWrote public/shot-profile.json · ${Object.keys(players).length} players · ${Object.keys(defenses).length} defenses · ${size} KB`,
 );
+
+if (missed.length) {
+  console.log(
+    `\n${missed.length} player(s) were not in the NBA player index: ${missed.join(", ")}.`,
+  );
+}
 
 if (failed.length) {
   console.log(`\n${failed.length} player(s) failed: ${failed.join(", ")}. Run again to retry them.`);

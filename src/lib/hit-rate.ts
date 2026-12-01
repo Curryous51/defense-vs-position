@@ -146,7 +146,29 @@ export const SIMILAR_RANK_SPAN = 3;
 const STAT_INDEX: Record<StatKey, number> = { pts: 5, reb: 6, ast: 7, tpm: 8 };
 
 /**
- * Tonight's matchup, faced before: the hit rate over this season's games
+ * The board's season as a stretch of time: July 1 of its opening year to July 1
+ * of the next. The history a board carries reaches back two seasons for H2H, so
+ * anything that means "this season" has to cut it off rather than trust the
+ * feed to have trimmed it.
+ */
+function seasonWindow(season: string | undefined): { from: number; to: number } | null {
+  const startYear = Number(season?.slice(0, 4));
+  if (!Number.isInteger(startYear) || startYear < 2000) return null;
+  return { from: Date.UTC(startYear, 6, 1), to: Date.UTC(startYear + 1, 6, 1) };
+}
+
+function inSeason(
+  date: string,
+  window: { from: number; to: number } | null,
+): boolean {
+  if (!window) return true;
+  const time = Date.parse(date);
+  return Number.isFinite(time) && time >= window.from && time < window.to;
+}
+
+/**
+ * Tonight's matchup, faced before: the hit rate over this season's games only —
+ * last season's games against the same kind of defense are not part of it —
  * against defenses whose rank against this position and stat is within three
  * places of the opponent's. Pushes are dropped, exactly like every other
  * window on the board.
@@ -155,12 +177,15 @@ export function similarMatchups(
   row: HitRateRow,
   history: GameLine[] | undefined,
   context: HitRateContext | undefined,
+  season?: string,
 ): { hits: number; n: number } {
   if (!history?.length || !context) return { hits: 0, n: 0 };
   const index = STAT_INDEX[row.stat];
+  const window = seasonWindow(season);
   let hits = 0;
   let n = 0;
   for (const game of history) {
+    if (!inSeason(game[0], window)) continue;
     const rank = context.ranks[game[1]]?.[row.position]?.[row.stat];
     if (typeof rank !== "number") continue;
     if (Math.abs(rank - row.rank) > SIMILAR_RANK_SPAN) continue;

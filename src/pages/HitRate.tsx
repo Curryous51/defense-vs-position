@@ -475,17 +475,22 @@ export default function HitRate() {
 
   // Similar matchups are computed per player/stat from the board's game log, so
   // a new slate needs no extra data pull: it reads the same history the profile
-  // chart draws.
+  // chart draws, trimmed to this season.
   const similarSamples = useMemo(() => {
     const map = new Map<string, { hits: number; n: number }>();
     for (const row of board.rows) {
       map.set(
         `${row.playerId}|${row.stat}`,
-        similarMatchups(row, board.history?.[row.playerId], board.context),
+        similarMatchups(
+          row,
+          board.history?.[row.playerId],
+          board.context,
+          board.meta.season,
+        ),
       );
     }
     return map;
-  }, [board.rows, board.history, board.context]);
+  }, [board.rows, board.history, board.context, board.meta.season]);
 
   const similarOf = (row: HitRateRow) =>
     similarSamples.get(`${row.playerId}|${row.stat}`) ?? { hits: 0, n: 0 };
