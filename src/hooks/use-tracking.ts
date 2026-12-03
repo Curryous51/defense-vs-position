@@ -11,7 +11,7 @@ export interface TrackingFile {
     games: number;
     source: string;
   };
-  /** playerId -> game start (ISO, as it appears in the game log) -> numbers. */
+  /** playerId -> game date (Eastern, YYYY-MM-DD) -> numbers. */
   players: Record<string, Record<string, TrackingRow>>;
 }
 
@@ -20,6 +20,8 @@ export interface TrackingFile {
  * `scripts/sync-tracking.ts` on a home connection and committed to
  * public/tracking.json, because the NBA blocks every cloud IP we have. The file
  * is optional: if it is missing the profile simply omits those two lines.
+ * Games are keyed by their NBA (Eastern) date, which is how the league
+ * publishes its nightly tables.
  */
 let pending: Promise<TrackingFile | null> | null = null;
 

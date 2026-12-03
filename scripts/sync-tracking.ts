@@ -9,19 +9,28 @@
  * needs a home connection, but no key and no server; the script writes
  * public/tracking.json and the site reads that file at runtime.
  *
- * Names are matched against the whole-league DvP rosters, not just today's prop
- * board: the board only carries the players in tonight's games, so a board-only
- * registry left every other slate untracked. Dates already in the file are
- * refetched whenever the registry can now name more of their games, which
- * backfills those gaps without needing --force.
+ * Games are keyed by their NBA (Eastern) date, because that is how the league
+ * publishes its nightly tables: the profile looks a date up rather than a
+ * tip-off time, so a game is found whoever played in it.
  *
- * Usage: bun scripts/sync-tracking.ts [--force] [--limit=N]
+ * A date is fetched for the whole league, not just tonight's prop board. The
+ * nightly tables name every player in every game that night, and each one the
+ * registry can name gets a row — the board-only walk left most players without
+ * potential assists or rebound chances on their own page. The dates come from
+ * the 30 ESPN club schedules, with the board's game logs as the fallback when
+ * ESPN cannot be reached.
+ *
+ * A date written by an older FORMAT is fetched again, so a change in what a
+ * date carries backfills this file a few dates per run.
+ *
+ * Usage: bun scripts/sync-tracking.ts [--force] [--limit=N] [--all]
  *
  *   --force    refetch every date, including ones already in public/tracking.json
  *   --limit=N  fetch at most N missing dates, newest first (default 7)
+ *   --all      fetch every missing date in one go, for a one-off backfill
  *
- * A plain run stays near today: it takes the newest 7 missing dates, so the
- * season's older gaps fill in over the following runs instead of one long walk.
+ * A plain run stays near today: it takes the newest 7 dates that still need
+ * fetching, so the rest of the season fills in over the following runs.
  *
  * When nothing is missing the script exits without writing, so a quiet run
  * leaves nothing to commit.
@@ -35,19 +44,28 @@ import { promisify } from "node:util";
 import type { GameLine, HitRateBoard } from "../src/lib/hit-rate";
 
 const ENDPOINT = "https://stats.nba.com/stats/leaguedashptstats";
+const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
 const OUT_FILE = path.resolve("public/tracking.json");
 const SOURCE_FILE = path.resolve("src/data/hit-rate.json");
 /** Whole-league rosters, so a player can be named on any slate, not just today's. */
 const DVP_FILE = path.resolve("src/data/dvp.json");
-/** A plain run never re-walks the season; --force and --limit= opt out. */
+/** A plain run never re-walks the season; --force, --all and --limit= opt out. */
 const DEFAULT_LIMIT = 7;
+/**
+ * Bumped whenever the way a date is written changes. A date below this one is
+ * fetched again, so an older file upgrades itself instead of staying partial.
+ */
+const FORMAT = 2;
 const FORCE = process.argv.includes("--force");
+const ALL = process.argv.includes("--all");
 const REQUESTED_LIMIT = (() => {
   const arg = process.argv.find((value) => value.startsWith("--limit="));
   const parsed = arg ? Number(arg.slice("--limit=".length)) : NaN;
   return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
 })();
-const LIMIT = REQUESTED_LIMIT ?? (FORCE ? Infinity : DEFAULT_LIMIT);
+const LIMIT = ALL
+  ? Infinity
+  : (REQUESTED_LIMIT ?? (FORCE ? Infinity : DEFAULT_LIMIT));
 
 const HEADERS: Record<string, string> = {
   "User-Agent":
@@ -70,13 +88,13 @@ export interface TrackingFile {
     games: number;
     source: string;
     /**
-     * Eastern date -> how many logged games we could name when it was fetched.
-     * A date is refetched once the registry can name more of its games than
-     * that, so tracking fills in as players come onto the board.
+     * Eastern date -> the FORMAT it was written with. A date below the current
+     * FORMAT is fetched again, which is how a change in what a date carries
+     * backfills an older file.
      */
     known?: Record<string, number>;
   };
-  /** playerId -> game start (ISO, as it appears in the game log) -> numbers. */
+  /** playerId -> game date (Eastern, YYYY-MM-DD) -> numbers. */
   players: Record<string, Record<string, TrackingRow>>;
 }
 
@@ -93,16 +111,24 @@ interface PlayerRow {
 }
 
 interface DvpFile {
+  meta?: { season?: string };
   teams?: Record<string, { abbr?: string }>;
   lineups?: Record<string, Array<{ id?: string; name?: string }>>;
   bench?: Record<string, Array<{ id?: string; name?: string }>>;
+}
+
+interface EspnScheduleEvent {
+  date?: string;
+  competitions?: Array<{ status?: { type?: { state?: string } } }>;
 }
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let curlUsed = false;
 let impitUsed = false;
-let impitClient: { fetch: (url: string, init?: never) => Promise<unknown> } | null;
+let impitClient: {
+  fetch: (url: string, init?: never) => Promise<unknown>;
+} | null;
 let impitLoadError: string | undefined;
 
 /** NBA schedules games by US Eastern date; our log carries UTC tip-off times. */
@@ -259,7 +285,9 @@ async function fetchMeasure(
       errors.push(`${via}: ${message}`);
       if (via === "impit" && /impit|native|binding|load/i.test(message)) {
         impitLoadError = message;
-        errors.push("run `bun add impit` so the browser fingerprint is available");
+        errors.push(
+          "run `bun add impit` so the browser fingerprint is available",
+        );
       }
     }
   }
@@ -282,13 +310,87 @@ function cell(
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-const board = JSON.parse(await readFile(SOURCE_FILE, "utf8")) as HitRateBoard;
-const history = board.history ?? {};
-const season = board.meta.season;
+function jsonHeaders(): Record<string, string> {
+  return {
+    accept: "application/json",
+    "user-agent": HEADERS["User-Agent"],
+  };
+}
 
-if (!Object.keys(history).length) {
+/** ESPN answers browsers only, so its requests carry the same user agent. */
+async function getJson<T>(url: string, attempts = 3): Promise<T> {
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const res = await fetch(url, {
+        headers: jsonHeaders(),
+        signal: AbortSignal.timeout(25_000),
+      });
+      if (!res.ok) throw new Error(`${res.status} ${url}`);
+      return (await res.json()) as T;
+    } catch (err) {
+      if (i === attempts - 1) throw err;
+      await sleep(500 * (i + 1));
+    }
+  }
+  throw new Error(`unreachable: ${url}`);
+}
+
+/**
+ * Every completed date this season, from the 30 ESPN club schedules. Returns
+ * null when none of them answered, so the caller can fall back to the dates the
+ * board's game logs carry.
+ */
+async function fetchSeasonDates(
+  teamIds: string[],
+  seasonYear: number,
+): Promise<Set<string> | null> {
+  const answers = await Promise.allSettled(
+    teamIds.map((teamId) =>
+      getJson<{ events?: EspnScheduleEvent[] }>(
+        `${ESPN}/teams/${teamId}/schedule?season=${seasonYear}`,
+      ),
+    ),
+  );
+  const dates = new Set<string>();
+  let answered = 0;
+  for (const answer of answers) {
+    if (answer.status !== "fulfilled") continue;
+    answered += 1;
+    for (const event of answer.value.events ?? []) {
+      // Only completed games have tracking numbers.
+      if (!event.date) continue;
+      if (event.competitions?.[0]?.status?.type?.state !== "post") continue;
+      const date = easternDate(event.date);
+      if (seasonOf(date) === season) dates.add(date);
+    }
+  }
+  return answered ? dates : null;
+}
+
+let board: HitRateBoard | undefined;
+try {
+  board = JSON.parse(await readFile(SOURCE_FILE, "utf8")) as HitRateBoard;
+} catch {
+  console.log(
+    `No board at ${path.relative(process.cwd(), SOURCE_FILE)} — naming players from the DvP snapshot only.`,
+  );
+  board = undefined;
+}
+
+let dvp: DvpFile | undefined;
+try {
+  dvp = JSON.parse(await readFile(DVP_FILE, "utf8")) as DvpFile;
+} catch {
+  console.log(
+    `No DvP snapshot at ${path.relative(process.cwd(), DVP_FILE)} — only tonight's board players can be named.`,
+  );
+  dvp = undefined;
+}
+
+const season = board?.meta.season ?? dvp?.meta?.season;
+if (!season) {
   console.error(
-    `${path.relative(process.cwd(), SOURCE_FILE)} has no game logs yet — run the hit-rate refresh first.`,
+    "No season to work with — run the hit-rate refresh first so src/data/hit-rate.json exists.",
   );
   process.exit(1);
 }
@@ -307,26 +409,26 @@ function remember(playerId: string, name: string, teamAbbr: string): void {
 }
 
 // Today's board first: it carries the freshest team for anyone who moved.
-for (const row of board.rows) remember(row.playerId, row.name, row.teamAbbr);
+for (const row of board?.rows ?? []) {
+  remember(row.playerId, row.name, row.teamAbbr);
+}
 
-// Then every roster in the DvP snapshot, which is what makes players outside
+// Then every roster in the DvP snapshot, which is what makes a player outside
 // tonight's slate matchable at all.
-try {
-  const dvp = JSON.parse(await readFile(DVP_FILE, "utf8")) as DvpFile;
-  const rosters = [
-    ...Object.entries(dvp.lineups ?? {}),
-    ...Object.entries(dvp.bench ?? {}),
-  ];
-  for (const [teamId, roster] of rosters) {
-    const abbr = dvp.teams?.[teamId]?.abbr ?? "";
-    for (const player of roster) {
-      remember(String(player.id ?? ""), String(player.name ?? ""), abbr);
-    }
+const rosters = [
+  ...Object.entries(dvp?.lineups ?? {}),
+  ...Object.entries(dvp?.bench ?? {}),
+];
+for (const [teamId, roster] of rosters) {
+  const abbr = dvp?.teams?.[teamId]?.abbr ?? "";
+  for (const player of roster) {
+    remember(String(player.id ?? ""), String(player.name ?? ""), abbr);
   }
-} catch {
-  console.log(
-    `No DvP snapshot at ${path.relative(process.cwd(), DVP_FILE)} — matching today's board only.`,
-  );
+}
+
+if (!byName.size) {
+  console.error("No players to match — run the DvP or hit-rate refresh first.");
+  process.exit(1);
 }
 
 function matchPlayer(name: string, teamAbbr: string): string | null {
@@ -337,20 +439,33 @@ function matchPlayer(name: string, teamAbbr: string): string | null {
   return byTeam?.playerId ?? null;
 }
 
-/** Every logged game in the current season, keyed by its NBA (Eastern) date. */
-const gamesByDate = new Map<
-  string,
-  Array<{ playerId: string; iso: string }>
->();
-for (const [playerId, games] of Object.entries(history)) {
-  for (const game of games as GameLine[]) {
-    const iso = game[0];
-    const date = easternDate(iso);
-    if (seasonOf(date) !== season) continue;
-    const list = gamesByDate.get(date) ?? [];
-    list.push({ playerId, iso });
-    gamesByDate.set(date, list);
+const teamIds = Object.keys(dvp?.teams ?? {});
+const seasonYear = 2000 + Number(season.slice(-2));
+const scheduled = teamIds.length
+  ? await fetchSeasonDates(teamIds, seasonYear)
+  : null;
+
+const allDates = new Set<string>();
+if (scheduled?.size) {
+  for (const date of scheduled) allDates.add(date);
+  console.log(`ESPN schedule: ${allDates.size} completed date(s) this season`);
+} else {
+  // The board's game logs only reach the players with props, but they still
+  // name the dates those players played — a partial list beats none.
+  for (const games of Object.values(board?.history ?? {})) {
+    for (const game of games as GameLine[]) {
+      const date = easternDate(game[0]);
+      if (seasonOf(date) === season) allDates.add(date);
+    }
   }
+  console.log(
+    `${scheduled ? "ESPN returned no completed dates" : "ESPN schedules failed"} — using the ${allDates.size} date(s) in the board's game logs instead.`,
+  );
+}
+
+if (!allDates.size) {
+  console.error("No completed dates this season — nothing to fetch yet.");
+  process.exit(1);
 }
 
 let existing: TrackingFile | undefined;
@@ -360,37 +475,37 @@ try {
   existing = undefined;
 }
 
-/** Player ids the registry can name, and so the games a date could cover. */
-const knownIds = new Set<string>();
-for (const list of byName.values()) {
-  for (const entry of list) knownIds.add(entry.playerId);
-}
+const players: Record<string, Record<string, TrackingRow>> = FORCE
+  ? {}
+  : { ...(existing?.players ?? {}) };
 
-function expectedOn(date: string): number {
-  return (gamesByDate.get(date) ?? []).filter((game) => knownIds.has(game.playerId))
-    .length;
+// Earlier files keyed a game by its tip-off time; the league tables key by the
+// NBA date, so those rows move across instead of going dark.
+for (const bucket of Object.values(players)) {
+  for (const key of Object.keys(bucket)) {
+    if (!key.includes("T")) continue;
+    bucket[easternDate(key)] = bucket[key];
+    delete bucket[key];
+  }
 }
 
 const covered = new Set<string>(FORCE ? [] : (existing?.meta.dates ?? []));
 const recorded: Record<string, number> = FORCE
   ? {}
   : { ...(existing?.meta.known ?? {}) };
-const todo = [...gamesByDate.keys()]
-  // A date already fetched is only worth another call once the registry can
-  // name games it did not cover, so gaps backfill themselves.
-  .filter((date) => !covered.has(date) || (recorded[date] ?? 0) < expectedOn(date))
-  .sort()
-  .slice(-LIMIT);
+// A date already fetched stays fetched unless it was written by an older
+// FORMAT, so a change in what a date carries backfills itself.
+const pending = [...allDates]
+  .filter((date) => !covered.has(date) || recorded[date] !== FORMAT)
+  .sort();
+const todo = pending.slice(-LIMIT);
 
-if (LIMIT !== Infinity && todo.length) {
+if (LIMIT !== Infinity && pending.length > todo.length) {
   console.log(
-    `Capped at the newest ${LIMIT} missing date(s) — older ones fill in on later runs; pass --limit=N to raise it.`,
+    `Capped at the newest ${LIMIT} of ${pending.length} date(s) — the rest fill in on later runs; pass --all to fetch them in one go.`,
   );
 }
 
-const players: Record<string, Record<string, TrackingRow>> = FORCE
-  ? {}
-  : { ...(existing?.players ?? {}) };
 const failed: string[] = [];
 let timeouts = 0;
 
@@ -398,20 +513,13 @@ if (!todo.length) {
   // Nothing new to fetch, so leave the file exactly as it is: a rewrite would
   // only bump meta.generatedAt and turn a quiet run into a commit.
   console.log(
-    `All ${gamesByDate.size} dates are already in public/tracking.json — nothing to fetch, so the file was left untouched. Pass --force to refetch anyway.`,
+    `All ${allDates.size} dates are already in public/tracking.json at format ${FORMAT} — nothing to fetch, so the file was left untouched. Pass --force to refetch anyway.`,
   );
   process.exit(0);
 }
 
-let matched = 0;
-let expected = 0;
-
 for (const [index, date] of todo.entries()) {
-  const games = gamesByDate.get(date) ?? [];
-  expected += games.length;
-  process.stdout.write(
-    `[${index + 1}/${todo.length}] ${date} · ${games.length} games … `,
-  );
+  process.stdout.write(`[${index + 1}/${todo.length}] ${date} … `);
 
   try {
     const passing = await fetchMeasure("Passing", date, season);
@@ -420,22 +528,24 @@ for (const [index, date] of todo.entries()) {
 
     const potentialAst = column(passing, "POTENTIAL_AST");
     const rebChances = column(rebounding, "REB_CHANCES");
-    const nameIndex = column(passing, "PLAYER_NAME");
-    const teamIndex = column(passing, "TEAM_ABBREVIATION");
+    const passName = column(passing, "PLAYER_NAME");
+    const passTeam = column(passing, "TEAM_ABBREVIATION");
+    const rebName = column(rebounding, "PLAYER_NAME");
+    const rebTeam = column(rebounding, "TEAM_ABBREVIATION");
 
     const values = new Map<string, TrackingRow>();
     for (const row of passing.rowSet) {
       const playerId = matchPlayer(
-        String(row[nameIndex] ?? ""),
-        String(row[teamIndex] ?? ""),
+        String(row[passName] ?? ""),
+        String(row[passTeam] ?? ""),
       );
       if (!playerId) continue;
       values.set(playerId, [cell(passing, row, potentialAst), 0]);
     }
     for (const row of rebounding.rowSet) {
       const playerId = matchPlayer(
-        String(row[nameIndex] ?? ""),
-        String(row[teamIndex] ?? ""),
+        String(row[rebName] ?? ""),
+        String(row[rebTeam] ?? ""),
       );
       if (!playerId) continue;
       const entry = values.get(playerId) ?? [0, 0];
@@ -443,18 +553,15 @@ for (const [index, date] of todo.entries()) {
       values.set(playerId, entry);
     }
 
-    let hits = 0;
-    for (const game of games) {
-      const numbers = values.get(game.playerId);
-      if (!numbers) continue;
-      const bucket = (players[game.playerId] ??= {});
-      bucket[game.iso] = numbers;
-      hits += 1;
+    // Every player the registry can name gets a row, not just tonight's prop
+    // board: the profile has no other way to show potential assists or
+    // rebound chances for the rest of the league.
+    for (const [playerId, numbers] of values) {
+      (players[playerId] ??= {})[date] = numbers;
     }
-    matched += hits;
     covered.add(date);
-    recorded[date] = expectedOn(date);
-    console.log(`ok · ${hits}/${games.length} matched`);
+    recorded[date] = FORMAT;
+    console.log(`ok · ${values.size} player row(s)`);
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
     failed.push(date);
@@ -487,9 +594,7 @@ const output: TrackingFile = {
       0,
     ),
     source: "stats.nba.com leaguedashptstats (Passing, Rebounding)",
-    known: Object.fromEntries(
-      [...covered].sort().map((date) => [date, recorded[date] ?? 0]),
-    ),
+    known: recorded,
   },
   players,
 };
@@ -507,7 +612,13 @@ const size = (JSON.stringify(output).length / 1024).toFixed(0);
 console.log(
   `\nWrote public/tracking.json · ${Object.keys(players).length} players · ${output.meta.games} game rows · ${size} KB`,
 );
-if (expected) console.log(`Matched ${matched}/${expected} games this run.`);
+
+const stale = [...allDates].filter((date) => recorded[date] !== FORMAT);
+if (stale.length) {
+  console.log(
+    `\n${stale.length} date(s) still carry the old board-only format. A plain run refetches the newest ${DEFAULT_LIMIT}; pass --all once to backfill the whole season.`,
+  );
+}
 
 if (failed.length) {
   console.log(
@@ -522,5 +633,5 @@ if (failed.length) {
 }
 
 console.log(
-  "\nNext: git add public/tracking.json && git commit -m \"Add tracking stats\" && git push",
+  '\nNext: git add public/tracking.json && git commit -m "Add tracking stats" && git push',
 );

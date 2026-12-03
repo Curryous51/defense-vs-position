@@ -28,6 +28,28 @@ function dayLabel(iso: string): string {
   }).format(new Date(iso));
 }
 
+/** The NBA date the tracking tables are keyed by. */
+function easternDay(iso: string): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    timeZone: "America/New_York",
+  }).format(new Date(iso));
+}
+
+/**
+ * A game's tracking numbers. The sync keys them by NBA date, and files written
+ * before that keyed them by the tip-off time, so both are tried.
+ */
+function trackingRow(
+  tracking: Record<string, TrackingRow> | undefined,
+  iso: string,
+): TrackingRow | undefined {
+  if (!tracking) return undefined;
+  return tracking[easternDay(iso)] ?? tracking[iso];
+}
+
 function fullDayLabel(iso: string): string {
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
@@ -102,7 +124,7 @@ export function PlayerHistoryChart({
   // sync has seen, so most bars carry no ghost. The ghost is only worth drawing
   // when the ceiling is above what the player actually recorded.
   const potentialOf = (game: GameLineFields): number | null => {
-    const sample = tracking?.[game.date];
+    const sample = trackingRow(tracking, game.date);
     if (!sample) return null;
     const total = stat === "ast" ? sample[0] : stat === "reb" ? sample[1] : 0;
     return total > game[stat] ? total : null;
@@ -132,7 +154,9 @@ export function PlayerHistoryChart({
     : null;
   // Tracking is only pulled for assists and rebounds, and only for games the
   // local sync has seen: potential assists and rebound chances.
-  const activeTracking = activeGame ? tracking?.[activeGame.date] : undefined;
+  const activeTracking = activeGame
+    ? trackingRow(tracking, activeGame.date)
+    : undefined;
   const trackingLine = activeGame
     ? stat === "ast" && activeTracking && activeTracking[0] > 0
       ? {
