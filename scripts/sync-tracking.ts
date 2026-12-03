@@ -506,8 +506,19 @@ const recorded: Record<string, number> = FORCE
   : { ...(existing?.meta.known ?? {}) };
 // A date already fetched stays fetched unless it was written by an older
 // FORMAT, so a change in what a date carries backfills itself.
+const rowsByDate = new Map<string, number>();
+for (const bucket of Object.values(players)) {
+  for (const date of Object.keys(bucket)) {
+    rowsByDate.set(date, (rowsByDate.get(date) ?? 0) + 1);
+  }
+}
+// No stored rows means the date has nothing to show, whatever its marker
+// says, so it is asked for again instead of freezing a blank night.
 const pending = [...allDates]
-  .filter((date) => !covered.has(date) || recorded[date] !== FORMAT)
+  .filter(
+    (date) =>
+      !rowsByDate.get(date) || !covered.has(date) || recorded[date] !== FORMAT,
+  )
   .sort();
 const todo = pending.slice(-LIMIT);
 
@@ -570,9 +581,18 @@ for (const [index, date] of todo.entries()) {
     for (const [playerId, numbers] of values) {
       (players[playerId] ??= {})[date] = numbers;
     }
-    covered.add(date);
-    recorded[date] = FORMAT;
-    console.log(`ok · ${values.size} player row(s)`);
+    // A night the tables know nothing about is only the league having no
+    // games, so an empty answer stays pending: it is asked again next run
+    // instead of freezing a blank date into the file for good.
+    if (values.size) {
+      covered.add(date);
+      recorded[date] = FORMAT;
+    }
+    console.log(
+      values.size
+        ? `ok · ${values.size} player row(s)`
+        : "no rows — left for the next run",
+    );
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
     failed.push(date);
