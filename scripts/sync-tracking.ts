@@ -23,6 +23,9 @@
  * A plain run stays near today: it takes the newest 7 missing dates, so the
  * season's older gaps fill in over the following runs instead of one long walk.
  *
+ * When nothing is missing the script exits without writing, so a quiet run
+ * leaves nothing to commit.
+ *
  * After it finishes: git add public/tracking.json && git commit && git push.
  */
 import { execFile } from "node:child_process";
@@ -392,9 +395,12 @@ const failed: string[] = [];
 let timeouts = 0;
 
 if (!todo.length) {
+  // Nothing new to fetch, so leave the file exactly as it is: a rewrite would
+  // only bump meta.generatedAt and turn a quiet run into a commit.
   console.log(
-    `All ${gamesByDate.size} dates are already in public/tracking.json — pass --force to refetch.`,
+    `All ${gamesByDate.size} dates are already in public/tracking.json — nothing to fetch, so the file was left untouched. Pass --force to refetch anyway.`,
   );
+  process.exit(0);
 }
 
 let matched = 0;
