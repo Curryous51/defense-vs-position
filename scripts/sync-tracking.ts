@@ -131,6 +131,16 @@ let impitClient: {
 } | null;
 let impitLoadError: string | undefined;
 
+/**
+ * A refused request can leave a flagged browser session behind, and impit keeps
+ * its cookies: every later request in the same run is then refused too, so one
+ * date that answers 403 would take the remaining dates down with it. Dropping
+ * the client makes the next request start from a clean session instead.
+ */
+function resetImpit(): void {
+  impitClient = null;
+}
+
 /** NBA schedules games by US Eastern date; our log carries UTC tip-off times. */
 function easternDate(iso: string): string {
   return new Intl.DateTimeFormat("en-CA", {
@@ -283,6 +293,7 @@ async function fetchMeasure(
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       errors.push(`${via}: ${message}`);
+      if (via === "impit") resetImpit();
       if (via === "impit" && /impit|native|binding|load/i.test(message)) {
         impitLoadError = message;
         errors.push(

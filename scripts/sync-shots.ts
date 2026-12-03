@@ -154,6 +154,16 @@ function firstSet(body: unknown, via: string): ResultSet {
 let impitClient: { fetch: (url: string, init?: never) => Promise<unknown> } | null;
 let impitLoadError: string | undefined;
 
+/**
+ * A refused request can leave a flagged browser session behind, and impit keeps
+ * its cookies: every later request in the same run is then refused too, so one
+ * endpoint that answers 403 used to take the whole run down with it. Dropping
+ * the client makes the next request start from a clean session instead.
+ */
+function resetImpit(): void {
+  impitClient = null;
+}
+
 /** "Nikola Jokić Jr." and "nikola jokic" have to land on the same key. */
 function nameKey(name: string): string {
   return name
@@ -231,6 +241,9 @@ async function fetchSet(url: string, label: string): Promise<ResultSet> {
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         errors.push(`impit: ${message}`);
+        // Whatever went wrong, the next request gets a fresh session: a
+        // refusal poisons every later request in this one.
+        resetImpit();
         if (/impit|native|binding|load/i.test(message)) {
           impitLoadError = message;
           errors.push("run `bun add impit` so the browser fingerprint is available");
@@ -509,13 +522,31 @@ const missed: string[] = [];
  * board player it contains is also mapped to the ESPN id the board uses.
  */
 console.log("Player shot locations · every player in the league, one request");
-try {
-  const params = new URLSearchParams({ ...layoutParams("Base"), Season: season });
-  const set = await fetchSet(
-    `${PLAYER_LOCATIONS_ENDPOINT}?${params.toString()}`,
-    "leaguedashplayershotlocations",
-  );
-  for (const row of layoutRows(set)) {
+
+// A refused first request is often a flagged session rather than a permanent
+// block, so the table gets one more try from a clean session before the run
+// falls back to the far slower per-player charts.
+let layout: LayoutRow[] | null = null;
+for (let attempt = 1; attempt <= 2 && !layout; attempt += 1) {
+  try {
+    const params = new URLSearchParams({ ...layoutParams("Base"), Season: season });
+    const set = await fetchSet(
+      `${PLAYER_LOCATIONS_ENDPOINT}?${params.toString()}`,
+      "leaguedashplayershotlocations",
+    );
+    layout = layoutRows(set);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    console.log(`attempt ${attempt} failed · ${reason}`);
+    if (attempt === 1) {
+      resetImpit();
+      await sleep(5_000);
+    }
+  }
+}
+
+if (layout) {
+  for (const row of layout) {
     const zones = withShares(row.counts);
     if (!zones.rim && !zones.arc3 && !zones.mid) continue;
     players[row.id] = { zones };
@@ -526,12 +557,13 @@ try {
     boardIds[row.id] = boardId;
   }
   if (!Object.keys(players).length) {
-    throw new Error("the league table came back with no shot attempts");
+    console.log("the league table came back with no shot attempts");
+  } else {
+    console.log(`${Object.keys(players).length} players`);
   }
-  console.log(`${Object.keys(players).length} players`);
-} catch (error) {
-  const reason = error instanceof Error ? error.message : String(error);
-  console.log(`failed · ${reason}`);
+}
+
+if (!Object.keys(players).length) {
   console.log("Falling back to one shot chart per player in the league …");
 
   /** NBA stats ids by normalised name, for the fallback's per-player charts. */

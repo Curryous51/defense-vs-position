@@ -97,6 +97,15 @@ const execFileAsync = promisify(execFile);
 let impitClient: { fetch: (url: string, init?: never) => Promise<unknown> } | null;
 let impitLoadError: string | undefined;
 
+/**
+ * A refused request can leave a flagged browser session behind, and impit keeps
+ * its cookies: every later request in the same run is then refused too. Dropping
+ * the client makes the next request start from a clean session instead.
+ */
+function resetImpit(): void {
+  impitClient = null;
+}
+
 /** "Nikola Jokić Jr." and "nikola jokic" have to land on the same key. */
 function nameKey(name: string): string {
   return name
@@ -201,6 +210,7 @@ async function fetchSet(
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       errors.push(`${via}: ${message}`);
+      if (via === "impit") resetImpit();
       if (via === "impit" && /impit|native|binding|load/i.test(message)) {
         impitLoadError = message;
         errors.push("run `bun add impit` so the browser fingerprint is available");
