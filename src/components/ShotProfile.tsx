@@ -1,14 +1,14 @@
-import { useShotProfile } from "@/hooks/use-shot-profile";
+import { useShotProfile, type ShotZoneDefense } from "@/hooks/use-shot-profile";
 import { ordinal, rankTone } from "@/lib/dvp";
 import { cn } from "@/lib/utils";
 
 /** Zones in the order a shot chart lists them, deep to the arc. */
-const ZONES: Array<{ key: string; label: string }> = [
-  { key: "rim", label: "Restricted area" },
-  { key: "paint", label: "Paint (non-RA)" },
-  { key: "mid", label: "Mid-range" },
-  { key: "corner3", label: "Corner 3" },
-  { key: "arc3", label: "Above the break 3" },
+const ZONES: Array<{ key: string; label: string; short: string }> = [
+  { key: "rim", label: "Restricted area", short: "RA" },
+  { key: "paint", label: "Paint (non-RA)", short: "Paint" },
+  { key: "mid", label: "Mid-range", short: "Mid" },
+  { key: "corner3", label: "Corner 3", short: "C3" },
+  { key: "arc3", label: "Above the break 3", short: "ATB" },
 ];
 
 /** The three shot types the tracking feed and the shot chart can both answer. */
@@ -61,6 +61,94 @@ function Empty({ children }: { children: string }) {
 }
 
 /**
+ * The half court the zones are drawn on: ten units to the foot, the baseline at
+ * the bottom, the hoop 5.25 ft out on the centre line, the paint 16 ft wide and
+ * 19 ft deep, the arc at 23.75 ft. Drawing the league's own zones says more at
+ * a glance than a list: where he lives on the floor, and where he is good.
+ */
+interface CourtZone {
+  key: string;
+  /** The zone's fill: one or more subpaths, in court units. */
+  paths: string[];
+  /** The above-the-break zone is the court minus the inside of the arc. */
+  evenOdd?: boolean;
+  /** Where the zone's numbers sit, and how big they are there. */
+  labels: Array<{ x: number; y: number; size: number }>;
+  /** Wide enough for the makes and attempts under the percentage. */
+  roomy?: boolean;
+}
+
+/** Where the corner three's straight line meets the arc, from the baseline in. */
+const CORNER_Y = 328;
+
+const COURT_ZONES: CourtZone[] = [
+  {
+    key: "arc3",
+    paths: ["M0 0H500V470H0Z", "M30 470V328A237.5 237.5 0 0 1 470 328V470Z"],
+    evenOdd: true,
+    labels: [{ x: 250, y: 132, size: 11 }],
+    roomy: true,
+  },
+  {
+    key: "corner3",
+    paths: [
+      `M0 ${CORNER_Y}H30V470H0Z`,
+      `M470 ${CORNER_Y}H500V470H470Z`,
+    ],
+    labels: [
+      { x: 15, y: 400, size: 9 },
+      { x: 485, y: 400, size: 9 },
+    ],
+  },
+  {
+    key: "mid",
+    paths: ["M30 470V328A237.5 237.5 0 0 1 470 328V470Z"],
+    labels: [{ x: 100, y: 400, size: 11 }],
+    roomy: true,
+  },
+  {
+    key: "paint",
+    paths: ["M170 470V280H330V470Z"],
+    labels: [{ x: 250, y: 348, size: 11 }],
+    roomy: true,
+  },
+  {
+    key: "rim",
+    paths: ["M210 417.5A40 40 0 0 1 290 417.5Z"],
+    labels: [{ x: 250, y: 402, size: 10 }],
+  },
+];
+
+/** Green where he beats the league from that spot, clay where he trails it. */
+function zoneTone(delta: number | null): { fill: string; text: string } {
+  if (delta === null) return { fill: "fill-match-neutral", text: "fill-foreground" };
+  if (delta >= 0.03) return { fill: "fill-match-favorable-strong", text: "fill-white" };
+  if (delta >= 0.015) return { fill: "fill-match-favorable", text: "fill-foreground" };
+  if (delta <= -0.03) return { fill: "fill-match-tough-strong", text: "fill-white" };
+  if (delta <= -0.015) return { fill: "fill-match-tough", text: "fill-foreground" };
+  return { fill: "fill-match-neutral", text: "fill-foreground" };
+}
+
+/** What the league allows from each zone: the mean of the 30 defenses. */
+function leagueByZone(
+  defenses: Record<string, Record<string, ShotZoneDefense>>,
+): Record<string, number> {
+  const sums: Record<string, { total: number; teams: number }> = {};
+  for (const zones of Object.values(defenses)) {
+    for (const [zone, line] of Object.entries(zones)) {
+      const bucket = (sums[zone] ??= { total: 0, teams: 0 });
+      bucket.total += line.fgPct;
+      bucket.teams += 1;
+    }
+  }
+  const averages: Record<string, number> = {};
+  for (const [zone, bucket] of Object.entries(sums)) {
+    if (bucket.teams) averages[zone] = bucket.total / bucket.teams;
+  }
+  return averages;
+}
+
+/**
  * Where a player shoots from, and how well tonight's defense defends those
  * same spots — the two halves of a shot chart the box score never shows.
  * Season snapshots pulled by `scripts/sync-shots.ts` on a home connection.
@@ -77,6 +165,16 @@ export function ShootingZones({
   const zones = player?.zones ?? {};
   const rows = ZONES.filter((zone) => zones[zone.key]?.fga);
   const defense = data?.defenses[opponentAbbr] ?? {};
+  const league = leagueByZone(data?.defenses ?? {});
+
+  const described = rows.length
+    ? rows
+        .map((zone) => {
+          const line = zones[zone.key];
+          return `${zone.label} ${pct(line.fgPct)} on ${line.fgm}/${line.fga}`;
+        })
+        .join(", ")
+    : "no shot locations yet";
 
   return (
     <section className="mt-6 border border-border p-4 sm:p-5">
@@ -101,47 +199,115 @@ export function ShootingZones({
         </Empty>
       ) : (
         <>
-          <div className="mt-5 grid grid-cols-[1fr_5.5rem_4.5rem_auto] items-center gap-x-3 border-b border-border pb-2 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
-            <span>Zone</span>
-            <span className="text-right">FG</span>
-            <span className="text-right">Share</span>
-            <span className="text-right">Opp def rank</span>
-          </div>
+          <div className="mt-5 flex flex-wrap items-start gap-x-6 gap-y-4">
+            <svg
+              viewBox="0 0 500 470"
+              role="img"
+              aria-label={`Shooting zones, ${data?.meta.season ?? "season"}: ${described}`}
+              className="w-full max-w-[23rem]"
+            >
+              {COURT_ZONES.map((zone) => {
+                const line = zones[zone.key];
+                const average = league[zone.key];
+                const tone = zoneTone(
+                  line && average !== undefined ? line.fgPct - average : null,
+                );
+                const name =
+                  ZONES.find((entry) => entry.key === zone.key)?.label ?? zone.key;
+                const title = line
+                  ? `${name} · ${pct(line.fgPct)} (${line.fgm}/${line.fga}) · ${pct(line.share)} of his shots`
+                  : `${name} · no attempts`;
+                return (
+                  <g key={zone.key}>
+                    {zone.paths.map((d) => (
+                      <path
+                        key={d}
+                        d={d}
+                        fillRule={zone.evenOdd ? "evenodd" : undefined}
+                        className={tone.fill}
+                      >
+                        <title>{title}</title>
+                      </path>
+                    ))}
+                    {zone.labels.map((spot) => (
+                      <g key={spot.x}>
+                        <text
+                          x={spot.x}
+                          y={spot.y}
+                          textAnchor="middle"
+                          fontSize={spot.size}
+                          className={`font-medium ${tone.text}`}
+                        >
+                          {line ? pct(line.fgPct) : "—"}
+                        </text>
+                        {zone.roomy && line ? (
+                          <text
+                            x={spot.x}
+                            y={spot.y + 13}
+                            textAnchor="middle"
+                            fontSize={8}
+                            className={tone.text}
+                          >
+                            {line.fgm}/{line.fga}
+                          </text>
+                        ) : null}
+                      </g>
+                    ))}
+                  </g>
+                );
+              })}
 
-          {rows.map((zone) => {
-            const line = zones[zone.key];
-            const rank = defense[zone.key]?.rank ?? null;
-            return (
-              <div
-                key={zone.key}
-                className="grid grid-cols-[1fr_5.5rem_4.5rem_auto] items-center gap-x-3 border-b border-border/60 py-2.5 text-[12px] last:border-b-0"
-              >
-                <span className="truncate">{zone.label}</span>
-                <span className="text-right tabular-nums">
-                  {pct(line.fgPct)}
-                  <span className="ml-1.5 text-[10px] text-muted-foreground">
-                    {line.fgm}/{line.fga}
-                  </span>
+              <g className="fill-none stroke-border" strokeWidth={2.5}>
+                <rect x="0" y="0" width="500" height="470" />
+                <rect x="170" y="280" width="160" height="190" />
+                <circle cx="250" cy="280" r="60" />
+                <path d="M210 417.5A40 40 0 0 1 290 417.5" />
+                <path d="M220 430H280" />
+                <path d="M30 470V328A237.5 237.5 0 0 1 470 328V470" />
+                <circle cx="250" cy="417.5" r="7.5" />
+              </g>
+            </svg>
+
+            <div className="min-w-[10rem] flex-1">
+              <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+                <span className="flex items-center gap-1.5">
+                  <span className="size-2 bg-match-favorable" /> above league
                 </span>
-                <span className="text-right text-[11px] tabular-nums text-muted-foreground">
-                  {pct(line.share)}
+                <span className="flex items-center gap-1.5">
+                  <span className="size-2 border border-border bg-match-neutral" /> league average
                 </span>
-                <span className="text-right">
-                  <RankChip
-                    rank={rank}
-                    opponentAbbr={opponentAbbr}
-                    what={`shots from the ${zone.label.toLowerCase()}`}
-                  />
+                <span className="flex items-center gap-1.5">
+                  <span className="size-2 bg-match-tough" /> below league
                 </span>
               </div>
-            );
-          })}
+
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border pt-3">
+                <span className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+                  Opp def rank
+                </span>
+                {ZONES.map((zone) => (
+                  <span key={zone.key} className="flex items-center gap-1">
+                    <span className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+                      {zone.short}
+                    </span>
+                    <RankChip
+                      rank={defense[zone.key]?.rank ?? null}
+                      opponentAbbr={opponentAbbr}
+                      what={`shots from the ${zone.label.toLowerCase()}`}
+                    />
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
         </>
       )}
 
       <p className="mt-4 border-t border-border pt-3 text-[10px] leading-5 text-muted-foreground">
-        Where his shots come from this season, how often they go in, and the share
-        of his attempts each zone takes. The rank is where tonight's opponent sits
+        Where his shots come from this season, drawn on the half court: each zone
+        is shaded by how well he shoots it against the league's average from the
+        same spot, with his makes and attempts underneath. Hover or tap a zone for
+        its share of his shots. The rank is where tonight's opponent sits
         league-wide on field-goal percentage allowed from that zone (1 = allows the
         lowest). Corner threes combine both corners.
       </p>

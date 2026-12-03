@@ -787,33 +787,66 @@ if (teams.length) {
   );
 }
 
-/** Catch-and-shoot and pull-up splits: the only shot types the feed tracks. */
+/**
+ * Catch-and-shoot and pull-up splits: the only shot types the feed tracks.
+ * The measure names are the endpoint's own, and `PullUpShot` is the one that
+ * answers — `PullUp` is rejected outright, so that tile never had a chance.
+ */
 const SHOT_TYPES: Array<[string, string]> = [
   ["CatchShoot", "catchShoot"],
-  ["PullUp", "pullUp"],
+  ["PullUpShot", "pullUp"],
 ];
+
+/**
+ * The tracking table prefixes every column with its measure — `CATCH_SHOOT_FGA`,
+ * `PULL_UP_FG_PCT` — so asking for a plain `FGA` or `FG_PCT` never matches and
+ * both tiles used to fail with "no FG_PCT" even though the request answered.
+ * The suffix match takes the prefixed columns and still works if the league
+ * ever drops the prefix; the three-point columns are a different measure and
+ * never end the name that way, so they cannot be picked by mistake.
+ */
+function measureColumn(set: ResultSet, suffix: string): number {
+  const exact = set.headers.indexOf(suffix);
+  if (exact >= 0) return exact;
+  return set.headers.findIndex((header) => header.endsWith(`_${suffix}`));
+}
 
 console.log("\nShot types · tracking feed");
 for (const [measure, key] of SHOT_TYPES) {
   process.stdout.write(`${measure} … `);
   try {
+    // The same blank filters the league-wide shot-location tables take, which
+    // is the shape of the request that already answers.
     const params = new URLSearchParams({
+      DateFrom: "",
+      DateTo: "",
+      GameScope: "",
+      GameSegment: "",
+      LastNGames: "0",
       LeagueID: "00",
+      Location: "",
+      Month: "0",
+      OpponentTeamID: "0",
+      Outcome: "",
       PerMode: "PerGame",
+      Period: "0",
       PlayerOrTeam: "P",
       PtMeasureType: measure,
       Season: season,
+      SeasonSegment: "",
       SeasonType: "Regular Season",
-      SeasonYear: season.slice(0, 4),
+      TeamID: "0",
+      VsConference: "",
+      VsDivision: "",
     });
     const set = await fetchSet(`${TYPES_ENDPOINT}?${params.toString()}`, measure);
     const nameIndex = column(set, "PLAYER_NAME");
     const teamIndex = column(set, "TEAM_ABBREVIATION");
     const idIndex = column(set, "PLAYER_ID");
-    const fgaIndex = column(set, "FGA");
-    const pctIndex = column(set, "FG_PCT");
-    if (pctIndex < 0) {
-      throw new Error(`no FG_PCT · headers: ${set.headers.join(", ")}`);
+    const fgaIndex = measureColumn(set, "FGA");
+    const pctIndex = measureColumn(set, "FG_PCT");
+    if (fgaIndex < 0 || pctIndex < 0) {
+      throw new Error(`no FGA/FG_PCT · headers: ${set.headers.join(", ")}`);
     }
 
     let matched = 0;
@@ -869,7 +902,7 @@ const output: ShotProfileFile = {
     season,
     zones: ["rim", "paint", "mid", "corner3", "arc3"],
     source:
-      "stats.nba.com leaguedashplayershotlocations (Base) + leaguedashteamshotlocations (Opponent) + leaguedashptstats (CatchShoot, PullUp), falling back to shotchartdetail (FGA) per player",
+      "stats.nba.com leaguedashplayershotlocations (Base) + leaguedashteamshotlocations (Opponent) + leaguedashptstats (CatchShoot, PullUpShot), falling back to shotchartdetail (FGA) per player",
     boardIds,
   },
   players,
