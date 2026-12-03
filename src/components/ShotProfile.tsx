@@ -129,6 +129,29 @@ function zoneTone(delta: number | null): { fill: string; text: string } {
   return { fill: "fill-match-neutral", text: "fill-foreground" };
 }
 
+/**
+ * Clay where tonight's defense is stingy from that spot, sage where it is soft.
+ * Rank 1 allows the league's lowest percentage there, so the deepest red is the
+ * toughest matchup and the deepest green the one to attack.
+ */
+function matchupFill(rank: number | null): { fill: string; text: string } {
+  if (rank === null) return { fill: "fill-match-neutral", text: "fill-foreground" };
+  if (rank <= 6) return { fill: "fill-match-tough-strong", text: "fill-white" };
+  if (rank <= 12) return { fill: "fill-match-tough", text: "fill-foreground" };
+  if (rank <= 18) return { fill: "fill-match-neutral", text: "fill-foreground" };
+  if (rank <= 24) return { fill: "fill-match-favorable", text: "fill-foreground" };
+  return { fill: "fill-match-favorable-strong", text: "fill-white" };
+}
+
+/** The five shades the court and the legend share, toughest matchup first. */
+const MATCHUP_SHADES: Array<{ swatch: string; label: string }> = [
+  { swatch: "bg-match-tough-strong", label: "stingy" },
+  { swatch: "bg-match-tough", label: "tight" },
+  { swatch: "bg-match-neutral border border-border", label: "even" },
+  { swatch: "bg-match-favorable", label: "loose" },
+  { swatch: "bg-match-favorable-strong", label: "soft" },
+];
+
 /** What the league allows from each zone: the mean of the 30 defenses. */
 function leagueByZone(
   defenses: Record<string, Record<string, ShotZoneDefense>>,
@@ -165,6 +188,7 @@ export function ShootingZones({
   const zones = player?.zones ?? {};
   const rows = ZONES.filter((zone) => zones[zone.key]?.fga);
   const defense = data?.defenses[opponentAbbr] ?? {};
+  const hasRanks = Object.keys(defense).length > 0;
   const league = leagueByZone(data?.defenses ?? {});
 
   const described = rows.length
@@ -209,14 +233,26 @@ export function ShootingZones({
               {COURT_ZONES.map((zone) => {
                 const line = zones[zone.key];
                 const average = league[zone.key];
-                const tone = zoneTone(
-                  line && average !== undefined ? line.fgPct - average : null,
-                );
+                const rank = defense[zone.key]?.rank ?? null;
+                const tone = hasRanks
+                  ? matchupFill(rank)
+                  : zoneTone(
+                      line && average !== undefined
+                        ? line.fgPct - average
+                        : null,
+                    );
                 const name =
                   ZONES.find((entry) => entry.key === zone.key)?.label ?? zone.key;
-                const title = line
-                  ? `${name} · ${pct(line.fgPct)} (${line.fgm}/${line.fga}) · ${pct(line.share)} of his shots`
-                  : `${name} · no attempts`;
+                const title = [
+                  line
+                    ? `${name} · ${pct(line.fgPct)} (${line.fgm}/${line.fga}) · ${pct(line.share)} of his shots`
+                    : `${name} · no attempts`,
+                  rank !== null
+                    ? `${opponentAbbr} ranks ${ordinal(rank)} against shots from here`
+                    : "",
+                ]
+                  .filter(Boolean)
+                  .join(" · ");
                 return (
                   <g key={zone.key}>
                     {zone.paths.map((d) => (
@@ -269,16 +305,38 @@ export function ShootingZones({
             </svg>
 
             <div className="min-w-[10rem] flex-1">
-              <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
-                <span className="flex items-center gap-1.5">
-                  <span className="size-2 bg-match-favorable" /> above league
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="size-2 border border-border bg-match-neutral" /> league average
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="size-2 bg-match-tough" /> below league
-                </span>
+              <p className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+                {hasRanks
+                  ? `${opponentAbbr} defense by zone`
+                  : "His shooting vs league"}
+              </p>
+              <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1.5 text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+                {hasRanks
+                  ? MATCHUP_SHADES.map((shade) => (
+                      <span
+                        key={shade.label}
+                        className="flex items-center gap-1.5"
+                      >
+                        <span className={`size-2 ${shade.swatch}`} />
+                        {shade.label}
+                      </span>
+                    ))
+                  : [
+                      { swatch: "bg-match-favorable", label: "above league" },
+                      {
+                        swatch: "bg-match-neutral border border-border",
+                        label: "league average",
+                      },
+                      { swatch: "bg-match-tough", label: "below league" },
+                    ].map((shade) => (
+                      <span
+                        key={shade.label}
+                        className="flex items-center gap-1.5"
+                      >
+                        <span className={`size-2 ${shade.swatch}`} />
+                        {shade.label}
+                      </span>
+                    ))}
               </div>
 
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border pt-3">
@@ -304,12 +362,12 @@ export function ShootingZones({
       )}
 
       <p className="mt-4 border-t border-border pt-3 text-[10px] leading-5 text-muted-foreground">
-        Where his shots come from this season, drawn on the half court: each zone
-        is shaded by how well he shoots it against the league's average from the
-        same spot, with his makes and attempts underneath. Hover or tap a zone for
-        its share of his shots. The rank is where tonight's opponent sits
-        league-wide on field-goal percentage allowed from that zone (1 = allows the
-        lowest). Corner threes combine both corners.
+        Where his shots come from this season, drawn on the half court. Each zone
+        is shaded by how {opponentAbbr} ranks league-wide against shots from that
+        spot — clay where the defense is stingy, sage where it is soft — with his
+        own percentage and makes/attempts inside. The rank strip repeats the
+        numbers (1 = allows the fewest). Hover or tap a zone for its share of his
+        shots. Corner threes combine both corners.
       </p>
     </section>
   );

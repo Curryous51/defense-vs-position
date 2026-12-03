@@ -136,19 +136,42 @@ function retryable(error: unknown): boolean {
 }
 
 /**
- * The shot-location tables nest their header list one level deep (a list of
- * lists, one list per table), the other endpoints keep it flat.
+ * The shot-location tables send one header group per table — the zone labels
+ * first, then the column names — while the other endpoints send a flat list.
+ * Reading the first group turned the zone labels into "columns", so the zone
+ * lookup found no FGM and both league-wide tables were thrown away: no player
+ * zones from the table, and no opponent ranks at all. Pick the group that
+ * actually names the columns instead.
  */
+function columnNames(headers: unknown): string[] {
+  if (!Array.isArray(headers) || !headers.length) return [];
+  if (headers.every((entry) => typeof entry === "string")) {
+    return headers as string[];
+  }
+  const groups = headers
+    .map((entry): string[] => {
+      if (Array.isArray(entry)) return entry.map(String);
+      const names = (entry as { columnNames?: unknown } | null)?.columnNames;
+      return Array.isArray(names) ? names.map(String) : [];
+    })
+    .filter((group) => group.length);
+  return (
+    groups.find(
+      (group) => group.includes("FGM") || group.includes("TEAM_ID"),
+    ) ??
+    groups.reduce((best, group) => (group.length > best.length ? group : best), [])
+  );
+}
+
 function firstSet(body: unknown, via: string): ResultSet {
   const set = (
     body as { resultSets?: Array<{ headers?: unknown; rowSet?: unknown }> }
   ).resultSets?.[0];
-  const headers = Array.isArray(set?.headers) ? (set.headers as unknown[]) : [];
-  const flat = (Array.isArray(headers[0]) ? headers[0] : headers) as string[];
-  if (!flat.length || !Array.isArray(set?.rowSet)) {
+  const headers = columnNames(set?.headers);
+  if (!headers.length || !Array.isArray(set?.rowSet)) {
     throw new Error(`no resultSets (${via})`);
   }
-  return { headers: flat, rowSet: set.rowSet as Row[] };
+  return { headers, rowSet: set.rowSet as Row[] };
 }
 
 let impitClient: { fetch: (url: string, init?: never) => Promise<unknown> } | null;
