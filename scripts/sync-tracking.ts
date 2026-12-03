@@ -17,8 +17,11 @@
  *
  * Usage: bun scripts/sync-tracking.ts [--force] [--limit=N]
  *
- *   --force    refetch dates that are already in public/tracking.json
- *   --limit=N  only fetch the newest N missing dates (good for a first run)
+ *   --force    refetch every date, including ones already in public/tracking.json
+ *   --limit=N  fetch at most N missing dates, newest first (default 7)
+ *
+ * A plain run stays near today: it takes the newest 7 missing dates, so the
+ * season's older gaps fill in over the following runs instead of one long walk.
  *
  * After it finishes: git add public/tracking.json && git commit && git push.
  */
@@ -33,12 +36,15 @@ const OUT_FILE = path.resolve("public/tracking.json");
 const SOURCE_FILE = path.resolve("src/data/hit-rate.json");
 /** Whole-league rosters, so a player can be named on any slate, not just today's. */
 const DVP_FILE = path.resolve("src/data/dvp.json");
+/** A plain run never re-walks the season; --force and --limit= opt out. */
+const DEFAULT_LIMIT = 7;
 const FORCE = process.argv.includes("--force");
-const LIMIT = (() => {
+const REQUESTED_LIMIT = (() => {
   const arg = process.argv.find((value) => value.startsWith("--limit="));
   const parsed = arg ? Number(arg.slice("--limit=".length)) : NaN;
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : Infinity;
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
 })();
+const LIMIT = REQUESTED_LIMIT ?? (FORCE ? Infinity : DEFAULT_LIMIT);
 
 const HEADERS: Record<string, string> = {
   "User-Agent":
@@ -373,8 +379,10 @@ const todo = [...gamesByDate.keys()]
   .sort()
   .slice(-LIMIT);
 
-if (LIMIT !== Infinity) {
-  console.log(`Limiting this run to the newest ${LIMIT} missing date(s).`);
+if (LIMIT !== Infinity && todo.length) {
+  console.log(
+    `Capped at the newest ${LIMIT} missing date(s) — older ones fill in on later runs; pass --limit=N to raise it.`,
+  );
 }
 
 const players: Record<string, Record<string, TrackingRow>> = FORCE
