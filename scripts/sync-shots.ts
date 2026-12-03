@@ -12,8 +12,16 @@
  * Coverage is the whole league, not just tonight's board: the shot locations come
  * from two league-wide tables (`leaguedashplayershotlocations` for offense,
  * `leaguedashteamshotlocations` with MeasureType=Opponent for defense), so it is
- * about four requests in total — a player-by-player loop asked stats.nba.com
- * hundreds of times and got throttled halfway through.
+ * about four requests in total.
+ *
+ * When those tables are refused, the run falls back to one `shotchartdetail`
+ * request per player in `src/data/dvp.json`'s rotation, board players first, and
+ * writes every row under the board's own id — DvP already uses those ids, so all
+ * ~290 profiles fill even while the league-wide path is down. The NBA ids the
+ * fallback needs come from a Synergy play-type table, the one stats.nba.com
+ * endpoint that kept answering when the league-wide tables were reset. Budget
+ * around ten minutes for that path, and expect the failure-streak guard to stop
+ * it early if stats.nba.com starts refusing the per-player charts too.
  *
  * These are season snapshots, not per-game rows, so a weekly run is plenty.
  *
@@ -460,14 +468,32 @@ const season = board.meta.season;
 
 for (const row of board.rows) rememberBoard(row.name, row.playerId, row.teamAbbr);
 
-const teams = await (async () => {
+/**
+ * DvP's player ids are the board's own (ESPN) ids, so its rotation is what the
+ * fallback widens to, and its teams are what the opponent-zone ranks key on.
+ */
+const { teams, roster } = await (async () => {
   try {
     const dvp = JSON.parse(await readFile(DVP_FILE, "utf8")) as {
       teams?: Array<{ id: string; abbr: string }>;
+      lineups?: Record<string, Array<{ id: string; name: string }>>;
+      bench?: Record<string, Array<{ id: string; name: string }>>;
     };
-    return dvp.teams ?? [];
+    const teamList = dvp.teams ?? [];
+    const abbrById = new Map(teamList.map((team) => [team.id, team.abbr]));
+    const roster = [
+      ...Object.entries(dvp.lineups ?? {}),
+      ...Object.entries(dvp.bench ?? {}),
+    ].flatMap(([teamId, list]) =>
+      list.map((player) => ({
+        playerId: player.id,
+        name: player.name,
+        teamAbbr: abbrById.get(teamId) ?? "",
+      })),
+    );
+    return { teams: teamList, roster };
   } catch {
-    return [];
+    return { teams: [], roster: [] };
   }
 })();
 
@@ -506,7 +532,7 @@ try {
 } catch (error) {
   const reason = error instanceof Error ? error.message : String(error);
   console.log(`failed · ${reason}`);
-  console.log("Falling back to one shot chart per player on the board …");
+  console.log("Falling back to one shot chart per player in the league …");
 
   /** NBA stats ids by normalised name, for the fallback's per-player charts. */
   const nbaByName = new Map<string, Array<{ playerId: string; teamAbbr: string }>>();
@@ -517,6 +543,25 @@ try {
     idHeaders: string[];
     nameHeaders: string[];
   }> = [
+    // The Synergy table is listed first because it is the endpoint that kept
+    // answering while every leaguedash table and the player index were reset,
+    // so the fallback usually finds every id in a single request.
+    {
+      label: "synergyplaytypes",
+      endpoint: "https://stats.nba.com/stats/synergyplaytypes",
+      params: {
+        LeagueID: "00",
+        PerMode: "PerGame",
+        PlayType: "Transition",
+        PlayerOrTeam: "P",
+        Season: season,
+        SeasonType: "Regular Season",
+        SeasonYear: season.slice(0, 4),
+        TypeGrouping: "offensive",
+      },
+      idHeaders: ["PLAYER_ID"],
+      nameHeaders: ["PLAYER_NAME"],
+    },
     {
       label: "leaguedashplayerstats",
       endpoint: "https://stats.nba.com/stats/leaguedashplayerstats",
@@ -579,21 +624,32 @@ try {
     }
   }
 
-  const boardPlayers = [
-    ...new Map(
-      board.rows.map((row) => [
-        row.playerId,
-        { name: row.name, teamAbbr: row.teamAbbr },
-      ]),
-    ).entries(),
-  ];
+  /**
+   * Tonight's board first — it carries tonight's team — then every other player
+   * in the DvP rotation, so the fallback fills the whole league's profiles and
+   * not just the 29 names on the slate.
+   */
+  const leaguePlayers = [
+    ...board.rows.map((row) => ({
+      playerId: row.playerId,
+      name: row.name,
+      teamAbbr: row.teamAbbr,
+    })),
+    ...roster,
+  ].filter(
+    (player, index, all) =>
+      all.findIndex((other) => other.playerId === player.playerId) === index,
+  );
 
   /** A run of failures means a block, not a bad player: stop early instead. */
   const FAILURE_STREAK_LIMIT = 5;
   let failureStreak = 0;
 
-  for (const [index, [playerId, player]] of boardPlayers.entries()) {
-    process.stdout.write(`[${index + 1}/${boardPlayers.length}] ${player.name} … `);
+  for (const [index, player] of leaguePlayers.entries()) {
+    const playerId = player.playerId;
+    process.stdout.write(
+      `[${index + 1}/${leaguePlayers.length}] ${player.name} … `,
+    );
     const nbaId = pickByName(nbaByName, player.name, player.teamAbbr);
     if (!nbaId) {
       missed.push(player.name);
@@ -601,6 +657,7 @@ try {
       continue;
     }
     boardIdByNba.set(nbaId, playerId);
+    boardIds[nbaId] = playerId;
     try {
       const set = await shotChart(season, nbaId);
       failureStreak = 0;
@@ -780,7 +837,7 @@ const output: ShotProfileFile = {
     season,
     zones: ["rim", "paint", "mid", "corner3", "arc3"],
     source:
-      "stats.nba.com leaguedashplayershotlocations (Base) + leaguedashteamshotlocations (Opponent) + leaguedashptstats (CatchShoot, PullUp)",
+      "stats.nba.com leaguedashplayershotlocations (Base) + leaguedashteamshotlocations (Opponent) + leaguedashptstats (CatchShoot, PullUp), falling back to shotchartdetail (FGA) per player",
     boardIds,
   },
   players,
@@ -803,7 +860,9 @@ if (missed.length) {
 
 const boardMatched = Object.keys(boardIds).length;
 if (boardMatched) {
-  console.log(`\n${boardMatched} board player(s) matched to their league row.`);
+  console.log(
+    `\n${boardMatched} player(s) also answer to their league (NBA) id.`,
+  );
 }
 
 console.log(

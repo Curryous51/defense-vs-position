@@ -25,7 +25,11 @@ const OUT_FILE = path.resolve("public/play-types.json");
 const BOARD_FILE = path.resolve("src/data/hit-rate.json");
 const DVP_FILE = path.resolve("src/data/dvp.json");
 
-/** Synergy's play-type keys, in the order the profile prefers to show them. */
+/**
+ * Synergy's play-type keys, in the order the profile prefers to show them.
+ * Putbacks is left out on purpose: the feed answers HTTP 400 for it this season,
+ * so asking for it only makes an otherwise complete run exit non-zero.
+ */
 const PLAY_TYPES = [
   "Isolation",
   "Transition",
@@ -36,7 +40,6 @@ const PLAY_TYPES = [
   "Handoff",
   "Cut",
   "OffScreen",
-  "Putbacks",
   "Misc",
 ] as const;
 
