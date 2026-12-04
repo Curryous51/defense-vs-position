@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-04T14:47:38.680Z",
+    "generatedAt": "2026-12-04T22:05:14.950Z",
     "gamesSampled": 325,
     "throughDate": "2026-12-04T03:00Z"
   },
@@ -2688,6 +2688,7 @@
         "id": "4684742",
         "name": "Ausar Thompson",
         "positions": [
+          "PF",
           "SF",
           "SG"
         ],
@@ -3257,7 +3258,8 @@
         "id": "4591725",
         "name": "Ryan Rollins",
         "positions": [
-          "PG"
+          "PG",
+          "SG"
         ],
         "games": 21,
         "starts": 14,
@@ -4273,7 +4275,8 @@
         "name": "AJ Dybantsa",
         "positions": [
           "PF",
-          "SF"
+          "SF",
+          "SG"
         ],
         "games": 18,
         "starts": 18,
@@ -4354,6 +4357,7 @@
         "id": "5149115",
         "name": "Allen Graves",
         "positions": [
+          "C",
           "PF",
           "SF"
         ],
@@ -4551,7 +4555,8 @@
         "id": "4433249",
         "name": "Moussa Diabate",
         "positions": [
-          "C"
+          "C",
+          "PF"
         ],
         "games": 17,
         "starts": 17,
@@ -5028,7 +5033,8 @@
         "name": "Caleb Martin",
         "positions": [
           "PF",
-          "SF"
+          "SF",
+          "SG"
         ],
         "games": 15,
         "starts": 12,
@@ -5066,7 +5072,7 @@
         "mpg": 17.9,
         "pts": 7.2,
         "reb": 2.6,
-        "ast": 3.2,
+        "ast": 3.1,
         "tpm": 1.2
       }
     ],
