@@ -1,4 +1,8 @@
-import { useShotProfile, type ShotZoneDefense } from "@/hooks/use-shot-profile";
+import {
+  useShotProfile,
+  type ShotZoneDefense,
+  type ShotZoneLine,
+} from "@/hooks/use-shot-profile";
 import { ordinal, rankTone } from "@/lib/dvp";
 import { cn } from "@/lib/utils";
 
@@ -172,6 +176,31 @@ function leagueByZone(
 }
 
 /**
+ * Before the league-wide defenses land in the file there is no opponent rank,
+ * so fall back to the pool the file does have: every tracked player's attempts
+ * from each zone, weighted by volume. Without this the baseline is empty and
+ * the whole court stays neutral white.
+ */
+function leagueFromPlayers(
+  players: Record<string, { zones: Record<string, ShotZoneLine> }>,
+): Record<string, number> {
+  const sums: Record<string, { makes: number; attempts: number }> = {};
+  for (const player of Object.values(players)) {
+    for (const [zone, line] of Object.entries(player.zones ?? {})) {
+      if (!line?.fga) continue;
+      const bucket = (sums[zone] ??= { makes: 0, attempts: 0 });
+      bucket.makes += line.fgm;
+      bucket.attempts += line.fga;
+    }
+  }
+  const averages: Record<string, number> = {};
+  for (const [zone, bucket] of Object.entries(sums)) {
+    if (bucket.attempts) averages[zone] = bucket.makes / bucket.attempts;
+  }
+  return averages;
+}
+
+/**
  * Where a player shoots from, and how well tonight's defense defends those
  * same spots — the two halves of a shot chart the box score never shows.
  * Season snapshots pulled by `scripts/sync-shots.ts` on a home connection.
@@ -189,7 +218,9 @@ export function ShootingZones({
   const rows = ZONES.filter((zone) => zones[zone.key]?.fga);
   const defense = data?.defenses[opponentAbbr] ?? {};
   const hasRanks = Object.keys(defense).length > 0;
-  const league = leagueByZone(data?.defenses ?? {});
+  const league = hasRanks
+    ? leagueByZone(data?.defenses ?? {})
+    : leagueFromPlayers(data?.players ?? {});
 
   const described = rows.length
     ? rows
@@ -362,12 +393,12 @@ export function ShootingZones({
       )}
 
       <p className="mt-4 border-t border-border pt-3 text-[10px] leading-5 text-muted-foreground">
-        Where his shots come from this season, drawn on the half court. Each zone
-        is shaded by how {opponentAbbr} ranks league-wide against shots from that
-        spot — clay where the defense is stingy, sage where it is soft — with his
-        own percentage and makes/attempts inside. The rank strip repeats the
-        numbers (1 = allows the fewest). Hover or tap a zone for its share of his
-        shots. Corner threes combine both corners.
+        Where his shots come from this season, drawn on the half court.{" "}
+        {hasRanks
+          ? `Each zone is shaded by how ${opponentAbbr} ranks league-wide against shots from that spot — clay where the defense is stingy, sage where it is soft — with his own percentage and makes/attempts inside. The rank strip repeats the numbers (1 = allows the fewest).`
+          : `Opponent zone ranks are not in the snapshot yet, so each zone is shaded against the tracked pool's average from that spot — clay where he trails it, sage where he beats it. Run the shot sync to fill in ${opponentAbbr}'s ranks.`}{" "}
+        Hover or tap a zone for its share of his shots. Corner threes combine
+        both corners.
       </p>
     </section>
   );
