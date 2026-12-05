@@ -321,7 +321,23 @@ export default function PlayerProfile() {
 
   const line = row?.line ?? 0;
   const seasonSample = row?.season ?? { hits: 0, n: 0 };
-  const windowSample = window === "season" ? seasonSample : row[window];
+  //
+  // The chart only draws the games that survived the plot filters, so the
+  // header above it counts those same bars: a filtered log that keeps three
+  // games must not still read the whole window's 4/7. Pushes stay out of the
+  // sample, exactly as they do in the board's own hit rates.
+  const chartSample = useMemo(() => {
+    let hits = 0;
+    let n = 0;
+    if (!row) return { hits, n };
+    for (const game of shown) {
+      const value = game[row.stat];
+      if (value === line) continue;
+      n += 1;
+      if (value > line) hits += 1;
+    }
+    return { hits, n };
+  }, [shown, row, line]);
   const tonight = row
     ? {
         opponentId: row.opponentId,
@@ -662,12 +678,12 @@ export default function PlayerProfile() {
                 <p
                   className={cn(
                     "text-sm font-medium tabular-nums",
-                    hitRateTone(windowSample),
+                    hitRateTone(chartSample),
                   )}
                 >
-                  {hitRateLabel(windowSample)}{" "}
+                  {hitRateLabel(chartSample)}{" "}
                   <span className="text-[10px] font-normal text-muted-foreground">
-                    {windowSample.hits}/{windowSample.n}
+                    {chartSample.hits}/{chartSample.n}
                   </span>
                 </p>
               </div>
