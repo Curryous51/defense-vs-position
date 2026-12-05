@@ -14,9 +14,10 @@
  * tip-off time, so a game is found whoever played in it.
  *
  * A date is fetched for the whole league, not just tonight's prop board. The
- * nightly tables name every player in every game that night, and each one the
- * registry can name gets a row — the board-only walk left most players without
- * potential assists or rebound chances on their own page. The dates come from
+ * nightly tables name every player in every game that night, and every one of
+ * them gets a row by the league's own PLAYER_ID — the name-matched walk only
+ * reached the players a snapshot lists at the top of a rotation, which left the
+ * rest without potential assists or rebound chances on their page. The dates come from
  * the 30 ESPN club schedules, with the board's game logs as the fallback when
  * ESPN cannot be reached.
  *
@@ -55,7 +56,7 @@ const DEFAULT_LIMIT = 7;
  * Bumped whenever the way a date is written changes. A date below this one is
  * fetched again, so an older file upgrades itself instead of staying partial.
  */
-const FORMAT = 2;
+const FORMAT = 3;
 const FORCE = process.argv.includes("--force");
 const ALL = process.argv.includes("--all");
 const REQUESTED_LIMIT = (() => {
@@ -112,9 +113,31 @@ interface PlayerRow {
 
 interface DvpFile {
   meta?: { season?: string };
-  teams?: Record<string, { abbr?: string }>;
+  /** Older snapshots key teams by id; newer ones carry a list of teams. */
+  teams?:
+    | Array<{ id?: string | number; abbr?: string }>
+    | Record<string, { abbr?: string }>;
   lineups?: Record<string, Array<{ id?: string; name?: string }>>;
   bench?: Record<string, Array<{ id?: string; name?: string }>>;
+}
+
+/** team id -> abbreviation, whichever shape the DvP snapshot carries. */
+function teamAbbrs(snapshot: DvpFile | undefined): Map<string, string> {
+  const map = new Map<string, string>();
+  const teams = snapshot?.teams;
+  if (!teams) return map;
+  if (Array.isArray(teams)) {
+    for (const team of teams) {
+      if (team.id !== undefined && team.abbr) {
+        map.set(String(team.id), team.abbr);
+      }
+    }
+  } else {
+    for (const [id, team] of Object.entries(teams)) {
+      if (team?.abbr) map.set(String(id), team.abbr);
+    }
+  }
+  return map;
 }
 
 interface EspnScheduleEvent {
@@ -311,6 +334,21 @@ function column(set: ResultSet, name: string): number {
   return set.headers.indexOf(name);
 }
 
+/**
+ * The league's own player id for a row. It needs no name matching at all, which
+ * is what lets the tables name every player and not just the ones a board can.
+ */
+function idCell(
+  set: ResultSet,
+  row: Array<string | number | null>,
+  index: number,
+): string | null {
+  const value = index >= 0 ? row[index] : null;
+  if (value === null || value === undefined) return null;
+  const playerId = String(value).trim();
+  return playerId && playerId !== "0" ? playerId : null;
+}
+
 function cell(
   set: ResultSet,
   row: Array<string | number | null>,
@@ -426,12 +464,16 @@ for (const row of board?.rows ?? []) {
 
 // Then every roster in the DvP snapshot, which is what makes a player outside
 // tonight's slate matchable at all.
+// The snapshot's team list is what carries the real ESPN team ids: reading it
+// as a map found no abbreviation, and handed ESPN schedule indices instead of
+// the 1..30 ids it answers to, so every schedule request missed.
+const abbrs = teamAbbrs(dvp);
 const rosters = [
   ...Object.entries(dvp?.lineups ?? {}),
   ...Object.entries(dvp?.bench ?? {}),
 ];
 for (const [teamId, roster] of rosters) {
-  const abbr = dvp?.teams?.[teamId]?.abbr ?? "";
+  const abbr = abbrs.get(teamId) ?? "";
   for (const player of roster) {
     remember(String(player.id ?? ""), String(player.name ?? ""), abbr);
   }
@@ -450,7 +492,7 @@ function matchPlayer(name: string, teamAbbr: string): string | null {
   return byTeam?.playerId ?? null;
 }
 
-const teamIds = Object.keys(dvp?.teams ?? {});
+const teamIds = [...abbrs.keys()];
 const seasonYear = 2000 + Number(season.slice(-2));
 const scheduled = teamIds.length
   ? await fetchSeasonDates(teamIds, seasonYear)
@@ -550,6 +592,8 @@ for (const [index, date] of todo.entries()) {
 
     const potentialAst = column(passing, "POTENTIAL_AST");
     const rebChances = column(rebounding, "REB_CHANCES");
+    const passId = column(passing, "PLAYER_ID");
+    const rebId = column(rebounding, "PLAYER_ID");
     const passName = column(passing, "PLAYER_NAME");
     const passTeam = column(passing, "TEAM_ABBREVIATION");
     const rebName = column(rebounding, "PLAYER_NAME");
@@ -557,27 +601,28 @@ for (const [index, date] of todo.entries()) {
 
     const values = new Map<string, TrackingRow>();
     for (const row of passing.rowSet) {
-      const playerId = matchPlayer(
-        String(row[passName] ?? ""),
-        String(row[passTeam] ?? ""),
-      );
+      // The table's PLAYER_ID first: name matching only reached the players
+      // the DvP snapshot names at the top of a rotation, and left the rest of
+      // the league without potential assists on their page.
+      const playerId =
+        idCell(passing, row, passId) ??
+        matchPlayer(String(row[passName] ?? ""), String(row[passTeam] ?? ""));
       if (!playerId) continue;
       values.set(playerId, [cell(passing, row, potentialAst), 0]);
     }
     for (const row of rebounding.rowSet) {
-      const playerId = matchPlayer(
-        String(row[rebName] ?? ""),
-        String(row[rebTeam] ?? ""),
-      );
+      const playerId =
+        idCell(rebounding, row, rebId) ??
+        matchPlayer(String(row[rebName] ?? ""), String(row[rebTeam] ?? ""));
       if (!playerId) continue;
       const entry = values.get(playerId) ?? [0, 0];
       entry[1] = cell(rebounding, row, rebChances);
       values.set(playerId, entry);
     }
 
-    // Every player the registry can name gets a row, not just tonight's prop
-    // board: the profile has no other way to show potential assists or
-    // rebound chances for the rest of the league.
+    // Every player the tables list gets a row, not just tonight's prop board:
+    // the profile has no other way to show potential assists or rebound
+    // chances for anyone off the top of a rotation.
     for (const [playerId, numbers] of values) {
       (players[playerId] ??= {})[date] = numbers;
     }
