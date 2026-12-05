@@ -2,9 +2,9 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-04T22:05:14.950Z",
-    "gamesSampled": 325,
-    "throughDate": "2026-12-04T03:00Z"
+    "generatedAt": "2026-12-05T09:26:01.142Z",
+    "gamesSampled": 327,
+    "throughDate": "2026-12-05T02:30Z"
   },
   "teams": [
     {
@@ -13,7 +13,7 @@
       "location": "Atlanta",
       "nickname": "Hawks",
       "name": "Atlanta Hawks",
-      "games": 21,
+      "games": 22,
       "season": {
         "PG": {
           "pts": 21.41,
@@ -433,7 +433,7 @@
       "location": "Dallas",
       "nickname": "Mavericks",
       "name": "Dallas Mavericks",
-      "games": 21,
+      "games": 22,
       "season": {
         "PG": {
           "pts": 23.45,
@@ -1553,7 +1553,7 @@
       "location": "Philadelphia",
       "nickname": "76ers",
       "name": "Philadelphia 76ers",
-      "games": 23,
+      "games": 24,
       "season": {
         "PG": {
           "pts": 23.67,
@@ -1833,7 +1833,7 @@
       "location": "San Antonio",
       "nickname": "Spurs",
       "name": "San Antonio Spurs",
-      "games": 23,
+      "games": 24,
       "season": {
         "PG": {
           "pts": 26.86,
@@ -2118,12 +2118,12 @@
           "PG",
           "SG"
         ],
-        "games": 17,
-        "starts": 10,
-        "mpg": 22.7,
-        "pts": 7.2,
-        "reb": 2.9,
-        "ast": 4.2,
+        "games": 18,
+        "starts": 11,
+        "mpg": 23.2,
+        "pts": 7,
+        "reb": 3.1,
+        "ast": 4.4,
         "tpm": 0.6
       },
       {
@@ -2135,12 +2135,12 @@
           "SF",
           "SG"
         ],
-        "games": 21,
-        "starts": 21,
+        "games": 22,
+        "starts": 22,
         "mpg": 31.4,
-        "pts": 20.3,
+        "pts": 20.4,
         "reb": 3.3,
-        "ast": 2.9,
+        "ast": 2.8,
         "tpm": 3.2
       },
       {
@@ -2152,12 +2152,12 @@
           "SF",
           "SG"
         ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 32.1,
-        "pts": 9.4,
+        "games": 22,
+        "starts": 22,
+        "mpg": 32.4,
+        "pts": 9.7,
         "reb": 8,
-        "ast": 5.8,
+        "ast": 5.7,
         "tpm": 0.4
       },
       {
@@ -2168,13 +2168,13 @@
           "PF",
           "SF"
         ],
-        "games": 18,
-        "starts": 18,
+        "games": 19,
+        "starts": 19,
         "mpg": 34.1,
-        "pts": 20.7,
+        "pts": 20.8,
         "reb": 9.4,
-        "ast": 6.6,
-        "tpm": 1
+        "ast": 6.5,
+        "tpm": 0.9
       },
       {
         "slot": "C",
@@ -2184,13 +2184,13 @@
           "C",
           "PF"
         ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 31,
-        "pts": 13.7,
-        "reb": 8,
+        "games": 22,
+        "starts": 22,
+        "mpg": 30.8,
+        "pts": 13.5,
+        "reb": 7.9,
         "ast": 2.4,
-        "tpm": 1.7
+        "tpm": 1.6
       }
     ],
     "2": [
@@ -2527,29 +2527,28 @@
           "PG",
           "SG"
         ],
-        "games": 17,
-        "starts": 17,
-        "mpg": 31.2,
-        "pts": 20.5,
+        "games": 18,
+        "starts": 18,
+        "mpg": 31.1,
+        "pts": 20.3,
         "reb": 3.7,
-        "ast": 4.8,
-        "tpm": 2.9
+        "ast": 4.9,
+        "tpm": 2.8
       },
       {
         "slot": "SG",
-        "id": "4432582",
-        "name": "Max Christie",
+        "id": "5211175",
+        "name": "Zaccharie Risacher",
         "positions": [
-          "SF",
-          "SG"
+          "SF"
         ],
-        "games": 18,
-        "starts": 8,
-        "mpg": 17.5,
-        "pts": 6.7,
-        "reb": 2.6,
-        "ast": 1,
-        "tpm": 1.4
+        "games": 22,
+        "starts": 9,
+        "mpg": 24.1,
+        "pts": 8.6,
+        "reb": 4.8,
+        "ast": 1.2,
+        "tpm": 0.9
       },
       {
         "slot": "SF",
@@ -2560,12 +2559,12 @@
           "SF",
           "SG"
         ],
-        "games": 20,
-        "starts": 20,
-        "mpg": 34,
-        "pts": 24.6,
+        "games": 21,
+        "starts": 21,
+        "mpg": 34.3,
+        "pts": 25.2,
         "reb": 6.5,
-        "ast": 6.8,
+        "ast": 6.9,
         "tpm": 1.6
       },
       {
@@ -2577,13 +2576,13 @@
           "PF",
           "SF"
         ],
-        "games": 19,
-        "starts": 17,
-        "mpg": 30.5,
-        "pts": 13.7,
-        "reb": 6.7,
-        "ast": 1.2,
-        "tpm": 2.2
+        "games": 20,
+        "starts": 18,
+        "mpg": 30.9,
+        "pts": 13.9,
+        "reb": 6.8,
+        "ast": 1.3,
+        "tpm": 2.3
       },
       {
         "slot": "C",
@@ -2592,13 +2591,13 @@
         "positions": [
           "C"
         ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 22.7,
-        "pts": 8.4,
-        "reb": 5.4,
-        "ast": 2,
-        "tpm": 0.1
+        "games": 22,
+        "starts": 22,
+        "mpg": 23.2,
+        "pts": 9.5,
+        "reb": 5.7,
+        "ast": 2.1,
+        "tpm": 0.2
       }
     ],
     "7": [
@@ -3670,13 +3669,13 @@
         "positions": [
           "PG"
         ],
-        "games": 22,
-        "starts": 22,
-        "mpg": 35.3,
-        "pts": 25.1,
+        "games": 23,
+        "starts": 23,
+        "mpg": 35.5,
+        "pts": 24.7,
         "reb": 3.4,
         "ast": 5.7,
-        "tpm": 2.3
+        "tpm": 2.2
       },
       {
         "slot": "SG",
@@ -3686,12 +3685,12 @@
           "PG",
           "SG"
         ],
-        "games": 22,
-        "starts": 22,
-        "mpg": 34,
+        "games": 23,
+        "starts": 23,
+        "mpg": 34.1,
         "pts": 14.1,
         "reb": 6,
-        "ast": 4.5,
+        "ast": 4.6,
         "tpm": 1.7
       },
       {
@@ -3702,10 +3701,10 @@
           "C",
           "PF"
         ],
-        "games": 19,
+        "games": 20,
         "starts": 5,
-        "mpg": 15.7,
-        "pts": 6.5,
+        "mpg": 15.5,
+        "pts": 6.4,
         "reb": 4.6,
         "ast": 0.9,
         "tpm": 0.5
@@ -3719,13 +3718,13 @@
           "PG",
           "SF"
         ],
-        "games": 17,
-        "starts": 17,
-        "mpg": 32.6,
-        "pts": 17.5,
-        "reb": 6.9,
-        "ast": 6.8,
-        "tpm": 1.4
+        "games": 18,
+        "starts": 18,
+        "mpg": 32.8,
+        "pts": 18.1,
+        "reb": 6.8,
+        "ast": 6.7,
+        "tpm": 1.6
       },
       {
         "slot": "C",
@@ -3734,13 +3733,13 @@
         "positions": [
           "C"
         ],
-        "games": 16,
-        "starts": 16,
-        "mpg": 31.9,
-        "pts": 19.6,
-        "reb": 9.2,
-        "ast": 4.4,
-        "tpm": 0.4
+        "games": 17,
+        "starts": 17,
+        "mpg": 32.1,
+        "pts": 19.9,
+        "reb": 9.1,
+        "ast": 4.6,
+        "tpm": 0.5
       }
     ],
     "21": [
@@ -3999,12 +3998,12 @@
         "positions": [
           "PG"
         ],
-        "games": 20,
-        "starts": 20,
-        "mpg": 29.4,
-        "pts": 12.4,
-        "reb": 3.8,
-        "ast": 5.3,
+        "games": 21,
+        "starts": 21,
+        "mpg": 29.6,
+        "pts": 12.7,
+        "reb": 4,
+        "ast": 5.7,
         "tpm": 0.8
       },
       {
@@ -4016,12 +4015,12 @@
           "SF",
           "SG"
         ],
-        "games": 22,
-        "starts": 22,
-        "mpg": 30.7,
-        "pts": 17.6,
-        "reb": 5.5,
-        "ast": 6.6,
+        "games": 23,
+        "starts": 23,
+        "mpg": 30.8,
+        "pts": 17.5,
+        "reb": 5.6,
+        "ast": 6.5,
         "tpm": 2.5
       },
       {
@@ -4033,13 +4032,13 @@
           "SF",
           "SG"
         ],
-        "games": 18,
-        "starts": 16,
-        "mpg": 30.9,
-        "pts": 19,
-        "reb": 5.2,
+        "games": 19,
+        "starts": 17,
+        "mpg": 31.2,
+        "pts": 19.6,
+        "reb": 5.1,
         "ast": 4.5,
-        "tpm": 1.1
+        "tpm": 1.2
       },
       {
         "slot": "PF",
@@ -4050,11 +4049,11 @@
           "SF",
           "SG"
         ],
-        "games": 23,
+        "games": 24,
         "starts": 11,
-        "mpg": 27.8,
-        "pts": 11.2,
-        "reb": 4.6,
+        "mpg": 27.5,
+        "pts": 11,
+        "reb": 4.5,
         "ast": 1.7,
         "tpm": 2.8
       },
@@ -4065,12 +4064,12 @@
         "positions": [
           "C"
         ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 31,
-        "pts": 31,
-        "reb": 12.5,
-        "ast": 3.2,
+        "games": 22,
+        "starts": 22,
+        "mpg": 31.2,
+        "pts": 31.4,
+        "reb": 12.2,
+        "ast": 3.1,
         "tpm": 2.1
       }
     ],
@@ -4588,22 +4587,6 @@
       },
       {
         "slot": "SG",
-        "id": "4397020",
-        "name": "Luguentz Dort",
-        "positions": [
-          "SF",
-          "SG"
-        ],
-        "games": 21,
-        "starts": 3,
-        "mpg": 25.4,
-        "pts": 10.1,
-        "reb": 3.2,
-        "ast": 1.3,
-        "tpm": 1.7
-      },
-      {
-        "slot": "SG",
         "id": "4397183",
         "name": "Aaron Wiggins",
         "positions": [
@@ -4611,28 +4594,29 @@
           "SF",
           "SG"
         ],
-        "games": 21,
+        "games": 22,
         "starts": 2,
-        "mpg": 25.3,
-        "pts": 13.8,
-        "reb": 3.3,
+        "mpg": 25.5,
+        "pts": 14,
+        "reb": 3.5,
         "ast": 2.3,
-        "tpm": 2.8
+        "tpm": 2.7
       },
       {
-        "slot": "C",
-        "id": "3146557",
-        "name": "Jock Landale",
+        "slot": "SG",
+        "id": "4397020",
+        "name": "Luguentz Dort",
         "positions": [
-          "C"
+          "SF",
+          "SG"
         ],
-        "games": 9,
-        "starts": 0,
-        "mpg": 15.4,
-        "pts": 6.8,
-        "reb": 4.9,
-        "ast": 1.7,
-        "tpm": 0.6
+        "games": 22,
+        "starts": 3,
+        "mpg": 24.5,
+        "pts": 9.8,
+        "reb": 3,
+        "ast": 1.3,
+        "tpm": 1.6
       }
     ],
     "2": [
@@ -4996,21 +4980,6 @@
     ],
     "6": [
       {
-        "slot": "SF",
-        "id": "5211175",
-        "name": "Zaccharie Risacher",
-        "positions": [
-          "SF"
-        ],
-        "games": 21,
-        "starts": 8,
-        "mpg": 24.1,
-        "pts": 8.7,
-        "reb": 4.8,
-        "ast": 1.1,
-        "tpm": 1
-      },
-      {
         "slot": "PF",
         "id": "4278594",
         "name": "Naji Marshall",
@@ -5019,12 +4988,12 @@
           "SF",
           "SG"
         ],
-        "games": 18,
+        "games": 19,
         "starts": 2,
-        "mpg": 24,
-        "pts": 10.6,
-        "reb": 2.6,
-        "ast": 3.5,
+        "mpg": 23,
+        "pts": 10,
+        "reb": 2.5,
+        "ast": 3.3,
         "tpm": 0.9
       },
       {
@@ -5052,13 +5021,29 @@
           "C",
           "PF"
         ],
-        "games": 20,
+        "games": 21,
         "starts": 0,
-        "mpg": 18,
-        "pts": 6.6,
-        "reb": 4.8,
+        "mpg": 17.8,
+        "pts": 6.5,
+        "reb": 4.7,
         "ast": 1.5,
-        "tpm": 0.3
+        "tpm": 0.2
+      },
+      {
+        "slot": "SG",
+        "id": "4432582",
+        "name": "Max Christie",
+        "positions": [
+          "SF",
+          "SG"
+        ],
+        "games": 19,
+        "starts": 8,
+        "mpg": 17.5,
+        "pts": 6.5,
+        "reb": 2.6,
+        "ast": 0.9,
+        "tpm": 1.4
       },
       {
         "slot": "PG",
@@ -5067,13 +5052,13 @@
         "positions": [
           "PG"
         ],
-        "games": 20,
+        "games": 21,
         "starts": 0,
-        "mpg": 17.9,
-        "pts": 7.2,
-        "reb": 2.6,
-        "ast": 3.1,
-        "tpm": 1.2
+        "mpg": 17.3,
+        "pts": 6.8,
+        "reb": 2.5,
+        "ast": 3,
+        "tpm": 1.1
       }
     ],
     "7": [
@@ -6070,12 +6055,12 @@
           "PG",
           "SG"
         ],
-        "games": 23,
+        "games": 24,
         "starts": 5,
         "mpg": 24,
-        "pts": 6.3,
-        "reb": 2.7,
-        "ast": 1.6,
+        "pts": 6.2,
+        "reb": 2.6,
+        "ast": 1.5,
         "tpm": 1.4
       },
       {
@@ -6086,11 +6071,11 @@
           "PG",
           "SG"
         ],
-        "games": 23,
+        "games": 24,
         "starts": 1,
-        "mpg": 22,
-        "pts": 10.4,
-        "reb": 1.6,
+        "mpg": 21.9,
+        "pts": 10,
+        "reb": 1.5,
         "ast": 1.2,
         "tpm": 2.3
       },
@@ -6102,12 +6087,12 @@
           "C",
           "PF"
         ],
-        "games": 5,
-        "starts": 2,
-        "mpg": 18.2,
-        "pts": 11,
-        "reb": 6.2,
-        "ast": 0.6,
+        "games": 6,
+        "starts": 3,
+        "mpg": 19.3,
+        "pts": 10.5,
+        "reb": 6,
+        "ast": 0.5,
         "tpm": 0.2
       }
     ],
@@ -6318,12 +6303,12 @@
           "SF",
           "SG"
         ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 30.9,
-        "pts": 11.9,
-        "reb": 3.9,
-        "ast": 3.1,
+        "games": 22,
+        "starts": 22,
+        "mpg": 31,
+        "pts": 11.7,
+        "reb": 3.8,
+        "ast": 3,
         "tpm": 1.8
       },
       {
@@ -6334,9 +6319,9 @@
           "PF",
           "SF"
         ],
-        "games": 23,
+        "games": 24,
         "starts": 0,
-        "mpg": 23.7,
+        "mpg": 23.6,
         "pts": 8.4,
         "reb": 5.3,
         "ast": 2.3,
@@ -6349,11 +6334,11 @@
         "positions": [
           "C"
         ],
-        "games": 23,
+        "games": 24,
         "starts": 2,
-        "mpg": 15.2,
+        "mpg": 15,
         "pts": 3.9,
-        "reb": 3.9,
+        "reb": 3.8,
         "ast": 1.3,
         "tpm": 0
       }
@@ -6929,18 +6914,6 @@
     }
   },
   "matchups": [
-    {
-      "id": "401909450",
-      "date": "2026-12-05T00:00Z",
-      "home": "1",
-      "away": "20"
-    },
-    {
-      "id": "401909451",
-      "date": "2026-12-05T02:30Z",
-      "home": "6",
-      "away": "24"
-    },
     {
       "id": "401909452",
       "date": "2026-12-06T00:30Z",
@@ -7648,6 +7621,18 @@
       "date": "2026-12-24T02:00Z",
       "home": "21",
       "away": "11"
+    },
+    {
+      "id": "401910185",
+      "date": "2026-12-24T03:00Z",
+      "home": "23",
+      "away": "6"
+    },
+    {
+      "id": "401910184",
+      "date": "2026-12-24T03:00Z",
+      "home": "13",
+      "away": "7"
     }
   ]
 }
