@@ -142,6 +142,8 @@ function teamAbbrs(snapshot: DvpFile | undefined): Map<string, string> {
 
 interface EspnScheduleEvent {
   date?: string;
+  /** Type 2 is the regular season; preseason and postseason carry other types. */
+  season?: { type?: number; slug?: string };
   competitions?: Array<{ status?: { type?: { state?: string } } }>;
 }
 
@@ -406,8 +408,10 @@ async function fetchSeasonDates(
     if (answer.status !== "fulfilled") continue;
     answered += 1;
     for (const event of answer.value.events ?? []) {
-      // Only completed games have tracking numbers.
+      // Only completed regular-season games have tracking numbers. Preseason
+      // nights would come back empty and be asked for again on every run.
       if (!event.date) continue;
+      if (event.season?.type !== undefined && event.season.type !== 2) continue;
       if (event.competitions?.[0]?.status?.type?.state !== "post") continue;
       const date = easternDate(event.date);
       if (seasonOf(date) === season) dates.add(date);
