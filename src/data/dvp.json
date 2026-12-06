@@ -2,9 +2,9 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-05T14:35:10.298Z",
-    "gamesSampled": 327,
-    "throughDate": "2026-12-05T02:30Z"
+    "generatedAt": "2026-12-06T05:07:39.632Z",
+    "gamesSampled": 328,
+    "throughDate": "2026-12-06T00:30Z"
   },
   "teams": [
     {
@@ -83,7 +83,7 @@
       "location": "Boston",
       "nickname": "Celtics",
       "name": "Boston Celtics",
-      "games": 22,
+      "games": 23,
       "season": {
         "PG": {
           "pts": 20.15,
@@ -573,7 +573,7 @@
       "location": "Detroit",
       "nickname": "Pistons",
       "name": "Detroit Pistons",
-      "games": 21,
+      "games": 22,
       "season": {
         "PG": {
           "pts": 21.37,
@@ -2202,12 +2202,12 @@
           "PG",
           "SG"
         ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 29.7,
+        "games": 22,
+        "starts": 22,
+        "mpg": 29.9,
         "pts": 12.7,
-        "reb": 3.1,
-        "ast": 4.9,
+        "reb": 3.3,
+        "ast": 5,
         "tpm": 1.9
       },
       {
@@ -2218,13 +2218,13 @@
           "SF",
           "SG"
         ],
-        "games": 20,
-        "starts": 12,
-        "mpg": 14.6,
-        "pts": 4.7,
-        "reb": 2.9,
-        "ast": 0.5,
-        "tpm": 0.7
+        "games": 21,
+        "starts": 13,
+        "mpg": 14.8,
+        "pts": 5.2,
+        "reb": 3,
+        "ast": 0.4,
+        "tpm": 0.8
       },
       {
         "slot": "SF",
@@ -2234,13 +2234,13 @@
           "PF",
           "SF"
         ],
-        "games": 20,
-        "starts": 20,
-        "mpg": 34.6,
-        "pts": 25.9,
-        "reb": 7.2,
+        "games": 21,
+        "starts": 21,
+        "mpg": 34.7,
+        "pts": 26,
+        "reb": 7.1,
         "ast": 6.9,
-        "tpm": 2.5
+        "tpm": 2.6
       },
       {
         "slot": "PF",
@@ -2251,13 +2251,13 @@
           "SF",
           "SG"
         ],
-        "games": 18,
-        "starts": 18,
-        "mpg": 30.2,
-        "pts": 19.3,
-        "reb": 5,
-        "ast": 4,
-        "tpm": 3.2
+        "games": 19,
+        "starts": 19,
+        "mpg": 30.4,
+        "pts": 19.1,
+        "reb": 5.3,
+        "ast": 3.9,
+        "tpm": 3.1
       },
       {
         "slot": "C",
@@ -2266,13 +2266,13 @@
         "positions": [
           "C"
         ],
-        "games": 21,
-        "starts": 16,
-        "mpg": 23.6,
-        "pts": 10.7,
-        "reb": 7.4,
+        "games": 22,
+        "starts": 17,
+        "mpg": 23.4,
+        "pts": 10.6,
+        "reb": 7.3,
         "ast": 1.9,
-        "tpm": 0.2
+        "tpm": 0.3
       }
     ],
     "3": [
@@ -2691,12 +2691,12 @@
           "SF",
           "SG"
         ],
-        "games": 20,
-        "starts": 20,
-        "mpg": 29.7,
-        "pts": 10.8,
-        "reb": 8,
-        "ast": 5.5,
+        "games": 21,
+        "starts": 21,
+        "mpg": 30,
+        "pts": 11.1,
+        "reb": 8.2,
+        "ast": 5.7,
         "tpm": 0
       },
       {
@@ -2707,45 +2707,45 @@
           "PG",
           "SG"
         ],
-        "games": 21,
-        "starts": 13,
-        "mpg": 31,
-        "pts": 13.8,
-        "reb": 3.7,
+        "games": 22,
+        "starts": 14,
+        "mpg": 31.3,
+        "pts": 14.2,
+        "reb": 3.6,
         "ast": 4.4,
         "tpm": 2
       },
       {
         "slot": "SF",
-        "id": "3157465",
-        "name": "Duncan Robinson",
-        "positions": [
-          "SF",
-          "SG"
-        ],
-        "games": 14,
-        "starts": 14,
-        "mpg": 29.6,
-        "pts": 16.2,
-        "reb": 1.8,
-        "ast": 2,
-        "tpm": 3.6
-      },
-      {
-        "slot": "PF",
         "id": "4395702",
         "name": "Isaiah Joe",
         "positions": [
           "SF",
           "SG"
         ],
-        "games": 11,
-        "starts": 3,
-        "mpg": 23.5,
-        "pts": 14.5,
-        "reb": 2.3,
-        "ast": 2.4,
-        "tpm": 2.9
+        "games": 12,
+        "starts": 4,
+        "mpg": 24.2,
+        "pts": 15.1,
+        "reb": 2.2,
+        "ast": 2.2,
+        "tpm": 3.1
+      },
+      {
+        "slot": "PF",
+        "id": "3157465",
+        "name": "Duncan Robinson",
+        "positions": [
+          "SF",
+          "SG"
+        ],
+        "games": 15,
+        "starts": 15,
+        "mpg": 29.7,
+        "pts": 15.8,
+        "reb": 1.7,
+        "ast": 2.1,
+        "tpm": 3.4
       },
       {
         "slot": "C",
@@ -2755,11 +2755,11 @@
           "C",
           "PF"
         ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 25.6,
-        "pts": 11.8,
-        "reb": 5.4,
+        "games": 22,
+        "starts": 22,
+        "mpg": 25.7,
+        "pts": 11.9,
+        "reb": 5.3,
         "ast": 0.7,
         "tpm": 1.5
       }
@@ -4628,13 +4628,13 @@
           "PG",
           "SG"
         ],
-        "games": 22,
+        "games": 23,
         "starts": 1,
-        "mpg": 27.9,
-        "pts": 13,
-        "reb": 3,
-        "ast": 4.1,
-        "tpm": 2.4
+        "mpg": 28.1,
+        "pts": 13.4,
+        "reb": 2.9,
+        "ast": 4.2,
+        "tpm": 2.3
       },
       {
         "slot": "PF",
@@ -4644,13 +4644,13 @@
           "PF",
           "SF"
         ],
-        "games": 22,
+        "games": 23,
         "starts": 4,
-        "mpg": 21.1,
-        "pts": 8.1,
+        "mpg": 20.9,
+        "pts": 7.8,
         "reb": 3,
-        "ast": 1.2,
-        "tpm": 2.3
+        "ast": 1.1,
+        "tpm": 2.2
       },
       {
         "slot": "PF",
@@ -4660,13 +4660,13 @@
           "PF",
           "SF"
         ],
-        "games": 22,
+        "games": 23,
         "starts": 3,
-        "mpg": 18.6,
-        "pts": 6.1,
-        "reb": 3.6,
-        "ast": 1.3,
-        "tpm": 1.3
+        "mpg": 18.5,
+        "pts": 6,
+        "reb": 3.7,
+        "ast": 1.4,
+        "tpm": 1.2
       },
       {
         "slot": "C",
@@ -4675,9 +4675,9 @@
         "positions": [
           "C"
         ],
-        "games": 16,
+        "games": 17,
         "starts": 5,
-        "mpg": 17.7,
+        "mpg": 17.9,
         "pts": 4.9,
         "reb": 5.5,
         "ast": 0.8,
@@ -5136,13 +5136,13 @@
           "SF",
           "SG"
         ],
-        "games": 20,
+        "games": 21,
         "starts": 7,
-        "mpg": 27,
+        "mpg": 27.2,
         "pts": 9.9,
         "reb": 3.1,
         "ast": 3,
-        "tpm": 1.4
+        "tpm": 1.3
       },
       {
         "slot": "PF",
@@ -5152,11 +5152,11 @@
           "C",
           "PF"
         ],
-        "games": 20,
+        "games": 21,
         "starts": 7,
-        "mpg": 25.9,
-        "pts": 11.8,
-        "reb": 7.2,
+        "mpg": 25.2,
+        "pts": 11.3,
+        "reb": 6.9,
         "ast": 2.1,
         "tpm": 0.4
       },
@@ -5169,11 +5169,11 @@
           "SF",
           "SG"
         ],
-        "games": 21,
+        "games": 22,
         "starts": 3,
-        "mpg": 19.2,
-        "pts": 7.3,
-        "reb": 3,
+        "mpg": 18.5,
+        "pts": 7,
+        "reb": 2.9,
         "ast": 0.4,
         "tpm": 1.2
       },
@@ -5185,12 +5185,12 @@
           "PF",
           "SF"
         ],
-        "games": 18,
+        "games": 19,
         "starts": 0,
-        "mpg": 16.3,
+        "mpg": 16.2,
         "pts": 5.9,
-        "reb": 3.8,
-        "ast": 1.8,
+        "reb": 3.7,
+        "ast": 1.7,
         "tpm": 0.7
       }
     ],
@@ -6915,12 +6915,6 @@
   },
   "matchups": [
     {
-      "id": "401909452",
-      "date": "2026-12-06T00:30Z",
-      "home": "8",
-      "away": "2"
-    },
-    {
       "id": "401909453",
       "date": "2026-12-06T03:00Z",
       "home": "22",
@@ -6993,6 +6987,18 @@
       "away": "9"
     },
     {
+      "id": "401937079",
+      "date": "2026-12-08T05:00Z",
+      "home": "1",
+      "away": "2"
+    },
+    {
+      "id": "401937080",
+      "date": "2026-12-08T05:00Z",
+      "home": "-1",
+      "away": "24"
+    },
+    {
       "id": "401937107",
       "date": "2026-12-11T00:00Z",
       "home": "30",
@@ -7003,6 +7009,12 @@
       "date": "2026-12-11T00:00Z",
       "home": "19",
       "away": "4"
+    },
+    {
+      "id": "401938680",
+      "date": "2026-12-11T00:00Z",
+      "home": "20",
+      "away": "8"
     },
     {
       "id": "401937109",
@@ -7621,18 +7633,6 @@
       "date": "2026-12-24T02:00Z",
       "home": "21",
       "away": "11"
-    },
-    {
-      "id": "401910185",
-      "date": "2026-12-24T03:00Z",
-      "home": "23",
-      "away": "6"
-    },
-    {
-      "id": "401910184",
-      "date": "2026-12-24T03:00Z",
-      "home": "13",
-      "away": "7"
     }
   ]
 }
