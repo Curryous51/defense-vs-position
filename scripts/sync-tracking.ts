@@ -14,10 +14,11 @@
  * tip-off time, so a game is found whoever played in it.
  *
  * A date is fetched for the whole league, not just tonight's prop board. The
- * nightly tables name every player in every game that night, and every one of
- * them gets a row by the league's own PLAYER_ID — the name-matched walk only
- * reached the players a snapshot lists at the top of a rotation, which left the
- * rest without potential assists or rebound chances on their page. The dates come from
+ * nightly tables name every player in every game that night, and each row is
+ * matched by name and team onto the id the site asks with — the board's own
+ * (ESPN) id, the only id a profile looks a player up by. The names come from
+ * the board plus every roster in the DvP snapshot, so no league id is needed
+ * and a player off the top of a rotation still gets his rows. The dates come from
  * the 30 ESPN club schedules, with the board's game logs as the fallback when
  * ESPN cannot be reached.
  *
@@ -55,8 +56,12 @@ const DEFAULT_LIMIT = 7;
 /**
  * Bumped whenever the way a date is written changes. A date below this one is
  * fetched again, so an older file upgrades itself instead of staying partial.
+ *
+ * Format 4 keys every row by the id the site asks with. Earlier files were
+ * keyed by the league's own PLAYER_ID, which no page ever asks for, so those
+ * rows cannot be carried across and the file starts over instead.
  */
-const FORMAT = 3;
+const FORMAT = 4;
 const FORCE = process.argv.includes("--force");
 const ALL = process.argv.includes("--all");
 const REQUESTED_LIMIT = (() => {
@@ -88,6 +93,8 @@ export interface TrackingFile {
     dates: string[];
     games: number;
     source: string;
+    /** The FORMAT the file as a whole was written with. */
+    format?: number;
     /**
      * Eastern date -> the FORMAT it was written with. A date below the current
      * FORMAT is fetched again, which is how a change in what a date carries
@@ -336,21 +343,6 @@ function column(set: ResultSet, name: string): number {
   return set.headers.indexOf(name);
 }
 
-/**
- * The league's own player id for a row. It needs no name matching at all, which
- * is what lets the tables name every player and not just the ones a board can.
- */
-function idCell(
-  set: ResultSet,
-  row: Array<string | number | null>,
-  index: number,
-): string | null {
-  const value = index >= 0 ? row[index] : null;
-  if (value === null || value === undefined) return null;
-  const playerId = String(value).trim();
-  return playerId && playerId !== "0" ? playerId : null;
-}
-
 function cell(
   set: ResultSet,
   row: Array<string | number | null>,
@@ -532,7 +524,11 @@ try {
   existing = undefined;
 }
 
-const players: Record<string, Record<string, TrackingRow>> = FORCE
+// A file written before FORMAT 4 keyed its rows by the league's own id, which
+// no page asks for: those rows cannot be moved across, so the run starts the
+// file over rather than carrying rows nobody can look up.
+const legacy = (existing?.meta.format ?? 0) < FORMAT;
+const players: Record<string, Record<string, TrackingRow>> = FORCE || legacy
   ? {}
   : { ...(existing?.players ?? {}) };
 
@@ -575,6 +571,8 @@ if (LIMIT !== Infinity && pending.length > todo.length) {
 }
 
 const failed: string[] = [];
+/** Names the tables list that neither the board nor the DvP snapshot lists. */
+const unmatched: string[] = [];
 let timeouts = 0;
 
 if (!todo.length) {
@@ -596,28 +594,34 @@ for (const [index, date] of todo.entries()) {
 
     const potentialAst = column(passing, "POTENTIAL_AST");
     const rebChances = column(rebounding, "REB_CHANCES");
-    const passId = column(passing, "PLAYER_ID");
-    const rebId = column(rebounding, "PLAYER_ID");
     const passName = column(passing, "PLAYER_NAME");
     const passTeam = column(passing, "TEAM_ABBREVIATION");
     const rebName = column(rebounding, "PLAYER_NAME");
     const rebTeam = column(rebounding, "TEAM_ABBREVIATION");
 
     const values = new Map<string, TrackingRow>();
+    // Every row is stored under the id the site asks with, never the league's
+    // own PLAYER_ID: a profile looks a player up by the board's (ESPN) id, so a
+    // row under PLAYER_ID is a row no page can show. That mismatch is why the
+    // nightly tables filled while most players still had nothing on their page.
+    const rowId = (name: string, team: string): string | null => {
+      const playerId = matchPlayer(name, team);
+      if (!playerId && name.trim()) unmatched.push(name.trim());
+      return playerId;
+    };
     for (const row of passing.rowSet) {
-      // The table's PLAYER_ID first: name matching only reached the players
-      // the DvP snapshot names at the top of a rotation, and left the rest of
-      // the league without potential assists on their page.
-      const playerId =
-        idCell(passing, row, passId) ??
-        matchPlayer(String(row[passName] ?? ""), String(row[passTeam] ?? ""));
+      const playerId = rowId(
+        String(row[passName] ?? ""),
+        String(row[passTeam] ?? ""),
+      );
       if (!playerId) continue;
       values.set(playerId, [cell(passing, row, potentialAst), 0]);
     }
     for (const row of rebounding.rowSet) {
-      const playerId =
-        idCell(rebounding, row, rebId) ??
-        matchPlayer(String(row[rebName] ?? ""), String(row[rebTeam] ?? ""));
+      const playerId = rowId(
+        String(row[rebName] ?? ""),
+        String(row[rebTeam] ?? ""),
+      );
       if (!playerId) continue;
       const entry = values.get(playerId) ?? [0, 0];
       entry[1] = cell(rebounding, row, rebChances);
@@ -675,6 +679,7 @@ const output: TrackingFile = {
     ),
     source: "stats.nba.com leaguedashptstats (Passing, Rebounding)",
     known: recorded,
+    format: FORMAT,
   },
   players,
 };
@@ -692,6 +697,13 @@ const size = (JSON.stringify(output).length / 1024).toFixed(0);
 console.log(
   `\nWrote public/tracking.json · ${Object.keys(players).length} players · ${output.meta.games} game rows · ${size} KB`,
 );
+
+if (unmatched.length) {
+  const names = [...new Set(unmatched)];
+  console.log(
+    `\n${names.length} player(s) had no page id: ${names.slice(0, 10).join(", ")}${names.length > 10 ? " …" : ""}. Neither the board nor the DvP snapshot lists them, so no page asks for them; refetch the DvP snapshot if one of them should.`,
+  );
+}
 
 const stale = [...allDates].filter((date) => recorded[date] !== FORMAT);
 if (stale.length) {
