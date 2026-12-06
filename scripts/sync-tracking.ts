@@ -708,7 +708,7 @@ if (unmatched.length) {
 const stale = [...allDates].filter((date) => recorded[date] !== FORMAT);
 if (stale.length) {
   console.log(
-    `\n${stale.length} date(s) still carry the old board-only format. A plain run refetches the newest ${DEFAULT_LIMIT}; pass --all once to backfill the whole season.`,
+    `\n${stale.length} date(s) were still written by an older format. A plain run refetches the newest ${DEFAULT_LIMIT}; pass --all once to backfill the whole season.`,
   );
 }
 
