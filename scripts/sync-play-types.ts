@@ -176,23 +176,7 @@ async function curlJson(url: string): Promise<unknown> {
   throw lastError;
 }
 
-async function fetchSet(
-  playType: string,
-  side: "offense" | "defense",
-  season: string,
-): Promise<ResultSet> {
-  const params = new URLSearchParams({
-    LeagueID: "00",
-    PerMode: "PerGame",
-    PlayType: playType,
-    PlayerOrTeam: side === "offense" ? "P" : "T",
-    Season: season,
-    SeasonType: "Regular Season",
-    SeasonYear: season.slice(0, 4),
-    TypeGrouping: side === "offense" ? "offensive" : "defensive",
-  });
-  const url = `${ENDPOINT}?${params.toString()}`;
-
+async function requestSet(url: string): Promise<ResultSet> {
   const attempts: Array<[string, () => Promise<unknown>]> = [];
   if (!impitLoadError) attempts.push(["impit", () => impitJson(url)]);
   attempts.push(["fetch", () => fetchJson(url)]);
@@ -217,8 +201,43 @@ async function fetchSet(
       }
     }
   }
+  throw new Error(errors.join(" / "));
+}
+
+async function fetchSet(
+  playType: string,
+  side: "offense" | "defense",
+  season: string,
+): Promise<ResultSet> {
+  /**
+   * The feed takes `PlayerOrTeam=Player`/`Team`; the one-letter `P`/`T` now
+   * comes back HTTP 400 — the same trap the shot-type request fell into. Ask
+   * with the spelled-out value first and only retry the short one, because a
+   * refused network would just fail twice and cost a minute of curl timeouts.
+   */
+  const spellings = side === "offense" ? ["Player", "P"] : ["Team", "T"];
+  const failures: string[] = [];
+  for (const playerOrTeam of spellings) {
+    const params = new URLSearchParams({
+      LeagueID: "00",
+      PerMode: "PerGame",
+      PlayType: playType,
+      PlayerOrTeam: playerOrTeam,
+      Season: season,
+      SeasonType: "Regular Season",
+      SeasonYear: season.slice(0, 4),
+      TypeGrouping: side === "offense" ? "offensive" : "defensive",
+    });
+    try {
+      return await requestSet(`${ENDPOINT}?${params.toString()}`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      failures.push(`PlayerOrTeam=${playerOrTeam}: ${message}`);
+      if (!/400/.test(message)) break;
+    }
+  }
   throw new Error(
-    `every client failed for ${playType} (${side}): ${errors.join(" / ")}`,
+    `every client failed for ${playType} (${side}): ${failures.join(" / ")}`,
   );
 }
 
@@ -310,12 +329,16 @@ for (const [index, playType] of PLAY_TYPES.entries()) {
     const pppIndex = column(offense, "PPP");
 
     let matched = 0;
+    let unmatched = 0;
     for (const row of offense.rowSet) {
       const playerId = matchPlayer(
         text(offense, row, nameIndex),
         text(offense, row, teamIndex),
       );
-      if (!playerId) continue;
+      if (!playerId) {
+        unmatched += 1;
+        continue;
+      }
       const points = cell(offense, row, pointsIndex);
       if (points <= 0) continue;
       const bucket = (players[playerId] ??= {});
@@ -341,7 +364,11 @@ for (const [index, playType] of PLAY_TYPES.entries()) {
     }
 
     covered.push(playType);
-    console.log(`ok · ${matched} players`);
+    console.log(
+      `ok · ${offense.rowSet.length} rows · ${matched} mapped${
+        unmatched ? ` · ${unmatched} without a board id` : ""
+      }`,
+    );
   } catch (error) {
     failed.push(playType);
     const reason = error instanceof Error ? error.message : String(error);
