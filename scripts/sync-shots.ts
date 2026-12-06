@@ -457,7 +457,11 @@ interface Shooter {
  * shot tables were reset — and because a club chart needs the league's own club
  * id, not the ESPN id the board and the DvP snapshot carry.
  */
+let clubIds: Map<string, string> | null = null;
+
 async function nbaTeamIds(season: string): Promise<Map<string, string>> {
+  // The defensive table is saved by the same map, so one answer serves both.
+  if (clubIds?.size) return clubIds;
   for (const measure of ["Passing", "Rebounding"]) {
     const params = new URLSearchParams({
       LeagueID: "00",
@@ -485,7 +489,10 @@ async function nbaTeamIds(season: string): Promise<Map<string, string>> {
         const id = text(set, row, teamIndex);
         if (abbr && id) ids.set(abbr, id);
       }
-      if (ids.size) return ids;
+      if (ids.size) {
+        clubIds = ids;
+        return ids;
+      }
     } catch (error) {
       console.log(
         `${measure} club ids failed · ${error instanceof Error ? error.message : String(error)}`,
@@ -570,10 +577,19 @@ for (const row of board.rows)
  * opponent-zone ranks key on, and its roster is a second place a player can be
  * named from.
  */
-const { teams } = await (async () => {
+/** A board club: the id its pages ask with, and the name the league uses. */
+interface BoardTeam {
+  id: string;
+  abbr: string;
+  name?: string;
+  location?: string;
+  nickname?: string;
+}
+
+const { teams } = await (async (): Promise<{ teams: BoardTeam[] }> => {
   try {
     const dvp = JSON.parse(await readFile(DVP_FILE, "utf8")) as {
-      teams?: Array<{ id: string; abbr: string }>;
+      teams?: BoardTeam[];
     };
     return { teams: dvp.teams ?? [] };
   } catch {
@@ -739,6 +755,36 @@ if (!Object.keys(players).length) {
   }
 }
 
+/**
+ * A club's abbreviation, worked out from a defensive-table row. The table
+ * names a club only by the league's own TEAM_ID and its full TEAM_NAME — it
+ * has no TEAM_ABBREVIATION column — while `defenses`, the app and the board
+ * are all keyed by abbreviation. Reading the abbreviation column that is not
+ * there dropped every row, so the opponent-zone ranks were never written even
+ * when the request answered: try the league id, then the abbreviation if a
+ * season does send one, then the full name.
+ */
+function clubAbbr(
+  row: LayoutRow,
+  abbrByNba: Map<string, string>,
+  clubs: BoardTeam[],
+): string | null {
+  const byId = abbrByNba.get(row.id);
+  if (byId) return byId;
+  if (row.teamAbbr) {
+    const byAbbr = clubs.find((club) => club.abbr === row.teamAbbr)?.abbr;
+    if (byAbbr) return byAbbr;
+  }
+  const wanted = nameKey(row.name);
+  if (!wanted) return null;
+  const byName = clubs.find(
+    (club) =>
+      nameKey(club.name ?? `${club.location ?? ""} ${club.nickname ?? ""}`) ===
+      wanted,
+  );
+  return byName?.abbr ?? null;
+}
+
 /** What each defense gives up by zone, ranked 1 = lowest percentage allowed. */
 const defenses: ShotProfileFile["defenses"] = {};
 
@@ -748,20 +794,41 @@ if (teams.length) {
   );
   const allowed = new Map<string, Record<string, Counts>>();
 
-  try {
-    const abbrById = new Map(teams.map((team) => [team.id, team.abbr]));
-    const params = new URLSearchParams({
-      ...layoutParams("Opponent"),
-      Season: season,
-    });
-    const set = await fetchSet(
-      `${TEAM_LOCATIONS_ENDPOINT}?${params.toString()}`,
-      "leaguedashteamshotlocations",
+  // A refused first request is usually a flagged session, so the same table
+  // gets one more try from a clean one before the section gives up.
+  let defensive: ResultSet | null = null;
+  for (let attempt = 1; attempt <= 2 && !defensive; attempt += 1) {
+    try {
+      const params = new URLSearchParams({
+        ...layoutParams("Opponent"),
+        Season: season,
+      });
+      defensive = await fetchSet(
+        `${TEAM_LOCATIONS_ENDPOINT}?${params.toString()}`,
+        "leaguedashteamshotlocations",
+      );
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : String(error);
+      console.log(`attempt ${attempt} failed · ${reason}`);
+      if (attempt === 1) {
+        resetImpit();
+        await sleep(5_000);
+      }
+    }
+  }
+
+  if (!defensive) {
+    console.log(
+      "No defensive table answered, so the opponent-zone ranks were not written.",
     );
-    for (const row of layoutRows(set)) {
-      const abbr =
-        abbrById.get(row.id) ??
-        teams.find((team) => team.abbr === row.teamAbbr)?.abbr;
+  } else {
+    const abbrByNba = new Map(
+      [...(await nbaTeamIds(season))].map(([abbr, id]) => [id, abbr]),
+    );
+    let rows = 0;
+    for (const row of layoutRows(defensive)) {
+      rows += 1;
+      const abbr = clubAbbr(row, abbrByNba, teams);
       if (!abbr) continue;
       const fga = Object.values(row.counts).reduce(
         (sum, zone) => sum + zone.fga,
@@ -771,10 +838,11 @@ if (teams.length) {
       allowed.set(abbr, row.counts);
     }
     console.log(`${allowed.size} teams with shots faced`);
-  } catch (error) {
-    console.log(
-      `failed · ${error instanceof Error ? error.message : String(error)}`,
-    );
+    if (!allowed.size) {
+      console.log(
+        `none of the ${rows} row(s) matched a club · headers: ${defensive.headers.join(", ")}`,
+      );
+    }
   }
 
   const zones = new Set<string>([...Object.values(ZONE_OF), "short"]);
