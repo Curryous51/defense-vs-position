@@ -48,6 +48,8 @@ const PLAYER_LOCATIONS_ENDPOINT =
 const TEAM_LOCATIONS_ENDPOINT =
   "https://stats.nba.com/stats/leaguedashteamshotlocations";
 const TYPES_ENDPOINT = "https://stats.nba.com/stats/leaguedashptstats";
+const SHOT_TABLE_ENDPOINT =
+  "https://stats.nba.com/stats/leaguedashplayerptshot";
 const OUT_FILE = path.resolve("public/shot-profile.json");
 const BOARD_FILE = path.resolve("src/data/hit-rate.json");
 const DVP_FILE = path.resolve("src/data/dvp.json");
@@ -78,12 +80,41 @@ const LAYOUT_ZONES = [
 /** Everything inside the paint counts as a shot from under ten feet. */
 const SHORT_ZONES = ["rim", "paint"];
 
+/**
+ * The board, the DvP snapshot and every panel are keyed the way ESPN spells a
+ * club, while the league spells six of them differently: `GSW` is `GS` here,
+ * `NOP` is `NO`, `NYK` is `NY`, `SAS` is `SA`, `UTA` is `UTAH` and `WAS` is
+ * `WSH`. Looking a club up by the league's own abbreviation missed those six
+ * outright — only 24 of 30 charts were ever asked for — and filed the other
+ * rows under keys no panel reads.
+ */
+const APP_ABBR: Record<string, string> = {
+  GSW: "GS",
+  NOP: "NO",
+  NYK: "NY",
+  SAS: "SA",
+  UTA: "UTAH",
+  WAS: "WSH",
+};
+
+/** A club's abbreviation as the board, the DvP snapshot and the app write it. */
+function appAbbr(abbr: string): string {
+  const key = abbr.trim().toUpperCase();
+  return APP_ABBR[key] ?? key;
+}
+
+/**
+ * The league's WAF checks the whole set, and its published documentation
+ * lists it exactly: a bare `application/json` accept, or no
+ * `Accept-Language` at all, is enough for an answer to come back empty.
+ */
 const HEADERS: Record<string, string> = {
   "User-Agent":
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-  Referer: "https://www.nba.com/",
+  Accept: "application/json, text/plain, */*",
+  "Accept-Language": "en-US,en;q=0.9",
   Origin: "https://www.nba.com",
-  Accept: "application/json",
+  Referer: "https://www.nba.com/",
   "x-nba-stats-origin": "stats",
   "x-nba-stats-token": "true",
 };
@@ -153,7 +184,23 @@ function clipped(body: unknown): string {
     text = String(body);
   }
   if (!text) return "empty";
-  return text.length > 160 ? `${text.slice(0, 160)} …` : text;
+  // The league's own note is the part worth reading. It sits after the
+  // envelope's `resource` and `parameters`, which are long enough on their own
+  // to fill the old 160-character quote, so that quote used to hide the one
+  // sentence that says what is wrong.
+  let note = "";
+  if (typeof body === "object" && body) {
+    const fields = body as Record<string, unknown>;
+    for (const key of ["message", "Message", "error", "Error"]) {
+      const value = fields[key];
+      if (typeof value === "string" && value.trim()) {
+        note = value.trim();
+        break;
+      }
+    }
+  }
+  const shown = note ? `note: ${note}` : text;
+  return shown.length > 400 ? `${shown.slice(0, 400)} …` : shown;
 }
 
 /** 5xx and 429 mean "slow down"; a 4xx means the request itself is wrong. */
@@ -478,6 +525,20 @@ async function teamShotChart(
   );
 }
 
+/**
+ * One chart per club, fetched once however many sections ask for it: the
+ * player fallback and the defensive fallback read the same answer.
+ */
+const chartCache = new Map<string, Promise<ResultSet>>();
+
+function clubChart(season: string, teamId: string): Promise<ResultSet> {
+  const started = chartCache.get(teamId);
+  if (started) return started;
+  const pending = teamShotChart(season, teamId);
+  chartCache.set(teamId, pending);
+  return pending;
+}
+
 /** A shooter's season shots, folded onto the five zones the panel draws. */
 interface Shooter {
   name: string;
@@ -521,7 +582,7 @@ async function nbaTeamIds(season: string): Promise<Map<string, string>> {
       for (const row of set.rowSet) {
         const abbr = text(set, row, abbrIndex);
         const id = text(set, row, teamIndex);
-        if (abbr && id) ids.set(abbr, id);
+        if (abbr && id) ids.set(appAbbr(abbr), id);
       }
       if (ids.size) {
         clubIds = ids;
@@ -722,7 +783,7 @@ if (!Object.keys(players).length) {
   for (const [index, team] of charts.entries()) {
     process.stdout.write(`[${index + 1}/${charts.length}] ${team.abbr} … `);
     try {
-      const set = await teamShotChart(season, team.id);
+      const set = await clubChart(season, team.id);
       failureStreak = 0;
       const idIndex = column(set, "PLAYER_ID");
       const nameIndex = column(set, "PLAYER_NAME");
@@ -806,7 +867,8 @@ function clubAbbr(
   const byId = abbrByNba.get(row.id);
   if (byId) return byId;
   if (row.teamAbbr) {
-    const byAbbr = clubs.find((club) => club.abbr === row.teamAbbr)?.abbr;
+    const wanted = appAbbr(row.teamAbbr);
+    const byAbbr = clubs.find((club) => club.abbr === wanted)?.abbr;
     if (byAbbr) return byAbbr;
   }
   const wanted = nameKey(row.name);
@@ -817,6 +879,86 @@ function clubAbbr(
       wanted,
   );
   return byName?.abbr ?? null;
+}
+
+/**
+ * What each club gave up, read off the club charts themselves. The opponent
+ * table is the league's own answer, but it has been coming back as an envelope
+ * with no rows in it at all, while the club charts keep answering: every shot
+ * row names the shooter's club (`TEAM_ID`) and both clubs in the game (`HTM`
+ * and `VTM`), so the club that gave the shot up is the one that is not the
+ * shooter's. It is the same arithmetic the opponent table does, from the one
+ * answer that arrives.
+ */
+async function chartDefenses(): Promise<Map<string, Record<string, Counts>>> {
+  const allowed = new Map<string, Record<string, Counts>>();
+  const ids = await nbaTeamIds(season);
+  if (!ids.size) {
+    console.log("no club id answered, so no chart could be asked for");
+    return allowed;
+  }
+
+  // The league's club id is what a chart is asked with; the abbreviation is
+  // what the panels are keyed by, in the board's own spelling.
+  const abbrById = new Map([...ids].map(([abbr, id]) => [id, abbr] as const));
+  const clubs = teams
+    .map((club) => ({ abbr: club.abbr, id: ids.get(club.abbr) }))
+    .filter((club): club is { abbr: string; id: string } => Boolean(club.id));
+  console.log(
+    `${clubs.length} of ${teams.length} club(s) have an id to ask with`,
+  );
+
+  let failureStreak = 0;
+  for (const [index, club] of clubs.entries()) {
+    process.stdout.write(`[${index + 1}/${clubs.length}] ${club.abbr} … `);
+    try {
+      const set = await clubChart(season, club.id);
+      failureStreak = 0;
+      const shooterIndex = column(set, "TEAM_ID");
+      const homeIndex = column(set, "HTM");
+      const awayIndex = column(set, "VTM");
+      const zoneIndex = column(set, "SHOT_ZONE_BASIC");
+      const madeIndex = column(set, "SHOT_MADE_FLAG");
+      if (zoneIndex < 0 || madeIndex < 0) {
+        throw new Error(
+          `no shot zone columns · headers: ${set.headers.join(", ")}`,
+        );
+      }
+      if (shooterIndex < 0 || homeIndex < 0 || awayIndex < 0) {
+        throw new Error(
+          `no TEAM_ID/HTM/VTM columns · headers: ${set.headers.join(", ")}`,
+        );
+      }
+      let shots = 0;
+      for (const row of set.rowSet) {
+        const zone = ZONE_OF[text(set, row, zoneIndex)];
+        if (!zone) continue;
+        const shooter = abbrById.get(text(set, row, shooterIndex));
+        const home = appAbbr(text(set, row, homeIndex));
+        const away = appAbbr(text(set, row, awayIndex));
+        if (!shooter || !home || !away) continue;
+        const defense = shooter === home ? away : home;
+        const bucket = ((allowed.get(defense) ??= {})[zone] ??= {
+          fgm: 0,
+          fga: 0,
+        });
+        bucket.fga += 1;
+        if (num(row, madeIndex) === 1) bucket.fgm += 1;
+        shots += 1;
+      }
+      console.log(`${shots} shot(s) faced`);
+    } catch (error) {
+      failureStreak += 1;
+      console.log(
+        `failed · ${error instanceof Error ? error.message : String(error)}`,
+      );
+      if (failureStreak >= 5) {
+        console.log("stopped after five failed charts in a row");
+        break;
+      }
+    }
+  }
+  return allowed;
 }
 
 /** What each defense gives up by zone, ranked 1 = lowest percentage allowed. */
@@ -853,8 +995,12 @@ if (teams.length) {
 
   if (!defensive) {
     console.log(
-      "No defensive table answered, so the opponent-zone ranks were not written.",
+      "No defensive table answered, so each club's own shot chart is read for what it gave up instead …",
     );
+    for (const [abbr, counts] of await chartDefenses()) {
+      allowed.set(abbr, counts);
+    }
+    console.log(`${allowed.size} teams with shots faced`);
   } else {
     const abbrByNba = new Map(
       [...(await nbaTeamIds(season))].map(([abbr, id]) => [id, abbr]),
@@ -925,9 +1071,9 @@ if (teams.length) {
  * The measure names are the endpoint's own, and `PullUpShot` is the one that
  * answers — `PullUp` is rejected outright, so that tile never had a chance.
  */
-const SHOT_TYPES: Array<[string, string]> = [
-  ["CatchShoot", "catchShoot"],
-  ["PullUpShot", "pullUp"],
+const SHOT_TYPES: Array<[string, string, string]> = [
+  ["CatchShoot", "catchShoot", "CatchShoot"],
+  ["PullUpShot", "pullUp", "Pullup"],
 ];
 
 /**
@@ -944,38 +1090,61 @@ function measureColumn(set: ResultSet, suffix: string): number {
   return set.headers.findIndex((header) => header.endsWith(`_${suffix}`));
 }
 
+/**
+ * One shot type, whichever endpoint will answer it. The tracking feed splits
+ * catch-and-shoot and pull-up attempts per player, and it turns both measures
+ * away with a 400 — it wants `PlayerOrTeam=Player`, not `P` — so the league's
+ * shot table is asked for the same range instead. Both answers carry
+ * `PLAYER_ID`, `PLAYER_NAME`, `FGA` and `FG_PCT`, so one reader takes either.
+ */
+async function shotTypeSet(measure: string, range: string): Promise<ResultSet> {
+  const tracking = new URLSearchParams({
+    DateFrom: "",
+    DateTo: "",
+    GameScope: "",
+    GameSegment: "",
+    LastNGames: "0",
+    LeagueID: "00",
+    Location: "",
+    Month: "0",
+    OpponentTeamID: "0",
+    Outcome: "",
+    PerMode: "PerGame",
+    Period: "0",
+    PlayerOrTeam: "Player",
+    PtMeasureType: measure,
+    Season: season,
+    SeasonSegment: "",
+    SeasonType: "Regular Season",
+    TeamID: "0",
+    VsConference: "",
+    VsDivision: "",
+  });
+  try {
+    return await fetchSet(`${TYPES_ENDPOINT}?${tracking.toString()}`, measure);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    console.log(`\ntracking feed refused (${reason}), asking the shot table`);
+  }
+  const shotTable = new URLSearchParams({
+    GeneralRange: range,
+    LeagueID: "00",
+    PerMode: "PerGame",
+    Season: season,
+    SeasonType: "Regular Season",
+    TeamID: "0",
+  });
+  return fetchSet(
+    `${SHOT_TABLE_ENDPOINT}?${shotTable.toString()}`,
+    `${measure} shot table`,
+  );
+}
+
 console.log("\nShot types · tracking feed");
-for (const [measure, key] of SHOT_TYPES) {
+for (const [measure, key, range] of SHOT_TYPES) {
   process.stdout.write(`${measure} … `);
   try {
-    // The same blank filters the league-wide shot-location tables take, which
-    // is the shape of the request that already answers.
-    const params = new URLSearchParams({
-      DateFrom: "",
-      DateTo: "",
-      GameScope: "",
-      GameSegment: "",
-      LastNGames: "0",
-      LeagueID: "00",
-      Location: "",
-      Month: "0",
-      OpponentTeamID: "0",
-      Outcome: "",
-      PerMode: "PerGame",
-      Period: "0",
-      PlayerOrTeam: "P",
-      PtMeasureType: measure,
-      Season: season,
-      SeasonSegment: "",
-      SeasonType: "Regular Season",
-      TeamID: "0",
-      VsConference: "",
-      VsDivision: "",
-    });
-    const set = await fetchSet(
-      `${TYPES_ENDPOINT}?${params.toString()}`,
-      measure,
-    );
+    const set = await shotTypeSet(measure, range);
     const nameIndex = column(set, "PLAYER_NAME");
     const teamIndex = column(set, "TEAM_ABBREVIATION");
     const idIndex = column(set, "PLAYER_ID");
@@ -1038,7 +1207,7 @@ const output: ShotProfileFile = {
     season,
     zones: ["rim", "paint", "mid", "corner3", "arc3"],
     source:
-      "stats.nba.com leaguedashplayershotlocations (Base) + leaguedashteamshotlocations (Opponent) + leaguedashptstats (CatchShoot, PullUpShot), falling back to shotchartdetail (FGA) per club",
+      "stats.nba.com leaguedashplayershotlocations (Base) + leaguedashteamshotlocations (Opponent) + leaguedashptstats or leaguedashplayerptshot (CatchShoot, PullUpShot), falling back to shotchartdetail (FGA) per club, whose HTM/VTM name the defense",
     boardIds,
   },
   players,
