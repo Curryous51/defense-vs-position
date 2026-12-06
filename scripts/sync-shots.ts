@@ -938,7 +938,12 @@ async function chartDefenses(): Promise<Map<string, Record<string, Counts>>> {
         const away = appAbbr(text(set, row, awayIndex));
         if (!shooter || !home || !away) continue;
         const defense = shooter === home ? away : home;
-        const bucket = ((allowed.get(defense) ??= {})[zone] ??= {
+        let counts = allowed.get(defense);
+        if (!counts) {
+          counts = {};
+          allowed.set(defense, counts);
+        }
+        const bucket = (counts[zone] ??= {
           fgm: 0,
           fga: 0,
         });
