@@ -130,6 +130,32 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/**
+ * impit itself did not load: no package, or no native bindings for this Bun.
+ * Kept apart from an answer that arrived without resultSets, which is only a
+ * bad payload — treating that as a missing impit used to switch the one client
+ * that works off for the rest of the run, and the run then fell to fetch and
+ * curl, which stats.nba.com always refuses.
+ */
+class ImpitLoadError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ImpitLoadError";
+  }
+}
+
+/** A short single-line copy of an answer, so the log says what came back. */
+function clipped(body: unknown): string {
+  let text: string;
+  try {
+    text = typeof body === "string" ? body : JSON.stringify(body);
+  } catch {
+    text = String(body);
+  }
+  if (!text) return "empty";
+  return text.length > 160 ? `${text.slice(0, 160)} …` : text;
+}
+
 /** 5xx and 429 mean "slow down"; a 4xx means the request itself is wrong. */
 function retryable(error: unknown): boolean {
   return error instanceof HttpError
@@ -174,7 +200,9 @@ function firstSet(body: unknown, via: string): ResultSet {
   ).resultSets?.[0];
   const headers = columnNames(set?.headers);
   if (!headers.length || !Array.isArray(set?.rowSet)) {
-    throw new Error(`no resultSets (${via})`);
+    // The answer is quoted whole: a refusal is a small JSON note, and only its
+    // own words say what the league wants changed.
+    throw new Error(`no resultSets (${via}) · body: ${clipped(body)}`);
   }
   return { headers, rowSet: set.rowSet as Row[] };
 }
@@ -209,10 +237,16 @@ function nameKey(name: string): string {
 /** The only client that gets past Akamai: impit speaks Chrome's TLS fingerprint. */
 async function impitJson(url: string): Promise<unknown> {
   if (!impitClient) {
-    const { Impit } = await import("impit");
-    impitClient = new Impit({ browser: "chrome" }) as unknown as {
-      fetch: (url: string, init?: never) => Promise<unknown>;
-    };
+    try {
+      const { Impit } = await import("impit");
+      impitClient = new Impit({ browser: "chrome" }) as unknown as {
+        fetch: (url: string, init?: never) => Promise<unknown>;
+      };
+    } catch (error) {
+      throw new ImpitLoadError(
+        error instanceof Error ? error.message : String(error),
+      );
+    }
   }
   const response = (await impitClient.fetch(url, {
     timeout: 30_000,
@@ -278,7 +312,7 @@ async function fetchSet(url: string, label: string): Promise<ResultSet> {
         // Whatever went wrong, the next request gets a fresh session: a
         // refusal poisons every later request in this one.
         resetImpit();
-        if (/impit|native|binding|load/i.test(message)) {
+        if (error instanceof ImpitLoadError) {
           impitLoadError = message;
           errors.push(
             "run `bun add impit` so the browser fingerprint is available",
@@ -973,7 +1007,7 @@ for (const [measure, key] of SHOT_TYPES) {
       (bucket.types ??= {})[key] = line;
       matched += 1;
     }
-    console.log(`${matched} players`);
+    console.log(`${matched} player(s) of ${set.rowSet.length} row(s)`);
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
     console.log(`failed · ${reason}`);
