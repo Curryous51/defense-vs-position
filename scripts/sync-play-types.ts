@@ -92,6 +92,28 @@ export interface PlayTypesFile {
   defenses: Record<string, Record<string, PlayTypeDefense>>;
 }
 
+/**
+ * The board, the DvP snapshot and every panel are keyed the way ESPN spells a
+ * club, while the league spells six of them differently: `GSW` is `GS` here,
+ * `NOP` is `NO`, `NYK` is `NY`, `SAS` is `SA`, `UTA` is `UTAH` and `WAS` is
+ * `WSH`. Filing the defense rows under the league's own abbreviation left the
+ * profile showing N/A for those six clubs' opponents.
+ */
+const APP_ABBR: Record<string, string> = {
+  GSW: "GS",
+  NOP: "NO",
+  NYK: "NY",
+  SAS: "SA",
+  UTA: "UTAH",
+  WAS: "WSH",
+};
+
+/** A club's abbreviation as the board, the DvP snapshot and the app write it. */
+function appAbbr(abbr: string): string {
+  const key = abbr.trim().toUpperCase();
+  return APP_ABBR[key] ?? key;
+}
+
 const execFileAsync = promisify(execFile);
 
 let impitClient: { fetch: (url: string, init?: never) => Promise<unknown> } | null;
@@ -357,7 +379,7 @@ for (const [index, playType] of PLAY_TYPES.entries()) {
     for (const row of defense.rowSet) {
       const abbr = text(defense, row, teamIndexD);
       if (!abbr) continue;
-      (rawDefense[abbr] ??= {})[playType] = {
+      (rawDefense[appAbbr(abbr)] ??= {})[playType] = {
         points: cell(defense, row, pointsIndexD),
         ppp: cell(defense, row, pppIndexD),
       };
