@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-07T13:42:20.620Z",
+    "generatedAt": "2026-12-07T17:21:35.206Z",
     "gamesSampled": 336,
     "throughDate": "2026-12-07T02:00Z"
   },
@@ -3413,7 +3413,7 @@
         "starts": 2,
         "mpg": 18,
         "pts": 5.5,
-        "reb": 6.3,
+        "reb": 6.4,
         "ast": 0.6,
         "tpm": 0
       }
@@ -3601,21 +3601,6 @@
       },
       {
         "slot": "SG",
-        "id": "4348700",
-        "name": "Goga Bitadze",
-        "positions": [
-          "C"
-        ],
-        "games": 19,
-        "starts": 4,
-        "mpg": 15.9,
-        "pts": 4.7,
-        "reb": 4.8,
-        "ast": 0.8,
-        "tpm": 0
-      },
-      {
-        "slot": "SF",
         "id": "4066320",
         "name": "Desmond Bane",
         "positions": [
@@ -3632,7 +3617,7 @@
         "tpm": 4.1
       },
       {
-        "slot": "PF",
+        "slot": "SF",
         "id": "4566434",
         "name": "Franz Wagner",
         "positions": [
@@ -3648,7 +3633,7 @@
         "tpm": 1.2
       },
       {
-        "slot": "C",
+        "slot": "PF",
         "id": "4277847",
         "name": "Wendell Carter Jr.",
         "positions": [
@@ -3661,6 +3646,21 @@
         "reb": 8.7,
         "ast": 1.6,
         "tpm": 1
+      },
+      {
+        "slot": "C",
+        "id": "4348700",
+        "name": "Goga Bitadze",
+        "positions": [
+          "C"
+        ],
+        "games": 19,
+        "starts": 4,
+        "mpg": 15.9,
+        "pts": 4.7,
+        "reb": 4.8,
+        "ast": 0.8,
+        "tpm": 0
       }
     ],
     "20": [
@@ -4093,22 +4093,6 @@
       },
       {
         "slot": "SG",
-        "id": "2991350",
-        "name": "Alex Caruso",
-        "positions": [
-          "PF",
-          "SF"
-        ],
-        "games": 17,
-        "starts": 2,
-        "mpg": 21.4,
-        "pts": 9.2,
-        "reb": 3.4,
-        "ast": 2.9,
-        "tpm": 1.7
-      },
-      {
-        "slot": "SF",
         "id": "4683778",
         "name": "Jared McCain",
         "positions": [
@@ -4122,6 +4106,22 @@
         "reb": 3.2,
         "ast": 1.6,
         "tpm": 2.2
+      },
+      {
+        "slot": "SF",
+        "id": "2991350",
+        "name": "Alex Caruso",
+        "positions": [
+          "PF",
+          "SF"
+        ],
+        "games": 17,
+        "starts": 2,
+        "mpg": 21.4,
+        "pts": 9.2,
+        "reb": 3.4,
+        "ast": 2.9,
+        "tpm": 1.7
       },
       {
         "slot": "PF",
