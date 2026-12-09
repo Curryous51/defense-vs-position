@@ -2,9 +2,9 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-08T16:57:58.865Z",
-    "gamesSampled": 340,
-    "throughDate": "2026-12-08T01:00Z"
+    "generatedAt": "2026-12-09T19:12:10.461Z",
+    "gamesSampled": 342,
+    "throughDate": "2026-12-09T02:30Z"
   },
   "teams": [
     {
@@ -13,66 +13,66 @@
       "location": "Atlanta",
       "nickname": "Hawks",
       "name": "Atlanta Hawks",
-      "games": 22,
+      "games": 23,
       "season": {
         "PG": {
-          "pts": 21.28,
-          "reb": 5.36,
-          "ast": 8.85,
-          "tpm": 2.56,
+          "pts": 21.61,
+          "reb": 5.17,
+          "ast": 8.76,
+          "tpm": 2.58,
           "ranks": {
-            "pts": 3,
-            "reb": 6,
+            "pts": 4,
+            "reb": 5,
             "ast": 19,
             "tpm": 2
           }
         },
         "SG": {
-          "pts": 22.54,
-          "reb": 6.48,
-          "ast": 4.64,
-          "tpm": 3.4,
+          "pts": 22.34,
+          "reb": 6.37,
+          "ast": 4.56,
+          "tpm": 3.36,
           "ranks": {
-            "pts": 16,
-            "reb": 17,
-            "ast": 11,
-            "tpm": 20
+            "pts": 14,
+            "reb": 16,
+            "ast": 10,
+            "tpm": 19
           }
         },
         "SF": {
-          "pts": 21.43,
-          "reb": 6.68,
+          "pts": 21.17,
+          "reb": 6.69,
           "ast": 4.03,
-          "tpm": 2.7,
+          "tpm": 2.66,
           "ranks": {
-            "pts": 18,
+            "pts": 16,
             "reb": 2,
             "ast": 11,
             "tpm": 20
           }
         },
         "PF": {
-          "pts": 22.82,
-          "reb": 11.02,
-          "ast": 4.78,
-          "tpm": 2.13,
+          "pts": 23.33,
+          "reb": 11.05,
+          "ast": 4.74,
+          "tpm": 2.37,
           "ranks": {
-            "pts": 22,
+            "pts": 24,
             "reb": 25,
             "ast": 24,
-            "tpm": 10
+            "tpm": 15
           }
         },
         "C": {
-          "pts": 22.95,
-          "reb": 15.86,
-          "ast": 5.18,
+          "pts": 22.55,
+          "reb": 16.12,
+          "ast": 5.07,
           "tpm": 1,
           "ranks": {
-            "pts": 25,
-            "reb": 25,
+            "pts": 23,
+            "reb": 27,
             "ast": 27,
-            "tpm": 8
+            "tpm": 7
           }
         }
       }
@@ -83,13 +83,13 @@
       "location": "Boston",
       "nickname": "Celtics",
       "name": "Boston Celtics",
-      "games": 23,
+      "games": 24,
       "season": {
         "PG": {
-          "pts": 20.45,
-          "reb": 5.77,
-          "ast": 7.59,
-          "tpm": 2.72,
+          "pts": 20.2,
+          "reb": 5.64,
+          "ast": 7.55,
+          "tpm": 2.7,
           "ranks": {
             "pts": 1,
             "reb": 13,
@@ -98,51 +98,51 @@
           }
         },
         "SG": {
-          "pts": 21.37,
-          "reb": 5.7,
-          "ast": 4.6,
-          "tpm": 3.54,
+          "pts": 21.56,
+          "reb": 5.61,
+          "ast": 4.57,
+          "tpm": 3.53,
           "ranks": {
-            "pts": 7,
-            "reb": 5,
-            "ast": 10,
+            "pts": 9,
+            "reb": 4,
+            "ast": 11,
             "tpm": 27
           }
         },
         "SF": {
-          "pts": 20.36,
-          "reb": 9.17,
-          "ast": 4.28,
-          "tpm": 2.54,
+          "pts": 20.24,
+          "reb": 9.42,
+          "ast": 4.23,
+          "tpm": 2.46,
           "ranks": {
             "pts": 12,
             "reb": 28,
-            "ast": 17,
-            "tpm": 12
+            "ast": 15,
+            "tpm": 9
           }
         },
         "PF": {
-          "pts": 21.37,
-          "reb": 10.74,
+          "pts": 21.11,
+          "reb": 10.63,
           "ast": 3.96,
-          "tpm": 2.89,
+          "tpm": 2.81,
           "ranks": {
             "pts": 11,
             "reb": 24,
             "ast": 8,
-            "tpm": 28
+            "tpm": 26
           }
         },
         "C": {
-          "pts": 18.46,
-          "reb": 11.77,
-          "ast": 4.29,
-          "tpm": 1.27,
+          "pts": 18.69,
+          "reb": 12.02,
+          "ast": 4.53,
+          "tpm": 1.47,
           "ranks": {
             "pts": 3,
             "reb": 2,
-            "ast": 14,
-            "tpm": 20
+            "ast": 18,
+            "tpm": 27
           }
         }
       }
@@ -200,7 +200,7 @@
             "pts": 27,
             "reb": 17,
             "ast": 16,
-            "tpm": 27
+            "tpm": 28
           }
         },
         "C": {
@@ -231,7 +231,7 @@
           "ast": 8.73,
           "tpm": 3.87,
           "ranks": {
-            "pts": 19,
+            "pts": 20,
             "reb": 20,
             "ast": 18,
             "tpm": 24
@@ -243,7 +243,7 @@
           "ast": 4.06,
           "tpm": 3.43,
           "ranks": {
-            "pts": 8,
+            "pts": 7,
             "reb": 15,
             "ast": 3,
             "tpm": 23
@@ -257,8 +257,8 @@
           "ranks": {
             "pts": 13,
             "reb": 11,
-            "ast": 7,
-            "tpm": 18
+            "ast": 8,
+            "tpm": 19
           }
         },
         "PF": {
@@ -270,7 +270,7 @@
             "pts": 19,
             "reb": 11,
             "ast": 27,
-            "tpm": 13
+            "tpm": 12
           }
         },
         "C": {
@@ -282,7 +282,7 @@
             "pts": 2,
             "reb": 1,
             "ast": 8,
-            "tpm": 22
+            "tpm": 21
           }
         }
       }
@@ -302,7 +302,7 @@
           "tpm": 3.71,
           "ranks": {
             "pts": 16,
-            "reb": 5,
+            "reb": 6,
             "ast": 17,
             "tpm": 23
           }
@@ -340,7 +340,7 @@
             "pts": 25,
             "reb": 7,
             "ast": 28,
-            "tpm": 12
+            "tpm": 11
           }
         },
         "C": {
@@ -352,7 +352,7 @@
             "pts": 26,
             "reb": 19,
             "ast": 5,
-            "tpm": 14
+            "tpm": 13
           }
         }
       }
@@ -398,7 +398,7 @@
             "pts": 8,
             "reb": 13,
             "ast": 25,
-            "tpm": 11
+            "tpm": 12
           }
         },
         "PF": {
@@ -454,7 +454,7 @@
           "tpm": 2.97,
           "ranks": {
             "pts": 6,
-            "reb": 16,
+            "reb": 17,
             "ast": 19,
             "tpm": 6
           }
@@ -549,8 +549,8 @@
           "ranks": {
             "pts": 21,
             "reb": 16,
-            "ast": 4,
-            "tpm": 26
+            "ast": 3,
+            "tpm": 27
           }
         },
         "C": {
@@ -562,7 +562,7 @@
             "pts": 15,
             "reb": 15,
             "ast": 30,
-            "tpm": 24
+            "tpm": 23
           }
         }
       }
@@ -605,7 +605,7 @@
           "ast": 3.99,
           "tpm": 2.97,
           "ranks": {
-            "pts": 17,
+            "pts": 18,
             "reb": 23,
             "ast": 10,
             "tpm": 24
@@ -629,7 +629,7 @@
           "ast": 3.35,
           "tpm": 0.85,
           "ranks": {
-            "pts": 6,
+            "pts": 5,
             "reb": 23,
             "ast": 2,
             "tpm": 4
@@ -701,8 +701,8 @@
           "ranks": {
             "pts": 16,
             "reb": 17,
-            "ast": 19,
-            "tpm": 13
+            "ast": 20,
+            "tpm": 12
           }
         }
       }
@@ -748,7 +748,7 @@
             "pts": 25,
             "reb": 5,
             "ast": 13,
-            "tpm": 10
+            "tpm": 11
           }
         },
         "PF": {
@@ -758,7 +758,7 @@
           "tpm": 2.02,
           "ranks": {
             "pts": 5,
-            "reb": 20,
+            "reb": 21,
             "ast": 19,
             "tpm": 5
           }
@@ -815,7 +815,7 @@
           "ast": 3.24,
           "tpm": 2.57,
           "ranks": {
-            "pts": 16,
+            "pts": 17,
             "reb": 24,
             "ast": 1,
             "tpm": 13
@@ -828,7 +828,7 @@
           "tpm": 2.62,
           "ranks": {
             "pts": 17,
-            "reb": 18,
+            "reb": 19,
             "ast": 30,
             "tpm": 19
           }
@@ -842,7 +842,7 @@
             "pts": 22,
             "reb": 24,
             "ast": 10,
-            "tpm": 27
+            "tpm": 28
           }
         }
       }
@@ -900,7 +900,7 @@
             "pts": 7,
             "reb": 15,
             "ast": 11,
-            "tpm": 8
+            "tpm": 9
           }
         },
         "C": {
@@ -910,8 +910,8 @@
           "tpm": 0.71,
           "ranks": {
             "pts": 18,
-            "reb": 27,
-            "ast": 18,
+            "reb": 26,
+            "ast": 19,
             "tpm": 1
           }
         }
@@ -931,7 +931,7 @@
           "ast": 9.13,
           "tpm": 3.67,
           "ranks": {
-            "pts": 20,
+            "pts": 21,
             "reb": 7,
             "ast": 24,
             "tpm": 22
@@ -967,9 +967,9 @@
           "ast": 3.42,
           "tpm": 2.7,
           "ranks": {
-            "pts": 23,
+            "pts": 22,
             "reb": 2,
-            "ast": 6,
+            "ast": 5,
             "tpm": 23
           }
         },
@@ -979,10 +979,10 @@
           "ast": 3.78,
           "tpm": 1.05,
           "ranks": {
-            "pts": 7,
+            "pts": 6,
             "reb": 21,
             "ast": 4,
-            "tpm": 12
+            "tpm": 11
           }
         }
       }
@@ -993,13 +993,13 @@
       "location": "Memphis",
       "nickname": "Grizzlies",
       "name": "Memphis Grizzlies",
-      "games": 24,
+      "games": 25,
       "season": {
         "PG": {
-          "pts": 28.28,
+          "pts": 28.11,
           "reb": 5.47,
-          "ast": 7.73,
-          "tpm": 3.91,
+          "ast": 7.74,
+          "tpm": 3.93,
           "ranks": {
             "pts": 27,
             "reb": 9,
@@ -1008,10 +1008,10 @@
           }
         },
         "SG": {
-          "pts": 20.18,
+          "pts": 20.25,
           "reb": 6.03,
-          "ast": 4.02,
-          "tpm": 2.32,
+          "ast": 4,
+          "tpm": 2.31,
           "ranks": {
             "pts": 1,
             "reb": 9,
@@ -1020,39 +1020,39 @@
           }
         },
         "SF": {
-          "pts": 21.85,
-          "reb": 8.23,
+          "pts": 21.66,
+          "reb": 8.27,
           "ast": 4.21,
-          "tpm": 2.67,
+          "tpm": 2.65,
           "ranks": {
-            "pts": 22,
-            "reb": 19,
+            "pts": 20,
+            "reb": 20,
             "ast": 14,
-            "tpm": 19
+            "tpm": 18
           }
         },
         "PF": {
-          "pts": 18.5,
-          "reb": 9.34,
-          "ast": 3.39,
-          "tpm": 1.46,
+          "pts": 18.16,
+          "reb": 9.12,
+          "ast": 3.58,
+          "tpm": 1.51,
           "ranks": {
             "pts": 3,
             "reb": 6,
-            "ast": 3,
+            "ast": 6,
             "tpm": 1
           }
         },
         "C": {
-          "pts": 18.7,
-          "reb": 13.53,
-          "ast": 4.68,
-          "tpm": 1,
+          "pts": 19.48,
+          "reb": 13.86,
+          "ast": 4.52,
+          "tpm": 1.14,
           "ranks": {
-            "pts": 4,
+            "pts": 8,
             "reb": 8,
-            "ast": 22,
-            "tpm": 7
+            "ast": 17,
+            "tpm": 16
           }
         }
       }
@@ -1119,10 +1119,10 @@
           "ast": 3.97,
           "tpm": 1.02,
           "ranks": {
-            "pts": 8,
+            "pts": 7,
             "reb": 14,
             "ast": 7,
-            "tpm": 9
+            "tpm": 8
           }
         }
       }
@@ -1191,7 +1191,7 @@
           "ranks": {
             "pts": 21,
             "reb": 29,
-            "ast": 17,
+            "ast": 16,
             "tpm": 19
           }
         }
@@ -1223,8 +1223,8 @@
           "ast": 5.03,
           "tpm": 3.11,
           "ranks": {
-            "pts": 9,
-            "reb": 30,
+            "pts": 8,
+            "reb": 29,
             "ast": 22,
             "tpm": 8
           }
@@ -1237,7 +1237,7 @@
           "ranks": {
             "pts": 11,
             "reb": 7,
-            "ast": 6,
+            "ast": 7,
             "tpm": 2
           }
         },
@@ -1261,7 +1261,7 @@
           "ranks": {
             "pts": 14,
             "reb": 9,
-            "ast": 16,
+            "ast": 15,
             "tpm": 17
           }
         }
@@ -1293,7 +1293,7 @@
           "ast": 4.5,
           "tpm": 3.14,
           "ranks": {
-            "pts": 14,
+            "pts": 15,
             "reb": 19,
             "ast": 8,
             "tpm": 11
@@ -1307,7 +1307,7 @@
           "ranks": {
             "pts": 2,
             "reb": 8,
-            "ast": 16,
+            "ast": 17,
             "tpm": 1
           }
         },
@@ -1331,8 +1331,8 @@
           "ranks": {
             "pts": 27,
             "reb": 20,
-            "ast": 25,
-            "tpm": 26
+            "ast": 26,
+            "tpm": 25
           }
         }
       }
@@ -1366,7 +1366,7 @@
             "pts": 12,
             "reb": 1,
             "ast": 1,
-            "tpm": 19
+            "tpm": 20
           }
         },
         "SF": {
@@ -1390,7 +1390,7 @@
             "pts": 13,
             "reb": 12,
             "ast": 21,
-            "tpm": 15
+            "tpm": 14
           }
         },
         "C": {
@@ -1399,7 +1399,7 @@
           "ast": 4.15,
           "tpm": 1.67,
           "ranks": {
-            "pts": 5,
+            "pts": 4,
             "reb": 3,
             "ast": 11,
             "tpm": 29
@@ -1471,8 +1471,8 @@
           "ranks": {
             "pts": 17,
             "reb": 10,
-            "ast": 23,
-            "tpm": 23
+            "ast": 24,
+            "tpm": 22
           }
         }
       }
@@ -1491,7 +1491,7 @@
           "ast": 7.86,
           "tpm": 3.09,
           "ranks": {
-            "pts": 4,
+            "pts": 3,
             "reb": 18,
             "ast": 11,
             "tpm": 10
@@ -1503,7 +1503,7 @@
           "ast": 4.55,
           "tpm": 3.46,
           "ranks": {
-            "pts": 15,
+            "pts": 16,
             "reb": 11,
             "ast": 9,
             "tpm": 26
@@ -1515,9 +1515,9 @@
           "ast": 4.24,
           "tpm": 3.54,
           "ranks": {
-            "pts": 21,
+            "pts": 22,
             "reb": 1,
-            "ast": 15,
+            "ast": 16,
             "tpm": 28
           }
         },
@@ -1528,7 +1528,7 @@
           "tpm": 2.45,
           "ranks": {
             "pts": 30,
-            "reb": 19,
+            "reb": 20,
             "ast": 22,
             "tpm": 17
           }
@@ -1541,7 +1541,7 @@
           "ranks": {
             "pts": 1,
             "reb": 4,
-            "ast": 24,
+            "ast": 25,
             "tpm": 5
           }
         }
@@ -1586,7 +1586,7 @@
           "tpm": 2.36,
           "ranks": {
             "pts": 7,
-            "reb": 20,
+            "reb": 19,
             "ast": 4,
             "tpm": 5
           }
@@ -1597,7 +1597,7 @@
           "ast": 3.97,
           "tpm": 2.04,
           "ranks": {
-            "pts": 24,
+            "pts": 23,
             "reb": 22,
             "ast": 10,
             "tpm": 6
@@ -1612,7 +1612,7 @@
             "pts": 12,
             "reb": 12,
             "ast": 28,
-            "tpm": 25
+            "tpm": 24
           }
         }
       }
@@ -1670,7 +1670,7 @@
             "pts": 4,
             "reb": 1,
             "ast": 9,
-            "tpm": 14
+            "tpm": 13
           }
         },
         "C": {
@@ -1682,7 +1682,7 @@
             "pts": 29,
             "reb": 30,
             "ast": 29,
-            "tpm": 11
+            "tpm": 10
           }
         }
       }
@@ -1714,7 +1714,7 @@
           "tpm": 2.96,
           "ranks": {
             "pts": 4,
-            "reb": 4,
+            "reb": 5,
             "ast": 13,
             "tpm": 5
           }
@@ -1740,7 +1740,7 @@
             "pts": 1,
             "reb": 14,
             "ast": 15,
-            "tpm": 11
+            "tpm": 10
           }
         },
         "C": {
@@ -1751,8 +1751,8 @@
           "ranks": {
             "pts": 30,
             "reb": 22,
-            "ast": 20,
-            "tpm": 21
+            "ast": 21,
+            "tpm": 20
           }
         }
       }
@@ -1795,7 +1795,7 @@
           "ast": 4.8,
           "tpm": 2.83,
           "ranks": {
-            "pts": 20,
+            "pts": 21,
             "reb": 21,
             "ast": 24,
             "tpm": 22
@@ -1822,7 +1822,7 @@
             "pts": 28,
             "reb": 18,
             "ast": 1,
-            "tpm": 15
+            "tpm": 14
           }
         }
       }
@@ -1833,66 +1833,66 @@
       "location": "San Antonio",
       "nickname": "Spurs",
       "name": "San Antonio Spurs",
-      "games": 24,
+      "games": 25,
       "season": {
         "PG": {
-          "pts": 26.71,
-          "reb": 6.19,
-          "ast": 8.18,
-          "tpm": 3.4,
+          "pts": 26.48,
+          "reb": 6.24,
+          "ast": 8.13,
+          "tpm": 3.37,
           "ranks": {
-            "pts": 21,
+            "pts": 19,
             "reb": 24,
             "ast": 14,
             "tpm": 15
           }
         },
         "SG": {
-          "pts": 20.9,
-          "reb": 7.4,
-          "ast": 4.9,
-          "tpm": 3.12,
+          "pts": 20.83,
+          "reb": 7.5,
+          "ast": 4.95,
+          "tpm": 3.13,
           "ranks": {
             "pts": 3,
-            "reb": 29,
+            "reb": 30,
             "ast": 20,
-            "tpm": 9
+            "tpm": 10
           }
         },
         "SF": {
-          "pts": 16.19,
+          "pts": 16.11,
           "reb": 7.09,
-          "ast": 3.65,
-          "tpm": 2.24,
+          "ast": 3.61,
+          "tpm": 2.23,
           "ranks": {
             "pts": 1,
             "reb": 6,
-            "ast": 8,
+            "ast": 6,
             "tpm": 3
           }
         },
         "PF": {
-          "pts": 19.95,
-          "reb": 10.42,
-          "ast": 3.83,
-          "tpm": 2.13,
+          "pts": 19.81,
+          "reb": 10.22,
+          "ast": 3.74,
+          "tpm": 2.1,
           "ranks": {
             "pts": 6,
-            "reb": 21,
+            "reb": 18,
             "ast": 7,
-            "tpm": 9
+            "tpm": 8
           }
         },
         "C": {
-          "pts": 22.87,
-          "reb": 13.04,
-          "ast": 4.91,
-          "tpm": 1.51,
+          "pts": 22.61,
+          "reb": 13.36,
+          "ast": 4.77,
+          "tpm": 1.46,
           "ranks": {
-            "pts": 24,
+            "pts": 25,
             "reb": 7,
-            "ast": 26,
-            "tpm": 28
+            "ast": 23,
+            "tpm": 26
           }
         }
       }
@@ -1949,7 +1949,7 @@
           "ranks": {
             "pts": 10,
             "reb": 13,
-            "ast": 5,
+            "ast": 4,
             "tpm": 4
           }
         },
@@ -1959,7 +1959,7 @@
           "ast": 4.29,
           "tpm": 1.24,
           "ranks": {
-            "pts": 23,
+            "pts": 24,
             "reb": 16,
             "ast": 13,
             "tpm": 18
@@ -1996,7 +1996,7 @@
             "pts": 25,
             "reb": 26,
             "ast": 30,
-            "tpm": 10
+            "tpm": 9
           }
         },
         "SF": {
@@ -2008,7 +2008,7 @@
             "pts": 6,
             "reb": 9,
             "ast": 3,
-            "tpm": 9
+            "tpm": 10
           }
         },
         "PF": {
@@ -2031,8 +2031,8 @@
           "ranks": {
             "pts": 11,
             "reb": 13,
-            "ast": 21,
-            "tpm": 16
+            "ast": 22,
+            "tpm": 15
           }
         }
       }
@@ -2100,9 +2100,9 @@
           "tpm": 1.04,
           "ranks": {
             "pts": 10,
-            "reb": 26,
-            "ast": 15,
-            "tpm": 10
+            "reb": 25,
+            "ast": 14,
+            "tpm": 9
           }
         }
       }
@@ -2118,11 +2118,11 @@
           "PG",
           "SG"
         ],
-        "games": 18,
-        "starts": 11,
-        "mpg": 23.2,
-        "pts": 7,
-        "reb": 3.1,
+        "games": 19,
+        "starts": 12,
+        "mpg": 23.3,
+        "pts": 6.9,
+        "reb": 2.9,
         "ast": 4.4,
         "tpm": 0.6
       },
@@ -2135,13 +2135,13 @@
           "SF",
           "SG"
         ],
-        "games": 22,
-        "starts": 22,
-        "mpg": 31.4,
-        "pts": 20.4,
-        "reb": 3.3,
-        "ast": 2.8,
-        "tpm": 3.2
+        "games": 23,
+        "starts": 23,
+        "mpg": 31.6,
+        "pts": 20.3,
+        "reb": 3.4,
+        "ast": 2.9,
+        "tpm": 3.1
       },
       {
         "slot": "SF",
@@ -2152,12 +2152,12 @@
           "SF",
           "SG"
         ],
-        "games": 22,
-        "starts": 22,
-        "mpg": 32.4,
-        "pts": 9.7,
-        "reb": 8,
-        "ast": 5.7,
+        "games": 23,
+        "starts": 23,
+        "mpg": 32.6,
+        "pts": 9.8,
+        "reb": 8.1,
+        "ast": 5.6,
         "tpm": 0.4
       },
       {
@@ -2168,12 +2168,12 @@
           "PF",
           "SF"
         ],
-        "games": 19,
-        "starts": 19,
-        "mpg": 34.1,
-        "pts": 20.8,
-        "reb": 9.4,
-        "ast": 6.5,
+        "games": 20,
+        "starts": 20,
+        "mpg": 34.3,
+        "pts": 20.5,
+        "reb": 9.3,
+        "ast": 6.4,
         "tpm": 0.9
       },
       {
@@ -2184,13 +2184,13 @@
           "C",
           "PF"
         ],
-        "games": 22,
-        "starts": 22,
-        "mpg": 30.8,
-        "pts": 13.5,
-        "reb": 7.9,
-        "ast": 2.4,
-        "tpm": 1.6
+        "games": 23,
+        "starts": 23,
+        "mpg": 31.1,
+        "pts": 13.8,
+        "reb": 8.1,
+        "ast": 2.6,
+        "tpm": 1.7
       }
     ],
     "2": [
@@ -2202,11 +2202,11 @@
           "PG",
           "SG"
         ],
-        "games": 22,
-        "starts": 22,
-        "mpg": 29.9,
-        "pts": 12.7,
-        "reb": 3.3,
+        "games": 23,
+        "starts": 23,
+        "mpg": 30,
+        "pts": 12.8,
+        "reb": 3.2,
         "ast": 5,
         "tpm": 1.9
       },
@@ -2218,11 +2218,11 @@
           "SF",
           "SG"
         ],
-        "games": 21,
-        "starts": 13,
-        "mpg": 14.8,
-        "pts": 5.2,
-        "reb": 3,
+        "games": 22,
+        "starts": 14,
+        "mpg": 14.7,
+        "pts": 5.1,
+        "reb": 2.9,
         "ast": 0.4,
         "tpm": 0.8
       },
@@ -2234,13 +2234,13 @@
           "PF",
           "SF"
         ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 34.7,
-        "pts": 26,
-        "reb": 7.1,
-        "ast": 6.9,
-        "tpm": 2.6
+        "games": 22,
+        "starts": 22,
+        "mpg": 34.8,
+        "pts": 26.3,
+        "reb": 7.2,
+        "ast": 6.7,
+        "tpm": 2.8
       },
       {
         "slot": "PF",
@@ -2251,13 +2251,13 @@
           "SF",
           "SG"
         ],
-        "games": 19,
-        "starts": 19,
-        "mpg": 30.4,
-        "pts": 19.1,
+        "games": 20,
+        "starts": 20,
+        "mpg": 30.6,
+        "pts": 18.6,
         "reb": 5.3,
         "ast": 3.9,
-        "tpm": 3.1
+        "tpm": 3
       },
       {
         "slot": "C",
@@ -2266,10 +2266,10 @@
         "positions": [
           "C"
         ],
-        "games": 22,
-        "starts": 17,
-        "mpg": 23.4,
-        "pts": 10.6,
+        "games": 23,
+        "starts": 18,
+        "mpg": 23.6,
+        "pts": 10.5,
         "reb": 7.3,
         "ast": 1.9,
         "tpm": 0.3
@@ -2817,6 +2817,7 @@
         "id": "5175737",
         "name": "Yaxel Lendeborg",
         "positions": [
+          "C",
           "PF",
           "SF"
         ],
@@ -3522,6 +3523,7 @@
         "id": "3062679",
         "name": "Josh Hart",
         "positions": [
+          "PF",
           "SF",
           "SG"
         ],
@@ -3589,7 +3591,8 @@
         "id": "4432165",
         "name": "Jalen Suggs",
         "positions": [
-          "PG"
+          "PG",
+          "SG"
         ],
         "games": 13,
         "starts": 12,
@@ -3637,7 +3640,8 @@
         "id": "4277847",
         "name": "Wendell Carter Jr.",
         "positions": [
-          "C"
+          "C",
+          "PF"
         ],
         "games": 21,
         "starts": 21,
@@ -3669,7 +3673,8 @@
         "id": "4431678",
         "name": "Tyrese Maxey",
         "positions": [
-          "PG"
+          "PG",
+          "SG"
         ],
         "games": 23,
         "starts": 23,
@@ -3929,22 +3934,6 @@
       },
       {
         "slot": "SG",
-        "id": "5106058",
-        "name": "Emanuel Sharp",
-        "positions": [
-          "PG",
-          "SG"
-        ],
-        "games": 22,
-        "starts": 3,
-        "mpg": 17.4,
-        "pts": 5.3,
-        "reb": 1.3,
-        "ast": 0.9,
-        "tpm": 1.2
-      },
-      {
-        "slot": "SF",
         "id": "4065732",
         "name": "De'Andre Hunter",
         "positions": [
@@ -3960,7 +3949,7 @@
         "tpm": 1.9
       },
       {
-        "slot": "PF",
+        "slot": "SF",
         "id": "4594327",
         "name": "Keegan Murray",
         "positions": [
@@ -3974,6 +3963,22 @@
         "reb": 4.6,
         "ast": 1.6,
         "tpm": 1.2
+      },
+      {
+        "slot": "PF",
+        "id": "4431679",
+        "name": "Precious Achiuwa",
+        "positions": [
+          "C",
+          "PF"
+        ],
+        "games": 19,
+        "starts": 11,
+        "mpg": 23.1,
+        "pts": 9.6,
+        "reb": 5.4,
+        "ast": 1.2,
+        "tpm": 0.3
       },
       {
         "slot": "C",
@@ -4000,13 +4005,13 @@
         "positions": [
           "PG"
         ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 29.6,
+        "games": 22,
+        "starts": 22,
+        "mpg": 29.7,
         "pts": 12.7,
         "reb": 4,
-        "ast": 5.7,
-        "tpm": 0.8
+        "ast": 5.8,
+        "tpm": 0.9
       },
       {
         "slot": "SG",
@@ -4017,12 +4022,12 @@
           "SF",
           "SG"
         ],
-        "games": 23,
-        "starts": 23,
-        "mpg": 30.8,
-        "pts": 17.5,
-        "reb": 5.6,
-        "ast": 6.5,
+        "games": 24,
+        "starts": 24,
+        "mpg": 30.9,
+        "pts": 17.6,
+        "reb": 5.5,
+        "ast": 6.4,
         "tpm": 2.5
       },
       {
@@ -4034,30 +4039,30 @@
           "SF",
           "SG"
         ],
-        "games": 19,
-        "starts": 17,
-        "mpg": 31.2,
-        "pts": 19.6,
-        "reb": 5.1,
-        "ast": 4.5,
-        "tpm": 1.2
+        "games": 20,
+        "starts": 18,
+        "mpg": 30,
+        "pts": 18.9,
+        "reb": 4.9,
+        "ast": 4.3,
+        "tpm": 1.1
       },
       {
         "slot": "PF",
-        "id": "4592479",
-        "name": "Julian Champagnie",
+        "id": "4395630",
+        "name": "Devin Vassell",
         "positions": [
           "PF",
           "SF",
           "SG"
         ],
-        "games": 24,
-        "starts": 11,
-        "mpg": 27.5,
-        "pts": 11,
-        "reb": 4.5,
-        "ast": 1.7,
-        "tpm": 2.8
+        "games": 23,
+        "starts": 23,
+        "mpg": 31.1,
+        "pts": 11.9,
+        "reb": 3.8,
+        "ast": 3.1,
+        "tpm": 1.8
       },
       {
         "slot": "C",
@@ -4066,13 +4071,13 @@
         "positions": [
           "C"
         ],
-        "games": 22,
-        "starts": 22,
-        "mpg": 31.2,
-        "pts": 31.4,
-        "reb": 12.2,
-        "ast": 3.1,
-        "tpm": 2.1
+        "games": 23,
+        "starts": 23,
+        "mpg": 31.4,
+        "pts": 31.6,
+        "reb": 12.3,
+        "ast": 3,
+        "tpm": 2.2
       }
     ],
     "25": [
@@ -4081,7 +4086,8 @@
         "id": "4278073",
         "name": "Shai Gilgeous-Alexander",
         "positions": [
-          "PG"
+          "PG",
+          "SG"
         ],
         "games": 22,
         "starts": 22,
@@ -4145,7 +4151,8 @@
         "id": "4222252",
         "name": "Isaiah Hartenstein",
         "positions": [
-          "C"
+          "C",
+          "PF"
         ],
         "games": 23,
         "starts": 23,
@@ -4191,22 +4198,6 @@
       },
       {
         "slot": "SF",
-        "id": "4873138",
-        "name": "Ace Bailey",
-        "positions": [
-          "PF",
-          "SF"
-        ],
-        "games": 24,
-        "starts": 23,
-        "mpg": 30.8,
-        "pts": 14.2,
-        "reb": 6,
-        "ast": 2,
-        "tpm": 1.7
-      },
-      {
-        "slot": "PF",
         "id": "5105839",
         "name": "Brice Sensabaugh",
         "positions": [
@@ -4221,6 +4212,23 @@
         "reb": 3.4,
         "ast": 1.9,
         "tpm": 2
+      },
+      {
+        "slot": "PF",
+        "id": "4873138",
+        "name": "Ace Bailey",
+        "positions": [
+          "PF",
+          "SF",
+          "SG"
+        ],
+        "games": 24,
+        "starts": 23,
+        "mpg": 30.8,
+        "pts": 14.2,
+        "reb": 6,
+        "ast": 2,
+        "tpm": 1.7
       },
       {
         "slot": "C",
@@ -4376,7 +4384,8 @@
         "name": "Scottie Barnes",
         "positions": [
           "PF",
-          "SF"
+          "SF",
+          "SG"
         ],
         "games": 16,
         "starts": 16,
@@ -4427,12 +4436,12 @@
           "SF",
           "SG"
         ],
-        "games": 23,
-        "starts": 23,
-        "mpg": 28.9,
+        "games": 24,
+        "starts": 24,
+        "mpg": 29.1,
         "pts": 15.6,
         "reb": 8,
-        "ast": 3.2,
+        "ast": 3.3,
         "tpm": 2.3
       },
       {
@@ -4443,10 +4452,10 @@
           "SF",
           "SG"
         ],
-        "games": 24,
-        "starts": 24,
+        "games": 25,
+        "starts": 25,
         "mpg": 26.2,
-        "pts": 11,
+        "pts": 10.9,
         "reb": 3.4,
         "ast": 1.2,
         "tpm": 2
@@ -4460,11 +4469,11 @@
           "SF",
           "SG"
         ],
-        "games": 20,
-        "starts": 7,
-        "mpg": 17.3,
-        "pts": 4,
-        "reb": 2.6,
+        "games": 21,
+        "starts": 8,
+        "mpg": 17.6,
+        "pts": 4.1,
+        "reb": 2.5,
         "ast": 1.2,
         "tpm": 0.4
       },
@@ -4475,11 +4484,11 @@
         "positions": [
           "C"
         ],
-        "games": 18,
-        "starts": 18,
-        "mpg": 20.1,
-        "pts": 8.6,
-        "reb": 6.9,
+        "games": 19,
+        "starts": 19,
+        "mpg": 20,
+        "pts": 8.4,
+        "reb": 7.1,
         "ast": 0.8,
         "tpm": 0.1
       }
@@ -4595,13 +4604,13 @@
           "SF",
           "SG"
         ],
-        "games": 22,
+        "games": 23,
         "starts": 2,
-        "mpg": 25.5,
-        "pts": 14,
-        "reb": 3.5,
+        "mpg": 25.9,
+        "pts": 14.1,
+        "reb": 3.3,
         "ast": 2.3,
-        "tpm": 2.7
+        "tpm": 2.8
       },
       {
         "slot": "SG",
@@ -4629,10 +4638,10 @@
           "PG",
           "SG"
         ],
-        "games": 23,
+        "games": 24,
         "starts": 1,
-        "mpg": 28.1,
-        "pts": 13.4,
+        "mpg": 28.3,
+        "pts": 13.7,
         "reb": 2.9,
         "ast": 4.2,
         "tpm": 2.3
@@ -4645,10 +4654,10 @@
           "PF",
           "SF"
         ],
-        "games": 23,
+        "games": 24,
         "starts": 4,
-        "mpg": 20.9,
-        "pts": 7.8,
+        "mpg": 20.5,
+        "pts": 7.6,
         "reb": 3,
         "ast": 1.1,
         "tpm": 2.2
@@ -4661,11 +4670,11 @@
           "PF",
           "SF"
         ],
-        "games": 23,
+        "games": 24,
         "starts": 3,
         "mpg": 18.5,
-        "pts": 6,
-        "reb": 3.7,
+        "pts": 5.8,
+        "reb": 3.6,
         "ast": 1.4,
         "tpm": 1.2
       },
@@ -4676,12 +4685,12 @@
         "positions": [
           "C"
         ],
-        "games": 17,
+        "games": 18,
         "starts": 5,
-        "mpg": 17.9,
-        "pts": 4.9,
-        "reb": 5.5,
-        "ast": 0.8,
+        "mpg": 18.1,
+        "pts": 5,
+        "reb": 6,
+        "ast": 0.7,
         "tpm": 0
       }
     ],
@@ -6231,22 +6240,6 @@
       },
       {
         "slot": "PF",
-        "id": "4431679",
-        "name": "Precious Achiuwa",
-        "positions": [
-          "C",
-          "PF"
-        ],
-        "games": 19,
-        "starts": 11,
-        "mpg": 23.1,
-        "pts": 9.6,
-        "reb": 5.4,
-        "ast": 1.2,
-        "tpm": 0.3
-      },
-      {
-        "slot": "PF",
         "id": "4395650",
         "name": "Leaky Black",
         "positions": [
@@ -6260,6 +6253,22 @@
         "reb": 3.1,
         "ast": 1.5,
         "tpm": 1.1
+      },
+      {
+        "slot": "PG",
+        "id": "5106058",
+        "name": "Emanuel Sharp",
+        "positions": [
+          "PG",
+          "SG"
+        ],
+        "games": 22,
+        "starts": 3,
+        "mpg": 17.4,
+        "pts": 5.3,
+        "reb": 1.3,
+        "ast": 0.9,
+        "tpm": 1.2
       },
       {
         "slot": "PG",
@@ -6280,21 +6289,21 @@
     ],
     "24": [
       {
-        "slot": "SG",
-        "id": "4395630",
-        "name": "Devin Vassell",
+        "slot": "PF",
+        "id": "4592479",
+        "name": "Julian Champagnie",
         "positions": [
           "PF",
           "SF",
           "SG"
         ],
-        "games": 22,
-        "starts": 22,
-        "mpg": 31,
-        "pts": 11.7,
-        "reb": 3.8,
-        "ast": 3,
-        "tpm": 1.8
+        "games": 25,
+        "starts": 11,
+        "mpg": 27.7,
+        "pts": 10.8,
+        "reb": 4.6,
+        "ast": 1.7,
+        "tpm": 2.7
       },
       {
         "slot": "PF",
@@ -6304,13 +6313,13 @@
           "PF",
           "SF"
         ],
-        "games": 24,
+        "games": 25,
         "starts": 0,
-        "mpg": 23.6,
-        "pts": 8.4,
-        "reb": 5.3,
-        "ast": 2.3,
-        "tpm": 0.5
+        "mpg": 23.3,
+        "pts": 8.3,
+        "reb": 5.2,
+        "ast": 2.2,
+        "tpm": 0.4
       },
       {
         "slot": "C",
@@ -6682,11 +6691,11 @@
           "SF",
           "SG"
         ],
-        "games": 24,
-        "starts": 5,
-        "mpg": 24,
+        "games": 25,
+        "starts": 6,
+        "mpg": 24.5,
         "pts": 12.8,
-        "reb": 3.2,
+        "reb": 3.3,
         "ast": 5.7,
         "tpm": 2
       },
@@ -6707,22 +6716,6 @@
         "tpm": 1.7
       },
       {
-        "slot": "PG",
-        "id": "4781746",
-        "name": "Javon Small",
-        "positions": [
-          "PG",
-          "SG"
-        ],
-        "games": 16,
-        "starts": 0,
-        "mpg": 19.2,
-        "pts": 8.3,
-        "reb": 2.9,
-        "ast": 4.1,
-        "tpm": 1.1
-      },
-      {
         "slot": "C",
         "id": "4432810",
         "name": "Isaiah Stewart",
@@ -6730,13 +6723,29 @@
           "C",
           "PF"
         ],
-        "games": 18,
+        "games": 19,
         "starts": 4,
         "mpg": 18.7,
-        "pts": 10.6,
-        "reb": 4,
-        "ast": 0.8,
+        "pts": 10.4,
+        "reb": 4.1,
+        "ast": 0.7,
         "tpm": 0.8
+      },
+      {
+        "slot": "PG",
+        "id": "4781746",
+        "name": "Javon Small",
+        "positions": [
+          "PG",
+          "SG"
+        ],
+        "games": 17,
+        "starts": 0,
+        "mpg": 18.7,
+        "pts": 8.1,
+        "reb": 2.9,
+        "ast": 4.1,
+        "tpm": 1.1
       },
       {
         "slot": "PF",
@@ -6746,13 +6755,13 @@
           "C",
           "PF"
         ],
-        "games": 19,
+        "games": 20,
         "starts": 1,
-        "mpg": 17.6,
-        "pts": 8.6,
-        "reb": 3.6,
-        "ast": 0.8,
-        "tpm": 1.1
+        "mpg": 18.1,
+        "pts": 8.7,
+        "reb": 3.8,
+        "ast": 0.9,
+        "tpm": 1
       },
       {
         "slot": "PG",
@@ -6761,13 +6770,13 @@
         "positions": [
           "PG"
         ],
-        "games": 5,
+        "games": 6,
         "starts": 0,
-        "mpg": 16.2,
-        "pts": 6.4,
-        "reb": 2.2,
-        "ast": 2.2,
-        "tpm": 0.4
+        "mpg": 16.7,
+        "pts": 7.2,
+        "reb": 2,
+        "ast": 2,
+        "tpm": 0.7
       }
     ],
     "30": [
@@ -6869,49 +6878,37 @@
   },
   "leagueAverage": {
     "PG": {
-      "pts": 25.4,
-      "reb": 5.83,
-      "ast": 8.34,
+      "pts": 25.39,
+      "reb": 5.82,
+      "ast": 8.33,
       "tpm": 3.37
     },
     "SG": {
       "pts": 22.66,
-      "reb": 6.39,
+      "reb": 6.38,
       "ast": 4.83,
       "tpm": 3.23
     },
     "SF": {
-      "pts": 20.81,
-      "reb": 7.99,
+      "pts": 20.79,
+      "reb": 8,
       "ast": 4.23,
-      "tpm": 2.71
+      "tpm": 2.7
     },
     "PF": {
-      "pts": 21.84,
-      "reb": 9.99,
-      "ast": 4.23,
-      "tpm": 2.39
+      "pts": 21.83,
+      "reb": 9.98,
+      "ast": 4.24,
+      "tpm": 2.4
     },
     "C": {
-      "pts": 21.06,
-      "reb": 14.48,
-      "ast": 4.42,
-      "tpm": 1.16
+      "pts": 21.08,
+      "reb": 14.52,
+      "ast": 4.41,
+      "tpm": 1.17
     }
   },
   "matchups": [
-    {
-      "id": "401937079",
-      "date": "2026-12-09T00:00Z",
-      "home": "1",
-      "away": "2"
-    },
-    {
-      "id": "401937080",
-      "date": "2026-12-09T02:30Z",
-      "home": "29",
-      "away": "24"
-    },
     {
       "id": "401937107",
       "date": "2026-12-11T00:00Z",
@@ -6989,6 +6986,12 @@
       "date": "2026-12-11T03:30Z",
       "home": "12",
       "away": "10"
+    },
+    {
+      "id": "401909456",
+      "date": "2026-12-12T01:00Z",
+      "home": "2",
+      "away": "24"
     },
     {
       "id": "401910090",
@@ -7619,6 +7622,12 @@
       "date": "2026-12-26T22:00Z",
       "home": "26",
       "away": "11"
+    },
+    {
+      "id": "401910190",
+      "date": "2026-12-26T23:00Z",
+      "home": "17",
+      "away": "3"
     }
   ]
 }
