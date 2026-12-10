@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-10T12:11:37.404Z",
+    "generatedAt": "2026-12-10T21:06:44.412Z",
     "gamesSampled": 342,
     "throughDate": "2026-12-09T02:30Z"
   },
@@ -4198,23 +4198,6 @@
       },
       {
         "slot": "SF",
-        "id": "5105839",
-        "name": "Brice Sensabaugh",
-        "positions": [
-          "PF",
-          "SF",
-          "SG"
-        ],
-        "games": 24,
-        "starts": 2,
-        "mpg": 20.3,
-        "pts": 11.4,
-        "reb": 3.4,
-        "ast": 1.9,
-        "tpm": 2
-      },
-      {
-        "slot": "PF",
         "id": "4873138",
         "name": "Ace Bailey",
         "positions": [
@@ -4229,6 +4212,23 @@
         "reb": 6,
         "ast": 2,
         "tpm": 1.7
+      },
+      {
+        "slot": "PF",
+        "id": "5105839",
+        "name": "Brice Sensabaugh",
+        "positions": [
+          "PF",
+          "SF",
+          "SG"
+        ],
+        "games": 24,
+        "starts": 2,
+        "mpg": 20.3,
+        "pts": 11.4,
+        "reb": 3.4,
+        "ast": 1.9,
+        "tpm": 2
       },
       {
         "slot": "C",
