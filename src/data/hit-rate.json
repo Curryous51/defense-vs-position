@@ -1,10 +1,10 @@
 {
   "meta": {
-    "generatedAt": "2026-12-11T07:52:49.326Z",
+    "generatedAt": "2026-12-11T22:12:20.027Z",
     "season": "2026-27",
     "slateDate": "2026-12-11",
     "games": 1,
-    "props": 50,
+    "props": 48,
     "source": "PropLine · ESPN",
     "throughDate": "2026-12-11T03:30Z"
   },
@@ -19,7 +19,7 @@
       "position": "PG",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -170,
+      "overPrice": -140,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -50,7 +50,39 @@
       "opponentAbbr": "SA",
       "position": "C",
       "stat": "pts",
-      "line": 9.5,
+      "line": 8.5,
+      "overPrice": -120,
+      "gameId": "1013371",
+      "tipoff": "2026-12-12T01:10:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 8,
+        "n": 10
+      },
+      "season": {
+        "hits": 14,
+        "n": 23
+      },
+      "h2h": {
+        "hits": 2,
+        "n": 3
+      },
+      "rank": 24,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4845367",
+      "name": "Stephon Castle",
+      "teamId": "24",
+      "teamAbbr": "SA",
+      "opponentId": "2",
+      "opponentAbbr": "BOS",
+      "position": "SG",
+      "stat": "pts",
+      "line": 16.5,
       "overPrice": -104,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
@@ -63,14 +95,14 @@
         "n": 10
       },
       "season": {
-        "hits": 13,
-        "n": 23
+        "hits": 14,
+        "n": 24
       },
       "h2h": {
-        "hits": 1,
-        "n": 3
+        "hits": 4,
+        "n": 5
       },
-      "rank": 25,
+      "rank": 9,
       "injuryStatus": null
     },
     {
@@ -83,7 +115,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 4.5,
-      "overPrice": 104,
+      "overPrice": -102,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -102,7 +134,7 @@
         "hits": 4,
         "n": 5
       },
-      "rank": 14,
+      "rank": 15,
       "injuryStatus": null
     },
     {
@@ -115,7 +147,7 @@
       "position": "PF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": -140,
+      "overPrice": -146,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -134,39 +166,7 @@
         "hits": 3,
         "n": 4
       },
-      "rank": 26,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "4066354",
-      "name": "Payton Pritchard",
-      "teamId": "2",
-      "teamAbbr": "BOS",
-      "opponentId": "24",
-      "opponentAbbr": "SA",
-      "position": "PG",
-      "stat": "ast",
-      "line": 3.5,
-      "overPrice": -155,
-      "gameId": "1013371",
-      "tipoff": "2026-12-12T01:10:00Z",
-      "l5": {
-        "hits": 4,
-        "n": 5
-      },
-      "l10": {
-        "hits": 7,
-        "n": 10
-      },
-      "season": {
-        "hits": 16,
-        "n": 24
-      },
-      "h2h": {
-        "hits": 2,
-        "n": 3
-      },
-      "rank": 14,
+      "rank": 27,
       "injuryStatus": null
     },
     {
@@ -178,8 +178,8 @@
       "opponentAbbr": "BOS",
       "position": "C",
       "stat": "pts",
-      "line": 29.5,
-      "overPrice": -118,
+      "line": 30.5,
+      "overPrice": -105,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -191,14 +191,14 @@
         "n": 10
       },
       "season": {
-        "hits": 13,
+        "hits": 12,
         "n": 23
       },
       "h2h": {
         "hits": 2,
         "n": 4
       },
-      "rank": 3,
+      "rank": 4,
       "injuryStatus": "Day-To-Day"
     },
     {
@@ -211,7 +211,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 2.5,
-      "overPrice": -133,
+      "overPrice": -140,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -234,6 +234,70 @@
       "injuryStatus": null
     },
     {
+      "playerId": "5037871",
+      "name": "Dylan Harper",
+      "teamId": "24",
+      "teamAbbr": "SA",
+      "opponentId": "2",
+      "opponentAbbr": "BOS",
+      "position": "SF",
+      "stat": "ast",
+      "line": 3.5,
+      "overPrice": -110,
+      "gameId": "1013371",
+      "tipoff": "2026-12-12T01:10:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 7,
+        "n": 10
+      },
+      "season": {
+        "hits": 13,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 2,
+        "n": 3
+      },
+      "rank": 15,
+      "injuryStatus": "Day-To-Day"
+    },
+    {
+      "playerId": "5037871",
+      "name": "Dylan Harper",
+      "teamId": "24",
+      "teamAbbr": "SA",
+      "opponentId": "2",
+      "opponentAbbr": "BOS",
+      "position": "SF",
+      "stat": "pts",
+      "line": 15.5,
+      "overPrice": -115,
+      "gameId": "1013371",
+      "tipoff": "2026-12-12T01:10:00Z",
+      "l5": {
+        "hits": 3,
+        "n": 5
+      },
+      "l10": {
+        "hits": 7,
+        "n": 10
+      },
+      "season": {
+        "hits": 14,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 3
+      },
+      "rank": 11,
+      "injuryStatus": "Day-To-Day"
+    },
+    {
       "playerId": "4397424",
       "name": "Neemias Queta",
       "teamId": "2",
@@ -243,7 +307,7 @@
       "position": "C",
       "stat": "ast",
       "line": 1.5,
-      "overPrice": -135,
+      "overPrice": -113,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -275,7 +339,7 @@
       "position": "SG",
       "stat": "ast",
       "line": 6.5,
-      "overPrice": 100,
+      "overPrice": 112,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -294,39 +358,7 @@
         "hits": 2,
         "n": 5
       },
-      "rank": 11,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "4845367",
-      "name": "Stephon Castle",
-      "teamId": "24",
-      "teamAbbr": "SA",
-      "opponentId": "2",
-      "opponentAbbr": "BOS",
-      "position": "SG",
-      "stat": "pts",
-      "line": 17.5,
-      "overPrice": 100,
-      "gameId": "1013371",
-      "tipoff": "2026-12-12T01:10:00Z",
-      "l5": {
-        "hits": 3,
-        "n": 5
-      },
-      "l10": {
-        "hits": 7,
-        "n": 10
-      },
-      "season": {
-        "hits": 12,
-        "n": 24
-      },
-      "h2h": {
-        "hits": 3,
-        "n": 5
-      },
-      "rank": 9,
+      "rank": 10,
       "injuryStatus": null
     },
     {
@@ -339,7 +371,7 @@
       "position": "PF",
       "stat": "ast",
       "line": 2.5,
-      "overPrice": 124,
+      "overPrice": -113,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -358,7 +390,7 @@
         "hits": 3,
         "n": 4
       },
-      "rank": 8,
+      "rank": 10,
       "injuryStatus": null
     },
     {
@@ -371,7 +403,7 @@
       "position": "PG",
       "stat": "pts",
       "line": 13.5,
-      "overPrice": -105,
+      "overPrice": -110,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -390,7 +422,7 @@
         "hits": 0,
         "n": 3
       },
-      "rank": 19,
+      "rank": 20,
       "injuryStatus": null
     },
     {
@@ -403,7 +435,7 @@
       "position": "SG",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": 135,
+      "overPrice": 144,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -435,7 +467,7 @@
       "position": "PF",
       "stat": "pts",
       "line": 11.5,
-      "overPrice": -110,
+      "overPrice": -125,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -454,7 +486,7 @@
         "hits": 2,
         "n": 4
       },
-      "rank": 11,
+      "rank": 12,
       "injuryStatus": null
     },
     {
@@ -467,7 +499,7 @@
       "position": "C",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": 142,
+      "overPrice": 143,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -486,7 +518,7 @@
         "hits": 1,
         "n": 4
       },
-      "rank": 27,
+      "rank": 26,
       "injuryStatus": "Day-To-Day"
     },
     {
@@ -499,7 +531,7 @@
       "position": "SF",
       "stat": "reb",
       "line": 7.5,
-      "overPrice": 102,
+      "overPrice": 104,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -531,7 +563,7 @@
       "position": "SF",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": -114,
+      "overPrice": -135,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -554,6 +586,70 @@
       "injuryStatus": null
     },
     {
+      "playerId": "4592479",
+      "name": "Julian Champagnie",
+      "teamId": "24",
+      "teamAbbr": "SA",
+      "opponentId": "2",
+      "opponentAbbr": "BOS",
+      "position": "SF",
+      "stat": "reb",
+      "line": 4.5,
+      "overPrice": 102,
+      "gameId": "1013371",
+      "tipoff": "2026-12-12T01:10:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 12,
+        "n": 25
+      },
+      "h2h": {
+        "hits": 3,
+        "n": 5
+      },
+      "rank": 29,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4066354",
+      "name": "Payton Pritchard",
+      "teamId": "2",
+      "teamAbbr": "BOS",
+      "opponentId": "24",
+      "opponentAbbr": "SA",
+      "position": "PG",
+      "stat": "ast",
+      "line": 4.5,
+      "overPrice": 117,
+      "gameId": "1013371",
+      "tipoff": "2026-12-12T01:10:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 5,
+        "n": 10
+      },
+      "season": {
+        "hits": 11,
+        "n": 24
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 3
+      },
+      "rank": 15,
+      "injuryStatus": null
+    },
+    {
       "playerId": "4066259",
       "name": "De'Aaron Fox",
       "teamId": "24",
@@ -563,7 +659,7 @@
       "position": "PG",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": 100,
+      "overPrice": -104,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -595,7 +691,7 @@
       "position": "PG",
       "stat": "pts",
       "line": 12.5,
-      "overPrice": -102,
+      "overPrice": 100,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -614,40 +710,8 @@
         "hits": 5,
         "n": 5
       },
-      "rank": 19,
+      "rank": 20,
       "injuryStatus": null
-    },
-    {
-      "playerId": "5037871",
-      "name": "Dylan Harper",
-      "teamId": "24",
-      "teamAbbr": "SA",
-      "opponentId": "2",
-      "opponentAbbr": "BOS",
-      "position": "SF",
-      "stat": "pts",
-      "line": 18.5,
-      "overPrice": -110,
-      "gameId": "1013371",
-      "tipoff": "2026-12-12T01:10:00Z",
-      "l5": {
-        "hits": 3,
-        "n": 5
-      },
-      "l10": {
-        "hits": 5,
-        "n": 10
-      },
-      "season": {
-        "hits": 10,
-        "n": 20
-      },
-      "h2h": {
-        "hits": 1,
-        "n": 3
-      },
-      "rank": 12,
-      "injuryStatus": "Day-To-Day"
     },
     {
       "playerId": "4593841",
@@ -659,7 +723,7 @@
       "position": "SG",
       "stat": "tpm",
       "line": 0.5,
-      "overPrice": -172,
+      "overPrice": -167,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -678,7 +742,7 @@
         "hits": 4,
         "n": 5
       },
-      "rank": 10,
+      "rank": 11,
       "injuryStatus": null
     },
     {
@@ -691,7 +755,7 @@
       "position": "SF",
       "stat": "pts",
       "line": 9.5,
-      "overPrice": -115,
+      "overPrice": -113,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -710,7 +774,7 @@
         "hits": 2,
         "n": 5
       },
-      "rank": 12,
+      "rank": 11,
       "injuryStatus": null
     },
     {
@@ -723,7 +787,7 @@
       "position": "PF",
       "stat": "ast",
       "line": 3.5,
-      "overPrice": 105,
+      "overPrice": 102,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -742,39 +806,7 @@
         "hits": 3,
         "n": 3
       },
-      "rank": 7,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "4251",
-      "name": "Paul George",
-      "teamId": "2",
-      "teamAbbr": "BOS",
-      "opponentId": "24",
-      "opponentAbbr": "SA",
-      "position": "PF",
-      "stat": "reb",
-      "line": 4.5,
-      "overPrice": -150,
-      "gameId": "1013371",
-      "tipoff": "2026-12-12T01:10:00Z",
-      "l5": {
-        "hits": 2,
-        "n": 5
-      },
-      "l10": {
-        "hits": 5,
-        "n": 10
-      },
-      "season": {
-        "hits": 13,
-        "n": 20
-      },
-      "h2h": {
-        "hits": 1,
-        "n": 3
-      },
-      "rank": 18,
+      "rank": 6,
       "injuryStatus": null
     },
     {
@@ -787,7 +819,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 5.5,
-      "overPrice": 102,
+      "overPrice": 106,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -806,7 +838,7 @@
         "hits": 1,
         "n": 5
       },
-      "rank": 4,
+      "rank": 2,
       "injuryStatus": null
     },
     {
@@ -818,8 +850,8 @@
       "opponentAbbr": "BOS",
       "position": "C",
       "stat": "reb",
-      "line": 12.5,
-      "overPrice": 106,
+      "line": 11.5,
+      "overPrice": -125,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -831,7 +863,7 @@
         "n": 10
       },
       "season": {
-        "hits": 10,
+        "hits": 11,
         "n": 23
       },
       "h2h": {
@@ -851,7 +883,7 @@
       "position": "PF",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": -125,
+      "overPrice": -142,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -870,7 +902,39 @@
         "hits": 1,
         "n": 4
       },
-      "rank": 24,
+      "rank": 22,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4066259",
+      "name": "De'Aaron Fox",
+      "teamId": "24",
+      "teamAbbr": "SA",
+      "opponentId": "2",
+      "opponentAbbr": "BOS",
+      "position": "PG",
+      "stat": "pts",
+      "line": 12.5,
+      "overPrice": -105,
+      "gameId": "1013371",
+      "tipoff": "2026-12-12T01:10:00Z",
+      "l5": {
+        "hits": 4,
+        "n": 5
+      },
+      "l10": {
+        "hits": 4,
+        "n": 10
+      },
+      "season": {
+        "hits": 11,
+        "n": 22
+      },
+      "h2h": {
+        "hits": 3,
+        "n": 4
+      },
+      "rank": 1,
       "injuryStatus": null
     },
     {
@@ -883,7 +947,7 @@
       "position": "SF",
       "stat": "ast",
       "line": 6.5,
-      "overPrice": -102,
+      "overPrice": 116,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -902,20 +966,20 @@
         "hits": 3,
         "n": 4
       },
-      "rank": 6,
+      "rank": 7,
       "injuryStatus": null
     },
     {
-      "playerId": "4683689",
-      "name": "Jordan Walsh",
+      "playerId": "4351852",
+      "name": "Mitchell Robinson",
       "teamId": "2",
       "teamAbbr": "BOS",
       "opponentId": "24",
       "opponentAbbr": "SA",
-      "position": "SG",
-      "stat": "reb",
-      "line": 2.5,
-      "overPrice": -166,
+      "position": "C",
+      "stat": "pts",
+      "line": 4.5,
+      "overPrice": -115,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -927,14 +991,14 @@
         "n": 10
       },
       "season": {
-        "hits": 14,
-        "n": 22
+        "hits": 8,
+        "n": 18
       },
       "h2h": {
         "hits": 1,
-        "n": 2
+        "n": 3
       },
-      "rank": 30,
+      "rank": 24,
       "injuryStatus": null
     },
     {
@@ -947,7 +1011,7 @@
       "position": "SF",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 110,
+      "overPrice": 140,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -966,7 +1030,7 @@
         "hits": 1,
         "n": 3
       },
-      "rank": 9,
+      "rank": 10,
       "injuryStatus": "Day-To-Day"
     },
     {
@@ -979,7 +1043,7 @@
       "position": "SF",
       "stat": "pts",
       "line": 25.5,
-      "overPrice": -105,
+      "overPrice": -110,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -1002,15 +1066,15 @@
       "injuryStatus": null
     },
     {
-      "playerId": "4683689",
-      "name": "Jordan Walsh",
+      "playerId": "4351852",
+      "name": "Mitchell Robinson",
       "teamId": "2",
       "teamAbbr": "BOS",
       "opponentId": "24",
       "opponentAbbr": "SA",
-      "position": "SG",
-      "stat": "pts",
-      "line": 4.5,
+      "position": "C",
+      "stat": "reb",
+      "line": 6.5,
       "overPrice": -108,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
@@ -1023,46 +1087,14 @@
         "n": 10
       },
       "season": {
-        "hits": 10,
-        "n": 22
+        "hits": 7,
+        "n": 18
       },
       "h2h": {
-        "hits": 0,
-        "n": 2
-      },
-      "rank": 3,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "4683689",
-      "name": "Jordan Walsh",
-      "teamId": "2",
-      "teamAbbr": "BOS",
-      "opponentId": "24",
-      "opponentAbbr": "SA",
-      "position": "SG",
-      "stat": "tpm",
-      "line": 0.5,
-      "overPrice": -129,
-      "gameId": "1013371",
-      "tipoff": "2026-12-12T01:10:00Z",
-      "l5": {
         "hits": 2,
-        "n": 5
+        "n": 3
       },
-      "l10": {
-        "hits": 4,
-        "n": 10
-      },
-      "season": {
-        "hits": 10,
-        "n": 22
-      },
-      "h2h": {
-        "hits": 0,
-        "n": 2
-      },
-      "rank": 10,
+      "rank": 7,
       "injuryStatus": null
     },
     {
@@ -1075,7 +1107,7 @@
       "position": "PG",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": 136,
+      "overPrice": 134,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -1107,7 +1139,7 @@
       "position": "SF",
       "stat": "reb",
       "line": 4.5,
-      "overPrice": -135,
+      "overPrice": 120,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -1126,7 +1158,7 @@
         "hits": 1,
         "n": 3
       },
-      "rank": 28,
+      "rank": 29,
       "injuryStatus": "Day-To-Day"
     },
     {
@@ -1139,7 +1171,7 @@
       "position": "SF",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": 110,
+      "overPrice": 116,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -1158,7 +1190,7 @@
         "hits": 0,
         "n": 5
       },
-      "rank": 9,
+      "rank": 10,
       "injuryStatus": null
     },
     {
@@ -1170,8 +1202,8 @@
       "opponentAbbr": "SA",
       "position": "PF",
       "stat": "pts",
-      "line": 16.5,
-      "overPrice": -119,
+      "line": 18.5,
+      "overPrice": -103,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -1183,7 +1215,7 @@
         "n": 10
       },
       "season": {
-        "hits": 11,
+        "hits": 9,
         "n": 20
       },
       "h2h": {
@@ -1191,6 +1223,38 @@
         "n": 3
       },
       "rank": 6,
+      "injuryStatus": null
+    },
+    {
+      "playerId": "4251",
+      "name": "Paul George",
+      "teamId": "2",
+      "teamAbbr": "BOS",
+      "opponentId": "24",
+      "opponentAbbr": "SA",
+      "position": "PF",
+      "stat": "reb",
+      "line": 5.5,
+      "overPrice": 130,
+      "gameId": "1013371",
+      "tipoff": "2026-12-12T01:10:00Z",
+      "l5": {
+        "hits": 1,
+        "n": 5
+      },
+      "l10": {
+        "hits": 4,
+        "n": 10
+      },
+      "season": {
+        "hits": 8,
+        "n": 20
+      },
+      "h2h": {
+        "hits": 1,
+        "n": 3
+      },
+      "rank": 19,
       "injuryStatus": null
     },
     {
@@ -1203,7 +1267,7 @@
       "position": "C",
       "stat": "reb",
       "line": 6.5,
-      "overPrice": -125,
+      "overPrice": -113,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -1226,38 +1290,6 @@
       "injuryStatus": null
     },
     {
-      "playerId": "4066259",
-      "name": "De'Aaron Fox",
-      "teamId": "24",
-      "teamAbbr": "SA",
-      "opponentId": "2",
-      "opponentAbbr": "BOS",
-      "position": "PG",
-      "stat": "pts",
-      "line": 13.5,
-      "overPrice": 100,
-      "gameId": "1013371",
-      "tipoff": "2026-12-12T01:10:00Z",
-      "l5": {
-        "hits": 3,
-        "n": 5
-      },
-      "l10": {
-        "hits": 3,
-        "n": 10
-      },
-      "season": {
-        "hits": 10,
-        "n": 22
-      },
-      "h2h": {
-        "hits": 3,
-        "n": 4
-      },
-      "rank": 1,
-      "injuryStatus": null
-    },
-    {
       "playerId": "4593841",
       "name": "Baylor Scheierman",
       "teamId": "2",
@@ -1267,7 +1299,7 @@
       "position": "SG",
       "stat": "pts",
       "line": 4.5,
-      "overPrice": -106,
+      "overPrice": 100,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -1299,7 +1331,7 @@
       "position": "PG",
       "stat": "ast",
       "line": 5.5,
-      "overPrice": -105,
+      "overPrice": -104,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -1350,39 +1382,7 @@
         "hits": 5,
         "n": 5
       },
-      "rank": 24,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "4351852",
-      "name": "Mitchell Robinson",
-      "teamId": "2",
-      "teamAbbr": "BOS",
-      "opponentId": "24",
-      "opponentAbbr": "SA",
-      "position": "C",
-      "stat": "pts",
-      "line": 5.5,
-      "overPrice": 100,
-      "gameId": "1013371",
-      "tipoff": "2026-12-12T01:10:00Z",
-      "l5": {
-        "hits": 2,
-        "n": 5
-      },
-      "l10": {
-        "hits": 3,
-        "n": 10
-      },
-      "season": {
-        "hits": 7,
-        "n": 18
-      },
-      "h2h": {
-        "hits": 1,
-        "n": 3
-      },
-      "rank": 25,
+      "rank": 23,
       "injuryStatus": null
     },
     {
@@ -1395,7 +1395,7 @@
       "position": "C",
       "stat": "tpm",
       "line": 0.5,
-      "overPrice": 250,
+      "overPrice": 300,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -1414,7 +1414,7 @@
         "hits": 0,
         "n": 3
       },
-      "rank": 26,
+      "rank": 25,
       "injuryStatus": null
     },
     {
@@ -1427,7 +1427,7 @@
       "position": "PF",
       "stat": "tpm",
       "line": 2.5,
-      "overPrice": 104,
+      "overPrice": 106,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -1459,7 +1459,7 @@
       "position": "C",
       "stat": "ast",
       "line": 3.5,
-      "overPrice": 135,
+      "overPrice": 130,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -1478,7 +1478,7 @@
         "hits": 1,
         "n": 4
       },
-      "rank": 18,
+      "rank": 19,
       "injuryStatus": "Day-To-Day"
     },
     {
@@ -1491,7 +1491,7 @@
       "position": "PG",
       "stat": "tpm",
       "line": 1.5,
-      "overPrice": 163,
+      "overPrice": 165,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -1514,70 +1514,6 @@
       "injuryStatus": null
     },
     {
-      "playerId": "4351852",
-      "name": "Mitchell Robinson",
-      "teamId": "2",
-      "teamAbbr": "BOS",
-      "opponentId": "24",
-      "opponentAbbr": "SA",
-      "position": "C",
-      "stat": "reb",
-      "line": 7.5,
-      "overPrice": 112,
-      "gameId": "1013371",
-      "tipoff": "2026-12-12T01:10:00Z",
-      "l5": {
-        "hits": 2,
-        "n": 5
-      },
-      "l10": {
-        "hits": 2,
-        "n": 10
-      },
-      "season": {
-        "hits": 3,
-        "n": 18
-      },
-      "h2h": {
-        "hits": 2,
-        "n": 3
-      },
-      "rank": 7,
-      "injuryStatus": null
-    },
-    {
-      "playerId": "5037871",
-      "name": "Dylan Harper",
-      "teamId": "24",
-      "teamAbbr": "SA",
-      "opponentId": "2",
-      "opponentAbbr": "BOS",
-      "position": "SF",
-      "stat": "ast",
-      "line": 4.5,
-      "overPrice": 132,
-      "gameId": "1013371",
-      "tipoff": "2026-12-12T01:10:00Z",
-      "l5": {
-        "hits": 1,
-        "n": 5
-      },
-      "l10": {
-        "hits": 2,
-        "n": 10
-      },
-      "season": {
-        "hits": 7,
-        "n": 20
-      },
-      "h2h": {
-        "hits": 2,
-        "n": 3
-      },
-      "rank": 15,
-      "injuryStatus": "Day-To-Day"
-    },
-    {
       "playerId": "4066354",
       "name": "Payton Pritchard",
       "teamId": "2",
@@ -1587,7 +1523,7 @@
       "position": "PG",
       "stat": "reb",
       "line": 3.5,
-      "overPrice": 146,
+      "overPrice": 130,
       "gameId": "1013371",
       "tipoff": "2026-12-12T01:10:00Z",
       "l5": {
@@ -1606,7 +1542,7 @@
         "hits": 2,
         "n": 3
       },
-      "rank": 24,
+      "rank": 23,
       "injuryStatus": null
     }
   ],
@@ -4181,246 +4117,6 @@
         "116-103"
       ]
     ],
-    "4683689": [
-      [
-        "2026-12-09T00:00:00.000+00:00",
-        "1",
-        "ATL",
-        0,
-        13,
-        2,
-        0,
-        0,
-        0,
-        1,
-        3,
-        1,
-        0,
-        0,
-        "111-97"
-      ],
-      [
-        "2026-12-06T00:30:00.000+00:00",
-        "8",
-        "DET",
-        0,
-        19,
-        17,
-        5,
-        0,
-        3,
-        7,
-        9,
-        3,
-        0,
-        0,
-        "117-103"
-      ],
-      [
-        "2026-12-03T00:30:00.000+00:00",
-        "30",
-        "CHA",
-        1,
-        18,
-        2,
-        5,
-        0,
-        0,
-        1,
-        3,
-        1,
-        0,
-        0,
-        "105-99"
-      ],
-      [
-        "2026-12-01T01:00:00.000+00:00",
-        "6",
-        "DAL",
-        0,
-        17,
-        17,
-        3,
-        0,
-        2,
-        7,
-        7,
-        2,
-        1,
-        2,
-        "125-101"
-      ],
-      [
-        "2026-11-25T01:00:00.000+00:00",
-        "27",
-        "WSH",
-        0,
-        5,
-        0,
-        2,
-        1,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        "131-116"
-      ],
-      [
-        "2026-11-23T01:30:00.000+00:00",
-        "9",
-        "GS",
-        0,
-        9,
-        2,
-        0,
-        0,
-        0,
-        1,
-        1,
-        0,
-        0,
-        0,
-        "88-87"
-      ],
-      [
-        "2026-11-22T03:00:00.000+00:00",
-        "23",
-        "SAC",
-        0,
-        8,
-        1,
-        4,
-        0,
-        0,
-        0,
-        3,
-        3,
-        1,
-        2,
-        "97-96"
-      ],
-      [
-        "2026-11-19T02:30:00.000+00:00",
-        "7",
-        "DEN",
-        0,
-        4,
-        0,
-        0,
-        0,
-        0,
-        0,
-        2,
-        2,
-        0,
-        0,
-        "105-101"
-      ],
-      [
-        "2026-11-17T00:00:00.000+00:00",
-        "19",
-        "ORL",
-        1,
-        17,
-        6,
-        2,
-        0,
-        2,
-        2,
-        5,
-        5,
-        0,
-        0,
-        "115-105"
-      ],
-      [
-        "2026-11-15T23:00:00.000+00:00",
-        "6",
-        "DAL",
-        1,
-        21,
-        11,
-        1,
-        0,
-        2,
-        4,
-        9,
-        5,
-        1,
-        2,
-        "131-94"
-      ],
-      [
-        "2026-11-12T00:00:00.000+00:00",
-        "28",
-        "TOR",
-        0,
-        18,
-        6,
-        3,
-        0,
-        0,
-        3,
-        4,
-        1,
-        0,
-        0,
-        "98-93"
-      ],
-      [
-        "2026-11-11T01:00:00.000+00:00",
-        "20",
-        "PHI",
-        0,
-        19,
-        8,
-        2,
-        2,
-        1,
-        3,
-        7,
-        5,
-        1,
-        1,
-        "123-101"
-      ],
-      [
-        "2026-03-11T00:00:00.000+00:00",
-        "24",
-        "SA",
-        0,
-        1,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        2,
-        "125-116"
-      ],
-      [
-        "2026-01-11T01:00:00.000+00:00",
-        "24",
-        "SA",
-        1,
-        13,
-        0,
-        3,
-        0,
-        0,
-        0,
-        3,
-        0,
-        0,
-        0,
-        "100-95"
-      ]
-    ],
     "4845367": [
       [
         "2026-12-09T02:30:00.000+00:00",
@@ -5197,34 +4893,34 @@
     "ranks": {
       "1": {
         "PG": {
-          "pts": 4,
+          "pts": 3,
           "reb": 5,
           "ast": 19,
           "tpm": 2
         },
         "SG": {
-          "pts": 14,
-          "reb": 16,
-          "ast": 10,
-          "tpm": 19
+          "pts": 15,
+          "reb": 14,
+          "ast": 9,
+          "tpm": 21
         },
         "SF": {
-          "pts": 16,
+          "pts": 18,
           "reb": 2,
           "ast": 11,
-          "tpm": 20
+          "tpm": 17
         },
         "PF": {
-          "pts": 24,
+          "pts": 23,
           "reb": 25,
-          "ast": 24,
-          "tpm": 15
+          "ast": 25,
+          "tpm": 14
         },
         "C": {
           "pts": 23,
           "reb": 27,
           "ast": 27,
-          "tpm": 7
+          "tpm": 9
         }
       },
       "2": {
@@ -5236,91 +4932,91 @@
         },
         "SG": {
           "pts": 9,
-          "reb": 4,
-          "ast": 11,
+          "reb": 2,
+          "ast": 10,
           "tpm": 27
         },
         "SF": {
-          "pts": 12,
-          "reb": 28,
+          "pts": 11,
+          "reb": 29,
           "ast": 15,
-          "tpm": 9
+          "tpm": 10
         },
         "PF": {
-          "pts": 11,
-          "reb": 24,
-          "ast": 8,
-          "tpm": 26
+          "pts": 12,
+          "reb": 22,
+          "ast": 10,
+          "tpm": 27
         },
         "C": {
-          "pts": 3,
+          "pts": 4,
           "reb": 2,
-          "ast": 18,
-          "tpm": 27
+          "ast": 19,
+          "tpm": 26
         }
       },
       "3": {
         "PG": {
           "pts": 30,
-          "reb": 3,
+          "reb": 2,
           "ast": 25,
-          "tpm": 29
+          "tpm": 28
         },
         "SG": {
-          "pts": 15,
-          "reb": 19,
+          "pts": 14,
+          "reb": 24,
           "ast": 8,
-          "tpm": 11
+          "tpm": 17
         },
         "SF": {
           "pts": 2,
-          "reb": 8,
-          "ast": 17,
+          "reb": 14,
+          "ast": 18,
           "tpm": 1
         },
         "PF": {
-          "pts": 14,
+          "pts": 16,
           "reb": 28,
-          "ast": 12,
+          "ast": 11,
           "tpm": 16
         },
         "C": {
-          "pts": 27,
-          "reb": 20,
-          "ast": 26,
-          "tpm": 25
+          "pts": 25,
+          "reb": 23,
+          "ast": 25,
+          "tpm": 22
         }
       },
       "4": {
         "PG": {
-          "pts": 16,
+          "pts": 12,
           "reb": 6,
-          "ast": 17,
-          "tpm": 23
+          "ast": 18,
+          "tpm": 22
         },
         "SG": {
           "pts": 30,
-          "reb": 28,
-          "ast": 14,
-          "tpm": 7
+          "reb": 27,
+          "ast": 13,
+          "tpm": 15
         },
         "SF": {
           "pts": 15,
-          "reb": 29,
-          "ast": 28,
-          "tpm": 8
+          "reb": 28,
+          "ast": 26,
+          "tpm": 5
         },
         "PF": {
           "pts": 25,
-          "reb": 7,
-          "ast": 28,
-          "tpm": 11
+          "reb": 14,
+          "ast": 27,
+          "tpm": 7
         },
         "C": {
           "pts": 26,
-          "reb": 19,
-          "ast": 5,
-          "tpm": 13
+          "reb": 21,
+          "ast": 4,
+          "tpm": 11
         }
       },
       "5": {
@@ -5331,122 +5027,122 @@
           "tpm": 17
         },
         "SG": {
-          "pts": 21,
-          "reb": 24,
-          "ast": 5,
-          "tpm": 18
+          "pts": 23,
+          "reb": 22,
+          "ast": 6,
+          "tpm": 26
         },
         "SF": {
-          "pts": 8,
-          "reb": 13,
-          "ast": 25,
-          "tpm": 12
+          "pts": 9,
+          "reb": 11,
+          "ast": 23,
+          "tpm": 13
         },
         "PF": {
           "pts": 28,
-          "reb": 8,
-          "ast": 17,
-          "tpm": 22
+          "reb": 9,
+          "ast": 21,
+          "tpm": 23
         },
         "C": {
-          "pts": 19,
+          "pts": 27,
           "reb": 28,
-          "ast": 9,
+          "ast": 14,
           "tpm": 30
         }
       },
       "6": {
         "PG": {
           "pts": 9,
-          "reb": 28,
-          "ast": 27,
-          "tpm": 13
+          "reb": 27,
+          "ast": 24,
+          "tpm": 12
         },
         "SG": {
-          "pts": 6,
-          "reb": 17,
-          "ast": 19,
+          "pts": 8,
+          "reb": 19,
+          "ast": 17,
           "tpm": 6
         },
         "SF": {
-          "pts": 28,
-          "reb": 25,
+          "pts": 27,
+          "reb": 26,
           "ast": 20,
           "tpm": 26
         },
         "PF": {
-          "pts": 18,
-          "reb": 9,
-          "ast": 18,
-          "tpm": 25
+          "pts": 20,
+          "reb": 7,
+          "ast": 20,
+          "tpm": 28
         },
         "C": {
-          "pts": 20,
-          "reb": 11,
-          "ast": 12,
-          "tpm": 3
+          "pts": 16,
+          "reb": 17,
+          "ast": 13,
+          "tpm": 2
         }
       },
       "7": {
         "PG": {
           "pts": 6,
-          "reb": 19,
-          "ast": 22,
-          "tpm": 6
+          "reb": 18,
+          "ast": 21,
+          "tpm": 13
         },
         "SG": {
-          "pts": 22,
-          "reb": 27,
+          "pts": 21,
+          "reb": 28,
           "ast": 28,
-          "tpm": 24
+          "tpm": 20
         },
         "SF": {
-          "pts": 30,
+          "pts": 29,
           "reb": 3,
-          "ast": 22,
+          "ast": 24,
           "tpm": 25
         },
         "PF": {
           "pts": 21,
-          "reb": 16,
-          "ast": 3,
-          "tpm": 27
+          "reb": 18,
+          "ast": 7,
+          "tpm": 24
         },
         "C": {
-          "pts": 15,
-          "reb": 15,
+          "pts": 17,
+          "reb": 13,
           "ast": 30,
-          "tpm": 23
+          "tpm": 27
         }
       },
       "8": {
         "PG": {
           "pts": 5,
-          "reb": 2,
-          "ast": 8,
+          "reb": 3,
+          "ast": 7,
           "tpm": 1
         },
         "SG": {
-          "pts": 2,
+          "pts": 1,
           "reb": 7,
-          "ast": 6,
-          "tpm": 12
+          "ast": 5,
+          "tpm": 7
         },
         "SF": {
-          "pts": 18,
-          "reb": 23,
+          "pts": 17,
+          "reb": 25,
           "ast": 10,
-          "tpm": 24
+          "tpm": 23
         },
         "PF": {
           "pts": 15,
           "reb": 30,
-          "ast": 14,
-          "tpm": 3
+          "ast": 15,
+          "tpm": 2
         },
         "C": {
-          "pts": 5,
-          "reb": 23,
+          "pts": 6,
+          "reb": 24,
           "ast": 2,
           "tpm": 4
         }
@@ -5454,577 +5150,577 @@
       "9": {
         "PG": {
           "pts": 11,
-          "reb": 25,
+          "reb": 22,
           "ast": 26,
           "tpm": 14
         },
         "SG": {
-          "pts": 5,
-          "reb": 10,
-          "ast": 24,
-          "tpm": 4
+          "pts": 4,
+          "reb": 11,
+          "ast": 25,
+          "tpm": 5
         },
         "SF": {
-          "pts": 26,
-          "reb": 27,
-          "ast": 19,
+          "pts": 25,
+          "reb": 24,
+          "ast": 17,
           "tpm": 27
         },
         "PF": {
-          "pts": 16,
+          "pts": 14,
           "reb": 3,
-          "ast": 13,
-          "tpm": 18
+          "ast": 12,
+          "tpm": 17
         },
         "C": {
-          "pts": 16,
-          "reb": 17,
-          "ast": 20,
-          "tpm": 12
+          "pts": 18,
+          "reb": 15,
+          "ast": 24,
+          "tpm": 15
         }
       },
       "10": {
         "PG": {
-          "pts": 15,
+          "pts": 16,
           "reb": 1,
           "ast": 12,
-          "tpm": 21
+          "tpm": 20
         },
         "SG": {
           "pts": 13,
-          "reb": 2,
+          "reb": 5,
           "ast": 4,
-          "tpm": 3
+          "tpm": 2
         },
         "SF": {
-          "pts": 25,
-          "reb": 5,
-          "ast": 13,
+          "pts": 24,
+          "reb": 4,
+          "ast": 14,
           "tpm": 11
         },
         "PF": {
           "pts": 5,
-          "reb": 21,
-          "ast": 19,
-          "tpm": 5
+          "reb": 20,
+          "ast": 17,
+          "tpm": 9
         },
         "C": {
-          "pts": 9,
-          "reb": 6,
-          "ast": 6,
-          "tpm": 2
+          "pts": 8,
+          "reb": 5,
+          "ast": 5,
+          "tpm": 3
         }
       },
       "11": {
         "PG": {
           "pts": 24,
           "reb": 10,
-          "ast": 10,
-          "tpm": 28
+          "ast": 14,
+          "tpm": 29
         },
         "SG": {
-          "pts": 10,
+          "pts": 11,
           "reb": 21,
           "ast": 23,
-          "tpm": 14
+          "tpm": 12
         },
         "SF": {
-          "pts": 17,
-          "reb": 24,
+          "pts": 16,
+          "reb": 23,
           "ast": 1,
-          "tpm": 13
+          "tpm": 12
         },
         "PF": {
           "pts": 17,
-          "reb": 19,
+          "reb": 21,
           "ast": 30,
           "tpm": 19
         },
         "C": {
-          "pts": 22,
-          "reb": 24,
-          "ast": 10,
-          "tpm": 28
+          "pts": 20,
+          "reb": 20,
+          "ast": 8,
+          "tpm": 24
         }
       },
       "12": {
         "PG": {
-          "pts": 22,
+          "pts": 21,
           "reb": 12,
-          "ast": 7,
-          "tpm": 20
+          "ast": 8,
+          "tpm": 21
         },
         "SG": {
           "pts": 19,
-          "reb": 18,
+          "reb": 20,
           "ast": 29,
-          "tpm": 13
-        },
-        "SF": {
-          "pts": 23,
-          "reb": 15,
-          "ast": 21,
-          "tpm": 21
-        },
-        "PF": {
-          "pts": 7,
-          "reb": 15,
-          "ast": 11,
           "tpm": 9
         },
+        "SF": {
+          "pts": 26,
+          "reb": 16,
+          "ast": 21,
+          "tpm": 24
+        },
+        "PF": {
+          "pts": 8,
+          "reb": 15,
+          "ast": 8,
+          "tpm": 13
+        },
         "C": {
-          "pts": 18,
+          "pts": 19,
           "reb": 26,
-          "ast": 19,
+          "ast": 26,
           "tpm": 1
         }
       },
       "13": {
         "PG": {
-          "pts": 21,
-          "reb": 7,
-          "ast": 24,
-          "tpm": 22
-        },
-        "SG": {
-          "pts": 20,
-          "reb": 20,
-          "ast": 26,
-          "tpm": 21
-        },
-        "SF": {
-          "pts": 3,
-          "reb": 17,
-          "ast": 18,
-          "tpm": 16
-        },
-        "PF": {
           "pts": 22,
-          "reb": 2,
-          "ast": 5,
+          "reb": 7,
+          "ast": 28,
           "tpm": 23
         },
+        "SG": {
+          "pts": 17,
+          "reb": 18,
+          "ast": 26,
+          "tpm": 18
+        },
+        "SF": {
+          "pts": 4,
+          "reb": 15,
+          "ast": 16,
+          "tpm": 18
+        },
+        "PF": {
+          "pts": 24,
+          "reb": 2,
+          "ast": 3,
+          "tpm": 26
+        },
         "C": {
-          "pts": 6,
-          "reb": 21,
-          "ast": 4,
-          "tpm": 11
+          "pts": 9,
+          "reb": 19,
+          "ast": 7,
+          "tpm": 8
         }
       },
       "14": {
         "PG": {
           "pts": 29,
           "reb": 21,
-          "ast": 15,
+          "ast": 13,
           "tpm": 30
         },
         "SG": {
           "pts": 29,
           "reb": 8,
-          "ast": 25,
+          "ast": 24,
           "tpm": 28
         },
         "SF": {
-          "pts": 4,
-          "reb": 26,
+          "pts": 3,
+          "reb": 27,
           "ast": 30,
-          "tpm": 7
+          "tpm": 4
         },
         "PF": {
-          "pts": 12,
+          "pts": 11,
           "reb": 23,
           "ast": 29,
-          "tpm": 21
+          "tpm": 20
         },
         "C": {
-          "pts": 7,
-          "reb": 14,
-          "ast": 7,
-          "tpm": 8
+          "pts": 5,
+          "reb": 11,
+          "ast": 6,
+          "tpm": 7
         }
       },
       "15": {
         "PG": {
-          "pts": 13,
-          "reb": 8,
-          "ast": 16,
+          "pts": 15,
+          "reb": 9,
+          "ast": 20,
           "tpm": 18
         },
         "SG": {
           "pts": 27,
-          "reb": 25,
-          "ast": 15,
+          "reb": 26,
+          "ast": 14,
           "tpm": 29
         },
         "SF": {
-          "pts": 29,
-          "reb": 16,
-          "ast": 26,
+          "pts": 30,
+          "reb": 18,
+          "ast": 29,
           "tpm": 29
         },
         "PF": {
           "pts": 26,
-          "reb": 27,
-          "ast": 25,
+          "reb": 26,
+          "ast": 24,
           "tpm": 29
         },
         "C": {
-          "pts": 21,
+          "pts": 22,
           "reb": 29,
           "ast": 16,
-          "tpm": 19
+          "tpm": 18
         }
       },
       "16": {
         "PG": {
           "pts": 17,
-          "reb": 23,
-          "ast": 4,
+          "reb": 20,
+          "ast": 5,
           "tpm": 7
         },
         "SG": {
-          "pts": 8,
+          "pts": 7,
           "reb": 29,
-          "ast": 22,
+          "ast": 20,
           "tpm": 8
         },
         "SF": {
-          "pts": 11,
+          "pts": 10,
           "reb": 7,
-          "ast": 7,
+          "ast": 6,
           "tpm": 2
         },
         "PF": {
           "pts": 2,
           "reb": 4,
           "ast": 1,
-          "tpm": 2
+          "tpm": 3
         },
         "C": {
-          "pts": 14,
+          "pts": 12,
           "reb": 9,
           "ast": 15,
-          "tpm": 17
+          "tpm": 14
         }
       },
       "17": {
         "PG": {
           "pts": 14,
-          "reb": 29,
-          "ast": 28,
-          "tpm": 12
+          "reb": 30,
+          "ast": 27,
+          "tpm": 10
         },
         "SG": {
-          "pts": 23,
+          "pts": 22,
           "reb": 3,
           "ast": 18,
           "tpm": 30
         },
         "SF": {
-          "pts": 19,
+          "pts": 20,
           "reb": 12,
-          "ast": 29,
-          "tpm": 14
+          "ast": 28,
+          "tpm": 21
         },
         "PF": {
           "pts": 27,
           "reb": 17,
           "ast": 16,
-          "tpm": 28
+          "tpm": 25
         },
         "C": {
-          "pts": 13,
-          "reb": 5,
+          "pts": 14,
+          "reb": 4,
           "ast": 3,
-          "tpm": 6
+          "tpm": 5
         }
       },
       "18": {
         "PG": {
           "pts": 2,
           "reb": 14,
-          "ast": 21,
+          "ast": 23,
           "tpm": 5
         },
         "SG": {
-          "pts": 12,
+          "pts": 10,
           "reb": 1,
           "ast": 1,
-          "tpm": 20
+          "tpm": 24
         },
         "SF": {
-          "pts": 24,
+          "pts": 23,
           "reb": 30,
           "ast": 9,
-          "tpm": 23
+          "tpm": 22
         },
         "PF": {
           "pts": 13,
           "reb": 12,
-          "ast": 21,
-          "tpm": 14
+          "ast": 19,
+          "tpm": 18
         },
         "C": {
-          "pts": 4,
+          "pts": 3,
           "reb": 3,
-          "ast": 11,
+          "ast": 10,
           "tpm": 29
         }
       },
       "19": {
         "PG": {
-          "pts": 3,
-          "reb": 18,
-          "ast": 11,
-          "tpm": 10
+          "pts": 4,
+          "reb": 24,
+          "ast": 9,
+          "tpm": 11
         },
         "SG": {
           "pts": 16,
-          "reb": 11,
-          "ast": 9,
-          "tpm": 26
+          "reb": 10,
+          "ast": 7,
+          "tpm": 23
         },
         "SF": {
           "pts": 22,
           "reb": 1,
-          "ast": 16,
+          "ast": 19,
           "tpm": 28
         },
         "PF": {
-          "pts": 30,
-          "reb": 20,
+          "pts": 29,
+          "reb": 16,
           "ast": 22,
-          "tpm": 17
+          "tpm": 15
         },
         "C": {
           "pts": 1,
-          "reb": 4,
-          "ast": 25,
-          "tpm": 5
+          "reb": 6,
+          "ast": 22,
+          "tpm": 10
         }
       },
       "20": {
         "PG": {
           "pts": 8,
-          "reb": 30,
-          "ast": 23,
-          "tpm": 9
+          "reb": 28,
+          "ast": 22,
+          "tpm": 8
         },
         "SG": {
-          "pts": 26,
-          "reb": 22,
-          "ast": 7,
-          "tpm": 16
+          "pts": 24,
+          "reb": 23,
+          "ast": 11,
+          "tpm": 13
         },
         "SF": {
           "pts": 7,
-          "reb": 19,
+          "reb": 17,
           "ast": 4,
-          "tpm": 5
+          "tpm": 8
         },
         "PF": {
-          "pts": 23,
-          "reb": 22,
-          "ast": 10,
-          "tpm": 6
+          "pts": 22,
+          "reb": 24,
+          "ast": 13,
+          "tpm": 4
         },
         "C": {
-          "pts": 12,
-          "reb": 12,
+          "pts": 13,
+          "reb": 10,
           "ast": 28,
-          "tpm": 24
+          "tpm": 28
         }
       },
       "21": {
         "PG": {
-          "pts": 26,
-          "reb": 22,
-          "ast": 3,
-          "tpm": 25
+          "pts": 27,
+          "reb": 25,
+          "ast": 2,
+          "tpm": 26
         },
         "SG": {
-          "pts": 24,
+          "pts": 25,
           "reb": 6,
-          "ast": 17,
-          "tpm": 25
+          "ast": 12,
+          "tpm": 22
         },
         "SF": {
           "pts": 5,
-          "reb": 18,
+          "reb": 19,
           "ast": 27,
-          "tpm": 6
+          "tpm": 7
         },
         "PF": {
           "pts": 4,
           "reb": 1,
           "ast": 9,
-          "tpm": 13
+          "tpm": 12
         },
         "C": {
           "pts": 29,
           "reb": 30,
           "ast": 29,
-          "tpm": 10
+          "tpm": 6
         }
       },
       "22": {
         "PG": {
           "pts": 23,
-          "reb": 16,
+          "reb": 19,
           "ast": 1,
-          "tpm": 8
+          "tpm": 6
         },
         "SG": {
-          "pts": 4,
-          "reb": 5,
-          "ast": 13,
-          "tpm": 5
+          "pts": 6,
+          "reb": 4,
+          "ast": 19,
+          "tpm": 4
         },
         "SF": {
-          "pts": 10,
-          "reb": 14,
-          "ast": 2,
-          "tpm": 4
+          "pts": 8,
+          "reb": 13,
+          "ast": 3,
+          "tpm": 6
         },
         "PF": {
           "pts": 1,
-          "reb": 14,
-          "ast": 15,
+          "reb": 13,
+          "ast": 14,
           "tpm": 10
         },
         "C": {
           "pts": 30,
           "reb": 22,
-          "ast": 21,
+          "ast": 18,
           "tpm": 20
         }
       },
       "23": {
         "PG": {
-          "pts": 25,
-          "reb": 27,
-          "ast": 20,
-          "tpm": 16
+          "pts": 26,
+          "reb": 29,
+          "ast": 17,
+          "tpm": 19
         },
         "SG": {
-          "pts": 17,
-          "reb": 23,
-          "ast": 21,
-          "tpm": 15
+          "pts": 18,
+          "reb": 17,
+          "ast": 22,
+          "tpm": 14
         },
         "SF": {
-          "pts": 21,
-          "reb": 21,
-          "ast": 24,
-          "tpm": 22
+          "pts": 19,
+          "reb": 20,
+          "ast": 25,
+          "tpm": 20
         },
         "PF": {
-          "pts": 20,
+          "pts": 18,
           "reb": 5,
-          "ast": 20,
-          "tpm": 24
+          "ast": 18,
+          "tpm": 22
         },
         "C": {
           "pts": 28,
           "reb": 18,
           "ast": 1,
-          "tpm": 14
+          "tpm": 12
         }
       },
       "24": {
         "PG": {
-          "pts": 19,
-          "reb": 24,
-          "ast": 14,
+          "pts": 20,
+          "reb": 23,
+          "ast": 15,
           "tpm": 15
         },
         "SG": {
           "pts": 3,
           "reb": 30,
-          "ast": 20,
-          "tpm": 10
+          "ast": 21,
+          "tpm": 11
         },
         "SF": {
           "pts": 1,
           "reb": 6,
-          "ast": 6,
+          "ast": 7,
           "tpm": 3
         },
         "PF": {
           "pts": 6,
-          "reb": 18,
-          "ast": 7,
+          "reb": 19,
+          "ast": 6,
           "tpm": 8
         },
         "C": {
-          "pts": 25,
+          "pts": 24,
           "reb": 7,
           "ast": 23,
-          "tpm": 26
+          "tpm": 25
         }
       },
       "25": {
         "PG": {
           "pts": 10,
           "reb": 26,
-          "ast": 5,
+          "ast": 4,
           "tpm": 27
         },
         "SG": {
-          "pts": 11,
-          "reb": 13,
+          "pts": 12,
+          "reb": 12,
           "ast": 27,
-          "tpm": 22
+          "tpm": 19
         },
         "SF": {
-          "pts": 27,
-          "reb": 10,
+          "pts": 28,
+          "reb": 9,
           "ast": 5,
           "tpm": 30
         },
         "PF": {
-          "pts": 8,
+          "pts": 7,
           "reb": 29,
           "ast": 23,
-          "tpm": 20
+          "tpm": 21
         },
         "C": {
-          "pts": 17,
-          "reb": 10,
-          "ast": 24,
-          "tpm": 22
+          "pts": 15,
+          "reb": 12,
+          "ast": 20,
+          "tpm": 19
         }
       },
       "26": {
         "PG": {
           "pts": 28,
           "reb": 17,
-          "ast": 2,
-          "tpm": 19
+          "ast": 3,
+          "tpm": 16
         },
         "SG": {
-          "pts": 25,
-          "reb": 26,
+          "pts": 28,
+          "reb": 25,
           "ast": 30,
-          "tpm": 9
+          "tpm": 10
         },
         "SF": {
           "pts": 6,
-          "reb": 9,
-          "ast": 3,
-          "tpm": 10
+          "reb": 8,
+          "ast": 2,
+          "tpm": 9
         },
         "PF": {
           "pts": 9,
           "reb": 10,
           "ast": 2,
-          "tpm": 7
+          "tpm": 6
         },
         "C": {
-          "pts": 11,
-          "reb": 13,
-          "ast": 22,
-          "tpm": 15
+          "pts": 10,
+          "reb": 14,
+          "ast": 21,
+          "tpm": 13
         }
       },
       "27": {
@@ -6035,123 +5731,123 @@
           "tpm": 3
         },
         "SG": {
-          "pts": 28,
-          "reb": 12,
+          "pts": 26,
+          "reb": 13,
           "ast": 16,
-          "tpm": 17
+          "tpm": 16
         },
         "SF": {
           "pts": 14,
           "reb": 22,
-          "ast": 23,
-          "tpm": 17
+          "ast": 22,
+          "tpm": 19
         },
         "PF": {
-          "pts": 29,
-          "reb": 26,
+          "pts": 30,
+          "reb": 27,
           "ast": 26,
           "tpm": 30
         },
         "C": {
-          "pts": 10,
+          "pts": 11,
           "reb": 25,
-          "ast": 14,
-          "tpm": 9
+          "ast": 11,
+          "tpm": 16
         }
       },
       "28": {
         "PG": {
-          "pts": 12,
+          "pts": 13,
           "reb": 4,
-          "ast": 13,
-          "tpm": 11
+          "ast": 11,
+          "tpm": 9
         },
         "SG": {
-          "pts": 18,
-          "reb": 14,
-          "ast": 12,
-          "tpm": 2
+          "pts": 20,
+          "reb": 16,
+          "ast": 15,
+          "tpm": 3
         },
         "SF": {
-          "pts": 9,
-          "reb": 4,
+          "pts": 12,
+          "reb": 5,
           "ast": 12,
-          "tpm": 15
+          "tpm": 14
         },
         "PF": {
           "pts": 10,
-          "reb": 13,
+          "reb": 11,
           "ast": 4,
-          "tpm": 4
+          "tpm": 5
         },
         "C": {
-          "pts": 24,
+          "pts": 21,
           "reb": 16,
-          "ast": 13,
-          "tpm": 18
+          "ast": 12,
+          "tpm": 23
         }
       },
       "29": {
         "PG": {
-          "pts": 27,
-          "reb": 9,
-          "ast": 9,
-          "tpm": 26
+          "pts": 25,
+          "reb": 8,
+          "ast": 10,
+          "tpm": 25
         },
         "SG": {
-          "pts": 1,
+          "pts": 2,
           "reb": 9,
-          "ast": 2,
+          "ast": 3,
           "tpm": 1
         },
         "SF": {
-          "pts": 20,
-          "reb": 20,
-          "ast": 14,
-          "tpm": 18
+          "pts": 21,
+          "reb": 21,
+          "ast": 13,
+          "tpm": 16
         },
         "PF": {
           "pts": 3,
           "reb": 6,
-          "ast": 6,
+          "ast": 5,
           "tpm": 1
         },
         "C": {
-          "pts": 8,
+          "pts": 7,
           "reb": 8,
           "ast": 17,
-          "tpm": 16
+          "tpm": 17
         }
       },
       "30": {
         "PG": {
-          "pts": 20,
-          "reb": 20,
-          "ast": 18,
+          "pts": 19,
+          "reb": 16,
+          "ast": 16,
           "tpm": 24
         },
         "SG": {
-          "pts": 7,
+          "pts": 5,
           "reb": 15,
-          "ast": 3,
-          "tpm": 23
+          "ast": 2,
+          "tpm": 25
         },
         "SF": {
           "pts": 13,
-          "reb": 11,
+          "reb": 10,
           "ast": 8,
-          "tpm": 19
+          "tpm": 15
         },
         "PF": {
           "pts": 19,
-          "reb": 11,
-          "ast": 27,
-          "tpm": 12
+          "reb": 8,
+          "ast": 28,
+          "tpm": 11
         },
         "C": {
           "pts": 2,
           "reb": 1,
-          "ast": 8,
+          "ast": 9,
           "tpm": 21
         }
       }
@@ -6223,674 +5919,674 @@
       },
       "3": {
         "PG": {
-          "pts": 32.41,
-          "reb": 4.96,
-          "ast": 9.16,
-          "tpm": 4.19
+          "pts": 32.4,
+          "reb": 4.81,
+          "ast": 9.06,
+          "tpm": 4.21
         },
         "SG": {
-          "pts": 22.37,
-          "reb": 6.52,
-          "ast": 4.5,
-          "tpm": 3.14
+          "pts": 22.3,
+          "reb": 6.87,
+          "ast": 4.55,
+          "tpm": 3.25
         },
         "SF": {
-          "pts": 17.98,
-          "reb": 7.56,
-          "ast": 4.27,
-          "tpm": 1.96
+          "pts": 18.03,
+          "reb": 7.84,
+          "ast": 4.34,
+          "tpm": 1.99
         },
         "PF": {
-          "pts": 21.92,
-          "reb": 11.57,
-          "ast": 4.02,
-          "tpm": 2.41
+          "pts": 22.18,
+          "reb": 11.27,
+          "ast": 3.98,
+          "tpm": 2.39
         },
         "C": {
-          "pts": 23.44,
-          "reb": 15.39,
-          "ast": 4.88,
-          "tpm": 1.43
+          "pts": 22.74,
+          "reb": 15.49,
+          "ast": 4.86,
+          "tpm": 1.38
         }
       },
       "4": {
         "PG": {
-          "pts": 25.35,
-          "reb": 5.18,
-          "ast": 8.68,
-          "tpm": 3.71
+          "pts": 24.56,
+          "reb": 5.36,
+          "ast": 8.66,
+          "tpm": 3.63
         },
         "SG": {
-          "pts": 26.24,
-          "reb": 7.18,
-          "ast": 4.7,
-          "tpm": 3.07
+          "pts": 26.72,
+          "reb": 7.12,
+          "ast": 4.68,
+          "tpm": 3.24
         },
         "SF": {
-          "pts": 21.06,
-          "reb": 9.53,
+          "pts": 20.93,
+          "reb": 9.22,
           "ast": 5.05,
-          "tpm": 2.45
+          "tpm": 2.35
         },
         "PF": {
-          "pts": 23.35,
-          "reb": 9.42,
-          "ast": 5.02,
-          "tpm": 2.15
+          "pts": 23.47,
+          "reb": 9.63,
+          "ast": 4.88,
+          "tpm": 2.09
         },
         "C": {
-          "pts": 23.38,
-          "reb": 15.35,
-          "ast": 3.85,
-          "tpm": 1.05
+          "pts": 22.8,
+          "reb": 15.38,
+          "ast": 3.7,
+          "tpm": 1.01
         }
       },
       "5": {
         "PG": {
-          "pts": 26.11,
-          "reb": 5.58,
-          "ast": 9.99,
-          "tpm": 3.41
+          "pts": 25.88,
+          "reb": 5.59,
+          "ast": 10,
+          "tpm": 3.38
         },
         "SG": {
-          "pts": 23.33,
-          "reb": 6.83,
-          "ast": 4.2,
-          "tpm": 3.36
+          "pts": 23.53,
+          "reb": 6.78,
+          "ast": 4.43,
+          "tpm": 3.51
         },
         "SF": {
-          "pts": 19.58,
-          "reb": 7.9,
-          "ast": 4.84,
-          "tpm": 2.54
+          "pts": 19.71,
+          "reb": 7.74,
+          "ast": 4.79,
+          "tpm": 2.58
         },
         "PF": {
-          "pts": 25.09,
-          "reb": 9.44,
-          "ast": 4.3,
-          "tpm": 2.68
+          "pts": 25.38,
+          "reb": 9.4,
+          "ast": 4.49,
+          "tpm": 2.7
         },
         "C": {
-          "pts": 22.16,
-          "reb": 16.21,
-          "ast": 4.08,
-          "tpm": 1.81
+          "pts": 22.92,
+          "reb": 16.41,
+          "ast": 4.31,
+          "tpm": 1.91
         }
       },
       "6": {
         "PG": {
-          "pts": 23.55,
-          "reb": 6.53,
-          "ast": 9.36,
-          "tpm": 3.28
+          "pts": 23.33,
+          "reb": 6.47,
+          "ast": 9.05,
+          "tpm": 3.17
         },
         "SG": {
-          "pts": 21.24,
-          "reb": 6.46,
-          "ast": 4.89,
-          "tpm": 2.97
+          "pts": 21.47,
+          "reb": 6.65,
+          "ast": 4.84,
+          "tpm": 2.96
         },
         "SF": {
-          "pts": 23.42,
-          "reb": 8.83,
-          "ast": 4.41,
-          "tpm": 3.11
+          "pts": 23.44,
+          "reb": 8.73,
+          "ast": 4.38,
+          "tpm": 3.2
         },
         "PF": {
-          "pts": 22.33,
-          "reb": 9.48,
-          "ast": 4.46,
-          "tpm": 2.76
+          "pts": 22.4,
+          "reb": 9.33,
+          "ast": 4.48,
+          "tpm": 2.87
         },
         "C": {
-          "pts": 22.17,
-          "reb": 14.24,
+          "pts": 21.09,
+          "reb": 14.61,
           "ast": 4.25,
-          "tpm": 0.8
+          "tpm": 0.74
         }
       },
       "7": {
         "PG": {
-          "pts": 22.22,
-          "reb": 6.06,
-          "ast": 8.94,
-          "tpm": 2.92
+          "pts": 23.02,
+          "reb": 5.97,
+          "ast": 8.9,
+          "tpm": 3.18
         },
         "SG": {
-          "pts": 23.53,
-          "reb": 7.15,
-          "ast": 5.68,
-          "tpm": 3.44
+          "pts": 23.22,
+          "reb": 7.34,
+          "ast": 5.69,
+          "tpm": 3.36
         },
         "SF": {
-          "pts": 23.69,
-          "reb": 6.82,
-          "ast": 4.56,
-          "tpm": 2.99
+          "pts": 23.81,
+          "reb": 6.78,
+          "ast": 4.8,
+          "tpm": 3.1
         },
         "PF": {
-          "pts": 22.75,
-          "reb": 10,
-          "ast": 3.41,
-          "tpm": 2.82
+          "pts": 23.05,
+          "reb": 10.01,
+          "ast": 3.74,
+          "tpm": 2.72
         },
         "C": {
-          "pts": 20.82,
+          "pts": 21.21,
           "reb": 14.41,
-          "ast": 5.73,
-          "tpm": 1.36
+          "ast": 5.66,
+          "tpm": 1.51
         }
       },
       "8": {
         "PG": {
-          "pts": 21.62,
-          "reb": 4.94,
-          "ast": 7.7,
-          "tpm": 2.42
+          "pts": 22.08,
+          "reb": 4.97,
+          "ast": 7.57,
+          "tpm": 2.32
         },
         "SG": {
-          "pts": 20.76,
-          "reb": 6.02,
-          "ast": 4.39,
-          "tpm": 3.14
+          "pts": 20.05,
+          "reb": 5.9,
+          "ast": 4.3,
+          "tpm": 3.02
         },
         "SF": {
-          "pts": 21.31,
-          "reb": 8.57,
-          "ast": 3.99,
-          "tpm": 2.97
+          "pts": 21.06,
+          "reb": 8.69,
+          "ast": 4,
+          "tpm": 2.89
         },
         "PF": {
-          "pts": 22.12,
-          "reb": 11.94,
+          "pts": 22.17,
+          "reb": 11.9,
           "ast": 4.22,
-          "tpm": 1.9
+          "tpm": 1.86
         },
         "C": {
-          "pts": 19.21,
-          "reb": 15.56,
-          "ast": 3.35,
-          "tpm": 0.85
+          "pts": 19.37,
+          "reb": 15.5,
+          "ast": 3.34,
+          "tpm": 0.81
         }
       },
       "9": {
         "PG": {
-          "pts": 24.6,
-          "reb": 6.34,
-          "ast": 9.28,
-          "tpm": 3.3
+          "pts": 24.16,
+          "reb": 6.21,
+          "ast": 9.23,
+          "tpm": 3.19
         },
         "SG": {
-          "pts": 21.19,
-          "reb": 6.06,
-          "ast": 5.46,
-          "tpm": 2.91
+          "pts": 21.33,
+          "reb": 6.16,
+          "ast": 5.44,
+          "tpm": 2.93
         },
         "SF": {
-          "pts": 22.27,
-          "reb": 8.84,
-          "ast": 4.3,
+          "pts": 22.62,
+          "reb": 8.6,
+          "ast": 4.25,
           "tpm": 3.29
         },
         "PF": {
-          "pts": 22.15,
-          "reb": 8.49,
-          "ast": 4.02,
-          "tpm": 2.53
+          "pts": 22.14,
+          "reb": 8.38,
+          "ast": 4.04,
+          "tpm": 2.49
         },
         "C": {
-          "pts": 21.1,
-          "reb": 14.75,
-          "ast": 4.6,
-          "tpm": 1.05
+          "pts": 21.31,
+          "reb": 14.46,
+          "ast": 4.8,
+          "tpm": 1.12
         }
       },
       "10": {
         "PG": {
-          "pts": 25.25,
-          "reb": 4.61,
-          "ast": 7.94,
-          "tpm": 3.53
+          "pts": 25.09,
+          "reb": 4.58,
+          "ast": 8.05,
+          "tpm": 3.51
         },
         "SG": {
-          "pts": 22.25,
-          "reb": 5.45,
-          "ast": 4.14,
-          "tpm": 2.83
+          "pts": 22.08,
+          "reb": 5.81,
+          "ast": 4.11,
+          "tpm": 2.82
         },
         "SF": {
-          "pts": 22.25,
+          "pts": 22.48,
           "reb": 6.91,
-          "ast": 4.11,
-          "tpm": 2.5
+          "ast": 4.22,
+          "tpm": 2.48
         },
         "PF": {
-          "pts": 19.11,
-          "reb": 10.32,
-          "ast": 4.5,
-          "tpm": 2.02
+          "pts": 19.28,
+          "reb": 10.51,
+          "ast": 4.38,
+          "tpm": 2.1
         },
         "C": {
           "pts": 19.55,
-          "reb": 12.75,
-          "ast": 3.92,
-          "tpm": 0.78
+          "reb": 12.55,
+          "ast": 3.83,
+          "tpm": 0.75
         }
       },
       "11": {
         "PG": {
-          "pts": 27.32,
-          "reb": 5.53,
-          "ast": 7.82,
-          "tpm": 4.12
+          "pts": 27.64,
+          "reb": 5.58,
+          "ast": 8.12,
+          "tpm": 4.22
         },
         "SG": {
-          "pts": 21.85,
-          "reb": 6.59,
-          "ast": 5.24,
-          "tpm": 3.16
+          "pts": 21.92,
+          "reb": 6.71,
+          "ast": 5.1,
+          "tpm": 3.14
         },
         "SF": {
-          "pts": 21.3,
-          "reb": 8.6,
+          "pts": 20.99,
+          "reb": 8.56,
           "ast": 3.24,
-          "tpm": 2.57
+          "tpm": 2.58
         },
         "PF": {
-          "pts": 22.22,
-          "reb": 10.26,
-          "ast": 5.81,
-          "tpm": 2.62
+          "pts": 22.21,
+          "reb": 10.54,
+          "ast": 5.93,
+          "tpm": 2.55
         },
         "C": {
-          "pts": 22.52,
-          "reb": 15.59,
-          "ast": 4.12,
-          "tpm": 1.48
+          "pts": 22.14,
+          "reb": 15.37,
+          "ast": 4.1,
+          "tpm": 1.43
         }
       },
       "12": {
         "PG": {
-          "pts": 27.03,
+          "pts": 26.51,
           "reb": 5.64,
-          "ast": 7.65,
-          "tpm": 3.53
+          "ast": 7.63,
+          "tpm": 3.58
         },
         "SG": {
-          "pts": 23,
-          "reb": 6.49,
-          "ast": 5.84,
-          "tpm": 3.15
+          "pts": 22.86,
+          "reb": 6.67,
+          "ast": 5.78,
+          "tpm": 3.07
         },
         "SF": {
-          "pts": 22.07,
-          "reb": 8.1,
-          "ast": 4.43,
-          "tpm": 2.8
+          "pts": 22.9,
+          "reb": 7.96,
+          "ast": 4.66,
+          "tpm": 2.94
         },
         "PF": {
-          "pts": 20.23,
+          "pts": 20.46,
           "reb": 9.89,
-          "ast": 4.01,
-          "tpm": 2.12
+          "ast": 3.87,
+          "tpm": 2.35
         },
         "C": {
-          "pts": 21.75,
+          "pts": 22.02,
           "reb": 16.05,
-          "ast": 4.6,
-          "tpm": 0.71
+          "ast": 4.93,
+          "tpm": 0.67
         }
       },
       "13": {
         "PG": {
-          "pts": 26.66,
+          "pts": 26.91,
           "reb": 5.38,
-          "ast": 9.13,
-          "tpm": 3.67
+          "ast": 9.38,
+          "tpm": 3.72
         },
         "SG": {
-          "pts": 23.25,
-          "reb": 6.57,
-          "ast": 5.52,
-          "tpm": 3.42
+          "pts": 22.75,
+          "reb": 6.6,
+          "ast": 5.56,
+          "tpm": 3.28
         },
         "SF": {
-          "pts": 18.44,
-          "reb": 8.11,
-          "ast": 4.29,
-          "tpm": 2.6
+          "pts": 18.6,
+          "reb": 7.9,
+          "ast": 4.24,
+          "tpm": 2.67
         },
         "PF": {
-          "pts": 22.89,
+          "pts": 23.39,
           "reb": 8.07,
-          "ast": 3.42,
-          "tpm": 2.7
+          "ast": 3.32,
+          "tpm": 2.77
         },
         "C": {
-          "pts": 19.3,
-          "reb": 15.47,
-          "ast": 3.78,
-          "tpm": 1.05
+          "pts": 19.59,
+          "reb": 15.32,
+          "ast": 4.03,
+          "tpm": 0.99
         }
       },
       "14": {
         "PG": {
-          "pts": 31.25,
-          "reb": 6.09,
-          "ast": 8.31,
-          "tpm": 4.53
+          "pts": 30.88,
+          "reb": 6.19,
+          "ast": 8.12,
+          "tpm": 4.39
         },
         "SG": {
-          "pts": 25.52,
-          "reb": 6.03,
-          "ast": 5.47,
-          "tpm": 3.61
+          "pts": 25.33,
+          "reb": 5.97,
+          "ast": 5.35,
+          "tpm": 3.56
         },
         "SF": {
-          "pts": 18.59,
-          "reb": 8.84,
-          "ast": 5.41,
-          "tpm": 2.39
+          "pts": 18.26,
+          "reb": 8.91,
+          "ast": 5.33,
+          "tpm": 2.33
         },
         "PF": {
-          "pts": 21.55,
-          "reb": 10.44,
-          "ast": 5.31,
-          "tpm": 2.65
+          "pts": 21.1,
+          "reb": 10.73,
+          "ast": 5.18,
+          "tpm": 2.56
         },
         "C": {
-          "pts": 19.45,
-          "reb": 14.4,
-          "ast": 3.97,
-          "tpm": 1.02
+          "pts": 19.31,
+          "reb": 14.23,
+          "ast": 3.91,
+          "tpm": 0.99
         }
       },
       "15": {
         "PG": {
-          "pts": 25.12,
-          "reb": 5.47,
-          "ast": 8.68,
+          "pts": 25,
+          "reb": 5.57,
+          "ast": 8.86,
           "tpm": 3.47
         },
         "SG": {
-          "pts": 24.12,
-          "reb": 7,
+          "pts": 24,
+          "reb": 6.93,
           "ast": 4.73,
-          "tpm": 3.62
+          "tpm": 3.6
         },
         "SF": {
-          "pts": 23.55,
-          "reb": 8.11,
-          "ast": 4.9,
-          "tpm": 3.61
+          "pts": 24.43,
+          "reb": 8.03,
+          "ast": 5.11,
+          "tpm": 3.71
         },
         "PF": {
-          "pts": 24,
-          "reb": 11.3,
-          "ast": 4.83,
-          "tpm": 2.98
+          "pts": 23.86,
+          "reb": 11.24,
+          "ast": 4.74,
+          "tpm": 2.92
         },
         "C": {
-          "pts": 22.46,
-          "reb": 16.62,
-          "ast": 4.49,
-          "tpm": 1.24
+          "pts": 22.43,
+          "reb": 16.67,
+          "ast": 4.38,
+          "tpm": 1.21
         }
       },
       "16": {
         "PG": {
-          "pts": 25.66,
-          "reb": 6.17,
-          "ast": 7.29,
-          "tpm": 2.98
+          "pts": 25.59,
+          "reb": 6.19,
+          "ast": 7.34,
+          "tpm": 3
         },
         "SG": {
-          "pts": 21.46,
-          "reb": 7.45,
-          "ast": 5.03,
-          "tpm": 3.11
+          "pts": 21.37,
+          "reb": 7.38,
+          "ast": 4.92,
+          "tpm": 3.05
         },
         "SF": {
-          "pts": 19.82,
-          "reb": 7.09,
-          "ast": 3.63,
-          "tpm": 2.21
+          "pts": 19.79,
+          "reb": 7.24,
+          "ast": 3.59,
+          "tpm": 2.22
         },
         "PF": {
-          "pts": 17.5,
-          "reb": 8.73,
-          "ast": 2.77,
-          "tpm": 1.86
+          "pts": 18,
+          "reb": 8.6,
+          "ast": 2.72,
+          "tpm": 1.93
         },
         "C": {
-          "pts": 20.59,
-          "reb": 13.87,
-          "ast": 4.44,
-          "tpm": 1.2
+          "pts": 20.42,
+          "reb": 14.01,
+          "ast": 4.35,
+          "tpm": 1.12
         }
       },
       "17": {
         "PG": {
-          "pts": 25.19,
-          "reb": 6.61,
-          "ast": 9.38,
-          "tpm": 3.19
+          "pts": 24.79,
+          "reb": 6.55,
+          "ast": 9.25,
+          "tpm": 3.11
         },
         "SG": {
-          "pts": 23.75,
-          "reb": 5.61,
-          "ast": 4.83,
-          "tpm": 3.76
+          "pts": 23.24,
+          "reb": 5.65,
+          "ast": 4.84,
+          "tpm": 3.7
         },
         "SF": {
-          "pts": 21.49,
-          "reb": 7.8,
-          "ast": 5.22,
-          "tpm": 2.58
+          "pts": 21.65,
+          "reb": 7.77,
+          "ast": 5.07,
+          "tpm": 2.79
         },
         "PF": {
-          "pts": 24.39,
-          "reb": 10.19,
-          "ast": 4.25,
-          "tpm": 2.82
+          "pts": 24.71,
+          "reb": 9.94,
+          "ast": 4.3,
+          "tpm": 2.74
         },
         "C": {
-          "pts": 20.48,
-          "reb": 12.51,
-          "ast": 3.6,
-          "tpm": 0.94
+          "pts": 20.59,
+          "reb": 12.42,
+          "ast": 3.47,
+          "tpm": 0.89
         }
       },
       "18": {
         "PG": {
           "pts": 21.02,
-          "reb": 5.91,
-          "ast": 8.91,
-          "tpm": 2.75
+          "reb": 5.84,
+          "ast": 8.94,
+          "tpm": 2.79
         },
         "SG": {
-          "pts": 22.01,
-          "reb": 5.29,
-          "ast": 3.58,
-          "tpm": 3.39
+          "pts": 21.73,
+          "reb": 5.43,
+          "ast": 3.56,
+          "tpm": 3.41
         },
         "SF": {
-          "pts": 22.11,
-          "reb": 9.74,
-          "ast": 3.85,
+          "pts": 22.08,
+          "reb": 9.52,
+          "ast": 3.86,
           "tpm": 2.85
         },
         "PF": {
-          "pts": 21.7,
-          "reb": 9.62,
-          "ast": 4.59,
-          "tpm": 2.36
+          "pts": 22.05,
+          "reb": 9.49,
+          "ast": 4.45,
+          "tpm": 2.54
         },
         "C": {
-          "pts": 18.73,
-          "reb": 12.25,
-          "ast": 4.15,
-          "tpm": 1.67
+          "pts": 18.63,
+          "reb": 12.32,
+          "ast": 4.14,
+          "tpm": 1.58
         }
       },
       "19": {
         "PG": {
-          "pts": 21.42,
-          "reb": 6.06,
-          "ast": 7.86,
-          "tpm": 3.09
+          "pts": 21.93,
+          "reb": 6.25,
+          "ast": 7.7,
+          "tpm": 3.12
         },
         "SG": {
-          "pts": 22.54,
-          "reb": 6.07,
-          "ast": 4.55,
-          "tpm": 3.46
+          "pts": 22.6,
+          "reb": 6.06,
+          "ast": 4.48,
+          "tpm": 3.4
         },
         "SF": {
-          "pts": 21.78,
-          "reb": 6.11,
-          "ast": 4.24,
+          "pts": 21.7,
+          "reb": 6.05,
+          "ast": 4.36,
           "tpm": 3.54
         },
         "PF": {
-          "pts": 26.4,
-          "reb": 10.3,
-          "ast": 4.6,
-          "tpm": 2.45
+          "pts": 25.55,
+          "reb": 9.92,
+          "ast": 4.54,
+          "tpm": 2.38
         },
         "C": {
-          "pts": 16.57,
-          "reb": 12.46,
-          "ast": 4.84,
-          "tpm": 0.9
+          "pts": 16.69,
+          "reb": 12.59,
+          "ast": 4.75,
+          "tpm": 1.01
         }
       },
       "20": {
         "PG": {
-          "pts": 23.23,
-          "reb": 6.67,
-          "ast": 8.96,
-          "tpm": 3
+          "pts": 23.29,
+          "reb": 6.49,
+          "ast": 8.93,
+          "tpm": 3.04
         },
         "SG": {
-          "pts": 24.12,
-          "reb": 6.68,
-          "ast": 4.42,
-          "tpm": 3.21
+          "pts": 23.71,
+          "reb": 6.81,
+          "ast": 4.58,
+          "tpm": 3.17
         },
         "SF": {
-          "pts": 19.42,
-          "reb": 8.26,
-          "ast": 3.44,
-          "tpm": 2.36
+          "pts": 19.56,
+          "reb": 8.02,
+          "ast": 3.47,
+          "tpm": 2.38
         },
         "PF": {
-          "pts": 23.23,
-          "reb": 10.43,
-          "ast": 3.97,
-          "tpm": 2.04
+          "pts": 23.12,
+          "reb": 10.78,
+          "ast": 4.07,
+          "tpm": 1.96
         },
         "C": {
-          "pts": 20.14,
-          "reb": 14.35,
-          "ast": 5.23,
-          "tpm": 1.4
+          "pts": 20.53,
+          "reb": 14.19,
+          "ast": 5.15,
+          "tpm": 1.57
         }
       },
       "21": {
         "PG": {
-          "pts": 27.89,
-          "reb": 6.15,
-          "ast": 6.97,
-          "tpm": 3.89
+          "pts": 28.37,
+          "reb": 6.34,
+          "ast": 6.79,
+          "tpm": 3.95
         },
         "SG": {
-          "pts": 23.92,
-          "reb": 6,
-          "ast": 4.77,
-          "tpm": 3.45
+          "pts": 23.82,
+          "reb": 5.88,
+          "ast": 4.61,
+          "tpm": 3.39
         },
         "SF": {
-          "pts": 18.63,
-          "reb": 8.19,
-          "ast": 5.03,
-          "tpm": 2.39
+          "pts": 19.12,
+          "reb": 8.1,
+          "ast": 5.06,
+          "tpm": 2.37
         },
         "PF": {
-          "pts": 18.83,
-          "reb": 8.04,
-          "ast": 3.97,
-          "tpm": 2.31
+          "pts": 18.49,
+          "reb": 8.05,
+          "ast": 3.91,
+          "tpm": 2.34
         },
         "C": {
-          "pts": 24.64,
-          "reb": 17.19,
-          "ast": 5.54,
-          "tpm": 1.04
+          "pts": 24.29,
+          "reb": 17.42,
+          "ast": 5.44,
+          "tpm": 0.99
         }
       },
       "22": {
         "PG": {
-          "pts": 27.05,
-          "reb": 6.02,
-          "ast": 5.67,
-          "tpm": 2.99
+          "pts": 27.24,
+          "reb": 5.99,
+          "ast": 5.73,
+          "tpm": 2.97
         },
         "SG": {
-          "pts": 21.17,
-          "reb": 5.65,
-          "ast": 4.69,
-          "tpm": 2.96
+          "pts": 21.36,
+          "reb": 5.75,
+          "ast": 4.89,
+          "tpm": 2.89
         },
         "SF": {
-          "pts": 19.79,
-          "reb": 7.97,
-          "ast": 3.37,
-          "tpm": 2.35
+          "pts": 19.7,
+          "reb": 7.81,
+          "ast": 3.39,
+          "tpm": 2.37
         },
         "PF": {
-          "pts": 17.13,
-          "reb": 9.74,
-          "ast": 4.25,
-          "tpm": 2.14
+          "pts": 17.53,
+          "reb": 9.6,
+          "ast": 4.13,
+          "tpm": 2.22
         },
         "C": {
-          "pts": 24.91,
-          "reb": 15.52,
-          "ast": 4.64,
-          "tpm": 1.28
+          "pts": 25.13,
+          "reb": 15.48,
+          "ast": 4.53,
+          "tpm": 1.34
         }
       },
       "23": {
         "PG": {
-          "pts": 27.88,
+          "pts": 28.17,
           "reb": 6.5,
-          "ast": 8.9,
-          "tpm": 3.4
+          "ast": 8.57,
+          "tpm": 3.51
         },
         "SG": {
-          "pts": 22.61,
-          "reb": 6.71,
-          "ast": 5,
-          "tpm": 3.2
+          "pts": 22.85,
+          "reb": 6.6,
+          "ast": 4.95,
+          "tpm": 3.21
         },
         "SF": {
-          "pts": 21.69,
-          "reb": 8.35,
-          "ast": 4.8,
-          "tpm": 2.83
-        },
-        "PF": {
-          "pts": 22.67,
-          "reb": 8.93,
-          "ast": 4.57,
+          "pts": 21.23,
+          "reb": 8.27,
+          "ast": 4.93,
           "tpm": 2.72
         },
+        "PF": {
+          "pts": 22.29,
+          "reb": 9.1,
+          "ast": 4.45,
+          "tpm": 2.69
+        },
         "C": {
-          "pts": 23.99,
-          "reb": 15.2,
-          "ast": 3.22,
-          "tpm": 1.11
+          "pts": 23.62,
+          "reb": 15.28,
+          "ast": 3.15,
+          "tpm": 1.06
         }
       },
       "24": {
@@ -6927,130 +6623,130 @@
       },
       "25": {
         "PG": {
-          "pts": 23.6,
-          "reb": 6.44,
-          "ast": 7.43,
-          "tpm": 4.04
+          "pts": 23.35,
+          "reb": 6.46,
+          "ast": 7.19,
+          "tpm": 3.96
         },
         "SG": {
-          "pts": 22,
-          "reb": 6.26,
-          "ast": 5.58,
-          "tpm": 3.43
+          "pts": 22.04,
+          "reb": 6.18,
+          "ast": 5.67,
+          "tpm": 3.36
         },
         "SF": {
-          "pts": 23.37,
+          "pts": 23.78,
           "reb": 7.71,
-          "ast": 3.55,
-          "tpm": 3.83
+          "ast": 3.5,
+          "tpm": 3.89
         },
         "PF": {
-          "pts": 20.56,
-          "reb": 11.67,
-          "ast": 4.7,
-          "tpm": 2.65
+          "pts": 20.33,
+          "reb": 11.5,
+          "ast": 4.68,
+          "tpm": 2.58
         },
         "C": {
-          "pts": 21.53,
-          "reb": 14.24,
-          "ast": 4.83,
-          "tpm": 1.3
+          "pts": 21.09,
+          "reb": 14.29,
+          "ast": 4.69,
+          "tpm": 1.26
         }
       },
       "26": {
         "PG": {
-          "pts": 29.1,
-          "reb": 6.03,
-          "ast": 6.97,
-          "tpm": 3.48
+          "pts": 29.6,
+          "reb": 5.97,
+          "ast": 7.05,
+          "tpm": 3.38
         },
         "SG": {
-          "pts": 23.99,
-          "reb": 7.05,
-          "ast": 6.03,
-          "tpm": 3.13
+          "pts": 24.37,
+          "reb": 6.91,
+          "ast": 5.94,
+          "tpm": 3.1
         },
         "SF": {
-          "pts": 19.39,
-          "reb": 7.61,
-          "ast": 3.41,
-          "tpm": 2.47
+          "pts": 19.17,
+          "reb": 7.62,
+          "ast": 3.37,
+          "tpm": 2.43
         },
         "PF": {
-          "pts": 20.9,
-          "reb": 9.51,
-          "ast": 2.83,
-          "tpm": 2.05
+          "pts": 20.61,
+          "reb": 9.45,
+          "ast": 2.97,
+          "tpm": 2.04
         },
         "C": {
-          "pts": 20.04,
-          "reb": 14.37,
-          "ast": 4.68,
-          "tpm": 1.13
+          "pts": 19.92,
+          "reb": 14.44,
+          "ast": 4.7,
+          "tpm": 1.09
         }
       },
       "27": {
         "PG": {
-          "pts": 23.19,
-          "reb": 5.99,
-          "ast": 10,
-          "tpm": 2.68
+          "pts": 23.12,
+          "reb": 5.91,
+          "ast": 10.14,
+          "tpm": 2.67
         },
         "SG": {
-          "pts": 24.24,
-          "reb": 6.21,
-          "ast": 4.75,
-          "tpm": 3.31
-        },
-        "SF": {
-          "pts": 21.06,
-          "reb": 8.42,
-          "ast": 4.75,
-          "tpm": 2.64
-        },
-        "PF": {
-          "pts": 26.1,
-          "reb": 11.27,
-          "ast": 4.88,
+          "pts": 23.89,
+          "reb": 6.22,
+          "ast": 4.79,
           "tpm": 3.25
         },
+        "SF": {
+          "pts": 20.8,
+          "reb": 8.42,
+          "ast": 4.68,
+          "tpm": 2.68
+        },
+        "PF": {
+          "pts": 26.22,
+          "reb": 11.25,
+          "ast": 4.8,
+          "tpm": 3.33
+        },
         "C": {
-          "pts": 19.79,
-          "reb": 15.91,
-          "ast": 4.32,
-          "tpm": 1.04
+          "pts": 20.13,
+          "reb": 15.96,
+          "ast": 4.21,
+          "tpm": 1.13
         }
       },
       "28": {
         "PG": {
-          "pts": 24.85,
-          "reb": 5.09,
-          "ast": 8.01,
-          "tpm": 3.11
+          "pts": 24.63,
+          "reb": 5.05,
+          "ast": 7.98,
+          "tpm": 3.06
         },
         "SG": {
-          "pts": 22.85,
-          "reb": 6.3,
-          "ast": 4.68,
-          "tpm": 2.8
+          "pts": 23.05,
+          "reb": 6.43,
+          "ast": 4.76,
+          "tpm": 2.89
         },
         "SF": {
-          "pts": 19.79,
-          "reb": 6.89,
-          "ast": 4.1,
+          "pts": 20.45,
+          "reb": 7.05,
+          "ast": 4.19,
           "tpm": 2.6
         },
         "PF": {
-          "pts": 21.06,
-          "reb": 9.69,
-          "ast": 3.42,
-          "tpm": 1.93
+          "pts": 21.01,
+          "reb": 9.49,
+          "ast": 3.4,
+          "tpm": 1.98
         },
         "C": {
-          "pts": 22.59,
-          "reb": 14.61,
-          "ast": 4.29,
-          "tpm": 1.24
+          "pts": 22.31,
+          "reb": 14.56,
+          "ast": 4.21,
+          "tpm": 1.4
         }
       },
       "29": {
@@ -7087,34 +6783,34 @@
       },
       "30": {
         "PG": {
-          "pts": 26.62,
-          "reb": 6.06,
-          "ast": 8.73,
-          "tpm": 3.87
+          "pts": 26.16,
+          "reb": 5.94,
+          "ast": 8.44,
+          "tpm": 3.73
         },
         "SG": {
-          "pts": 21.43,
-          "reb": 6.33,
-          "ast": 4.06,
-          "tpm": 3.43
+          "pts": 21.33,
+          "reb": 6.41,
+          "ast": 3.97,
+          "tpm": 3.48
         },
         "SF": {
-          "pts": 20.66,
-          "reb": 7.72,
-          "ast": 3.64,
-          "tpm": 2.65
+          "pts": 20.76,
+          "reb": 7.73,
+          "ast": 3.61,
+          "tpm": 2.62
         },
         "PF": {
-          "pts": 22.4,
-          "reb": 9.55,
-          "ast": 4.91,
-          "tpm": 2.29
+          "pts": 22.33,
+          "reb": 9.39,
+          "ast": 5.02,
+          "tpm": 2.27
         },
         "C": {
-          "pts": 17.62,
-          "reb": 10.85,
-          "ast": 4.02,
-          "tpm": 1.28
+          "pts": 18.5,
+          "reb": 10.86,
+          "ast": 4.13,
+          "tpm": 1.37
         }
       }
     }
