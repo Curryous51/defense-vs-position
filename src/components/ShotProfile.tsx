@@ -24,11 +24,19 @@ const TYPES: Array<{ key: string; label: string }> = [
 ];
 
 /**
- * The tracking feed splits catch-and-shoot and pull-up shots for offenses only,
- * so no defense is ranked on those two against a shot type. Synergy ranks every
- * defense on the play types, and two of them are the same shot: a spot-up is a
- * catch-and-shoot, and a pick-and-roll ball handler's shot is a pull-up. Those
- * ranks stand in for the missing pair.
+ * The two shot-type ranks the shot sync writes from the opponent shooting
+ * dashboard, which splits every defense's shots faced by shot range. These are
+ * the real numbers the tiles name.
+ */
+const SHOT_TYPE_OF: Record<string, { key: string; against: string }> = {
+  catchShoot: { key: "catchShoot", against: "catch-and-shoot shots" },
+  pullUp: { key: "pullUp", against: "pull-up shots" },
+};
+
+/**
+ * Until a shot sync writes those splits, the tiles fall back to the nearest
+ * Synergy play types, which every defense is already ranked on: a spot-up is a
+ * catch-and-shoot and a pick-and-roll ball handler's shot is a pull-up.
  */
 const PLAY_TYPE_OF: Record<string, { key: string; against: string }> = {
   catchShoot: { key: "Spotup", against: "spot-up shots" },
@@ -448,15 +456,21 @@ export function ShotTypeAnalysis({
       };
     }
     const line = player?.types?.[type.key];
+    const shotType = SHOT_TYPE_OF[type.key];
     const playType = PLAY_TYPE_OF[type.key];
+    // The shot dashboard's own split when the file carries it, the play-type
+    // rank from an older sync when it does not.
+    const ownRank = shotType ? (defense[shotType.key]?.rank ?? null) : null;
+    const fallbackRank = playType
+      ? (playTypes?.defenses[opponentAbbr]?.[playType.key]?.rank ?? null)
+      : null;
     return {
       ...type,
       fgPct: line?.fgPct ?? null,
       fga: line?.fga ?? null,
-      rank: playType
-        ? (playTypes?.defenses[opponentAbbr]?.[playType.key]?.rank ?? null)
-        : null,
-      against: playType?.against ?? `${type.label} shots`,
+      rank: ownRank ?? fallbackRank,
+      against:
+        (ownRank !== null ? shotType : playType)?.against ?? `${type.label} shots`,
       detail: line ? `${line.fga} FGA per game` : "no tracking",
     };
   });
@@ -511,10 +525,10 @@ export function ShotTypeAnalysis({
         Field-goal percentage by shot type, with the defense's rank against it
         where the data supports one. Catch-and-shoot and pull-up splits come from
         the league's shot-type tracking; under ten feet comes from the shot chart.
-        The league ranks no defense on catch-and-shoot or pull-up shots, so those
-        two ranks are its play-type ranks: {opponentAbbr}'s spot-up defense stands
-        in for the catch-and-shoot, and its pick-and-roll ball handler defense for
-        the pull-up.
+        The two defensive ranks are the opponent shooting dashboard's own splits,
+        1 = allows the lowest percentage. Until a shot sync writes them, they fall
+        back to {opponentAbbr}'s Synergy play-type ranks — spot up for the
+        catch-and-shoot, pick-and-roll ball handler for the pull-up.
       </p>
     </section>
   );

@@ -47,6 +47,7 @@ const PLAYER_LOCATIONS_ENDPOINT =
   "https://stats.nba.com/stats/leaguedashplayershotlocations";
 const TEAM_LOCATIONS_ENDPOINT =
   "https://stats.nba.com/stats/leaguedashteamshotlocations";
+const OPP_SHOT_ENDPOINT = "https://stats.nba.com/stats/leaguedashoppptshot";
 const TYPES_ENDPOINT = "https://stats.nba.com/stats/leaguedashptstats";
 const SHOT_TABLE_ENDPOINT =
   "https://stats.nba.com/stats/leaguedashplayerptshot";
@@ -1065,6 +1066,82 @@ if (teams.length) {
       "\nNo opponent-zone ranks were written, so the Shooting zones column stays N/A.",
     );
   }
+
+  /**
+   * Catch-and-shoot and pull-up, defended: the opponent shooting dashboard
+   * splits every club's shots faced by shot range, and two of its ranges are
+   * the exact pair the shot-type tiles name. One request per range, 30 rows
+   * each, Totals so the percentage is made here rather than trusted. This is
+   * the real number, not the play-type stand-in those tiles used before.
+   */
+  const SHOT_TYPE_RANGES: Array<[range: string, key: string]> = [
+    ["Catch and Shoot", "catchShoot"],
+    ["Pullup", "pullUp"],
+  ];
+
+  console.log("\nDefensive shot types · what each club allows");
+  for (const [range, key] of SHOT_TYPE_RANGES) {
+    process.stdout.write(`${range} … `);
+    try {
+      const params = new URLSearchParams({
+        CloseDefDistRange: "",
+        Conference: "",
+        DateFrom: "",
+        DateTo: "",
+        Division: "",
+        DribbleRange: "",
+        GameSegment: "",
+        GeneralRange: range,
+        LastNGames: "0",
+        LeagueID: "00",
+        Location: "",
+        Month: "0",
+        OpponentTeamID: "0",
+        Outcome: "",
+        PORound: "0",
+        PerMode: "Totals",
+        Period: "0",
+        Season: season,
+        SeasonSegment: "",
+        SeasonType: "Regular Season",
+        ShotClockRange: "",
+        ShotDistRange: "",
+        TeamID: "0",
+        TouchTimeRange: "",
+        VsConference: "",
+        VsDivision: "",
+      });
+      const set = await fetchSet(
+        `${OPP_SHOT_ENDPOINT}?${params.toString()}`,
+        `leaguedashoppptshot · ${range}`,
+      );
+      const abbrIndex = column(set, "TEAM_ABBREVIATION");
+      const madeIndex = column(set, "FGM");
+      const attemptIndex = column(set, "FGA");
+      if (abbrIndex < 0 || madeIndex < 0 || attemptIndex < 0) {
+        throw new Error(`no FGM/FGA · headers: ${set.headers.join(", ")}`);
+      }
+      const ranked: Array<{ abbr: string; fgPct: number }> = [];
+      for (const row of set.rowSet) {
+        const abbr = appAbbr(text(set, row, abbrIndex));
+        const attempts = num(row, attemptIndex);
+        if (!abbr || !attempts) continue;
+        ranked.push({ abbr, fgPct: num(row, madeIndex) / attempts });
+      }
+      ranked.sort((a, b) => a.fgPct - b.fgPct);
+      for (const [rank, entry] of ranked.entries()) {
+        (defenses[entry.abbr] ??= {})[key] = {
+          fgPct: Math.round(entry.fgPct * 1000) / 1000,
+          rank: rank + 1,
+        };
+      }
+      console.log(`${ranked.length} team(s)`);
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : String(error);
+      console.log(`failed · ${reason}`);
+    }
+    await sleep(700);
+  }
 } else {
   console.log(
     "\nNo teams in src/data/dvp.json, so the opponent-zone ranks were skipped.",
@@ -1212,7 +1289,7 @@ const output: ShotProfileFile = {
     season,
     zones: ["rim", "paint", "mid", "corner3", "arc3"],
     source:
-      "stats.nba.com leaguedashplayershotlocations (Base) + leaguedashteamshotlocations (Opponent) + leaguedashptstats or leaguedashplayerptshot (CatchShoot, PullUpShot), falling back to shotchartdetail (FGA) per club, whose HTM/VTM name the defense",
+      "stats.nba.com leaguedashplayershotlocations (Base) + leaguedashteamshotlocations (Opponent) + leaguedashoppptshot (Catch and Shoot, Pullup) + leaguedashptstats or leaguedashplayerptshot (CatchShoot, PullUpShot), falling back to shotchartdetail (FGA) per club, whose HTM/VTM name the defense",
     boardIds,
   },
   players,
