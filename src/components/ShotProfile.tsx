@@ -1,3 +1,4 @@
+import { usePlayTypes } from "@/hooks/use-play-types";
 import {
   useShotProfile,
   type ShotZoneDefense,
@@ -21,6 +22,18 @@ const TYPES: Array<{ key: string; label: string }> = [
   { key: "short", label: "< 10 ft" },
   { key: "pullUp", label: "Pull up" },
 ];
+
+/**
+ * The tracking feed splits catch-and-shoot and pull-up shots for offenses only,
+ * so no defense is ranked on those two against a shot type. Synergy ranks every
+ * defense on the play types, and two of them are the same shot: a spot-up is a
+ * catch-and-shoot, and a pick-and-roll ball handler's shot is a pull-up. Those
+ * ranks stand in for the missing pair.
+ */
+const PLAY_TYPE_OF: Record<string, { key: string; against: string }> = {
+  catchShoot: { key: "Spotup", against: "spot-up shots" },
+  pullUp: { key: "PRBallHandler", against: "pick-and-roll ball handler shots" },
+};
 
 function pct(value: number): string {
   return `${Math.round(value * 100)}%`;
@@ -416,6 +429,7 @@ export function ShotTypeAnalysis({
   opponentAbbr: string;
 }) {
   const { data, loading } = useShotProfile();
+  const { data: playTypes } = usePlayTypes();
   const player = data?.players[playerId];
   const defense = data?.defenses[opponentAbbr] ?? {};
 
@@ -429,15 +443,20 @@ export function ShotTypeAnalysis({
         fgPct: line?.fgPct ?? null,
         fga: line?.fga ?? null,
         rank: defense.short?.rank ?? null,
+        against: "shots from inside ten feet",
         detail: line ? `${line.fgm}/${line.fga} this season` : "no chart",
       };
     }
     const line = player?.types?.[type.key];
+    const playType = PLAY_TYPE_OF[type.key];
     return {
       ...type,
       fgPct: line?.fgPct ?? null,
       fga: line?.fga ?? null,
-      rank: null,
+      rank: playType
+        ? (playTypes?.defenses[opponentAbbr]?.[playType.key]?.rank ?? null)
+        : null,
+      against: playType?.against ?? `${type.label} shots`,
       detail: line ? `${line.fga} FGA per game` : "no tracking",
     };
   });
@@ -474,7 +493,7 @@ export function ShotTypeAnalysis({
                 <RankChip
                   rank={tile.rank}
                   opponentAbbr={opponentAbbr}
-                  what={`${tile.label} shots`}
+                  what={tile.against}
                 />
               </div>
               <p className="mt-1.5 text-lg font-medium tabular-nums">
@@ -492,6 +511,10 @@ export function ShotTypeAnalysis({
         Field-goal percentage by shot type, with the defense's rank against it
         where the data supports one. Catch-and-shoot and pull-up splits come from
         the league's shot-type tracking; under ten feet comes from the shot chart.
+        The league ranks no defense on catch-and-shoot or pull-up shots, so those
+        two ranks are its play-type ranks: {opponentAbbr}'s spot-up defense stands
+        in for the catch-and-shoot, and its pick-and-roll ball handler defense for
+        the pull-up.
       </p>
     </section>
   );
