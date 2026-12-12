@@ -116,10 +116,7 @@ const COURT_ZONES: CourtZone[] = [
   },
   {
     key: "corner3",
-    paths: [
-      `M0 ${CORNER_Y}H30V470H0Z`,
-      `M470 ${CORNER_Y}H500V470H470Z`,
-    ],
+    paths: [`M0 ${CORNER_Y}H30V470H0Z`, `M470 ${CORNER_Y}H500V470H470Z`],
     labels: [
       { x: 15, y: 400, size: 9 },
       { x: 485, y: 400, size: 9 },
@@ -134,23 +131,28 @@ const COURT_ZONES: CourtZone[] = [
   {
     key: "paint",
     paths: ["M170 470V280H330V470Z"],
-    labels: [{ x: 250, y: 348, size: 11 }],
+    labels: [{ x: 250, y: 360, size: 11 }],
     roomy: true,
   },
   {
     key: "rim",
     paths: ["M210 417.5A40 40 0 0 1 290 417.5Z"],
-    labels: [{ x: 250, y: 402, size: 10 }],
+    labels: [{ x: 250, y: 396, size: 10 }],
   },
 ];
 
 /** Green where he beats the league from that spot, clay where he trails it. */
 function zoneTone(delta: number | null): { fill: string; text: string } {
-  if (delta === null) return { fill: "fill-match-neutral", text: "fill-foreground" };
-  if (delta >= 0.03) return { fill: "fill-match-favorable-strong", text: "fill-white" };
-  if (delta >= 0.015) return { fill: "fill-match-favorable", text: "fill-foreground" };
-  if (delta <= -0.03) return { fill: "fill-match-tough-strong", text: "fill-white" };
-  if (delta <= -0.015) return { fill: "fill-match-tough", text: "fill-foreground" };
+  if (delta === null)
+    return { fill: "fill-match-neutral", text: "fill-foreground" };
+  if (delta >= 0.03)
+    return { fill: "fill-match-favorable-strong", text: "fill-white" };
+  if (delta >= 0.015)
+    return { fill: "fill-match-favorable", text: "fill-foreground" };
+  if (delta <= -0.03)
+    return { fill: "fill-match-tough-strong", text: "fill-white" };
+  if (delta <= -0.015)
+    return { fill: "fill-match-tough", text: "fill-foreground" };
   return { fill: "fill-match-neutral", text: "fill-foreground" };
 }
 
@@ -160,11 +162,14 @@ function zoneTone(delta: number | null): { fill: string; text: string } {
  * toughest matchup and the deepest green the one to attack.
  */
 function matchupFill(rank: number | null): { fill: string; text: string } {
-  if (rank === null) return { fill: "fill-match-neutral", text: "fill-foreground" };
+  if (rank === null)
+    return { fill: "fill-match-neutral", text: "fill-foreground" };
   if (rank <= 6) return { fill: "fill-match-tough-strong", text: "fill-white" };
   if (rank <= 12) return { fill: "fill-match-tough", text: "fill-foreground" };
-  if (rank <= 18) return { fill: "fill-match-neutral", text: "fill-foreground" };
-  if (rank <= 24) return { fill: "fill-match-favorable", text: "fill-foreground" };
+  if (rank <= 18)
+    return { fill: "fill-match-neutral", text: "fill-foreground" };
+  if (rank <= 24)
+    return { fill: "fill-match-favorable", text: "fill-foreground" };
   return { fill: "fill-match-favorable-strong", text: "fill-white" };
 }
 
@@ -276,83 +281,95 @@ export function ShootingZones({
       ) : (
         <>
           <div className="mt-5 flex flex-wrap items-start gap-x-6 gap-y-4">
+            {/*
+             * The court is turned a half turn, so the hoop sits at the top and
+             * the half-court line at the bottom. Every label gets its own half
+             * turn about its own anchor, which puts it in the right zone with
+             * the numbers still upright.
+             */}
             <svg
               viewBox="0 0 500 470"
               role="img"
               aria-label={`Shooting zones, ${data?.meta.season ?? "season"}: ${described}`}
               className="w-full max-w-[23rem]"
             >
-              {COURT_ZONES.map((zone) => {
-                const line = zones[zone.key];
-                const average = league[zone.key];
-                const rank = defense[zone.key]?.rank ?? null;
-                const tone = hasRanks
-                  ? matchupFill(rank)
-                  : zoneTone(
-                      line && average !== undefined
-                        ? line.fgPct - average
-                        : null,
-                    );
-                const name =
-                  ZONES.find((entry) => entry.key === zone.key)?.label ?? zone.key;
-                const title = [
-                  line
-                    ? `${name} · ${pct(line.fgPct)} (${line.fgm}/${line.fga}) · ${pct(line.share)} of his shots`
-                    : `${name} · no attempts`,
-                  rank !== null
-                    ? `${opponentAbbr} ranks ${ordinal(rank)} against shots from here`
-                    : "",
-                ]
-                  .filter(Boolean)
-                  .join(" · ");
-                return (
-                  <g key={zone.key}>
-                    {zone.paths.map((d) => (
-                      <path
-                        key={d}
-                        d={d}
-                        fillRule={zone.evenOdd ? "evenodd" : undefined}
-                        className={tone.fill}
-                      >
-                        <title>{title}</title>
-                      </path>
-                    ))}
-                    {zone.labels.map((spot) => (
-                      <g key={spot.x}>
-                        <text
-                          x={spot.x}
-                          y={spot.y}
-                          textAnchor="middle"
-                          fontSize={spot.size}
-                          className={`font-medium ${tone.text}`}
+              <g transform="rotate(180 250 235)">
+                {COURT_ZONES.map((zone) => {
+                  const line = zones[zone.key];
+                  const average = league[zone.key];
+                  const rank = defense[zone.key]?.rank ?? null;
+                  const tone = hasRanks
+                    ? matchupFill(rank)
+                    : zoneTone(
+                        line && average !== undefined
+                          ? line.fgPct - average
+                          : null,
+                      );
+                  const name =
+                    ZONES.find((entry) => entry.key === zone.key)?.label ??
+                    zone.key;
+                  const title = [
+                    line
+                      ? `${name} · ${pct(line.fgPct)} (${line.fgm}/${line.fga}) · ${pct(line.share)} of his shots`
+                      : `${name} · no attempts`,
+                    rank !== null
+                      ? `${opponentAbbr} ranks ${ordinal(rank)} against shots from here`
+                      : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" · ");
+                  return (
+                    <g key={zone.key}>
+                      {zone.paths.map((d) => (
+                        <path
+                          key={d}
+                          d={d}
+                          fillRule={zone.evenOdd ? "evenodd" : undefined}
+                          className={tone.fill}
                         >
-                          {line ? pct(line.fgPct) : "—"}
-                        </text>
-                        {zone.roomy && line ? (
+                          <title>{title}</title>
+                        </path>
+                      ))}
+                      {zone.labels.map((spot) => (
+                        <g
+                          key={spot.x}
+                          transform={`rotate(180 ${spot.x} ${spot.y})`}
+                        >
                           <text
                             x={spot.x}
-                            y={spot.y + 13}
+                            y={spot.y}
                             textAnchor="middle"
-                            fontSize={8}
-                            className={tone.text}
+                            fontSize={spot.size}
+                            className={`font-medium ${tone.text}`}
                           >
-                            {line.fgm}/{line.fga}
+                            {line ? pct(line.fgPct) : "—"}
                           </text>
-                        ) : null}
-                      </g>
-                    ))}
-                  </g>
-                );
-              })}
+                          {zone.roomy && line ? (
+                            <text
+                              x={spot.x}
+                              y={spot.y + 13}
+                              textAnchor="middle"
+                              fontSize={8}
+                              className={tone.text}
+                            >
+                              {line.fgm}/{line.fga}
+                            </text>
+                          ) : null}
+                        </g>
+                      ))}
+                    </g>
+                  );
+                })}
 
-              <g className="fill-none stroke-border" strokeWidth={2.5}>
-                <rect x="0" y="0" width="500" height="470" />
-                <rect x="170" y="280" width="160" height="190" />
-                <circle cx="250" cy="280" r="60" />
-                <path d="M210 417.5A40 40 0 0 1 290 417.5" />
-                <path d="M220 430H280" />
-                <path d="M30 470V328A237.5 237.5 0 0 1 470 328V470" />
-                <circle cx="250" cy="417.5" r="7.5" />
+                <g className="fill-none stroke-border" strokeWidth={2.5}>
+                  <rect x="0" y="0" width="500" height="470" />
+                  <rect x="170" y="280" width="160" height="190" />
+                  <circle cx="250" cy="280" r="60" />
+                  <path d="M210 417.5A40 40 0 0 1 290 417.5" />
+                  <path d="M220 430H280" />
+                  <path d="M30 470V328A237.5 237.5 0 0 1 470 328V470" />
+                  <circle cx="250" cy="417.5" r="7.5" />
+                </g>
               </g>
             </svg>
 
@@ -470,7 +487,8 @@ export function ShotTypeAnalysis({
       fga: line?.fga ?? null,
       rank: ownRank ?? fallbackRank,
       against:
-        (ownRank !== null ? shotType : playType)?.against ?? `${type.label} shots`,
+        (ownRank !== null ? shotType : playType)?.against ??
+        `${type.label} shots`,
       detail: line ? `${line.fga} FGA per game` : "no tracking",
     };
   });
@@ -523,12 +541,12 @@ export function ShotTypeAnalysis({
 
       <p className="mt-4 border-t border-border pt-3 text-[10px] leading-5 text-muted-foreground">
         Field-goal percentage by shot type, with the defense's rank against it
-        where the data supports one. Catch-and-shoot and pull-up splits come from
-        the league's shot-type tracking; under ten feet comes from the shot chart.
-        The two defensive ranks are the opponent shooting dashboard's own splits,
-        1 = allows the lowest percentage. Until a shot sync writes them, they fall
-        back to {opponentAbbr}'s Synergy play-type ranks — spot up for the
-        catch-and-shoot, pick-and-roll ball handler for the pull-up.
+        where the data supports one. Catch-and-shoot and pull-up splits come
+        from the league's shot-type tracking; under ten feet comes from the shot
+        chart. The two defensive ranks are the opponent shooting dashboard's own
+        splits, 1 = allows the lowest percentage. Until a shot sync writes them,
+        they fall back to {opponentAbbr}'s Synergy play-type ranks — spot up for
+        the catch-and-shoot, pick-and-roll ball handler for the pull-up.
       </p>
     </section>
   );
