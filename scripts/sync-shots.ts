@@ -1239,7 +1239,14 @@ for (const [measure, key, range] of SHOT_TYPES) {
   try {
     const set = await shotTypeSet(measure, range);
     const nameIndex = column(set, "PLAYER_NAME");
-    const teamIndex = column(set, "TEAM_ABBREVIATION");
+    // The shot table names a player's club `PLAYER_LAST_TEAM_ABBREVIATION` and
+    // has no plain `TEAM_ABBREVIATION`, so reading only the short name left the
+    // club empty and a name shared by two players could not be split.
+    const teamIndex = column(
+      set,
+      "TEAM_ABBREVIATION",
+      "PLAYER_LAST_TEAM_ABBREVIATION",
+    );
     const idIndex = column(set, "PLAYER_ID");
     const fgaIndex = measureColumn(set, "FGA");
     const pctIndex = measureColumn(set, "FG_PCT");
