@@ -173,7 +173,9 @@ function Sample({
       <span className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
         {label}
       </span>
-      <span className={cn("text-lg font-medium tabular-nums", hitRateTone(sample))}>
+      <span
+        className={cn("text-lg font-medium tabular-nums", hitRateTone(sample))}
+      >
         {hitRateLabel(sample)}
       </span>
       <span className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
@@ -204,9 +206,7 @@ function backTarget(from?: string): { to: string; label: string } {
 export default function PlayerProfile() {
   const { playerId } = useParams<{ playerId: string }>();
   const location = useLocation();
-  const back = backTarget(
-    (location.state as { from?: string } | null)?.from,
-  );
+  const back = backTarget((location.state as { from?: string } | null)?.from);
   const { data: board } = useHitRateBoard();
   const { data: dvp } = useDvpSnapshot();
   const tracking = useTracking();
@@ -291,10 +291,12 @@ export default function PlayerProfile() {
   const shown = useMemo(() => {
     /** Today's rank for the defense this game was played against. */
     const rankOf = (opponentId: string): number | null =>
-      (row ? board.context?.ranks[opponentId]?.[row.position]?.[row.stat] : null) ??
-      null;
+      (row
+        ? board.context?.ranks[opponentId]?.[row.position]?.[row.stat]
+        : null) ?? null;
     return windowed.filter((game) => {
-      if (!inRange(game.minutes, filters.minutesMin, filters.minutesMax)) return false;
+      if (!inRange(game.minutes, filters.minutesMin, filters.minutesMax))
+        return false;
       if (!inRange(game.fga, filters.fgaMin, filters.fgaMax)) return false;
       if (!inRange(game.tpa, filters.tpaMin, filters.tpaMax)) return false;
       const rank = rankOf(game.opponentId);
@@ -309,7 +311,9 @@ export default function PlayerProfile() {
 
   /** Box-score averages for this season, the play-type table's denominators. */
   const seasonAverages = useMemo(() => {
-    const played = games.filter((game) => seasonOf(game.date) === currentSeason);
+    const played = games.filter(
+      (game) => seasonOf(game.date) === currentSeason,
+    );
     if (!played.length) return { pts: 0, ftm: 0 };
     const average = (pick: (game: (typeof played)[number]) => number) =>
       played.reduce((sum, game) => sum + pick(game), 0) / played.length;
@@ -400,7 +404,8 @@ export default function PlayerProfile() {
 
             <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {STATS.map((stat) => {
-                const rank = starter.opponent?.season[starter.player.slot]?.ranks[stat];
+                const rank =
+                  starter.opponent?.season[starter.player.slot]?.ranks[stat];
                 const onDark = rank !== undefined && (rank <= 6 || rank > 24);
                 return (
                   <div key={stat} className="border border-border px-3 py-2.5">
@@ -470,7 +475,9 @@ export default function PlayerProfile() {
                           : "bg-match-tough/30 text-foreground",
                       )}
                     >
-                      {row.injuryStatus === "Day-To-Day" ? "DTD" : row.injuryStatus}
+                      {row.injuryStatus === "Day-To-Day"
+                        ? "DTD"
+                        : row.injuryStatus}
                     </span>
                   ) : null}
                 </p>
@@ -573,38 +580,57 @@ export default function PlayerProfile() {
                 label="Minutes"
                 min={filters.minutesMin}
                 max={filters.minutesMax}
-                onMin={(minutesMin) => setFilters((current) => ({ ...current, minutesMin }))}
-                onMax={(minutesMax) => setFilters((current) => ({ ...current, minutesMax }))}
+                onMin={(minutesMin) =>
+                  setFilters((current) => ({ ...current, minutesMin }))
+                }
+                onMax={(minutesMax) =>
+                  setFilters((current) => ({ ...current, minutesMax }))
+                }
                 hint="any"
               />
               <RangeField
                 label="FGA"
                 min={filters.fgaMin}
                 max={filters.fgaMax}
-                onMin={(fgaMin) => setFilters((current) => ({ ...current, fgaMin }))}
-                onMax={(fgaMax) => setFilters((current) => ({ ...current, fgaMax }))}
+                onMin={(fgaMin) =>
+                  setFilters((current) => ({ ...current, fgaMin }))
+                }
+                onMax={(fgaMax) =>
+                  setFilters((current) => ({ ...current, fgaMax }))
+                }
                 hint="any"
               />
               <RangeField
                 label="3PA"
                 min={filters.tpaMin}
                 max={filters.tpaMax}
-                onMin={(tpaMin) => setFilters((current) => ({ ...current, tpaMin }))}
-                onMax={(tpaMax) => setFilters((current) => ({ ...current, tpaMax }))}
+                onMin={(tpaMin) =>
+                  setFilters((current) => ({ ...current, tpaMin }))
+                }
+                onMax={(tpaMax) =>
+                  setFilters((current) => ({ ...current, tpaMax }))
+                }
                 hint="any"
               />
               <RangeField
                 label="Matchup rank"
                 min={filters.rankMin}
                 max={filters.rankMax}
-                onMin={(rankMin) => setFilters((current) => ({ ...current, rankMin }))}
-                onMax={(rankMax) => setFilters((current) => ({ ...current, rankMax }))}
+                onMin={(rankMin) =>
+                  setFilters((current) => ({ ...current, rankMin }))
+                }
+                onMax={(rankMax) =>
+                  setFilters((current) => ({ ...current, rankMax }))
+                }
                 hint="1-30"
               />
               <button
                 type="button"
                 onClick={() =>
-                  setFilters((current) => ({ ...current, similar: !current.similar }))
+                  setFilters((current) => ({
+                    ...current,
+                    similar: !current.similar,
+                  }))
                 }
                 disabled={window === "h2h"}
                 title={
@@ -701,14 +727,16 @@ export default function PlayerProfile() {
                     position={row.position}
                     context={board.context}
                     tonight={window === "h2h" ? null : tonight}
-                    tracking={playerId ? tracking?.players[playerId] : undefined}
+                    tracking={
+                      playerId ? tracking?.players[playerId] : undefined
+                    }
                   />
                 </div>
               ) : (
                 <p className="mt-6 border border-dashed border-border px-4 py-10 text-center text-[12px] leading-5 text-muted-foreground">
-                  Game logs arrive with the next data refresh. The hit rates above
-                  are already final; the game-by-game chart fills in after the
-                  board rebuilds.
+                  Game logs arrive with the next data refresh. The hit rates
+                  above are already final; the game-by-game chart fills in after
+                  the board rebuilds.
                 </p>
               )}
             </div>
@@ -720,14 +748,24 @@ export default function PlayerProfile() {
               freeThrowPoints={seasonAverages.ftm}
             />
 
-            <ShootingZones playerId={row.playerId} opponentAbbr={row.opponentAbbr} />
-            <ShotTypeAnalysis playerId={row.playerId} opponentAbbr={row.opponentAbbr} />
+            <ShootingZones
+              playerId={row.playerId}
+              playerName={row.name}
+              teamAbbr={row.teamAbbr}
+              opponentAbbr={row.opponentAbbr}
+            />
+            <ShotTypeAnalysis
+              playerId={row.playerId}
+              playerName={row.name}
+              teamAbbr={row.teamAbbr}
+              opponentAbbr={row.opponentAbbr}
+            />
 
             <div className="mt-5 border-t border-border pt-4 text-[10px] leading-5 text-muted-foreground">
               Plot filters narrow the bars only; the hit rates above stay the
-              full samples. Similar matchups keeps games against defenses
-              ranked within three of tonight's opponent for this position and
-              stat. Bars are coloured against the current line: green over, red under.
+              full samples. Similar matchups keeps games against defenses ranked
+              within three of tonight's opponent for this position and stat.
+              Bars are coloured against the current line: green over, red under.
               Hover or tap a bar for the box score, the opponent's
               defense-vs-position rank for this stat, and what that defense
               allows. Where tracking data is available, assists and rebounds

@@ -735,7 +735,11 @@ if (layout) {
   for (const row of layout) {
     const zones = withShares(row.counts);
     if (!zones.rim && !zones.arc3 && !zones.mid) continue;
-    players[row.id] = { zones };
+    players[row.id] = {
+      name: row.name,
+      teamAbbr: appAbbr(row.teamAbbr),
+      zones,
+    };
     if (!row.name || !row.id) continue;
     const boardId = pickByName(boardByName, row.name, row.teamAbbr);
     if (!boardId) continue;
@@ -839,7 +843,11 @@ if (!Object.keys(players).length) {
     }
     const zones = withShares(shooter.counts);
     if (!zones.arc3 && !zones.rim && !zones.mid) continue;
-    players[boardId] = { zones };
+    players[boardId] = {
+      name: shooter.name,
+      teamAbbr: shooter.teamAbbr,
+      zones,
+    };
     boardIdByNba.set(nbaId, boardId);
     boardIds[nbaId] = boardId;
   }
@@ -1074,9 +1082,12 @@ if (teams.length) {
    * each, Totals so the percentage is made here rather than trusted. This is
    * the real number, not the play-type stand-in those tiles used before.
    */
+  // The dashboard's own spellings. `Pullup` is not one of them, so that range
+  // came back rejected and its tile kept the play-type stand-in; `Pullups` is
+  // the value the endpoint answers.
   const SHOT_TYPE_RANGES: Array<[range: string, key: string]> = [
     ["Catch and Shoot", "catchShoot"],
-    ["Pullup", "pullUp"],
+    ["Pullups", "pullUp"],
   ];
 
   console.log("\nDefensive shot types · what each club allows");
@@ -1154,8 +1165,8 @@ if (teams.length) {
  * answers — `PullUp` is rejected outright, so that tile never had a chance.
  */
 const SHOT_TYPES: Array<[string, string, string]> = [
-  ["CatchShoot", "catchShoot", "CatchShoot"],
-  ["PullUpShot", "pullUp", "Pullup"],
+  ["CatchShoot", "catchShoot", "Catch and Shoot"],
+  ["PullUpShot", "pullUp", "Pullups"],
 ];
 
 /**
@@ -1289,7 +1300,7 @@ const output: ShotProfileFile = {
     season,
     zones: ["rim", "paint", "mid", "corner3", "arc3"],
     source:
-      "stats.nba.com leaguedashplayershotlocations (Base) + leaguedashteamshotlocations (Opponent) + leaguedashoppptshot (Catch and Shoot, Pullup) + leaguedashptstats or leaguedashplayerptshot (CatchShoot, PullUpShot), falling back to shotchartdetail (FGA) per club, whose HTM/VTM name the defense",
+      "stats.nba.com leaguedashplayershotlocations (Base) + leaguedashteamshotlocations (Opponent) + leaguedashoppptshot (Catch and Shoot, Pullups) + leaguedashptstats or leaguedashplayerptshot (CatchShoot, PullUpShot), falling back to shotchartdetail (FGA) per club, whose HTM/VTM name the defense",
     boardIds,
   },
   players,

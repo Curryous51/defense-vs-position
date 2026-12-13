@@ -1,5 +1,6 @@
 import { usePlayTypes } from "@/hooks/use-play-types";
 import {
+  shotProfilePlayer,
   useShotProfile,
   type ShotZoneDefense,
   type ShotZoneLine,
@@ -233,13 +234,17 @@ function leagueFromPlayers(
  */
 export function ShootingZones({
   playerId,
+  playerName,
+  teamAbbr,
   opponentAbbr,
 }: {
   playerId: string;
+  playerName?: string;
+  teamAbbr?: string;
   opponentAbbr: string;
 }) {
   const { data, loading } = useShotProfile();
-  const player = data?.players[playerId];
+  const player = shotProfilePlayer(data, playerId, playerName, teamAbbr);
   const zones = player?.zones ?? {};
   const rows = ZONES.filter((zone) => zones[zone.key]?.fga);
   const defense = data?.defenses[opponentAbbr] ?? {};
@@ -448,14 +453,18 @@ export function ShootingZones({
  */
 export function ShotTypeAnalysis({
   playerId,
+  playerName,
+  teamAbbr,
   opponentAbbr,
 }: {
   playerId: string;
+  playerName?: string;
+  teamAbbr?: string;
   opponentAbbr: string;
 }) {
   const { data, loading } = useShotProfile();
   const { data: playTypes } = usePlayTypes();
-  const player = data?.players[playerId];
+  const player = shotProfilePlayer(data, playerId, playerName, teamAbbr);
   const defense = data?.defenses[opponentAbbr] ?? {};
 
   // "< 10 ft" is the shot-chart zone, so it has a defensive rank even when the
