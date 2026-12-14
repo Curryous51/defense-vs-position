@@ -2,6 +2,11 @@ import { AppShell } from "@/components/AppShell";
 import { api } from "@/convex/_generated/api";
 import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
 import { useLiveAction } from "@/hooks/use-live-query";
+import {
+  playTypeMatchup,
+  usePlayTypes,
+  type PlayTypeMatchup,
+} from "@/hooks/use-play-types";
 import { CATEGORY_LABELS, STATS, gameTime, type StatKey } from "@/lib/dvp";
 import {
   gradeTone,
@@ -32,7 +37,7 @@ type SortKey =
   | "line"
   | "l5"
   | "sm"
-  | "season"
+  | "pta"
   | "h2h"
   | "matchup"
   | "dvp";
@@ -46,7 +51,11 @@ const COLUMNS: Array<{ key: SortKey; label: string; hint?: string }> = [
     label: "S.M.",
     hint: "Sort by similar matchups",
   },
-  { key: "season", label: "Season" },
+  {
+    key: "pta",
+    label: "P.T.A",
+    hint: "Play type analysis · good matchups / play types over 20% of scoring",
+  },
   { key: "h2h", label: "H2H" },
   { key: "matchup", label: "Matchup" },
   { key: "dvp", label: "DvP" },
@@ -58,7 +67,7 @@ const DEFAULT_DIRECTION: Record<SortKey, "asc" | "desc"> = {
   line: "desc",
   l5: "desc",
   sm: "desc",
-  season: "desc",
+  pta: "desc",
   h2h: "desc",
   matchup: "desc",
   dvp: "desc",
@@ -151,6 +160,7 @@ function sortValue(
   row: HitRateRow,
   key: SortKey,
   similar: { hits: number; n: number },
+  pta: PlayTypeMatchup | null,
 ): number | string {
   switch (key) {
     case "player":
@@ -162,6 +172,8 @@ function sortValue(
       return row.rank;
     case "sm":
       return similar.n ? similar.hits / similar.n : -1;
+    case "pta":
+      return pta ? pta.good / pta.total : -1;
     default:
       return rate(row, key);
   }
@@ -495,6 +507,23 @@ export default function HitRate() {
   const similarOf = (row: HitRateRow) =>
     similarSamples.get(`${row.playerId}|${row.stat}`) ?? { hits: 0, n: 0 };
 
+  // P.T.A reads the Synergy splits the player profiles use: the actions over
+  // 20% of a player's scoring, graded by tonight's opponent rank against them.
+  const { data: playTypes } = usePlayTypes();
+  const playTypeSamples = useMemo(() => {
+    const map = new Map<string, PlayTypeMatchup | null>();
+    for (const row of board.rows) {
+      const key = `${row.playerId}|${row.opponentAbbr}`;
+      if (!map.has(key)) {
+        map.set(key, playTypeMatchup(playTypes, row.playerId, row.opponentAbbr));
+      }
+    }
+    return map;
+  }, [board.rows, playTypes]);
+
+  const ptaOf = (row: HitRateRow) =>
+    playTypeSamples.get(`${row.playerId}|${row.opponentAbbr}`) ?? null;
+
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const filtered = board.rows.filter((row) => {
@@ -515,8 +544,8 @@ export default function HitRate() {
     });
     const factor = direction === "asc" ? 1 : -1;
     return [...filtered].sort((a, b) => {
-      const left = sortValue(a, sort, similarOf(a));
-      const right = sortValue(b, sort, similarOf(b));
+      const left = sortValue(a, sort, similarOf(a), ptaOf(a));
+      const right = sortValue(b, sort, similarOf(b), ptaOf(b));
       if (typeof left === "string" || typeof right === "string") {
         return factor * String(left).localeCompare(String(right));
       }
@@ -533,6 +562,7 @@ export default function HitRate() {
     l5Max,
     l5Min,
     minOddsNumeric,
+    ptaOf,
     query,
     similarOf,
     sort,
@@ -887,13 +917,37 @@ export default function HitRate() {
 
                       <Sample value={row.l5} />
                       <Sample value={similarOf(row)} />
-                      {row.season ? (
-                        <Sample value={row.season} />
-                      ) : (
-                        <span className="text-[12px] tabular-nums text-muted-foreground">
-                          —
-                        </span>
-                      )}
+                      {(() => {
+                        const pta = ptaOf(row);
+                        if (!pta) {
+                          return (
+                            <span className="text-[12px] tabular-nums text-muted-foreground">
+                              —
+                            </span>
+                          );
+                        }
+                        const mostlyGood = pta.good * 2 > pta.total;
+                        const mostlyTough = pta.good * 2 < pta.total;
+                        return (
+                          <div className="flex flex-col" title={pta.detail}>
+                            <span
+                              className={cn(
+                                "text-[12px] tabular-nums",
+                                mostlyGood
+                                  ? "text-match-favorable-strong"
+                                  : mostlyTough
+                                    ? "text-match-tough-strong"
+                                    : "text-foreground",
+                              )}
+                            >
+                              {pta.good}/{pta.total}
+                            </span>
+                            <span className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+                              good
+                            </span>
+                          </div>
+                        );
+                      })()}
                       <Sample value={row.h2h} />
 
                       <span
@@ -928,8 +982,12 @@ export default function HitRate() {
           </div>
 
           <div className="border-t border-border pt-5 text-[10px] leading-5 text-muted-foreground">
-            L5 and Season count this season's completed games against today's
-            line; pushes are dropped from the sample. S.M. (similar matchups) is
+            L5 counts this season's completed games against today's line; pushes
+            are dropped from the sample. P.T.A (play type analysis) counts the
+            play types above 20% of a player's scoring, free throws aside, and
+            grades tonight's defense against each: a rank above #15 is a good
+            matchup, #15 or better is tough. The cell shows good matchups over
+            the play types counted; hover it to see which. S.M. (similar matchups) is
             the same line over this season's games against defenses ranked within
             three places of tonight's opponent for this position and stat. H2H
             reaches back across this season and the previous two. Edge blends L10

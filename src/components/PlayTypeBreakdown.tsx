@@ -1,23 +1,7 @@
-import { usePlayTypes } from "@/hooks/use-play-types";
+import { PLAY_TYPE_LABELS as LABELS, usePlayTypes } from "@/hooks/use-play-types";
 import { ordinal, rankTone } from "@/lib/dvp";
 import { cn } from "@/lib/utils";
 import { useMemo } from "react";
-
-/** Synergy keys are squeezed; the table spells them out. */
-const LABELS: Record<string, string> = {
-  Isolation: "Isolation",
-  Transition: "Transition",
-  PRBallHandler: "PnR Ball Handler",
-  PRRollman: "PnR Roll Man",
-  Postup: "Post Up",
-  Spotup: "Spot Up",
-  Handoff: "Handoff",
-  Cut: "Cut",
-  OffScreen: "Off Screen",
-  Putbacks: "Putbacks",
-  Misc: "Misc",
-  FreeThrows: "Free Throws",
-};
 
 interface PlayTypeRow {
   key: string;
