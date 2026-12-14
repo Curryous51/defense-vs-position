@@ -28,6 +28,13 @@ const FP_TABLE =
 export const LIVE_WINDOW_MS = 3.5 * 60 * 60 * 1000;
 // Bench players earn a row on the matchup board at this many minutes a game.
 export const BENCH_MIN_MPG = 15;
+// ESPN box scores keep a traded player on his old club until he plays for the
+// new one, so the daily refresh used to move him back. Name → ESPN team id.
+const TRADED_TO: Record<string, string> = {
+  "michael porter jr.": "3", // Pelicans
+  "trey murphy iii": "17", // Nets
+  "jordan poole": "17", // Nets
+};
 
 export interface BuiltTeam {
   id: string;
@@ -514,6 +521,11 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
     if (processed % 40 === 0) log(`Box scores: ${processed}/${completedGames.length}`);
   });
   log(`Players with minutes: ${players.size}`);
+
+  for (const player of players.values()) {
+    const teamId = TRADED_TO[normalizeName(player.name)];
+    if (teamId) player.teamId = teamId;
+  }
 
   // Player season averages for the starters.
   for (const player of players.values()) {
