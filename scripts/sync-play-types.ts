@@ -454,6 +454,20 @@ console.log(
   `\nWrote public/play-types.json · ${Object.keys(players).length} players · ${Object.keys(defenses).length} defenses · ${size} KB`,
 );
 
+/**
+ * Name the board players the feed left out. They were added to the board after
+ * the previous sync, so the profile shows free throws only for them until a
+ * run that includes them goes through.
+ */
+const uncovered = [...new Map(board.rows.map((row) => [row.playerId, row.name])).entries()]
+  .filter(([playerId]) => !players[playerId])
+  .map(([, name]) => name);
+if (uncovered.length) {
+  console.log(
+    `\n${uncovered.length} board player(s) came back with no Synergy rows: ${uncovered.join(", ")}`,
+  );
+}
+
 if (failed.length) {
   console.log(`\n${failed.length} play type(s) failed: ${failed.join(", ")}. Run again to retry them.`);
   process.exit(1);
