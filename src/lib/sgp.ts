@@ -1,4 +1,6 @@
 import {
+  hitRate,
+  matchupGrade,
   priceDecimal,
   type GameLine,
   type HitRateBoard,
@@ -9,6 +11,31 @@ import {
 
 /** Where each market sits in a {@link GameLine} tuple. */
 const STAT_INDEX: Record<StatKey, number> = { pts: 5, reb: 6, ast: 7, tpm: 8 };
+
+/** SGP rules: minimum L5 and H2H hit rates, and the matchup grades allowed. */
+export const SGP_L5_MIN = 0.4;
+export const SGP_H2H_MIN = 0.5;
+const OVER_GRADES = new Set(["A+", "A", "A-", "B+"]);
+const UNDER_GRADES = new Set(["C+", "C", "D", "F"]);
+
+/** Over legs need a soft defense; Under legs need a tough one. */
+export function sgpMatchupOk(rank: number, side: PropSide): boolean {
+  const grade = matchupGrade(rank);
+  return side === "over" ? OVER_GRADES.has(grade) : UNDER_GRADES.has(grade);
+}
+
+function meetsRules(
+  rank: number,
+  side: PropSide,
+  l5: Sample,
+  h2h: Sample,
+): boolean {
+  const l5Rate = hitRate(l5);
+  const h2hRate = hitRate(h2h);
+  if (l5Rate === null || l5Rate < SGP_L5_MIN) return false;
+  if (h2hRate === null || h2hRate < SGP_H2H_MIN) return false;
+  return sgpMatchupOk(rank, side);
+}
 
 interface Sample {
   hits: number;
@@ -36,6 +63,10 @@ export interface SgpLeg {
   l5: Sample;
   l10: Sample;
   season?: Sample;
+  h2h: Sample;
+  /** Opponent defense-vs-position rank and its matchup grade. */
+  rank: number;
+  grade: string;
 }
 
 export interface SgpParlay {
@@ -92,11 +123,13 @@ function makeLeg(
     l5: Sample;
     l10: Sample;
     season?: Sample;
+    h2h: Sample;
   },
   line: number,
 ): SgpLeg | null {
   const decimal = priceDecimal(price);
   if (decimal === null) return null;
+  if (!meetsRules(row.rank, side, sources.l5, sources.h2h)) return null;
   const probability = legProbability(sources);
   if (probability === null) return null;
   return {
@@ -117,13 +150,17 @@ function makeLeg(
     l5: sources.l5,
     l10: sources.l10,
     season: sources.season,
+    h2h: sources.h2h,
+    rank: row.rank,
+    grade: matchupGrade(row.rank),
   };
 }
 
 /**
- * Every leg on the board with a quoted price: the over and under sides of each
- * main line, plus every synced alt rung. No odds cut-off applies; the hit
- * estimate decides what gets used. Injured-out players are left off.
+ * Every leg on the board that passes the SGP rules: L5 hit rate at least 40%,
+ * H2H at least 50%, and a soft matchup (A+, A, A- or B+) for Overs or a tough
+ * one (C+, C, D or F) for Unders. The over and under sides of each main line
+ * are checked, plus every synced alt rung. Injured-out players are left off.
  */
 export function collectLegs(board: HitRateBoard): SgpLeg[] {
   const legs = new Map<string, SgpLeg>();

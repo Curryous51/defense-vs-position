@@ -43,10 +43,12 @@ export default function Sgps() {
             <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">
               Legs from tonight&apos;s board, grouped by game. A leg is the Over
               or Under side of a main line, or a synced alt rung, with a quoted
-              price. Odds do not filter or rank the legs; legs are picked by hit
-              rate alone. Combined hit rate multiplies the leg estimates
-              and treats each leg as independent. Together counts past games in
-              the board&apos;s game log where every leg hit.
+              price. Only legs that pass the SGP rules show: L5 hit rate 40% or
+              more, H2H 50% or more, and a matchup of A+, A, A- or B+ for Overs,
+              or C+, C, D or F for Unders. Odds do not filter or rank the legs.
+              Combined hit rate multiplies the leg estimates and treats each leg
+              as independent. Together counts past games in the board&apos;s
+              game log where every leg hit.
             </p>
             {!hasAlt ? (
               <p className="mt-3 max-w-3xl border-l-2 border-border pl-2.5 text-[11px] leading-5 text-muted-foreground">
@@ -88,7 +90,7 @@ export default function Sgps() {
 
           {!games.length ? (
             <p className="py-16 text-center text-[12px] text-muted-foreground">
-              No {size}-leg parlay fits these legs right now. Try another leg
+              No {size}-leg parlay fits the SGP rules right now. Try another leg
               count or refresh the lines.
             </p>
           ) : (
@@ -122,7 +124,14 @@ export default function Sgps() {
                             >
                               <div className="min-w-0">
                                 <p className="truncate text-[12px] font-medium leading-tight">
-                                  {leg.name}{" "}
+                                  <Link
+                                    to={`/hit-rate/player/${leg.playerId}?stat=${leg.stat}`}
+                                    state={{ from: "/sgps" }}
+                                    title={`Open ${leg.name}'s ${CATEGORY_LABELS[leg.stat]} profile`}
+                                    className="hover:underline hover:underline-offset-2"
+                                  >
+                                    {leg.name}
+                                  </Link>{" "}
                                   <span className="text-muted-foreground">
                                     · {leg.teamAbbr}
                                   </span>
@@ -138,8 +147,8 @@ export default function Sgps() {
                                   {pctLabel(leg.probability)}
                                 </p>
                                 <p className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
-                                  L5 {hitRateLabel(leg.l5)} · Szn{" "}
-                                  {leg.season ? hitRateLabel(leg.season) : "—"}
+                                  L5 {hitRateLabel(leg.l5)} · H2H{" "}
+                                  {hitRateLabel(leg.h2h)} · Matchup {leg.grade}
                                 </p>
                               </div>
                             </div>
@@ -166,7 +175,8 @@ export default function Sgps() {
             it assumes legs are independent; legs in one game can be correlated.
             Fair odds are 1 / Hit. Together is the count of games in the
             players&apos; logs where all legs hit; pushes are skipped. Odds do
-            not filter legs. Alt rungs come from any quoted book; the sync keeps
+            not filter legs; only the L5, H2H and matchup rules do. Alt rungs
+            come from any quoted book; the sync keeps
             the four rungs closest to the main line on each side of each prop.
             Leg prices multiply to the payout with no same-game
             correlation adjustment. {live ? "Live board" : "Snapshot"} ·{" "}

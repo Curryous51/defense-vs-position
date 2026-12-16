@@ -209,6 +209,7 @@ export function similarMatchups(
   history: GameLine[] | undefined,
   context: HitRateContext | undefined,
   season?: string,
+  side: PropSide = "over",
 ): { hits: number; n: number } {
   if (!history?.length || !context) return { hits: 0, n: 0 };
   const index = STAT_INDEX[row.stat];
@@ -223,7 +224,7 @@ export function similarMatchups(
     const value = Number(game[index]);
     if (value === row.line) continue;
     n += 1;
-    if (value > row.line) hits += 1;
+    if (side === "under" ? value < row.line : value > row.line) hits += 1;
   }
   return { hits, n };
 }
