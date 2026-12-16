@@ -499,16 +499,30 @@ if (scheduled?.size) {
   for (const date of scheduled) allDates.add(date);
   console.log(`ESPN schedule: ${allDates.size} completed date(s) this season`);
 } else {
-  // The board's game logs only reach the players with props, but they still
-  // name the dates those players played — a partial list beats none.
-  for (const games of Object.values(board?.history ?? {})) {
-    for (const game of games as GameLine[]) {
-      const date = easternDate(game[0]);
-      if (seasonOf(date) === season) allDates.add(date);
-    }
-  }
   console.log(
-    `${scheduled ? "ESPN returned no completed dates" : "ESPN schedules failed"} — using the ${allDates.size} date(s) in the board's game logs instead.`,
+    `${scheduled ? "ESPN returned no completed dates" : "ESPN schedules failed"} — falling back to the board's game logs.`,
+  );
+}
+
+// The board's game logs name real completed games as well, so they fill any
+// night the ESPN schedules leave out. They were only read when ESPN failed,
+// which meant a night missing from the feed was never fetched at all — the
+// skip looked like a quiet night instead of a gap. Today is left out because
+// its games can still be in progress.
+const today = easternDate(new Date().toISOString());
+const fromBoard = new Set<string>();
+for (const games of Object.values(board?.history ?? {})) {
+  for (const game of games as GameLine[]) {
+    const date = easternDate(game[0]);
+    if (seasonOf(date) !== season || date === today) continue;
+    if (!allDates.has(date)) fromBoard.add(date);
+    allDates.add(date);
+  }
+}
+if (fromBoard.size) {
+  const extra = [...fromBoard].sort();
+  console.log(
+    `Board logs added ${extra.length} date(s) the schedules did not name: ${extra.slice(-8).join(", ")}${extra.length > 8 ? " …" : ""}`,
   );
 }
 
@@ -563,6 +577,20 @@ const pending = [...allDates]
   )
   .sort();
 const todo = pending.slice(-LIMIT);
+
+// Say which dates the file already covers, so a run that fetches two dates out
+// of five is easy to read: the other three were stored by an earlier run.
+const storedDates = [...allDates].filter((date) => !pending.includes(date)).sort();
+if (storedDates.length) {
+  console.log(
+    `${storedDates.length} completed date(s) already have rows, so they were not fetched: ${storedDates.slice(-5).join(", ")}${storedDates.length > 5 ? " …" : ""}`,
+  );
+}
+if (pending.length) {
+  console.log(
+    `Missing ${pending.length} date(s): ${pending.slice(0, 10).join(", ")}${pending.length > 10 ? " …" : ""}`,
+  );
+}
 
 if (LIMIT !== Infinity && pending.length > todo.length) {
   console.log(
@@ -641,10 +669,13 @@ for (const [index, date] of todo.entries()) {
       covered.add(date);
       recorded[date] = FORMAT;
     }
+    const answered = passing.rowSet.length + rebounding.rowSet.length;
     console.log(
       values.size
         ? `ok · ${values.size} player row(s)`
-        : "no rows — left for the next run",
+        : answered
+          ? `${answered} row(s) answered but none matched a page — left for the next run`
+          : "no rows — left for the next run",
     );
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
