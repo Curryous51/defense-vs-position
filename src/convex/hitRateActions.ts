@@ -72,6 +72,7 @@ export const sync = action({
     // of the fingerprint: the first snapshot that carries them must rewrite.
     const signature = fingerprint({
       rows: board.rows,
+      alt: board.alt ?? [],
       logPlayers: Object.keys(board.history ?? {}).length,
       teams: Object.keys(board.context?.ranks ?? {}).length,
     });

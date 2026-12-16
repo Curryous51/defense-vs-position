@@ -1,23 +1,7 @@
-import { usePlayTypes } from "@/hooks/use-play-types";
+import { PLAY_TYPE_LABELS as LABELS, usePlayTypes } from "@/hooks/use-play-types";
 import { ordinal, rankTone } from "@/lib/dvp";
 import { cn } from "@/lib/utils";
 import { useMemo } from "react";
-
-/** Synergy keys are squeezed; the table spells them out. */
-const LABELS: Record<string, string> = {
-  Isolation: "Isolation",
-  Transition: "Transition",
-  PRBallHandler: "PnR Ball Handler",
-  PRRollman: "PnR Roll Man",
-  Postup: "Post Up",
-  Spotup: "Spot Up",
-  Handoff: "Handoff",
-  Cut: "Cut",
-  OffScreen: "Off Screen",
-  Putbacks: "Putbacks",
-  Misc: "Misc",
-  FreeThrows: "Free Throws",
-};
 
 interface PlayTypeRow {
   key: string;
@@ -51,6 +35,8 @@ export function PlayTypeBreakdown({
 }) {
   const { data, loading } = usePlayTypes();
 
+  const hasSynergyRows = Boolean(data && Object.keys(data.players[playerId] ?? {}).length);
+
   const rows = useMemo<PlayTypeRow[]>(() => {
     const bucket = data?.players[playerId] ?? {};
     const tracked = Object.values(bucket).reduce((sum, line) => sum + line.points, 0);
@@ -78,6 +64,12 @@ export function PlayTypeBreakdown({
   }, [data, freeThrowPoints, opponentAbbr, playerId, seasonPoints]);
 
   const season = data?.meta.season ?? "";
+  const syncedAt = data?.meta.generatedAt
+    ? new Date(data.meta.generatedAt).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+      })
+    : "";
 
   return (
     <section className="mt-6 border border-border p-4 sm:p-5">
@@ -87,6 +79,7 @@ export function PlayTypeBreakdown({
         </p>
         <p className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
           {season ? `${season} season` : "season splits"}
+          {syncedAt ? ` · synced ${syncedAt}` : ""}
         </p>
       </div>
 
@@ -107,6 +100,13 @@ export function PlayTypeBreakdown({
             <span className="text-right">Player points</span>
             <span className="text-right">Opp def rank</span>
           </div>
+
+          {!hasSynergyRows && (
+            <p className="border-b border-border/60 py-2.5 text-[11px] leading-5 text-muted-foreground">
+              No Synergy play-type splits for this player in the {syncedAt || "last"}{" "}
+              sync. They arrive with the next play-type sync.
+            </p>
+          )}
 
           {rows.map((row) => {
             const onDark =
@@ -147,12 +147,6 @@ export function PlayTypeBreakdown({
         </>
       )}
 
-      <p className="mt-4 border-t border-border pt-3 text-[10px] leading-5 text-muted-foreground">
-        Points per game created out of each action, the share of his scoring it
-        accounts for, and where tonight's opponent ranks league-wide defending
-        it (1 = allows the least, 30 = the most). Free throws come from the box
-        score; the rest are Synergy season splits, refreshed weekly.
-      </p>
     </section>
   );
 }

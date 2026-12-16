@@ -1,12 +1,34 @@
 import { vlyPlugin } from "@vly-ai/integrations";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import fs from "node:fs";
 import path from "path";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+
+// GitHub Pages has no rewrite rule, so a deep link loads through the 404
+// fallback only. Write a real index.html for each fixed route as well: the CDN
+// once cached an empty 404 for /hit-rate, and a real file cannot hit that.
+function routeFiles(): Plugin {
+  const routes = ["dashboard", "easiest", "toughest", "hit-rate", "sgps"];
+  return {
+    name: "route-files",
+    apply: "build",
+    closeBundle() {
+      const dist = path.resolve(__dirname, "dist");
+      const index = path.join(dist, "index.html");
+      if (!fs.existsSync(index)) return;
+      fs.copyFileSync(index, path.join(dist, "404.html"));
+      for (const route of routes) {
+        fs.mkdirSync(path.join(dist, route), { recursive: true });
+        fs.copyFileSync(index, path.join(dist, route, "index.html"));
+      }
+    },
+  };
+}
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), vlyPlugin(), tailwindcss()],
+  plugins: [react(), vlyPlugin(), tailwindcss(), routeFiles()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

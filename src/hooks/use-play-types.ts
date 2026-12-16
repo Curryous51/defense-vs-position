@@ -31,6 +31,76 @@ export interface PlayTypesFile {
   defenses: Record<string, Record<string, PlayTypeDefense>>;
 }
 
+/** Synergy keys are squeezed; the UI spells them out. */
+export const PLAY_TYPE_LABELS: Record<string, string> = {
+  Isolation: "Isolation",
+  Transition: "Transition",
+  PRBallHandler: "PnR Ball Handler",
+  PRRollman: "PnR Roll Man",
+  Postup: "Post Up",
+  Spotup: "Spot Up",
+  Handoff: "Handoff",
+  Cut: "Cut",
+  OffScreen: "Off Screen",
+  Putbacks: "Putbacks",
+  Misc: "Misc",
+  FreeThrows: "Free Throws",
+};
+
+/** A play type must be more than this share of a player's scoring to count. */
+export const PTA_MIN_SHARE = 0.2;
+
+/** Rank 1 allows the least, so any rank above this is a good matchup. */
+export const PTA_GOOD_RANK = 15;
+
+/** The play-type read for one player against tonight's defense. */
+export interface PlayTypeMatchup {
+  /** Counted play types tonight's defense ranks above #15 against. */
+  good: number;
+  /** Play types over the share cut with an opponent rank. */
+  total: number;
+  /** One line per counted play type, for the cell tooltip. */
+  detail: string;
+}
+
+/**
+ * P.T.A looks only at the actions that make up more than 20% of a player's
+ * scoring, free throws aside, and asks how good tonight's defense is against
+ * each one: a rank above #15 is a good matchup, #15 or better is a tough one.
+ */
+export function playTypeMatchup(
+  data: PlayTypesFile | null,
+  playerId: string,
+  opponentAbbr: string,
+): PlayTypeMatchup | null {
+  const bucket = data?.players[playerId];
+  if (!bucket) return null;
+  const defense = data?.defenses[opponentAbbr];
+
+  const counted: Array<{ label: string; rank: number }> = [];
+  for (const [key, line] of Object.entries(bucket)) {
+    if (key === "FreeThrows") continue;
+    if (line.share <= PTA_MIN_SHARE) continue;
+    const rank = defense?.[key]?.rank;
+    if (!rank) continue;
+    counted.push({ label: PLAY_TYPE_LABELS[key] ?? key, rank });
+  }
+  if (!counted.length) return null;
+
+  counted.sort((a, b) => b.rank - a.rank);
+  const good = counted.filter((row) => row.rank > PTA_GOOD_RANK).length;
+  return {
+    good,
+    total: counted.length,
+    detail: counted
+      .map(
+        (row) =>
+          `${row.label} #${row.rank} ${row.rank > PTA_GOOD_RANK ? "good" : "tough"}`,
+      )
+      .join(" · "),
+  };
+}
+
 /**
  * Synergy play types come from stats.nba.com, which blocks every cloud IP we
  * have, so `scripts/sync-play-types.ts` writes them from a home connection and

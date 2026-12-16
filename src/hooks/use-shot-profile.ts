@@ -36,7 +36,13 @@ export interface ShotProfileFile {
   };
   players: Record<
     string,
-    { zones: Record<string, ShotZoneLine>; types?: Record<string, ShotTypeLine> }
+    {
+      /** The league's name and club, so a board id can still find him. */
+      name?: string;
+      teamAbbr?: string;
+      zones: Record<string, ShotZoneLine>;
+      types?: Record<string, ShotTypeLine>;
+    }
   >;
   defenses: Record<string, Record<string, ShotZoneDefense>>;
 }
@@ -61,6 +67,42 @@ function withBoardIds(file: ShotProfileFile): ShotProfileFile {
   return file;
 }
 
+/** "Nikola Jokić Jr." and "nikola jokic" have to land on the same key. */
+function nameKey(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[.'’]/g, "")
+    .replace(/\b(jr|sr|ii|iii|iv|v)\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * One player's line. The board changes every day, and a snapshot is a few days
+ * old, so a board player the sync never saw has no alias and his panels came up
+ * empty. His name is stable, so it finds him anyway; the club breaks a tie
+ * between two players of the same name.
+ */
+export function shotProfilePlayer(
+  file: ShotProfileFile | null,
+  playerId: string,
+  name?: string,
+  teamAbbr?: string,
+): ShotProfileFile["players"][string] | undefined {
+  if (!file) return undefined;
+  const exact = file.players[playerId];
+  if (exact) return exact;
+  if (!name) return undefined;
+  const key = nameKey(name);
+  const matches = Object.values(file.players).filter(
+    (line) => line.name && nameKey(line.name) === key,
+  );
+  if (matches.length === 1) return matches[0];
+  return matches.find((line) => teamAbbr && line.teamAbbr === teamAbbr);
+}
+
 function loadShotProfile(): Promise<ShotProfileFile | null> {
   pending ??= fetch(`${import.meta.env.BASE_URL}shot-profile.json`)
     .then((response) =>
@@ -71,7 +113,10 @@ function loadShotProfile(): Promise<ShotProfileFile | null> {
   return pending;
 }
 
-export function useShotProfile(): { data: ShotProfileFile | null; loading: boolean } {
+export function useShotProfile(): {
+  data: ShotProfileFile | null;
+  loading: boolean;
+} {
   const [data, setData] = useState<ShotProfileFile | null>(null);
   const [loading, setLoading] = useState(true);
 

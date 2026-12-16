@@ -88,11 +88,6 @@ export default function Dashboard() {
             <h1 className="mt-3 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">
               Matchup board
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
-              Each cell is a starter&apos;s season average. The rank beneath it is
-              where the opposing defense sits in that category against his
-              position.
-            </p>
           </div>
 
           <div className="flex flex-col gap-4 border-y border-border py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -153,10 +148,8 @@ export default function Dashboard() {
 
           <div className="flex flex-col gap-6 border-t border-border pt-6 sm:flex-row sm:items-start sm:justify-between">
             <div className="max-w-md text-[11px] leading-5 text-muted-foreground">
-              Values are per-game averages for each team&apos;s most-used starter
-              at the position. Ranks are 1–30 among defenses: 1st allows the
-              fewest, 30th the most. Data through {dataThroughLabel(data)} (
-              {data.meta.gamesSampled} completed games).
+              Data through {dataThroughLabel(data)} ({data.meta.gamesSampled}{" "}
+              completed games).
             </div>
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1">

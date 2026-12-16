@@ -2,6 +2,11 @@ import { AppShell } from "@/components/AppShell";
 import { api } from "@/convex/_generated/api";
 import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
 import { useLiveAction } from "@/hooks/use-live-query";
+import {
+  playTypeMatchup,
+  usePlayTypes,
+  type PlayTypeMatchup,
+} from "@/hooks/use-play-types";
 import { CATEGORY_LABELS, STATS, gameTime, type StatKey } from "@/lib/dvp";
 import {
   gradeTone,
@@ -12,6 +17,7 @@ import {
   priceLabel,
   similarMatchups,
   type HitRateRow,
+  type PropSide,
 } from "@/lib/hit-rate";
 import { LIVE_MODE } from "@/lib/live-mode";
 import {
@@ -32,7 +38,7 @@ type SortKey =
   | "line"
   | "l5"
   | "sm"
-  | "season"
+  | "pta"
   | "h2h"
   | "matchup"
   | "dvp";
@@ -46,7 +52,11 @@ const COLUMNS: Array<{ key: SortKey; label: string; hint?: string }> = [
     label: "S.M.",
     hint: "Sort by similar matchups",
   },
-  { key: "season", label: "Season" },
+  {
+    key: "pta",
+    label: "P.T.A",
+    hint: "Play type analysis · good matchups / play types over 20% of scoring",
+  },
   { key: "h2h", label: "H2H" },
   { key: "matchup", label: "Matchup" },
   { key: "dvp", label: "DvP" },
@@ -58,13 +68,16 @@ const DEFAULT_DIRECTION: Record<SortKey, "asc" | "desc"> = {
   line: "desc",
   l5: "desc",
   sm: "desc",
-  season: "desc",
+  pta: "desc",
   h2h: "desc",
   matchup: "desc",
   dvp: "desc",
 };
 
 const GRADES = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "D", "F"] as const;
+
+/** Alt lines mode shows rungs priced below this decimal price. */
+const ALT_LINES_MAX_DECIMAL = 1.6;
 
 /**
  * Filter state outlives the page: opening a player's profile and coming back
@@ -85,6 +98,7 @@ interface SavedFilters {
   h2hMin: string;
   h2hMax: string;
   minOdds: string;
+  altLines: boolean;
   grades: string[];
 }
 
@@ -139,31 +153,41 @@ function throughLabel(iso: string | null): string {
   }).format(new Date(iso));
 }
 
-function rate(
-  row: HitRateRow,
-  key: "l5" | "l10" | "season" | "h2h",
-): number {
-  const sample = key === "season" ? row.season : row[key];
-  return sample && sample.n ? sample.hits / sample.n : -1;
+/** One table row: a main prop or an alt rung joined to its main prop. */
+interface BoardEntry {
+  key: string;
+  row: HitRateRow;
+  line: number;
+  /** Null on a main-line row; "over" or "under" on an alt rung. */
+  side: PropSide | null;
+  price: number;
+  l5: { hits: number; n: number };
+  h2h: { hits: number; n: number };
+  similar: { hits: number; n: number };
+  pta: PlayTypeMatchup | null;
 }
 
-function sortValue(
-  row: HitRateRow,
-  key: SortKey,
-  similar: { hits: number; n: number },
-): number | string {
+function sampleRate(sample: { hits: number; n: number }): number {
+  return sample.n ? sample.hits / sample.n : -1;
+}
+
+function sortValue(entry: BoardEntry, key: SortKey): number | string {
   switch (key) {
     case "player":
-      return row.name;
+      return entry.row.name;
     case "line":
-      return row.line;
+      return entry.line;
     case "matchup":
     case "dvp":
-      return row.rank;
+      return entry.row.rank;
     case "sm":
-      return similar.n ? similar.hits / similar.n : -1;
-    default:
-      return rate(row, key);
+      return sampleRate(entry.similar);
+    case "pta":
+      return entry.pta ? entry.pta.good / entry.pta.total : -1;
+    case "l5":
+      return sampleRate(entry.l5);
+    case "h2h":
+      return sampleRate(entry.h2h);
   }
 }
 
@@ -421,6 +445,7 @@ export default function HitRate() {
     Array.isArray(saved?.grades) ? saved.grades : [],
   );
   const [minOdds, setMinOdds] = useState(saved?.minOdds ?? "");
+  const [altLines, setAltLines] = useState(saved?.altLines === true);
   // American odds are stored but the board displays decimal odds, so the
   // filter converts before comparing. An empty box means no bound at all.
   const minOddsNumeric = useMemo(() => {
@@ -443,6 +468,7 @@ export default function HitRate() {
       h2hMin,
       h2hMax,
       minOdds,
+      altLines,
       grades,
     });
   }, [
@@ -457,6 +483,7 @@ export default function HitRate() {
     h2hMin,
     h2hMax,
     minOdds,
+    altLines,
     grades,
   ]);
 
@@ -495,17 +522,79 @@ export default function HitRate() {
   const similarOf = (row: HitRateRow) =>
     similarSamples.get(`${row.playerId}|${row.stat}`) ?? { hits: 0, n: 0 };
 
+  // P.T.A reads the Synergy splits the player profiles use: the actions over
+  // 20% of a player's scoring, graded by tonight's opponent rank against them.
+  const { data: playTypes } = usePlayTypes();
+  const playTypeSamples = useMemo(() => {
+    const map = new Map<string, PlayTypeMatchup | null>();
+    for (const row of board.rows) {
+      const key = `${row.playerId}|${row.opponentAbbr}`;
+      if (!map.has(key)) {
+        map.set(key, playTypeMatchup(playTypes, row.playerId, row.opponentAbbr));
+      }
+    }
+    return map;
+  }, [board.rows, playTypes]);
+
+  const ptaOf = (row: HitRateRow) =>
+    playTypeSamples.get(`${row.playerId}|${row.opponentAbbr}`) ?? null;
+
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    const filtered = board.rows.filter((row) => {
+    const entries: BoardEntry[] = [];
+    if (altLines) {
+      const mainByProp = new Map<string, HitRateRow>();
+      for (const row of board.rows) {
+        mainByProp.set(`${row.playerId}|${row.stat}`, row);
+      }
+      for (const alt of board.alt ?? []) {
+        const main = mainByProp.get(`${alt.playerId}|${alt.stat}`);
+        if (!main) continue;
+        const price = priceDecimal(alt.price);
+        if (price === null || price >= ALT_LINES_MAX_DECIMAL) continue;
+        entries.push({
+          key: `alt|${alt.playerId}|${alt.stat}|${alt.line}|${alt.side}`,
+          row: main,
+          line: alt.line,
+          side: alt.side,
+          price: alt.price,
+          l5: alt.l5,
+          h2h: alt.h2h,
+          similar: similarMatchups(
+            { ...main, line: alt.line },
+            board.history?.[main.playerId],
+            board.context,
+            board.meta.season,
+            alt.side,
+          ),
+          pta: ptaOf(main),
+        });
+      }
+    } else {
+      for (const row of board.rows) {
+        entries.push({
+          key: `${row.playerId}|${row.stat}`,
+          row,
+          line: row.line,
+          side: null,
+          price: row.overPrice,
+          l5: row.l5,
+          h2h: row.h2h,
+          similar: similarOf(row),
+          pta: ptaOf(row),
+        });
+      }
+    }
+    const filtered = entries.filter((entry) => {
+      const { row } = entry;
       if (gameId !== "all" && row.gameId !== gameId) return false;
       if (stat !== "all" && row.stat !== stat) return false;
       if (hideOut && row.injuryStatus === "Out") return false;
-      if (!inRange(pct(row.l5), l5Min, l5Max)) return false;
-      if (!inRange(pct(row.h2h), h2hMin, h2hMax)) return false;
+      if (!inRange(pct(entry.l5), l5Min, l5Max)) return false;
+      if (!inRange(pct(entry.h2h), h2hMin, h2hMax)) return false;
       if (grades.length && !grades.includes(matchupGrade(row.rank))) return false;
       if (minOddsNumeric !== null) {
-        const price = priceDecimal(row.overPrice);
+        const price = priceDecimal(entry.price);
         if (price === null || price < minOddsNumeric) return false;
       }
       if (!needle) return true;
@@ -515,14 +604,19 @@ export default function HitRate() {
     });
     const factor = direction === "asc" ? 1 : -1;
     return [...filtered].sort((a, b) => {
-      const left = sortValue(a, sort, similarOf(a));
-      const right = sortValue(b, sort, similarOf(b));
+      const left = sortValue(a, sort);
+      const right = sortValue(b, sort);
       if (typeof left === "string" || typeof right === "string") {
         return factor * String(left).localeCompare(String(right));
       }
-      return factor * (left - right) || a.name.localeCompare(b.name);
+      return factor * (left - right) || a.row.name.localeCompare(b.row.name);
     });
   }, [
+    altLines,
+    board.alt,
+    board.context,
+    board.history,
+    board.meta.season,
     board.rows,
     direction,
     gameId,
@@ -533,13 +627,14 @@ export default function HitRate() {
     l5Max,
     l5Min,
     minOddsNumeric,
+    ptaOf,
     query,
     similarOf,
     sort,
     stat,
   ]);
 
-  const players = new Set(rows.map((row) => row.playerId)).size;
+  const players = new Set(rows.map((entry) => entry.row.playerId)).size;
   const filtered =
     stat !== "all" ||
     gameId !== "all" ||
@@ -550,6 +645,7 @@ export default function HitRate() {
     h2hMin.trim() !== "" ||
     h2hMax.trim() !== "" ||
     minOdds.trim() !== "" ||
+    altLines ||
     grades.length > 0;
 
   const reset = () => {
@@ -562,6 +658,7 @@ export default function HitRate() {
     setH2hMin("");
     setH2hMax("");
     setMinOdds("");
+    setAltLines(false);
     setGrades([]);
     setSort("sm");
     setDirection("desc");
@@ -643,13 +740,6 @@ export default function HitRate() {
                 ) : null}
               </div>
             </div>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-              Every prop on tonight's board, graded against today's line over the
-              last five games, in similar matchups — this season's games against
-              defenses ranked within three places of tonight's — head to head
-              against the opponent across three seasons, and against that
-              defense's position rank.
-            </p>
             {refreshError ? (
               <p className="mt-3 max-w-2xl border-l-2 border-match-tough-strong pl-2.5 text-[11px] leading-5 text-match-tough-strong">
                 Refresh failed: {refreshError}
@@ -776,11 +866,25 @@ export default function HitRate() {
                 />
               </label>
 
+              <button
+                type="button"
+                onClick={() => setAltLines((value) => !value)}
+                title="Show alt lines priced below 1.60 decimal odds"
+                className={cn(
+                  "h-8 rounded-[3px] border px-2.5 text-[10px] uppercase tracking-[0.12em] transition-colors",
+                  altLines
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border text-muted-foreground hover:text-foreground",
+                )}
+              >
+                Alt lines
+              </button>
+
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search players or teams"
-                className="h-8 w-52 rounded-[3px] border border-border bg-transparent px-2.5 text-[12px] outline-none placeholder:text-muted-foreground focus:border-foreground/40"
+                className="h-8 w-40 rounded-[3px] border border-border bg-transparent px-2.5 text-[11px] outline-none placeholder:text-muted-foreground focus:border-foreground/40"
               />
               <button
                 type="button"
@@ -836,10 +940,11 @@ export default function HitRate() {
               </div>
 
               <div className="divide-y divide-border/70">
-                {rows.map((row) => {
+                {rows.map((entry) => {
+                  const { row } = entry;
                   return (
                     <Link
-                      key={`${row.playerId}-${row.stat}`}
+                      key={entry.key}
                       to={`/hit-rate/player/${row.playerId}?stat=${row.stat}`}
                       state={{ from: "/hit-rate" }}
                       title={`Open ${row.name}'s ${CATEGORY_LABELS[row.stat]} profile`}
@@ -877,24 +982,50 @@ export default function HitRate() {
 
                       <div className="flex flex-col">
                         <span className="text-[12px] font-medium tabular-nums">
-                          {row.line}
+                          {entry.side
+                            ? `${entry.side === "over" ? "Over" : "Under"} ${entry.line}`
+                            : row.line}
                         </span>
                         <span className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
                           {CATEGORY_LABELS[row.stat].slice(0, 3)} ·{" "}
-                          {priceLabel(row.overPrice)}
+                          {priceLabel(entry.price)}
                         </span>
                       </div>
 
-                      <Sample value={row.l5} />
-                      <Sample value={similarOf(row)} />
-                      {row.season ? (
-                        <Sample value={row.season} />
-                      ) : (
-                        <span className="text-[12px] tabular-nums text-muted-foreground">
-                          —
-                        </span>
-                      )}
-                      <Sample value={row.h2h} />
+                      <Sample value={entry.l5} />
+                      <Sample value={entry.similar} />
+                      {(() => {
+                        const pta = entry.pta;
+                        if (!pta) {
+                          return (
+                            <span className="text-[12px] tabular-nums text-muted-foreground">
+                              —
+                            </span>
+                          );
+                        }
+                        const mostlyGood = pta.good * 2 > pta.total;
+                        const mostlyTough = pta.good * 2 < pta.total;
+                        return (
+                          <div className="flex flex-col" title={pta.detail}>
+                            <span
+                              className={cn(
+                                "text-[12px] tabular-nums",
+                                mostlyGood
+                                  ? "text-match-favorable-strong"
+                                  : mostlyTough
+                                    ? "text-match-tough-strong"
+                                    : "text-foreground",
+                              )}
+                            >
+                              {pta.good}/{pta.total}
+                            </span>
+                            <span className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+                              good
+                            </span>
+                          </div>
+                        );
+                      })()}
+                      <Sample value={entry.h2h} />
 
                       <span
                         className={cn(
@@ -921,22 +1052,15 @@ export default function HitRate() {
 
               {!rows.length ? (
                 <p className="py-16 text-center text-[12px] text-muted-foreground">
-                  No props match those filters.
+                  {altLines
+                    ? "No alt lines below 1.60 odds match those filters."
+                    : "No props match those filters."}
                 </p>
               ) : null}
             </div>
           </div>
 
           <div className="border-t border-border pt-5 text-[10px] leading-5 text-muted-foreground">
-            L5 and Season count this season's completed games against today's
-            line; pushes are dropped from the sample. S.M. (similar matchups) is
-            the same line over this season's games against defenses ranked within
-            three places of tonight's opponent for this position and stat. H2H
-            reaches back across this season and the previous two. Edge blends L10
-            (45%), season (30%) and H2H (25%), shrinks small samples toward 50%,
-            then shifts up to six points on the matchup rank. Matchup grade comes
-            from the opponent's defense-vs-position rank (30 = softest, 1 =
-            toughest). Lines are a consensus of the major books.{" "}
             {live ? "Live board" : "Snapshot"} · data through{" "}
             {throughLabel(board.meta.throughDate)} · {board.meta.source}.
           </div>
