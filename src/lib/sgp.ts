@@ -90,6 +90,9 @@ export interface SgpGame {
   parlays: SgpParlay[];
 }
 
+/** How the parlays inside each game are ranked. */
+export type SgpSort = "hit" | "odds";
+
 /**
  * Each window is shrunk toward 50% first — 5-for-5 is not the same evidence as
  * 40-for-40 — then L10, season and L5 are blended into one leg estimate.
@@ -246,13 +249,15 @@ const MAX_LEGS_PER_GAME = 12;
 const PARLAYS_PER_GAME = 4;
 
 /**
- * Builds each game's best 2-leg or 3-leg parlays from one leg per player, ranked
- * by the combined hit estimate. The game log supplies the joint hit count.
+ * Builds each game's best 2-leg or 3-leg parlays from one leg per player. With
+ * "hit" they are ranked by the combined hit estimate; with "odds" by the
+ * product of the leg prices. The game log supplies the joint hit count.
  */
 export function buildParlays(
   board: HitRateBoard,
   legs: SgpLeg[],
   size: 2 | 3,
+  sortBy: SgpSort = "hit",
 ): SgpGame[] {
   const teamsByGame = new Map<string, string[]>();
   for (const row of board.rows) {
@@ -272,7 +277,11 @@ export function buildParlays(
   for (const [gameId, gameLegs] of byGame) {
     if (gameLegs.length < size) continue;
     const pool = [...gameLegs]
-      .sort((a, b) => b.probability - a.probability || a.key.localeCompare(b.key))
+      .sort((a, b) =>
+        sortBy === "odds"
+          ? b.decimal - a.decimal || a.key.localeCompare(b.key)
+          : b.probability - a.probability || a.key.localeCompare(b.key),
+      )
       .slice(0, MAX_LEGS_PER_GAME);
     const parlays: SgpParlay[] = [];
     for (const combo of combinations(pool, size)) {
@@ -292,6 +301,13 @@ export function buildParlays(
     parlays.sort((a, b) => {
       const jointRate = (parlay: SgpParlay) =>
         parlay.joint.n ? parlay.joint.hits / parlay.joint.n : 0;
+      if (sortBy === "odds") {
+        return (
+          b.payoutDecimal - a.payoutDecimal ||
+          b.probability - a.probability ||
+          jointRate(b) - jointRate(a)
+        );
+      }
       return (
         b.probability - a.probability ||
         jointRate(b) - jointRate(a) ||

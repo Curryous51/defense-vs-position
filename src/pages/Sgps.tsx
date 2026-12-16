@@ -2,7 +2,13 @@ import { AppShell } from "@/components/AppShell";
 import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
 import { CATEGORY_LABELS, gameTime } from "@/lib/dvp";
 import { hitRateLabel, priceLabel } from "@/lib/hit-rate";
-import { buildParlays, collectLegs, type SgpParlay } from "@/lib/sgp";
+import {
+  buildParlays,
+  collectLegs,
+  type SgpParlay,
+  type SgpSort,
+} from "@/lib/sgp";
+import type { PropSide } from "@/lib/hit-rate";
 import { cn } from "@/lib/utils";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
@@ -22,8 +28,35 @@ function jointLabel(parlay: SgpParlay): string {
 export default function Sgps() {
   const { data: board, live } = useHitRateBoard();
   const [size, setSize] = useState<2 | 3>(2);
-  const legs = useMemo(() => collectLegs(board), [board]);
-  const games = useMemo(() => buildParlays(board, legs, size), [board, legs, size]);
+  const [gameId, setGameId] = useState("all");
+  const [sortBy, setSortBy] = useState<SgpSort>("hit");
+  const [side, setSide] = useState<"all" | PropSide>("all");
+  const allLegs = useMemo(() => collectLegs(board), [board]);
+  const gameOptions = useMemo(() => {
+    const map = new Map<string, { id: string; label: string; tipoff: string }>();
+    for (const row of board.rows) {
+      if (map.has(row.gameId)) continue;
+      map.set(row.gameId, {
+        id: row.gameId,
+        label: `${row.teamAbbr} vs ${row.opponentAbbr}`,
+        tipoff: row.tipoff,
+      });
+    }
+    return [...map.values()].sort((a, b) => a.tipoff.localeCompare(b.tipoff));
+  }, [board.rows]);
+  const legs = useMemo(
+    () =>
+      allLegs.filter(
+        (leg) =>
+          (gameId === "all" || leg.gameId === gameId) &&
+          (side === "all" || leg.side === side),
+      ),
+    [allLegs, gameId, side],
+  );
+  const games = useMemo(
+    () => buildParlays(board, legs, size, sortBy),
+    [board, legs, size, sortBy],
+  );
   const hasAlt = (board.alt?.length ?? 0) > 0;
 
   return (
@@ -83,6 +116,64 @@ export default function Sgps() {
                 </button>
               ))}
             </div>
+            <label className="flex items-center gap-1.5">
+              <span className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                Game
+              </span>
+              <select
+                value={gameId}
+                onChange={(event) => setGameId(event.target.value)}
+                className="h-8 max-w-[11rem] rounded-[3px] border border-border bg-background px-1.5 text-[10px] uppercase tracking-[0.12em] text-foreground outline-none focus:border-foreground/40"
+              >
+                <option value="all">All games</option>
+                {gameOptions.map((game) => (
+                  <option key={game.id} value={game.id}>
+                    {game.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex items-center gap-1.5">
+              <span className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                Sort
+              </span>
+              <select
+                value={sortBy}
+                onChange={(event) =>
+                  setSortBy(event.target.value as SgpSort)
+                }
+                className="h-8 rounded-[3px] border border-border bg-background px-1.5 text-[10px] uppercase tracking-[0.12em] text-foreground outline-none focus:border-foreground/40"
+              >
+                <option value="hit">Hit rate</option>
+                <option value="odds">Highest odds</option>
+              </select>
+            </label>
+            <div className="flex items-center gap-1.5">
+              <span className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                Side
+              </span>
+              {(
+                [
+                  ["all", "All"],
+                  ["over", "Overs"],
+                  ["under", "Unders"],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setSide(value)}
+                  className={cn(
+                    "rounded-[3px] border px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] transition-colors",
+                    side === value
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-border text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <span className="ml-auto text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
               {legs.length} legs · {games.length} games
             </span>
@@ -91,7 +182,7 @@ export default function Sgps() {
           {!games.length ? (
             <p className="py-16 text-center text-[12px] text-muted-foreground">
               No {size}-leg parlay fits the SGP rules right now. Try another leg
-              count or refresh the lines.
+              count, game or side, or refresh the lines.
             </p>
           ) : (
             <div className="flex flex-col gap-10">
@@ -179,7 +270,8 @@ export default function Sgps() {
             come from any quoted book; the sync keeps
             the four rungs closest to the main line on each side of each prop.
             Leg prices multiply to the payout with no same-game
-            correlation adjustment. {live ? "Live board" : "Snapshot"} ·{" "}
+            correlation adjustment. Highest odds ranks each game&apos;s parlays
+            by the product of the leg prices. {live ? "Live board" : "Snapshot"} ·{" "}
             {board.meta.source}.
           </div>
         </div>
