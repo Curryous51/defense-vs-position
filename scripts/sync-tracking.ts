@@ -499,16 +499,30 @@ if (scheduled?.size) {
   for (const date of scheduled) allDates.add(date);
   console.log(`ESPN schedule: ${allDates.size} completed date(s) this season`);
 } else {
-  // The board's game logs only reach the players with props, but they still
-  // name the dates those players played — a partial list beats none.
-  for (const games of Object.values(board?.history ?? {})) {
-    for (const game of games as GameLine[]) {
-      const date = easternDate(game[0]);
-      if (seasonOf(date) === season) allDates.add(date);
-    }
-  }
   console.log(
-    `${scheduled ? "ESPN returned no completed dates" : "ESPN schedules failed"} — using the ${allDates.size} date(s) in the board's game logs instead.`,
+    `${scheduled ? "ESPN returned no completed dates" : "ESPN schedules failed"} — falling back to the board's game logs.`,
+  );
+}
+
+// The board's game logs name real completed games as well, so they fill any
+// night the ESPN schedules leave out. They were only read when ESPN failed,
+// which meant a night missing from the feed was never fetched at all — the
+// skip looked like a quiet night instead of a gap. Today is left out because
+// its games can still be in progress.
+const today = easternDate(new Date().toISOString());
+const fromBoard = new Set<string>();
+for (const games of Object.values(board?.history ?? {})) {
+  for (const game of games as GameLine[]) {
+    const date = easternDate(game[0]);
+    if (seasonOf(date) !== season || date === today) continue;
+    if (!allDates.has(date)) fromBoard.add(date);
+    allDates.add(date);
+  }
+}
+if (fromBoard.size) {
+  const extra = [...fromBoard].sort();
+  console.log(
+    `Board logs added ${extra.length} date(s) the schedules did not name: ${extra.slice(-8).join(", ")}${extra.length > 8 ? " …" : ""}`,
   );
 }
 
