@@ -124,16 +124,6 @@ export default function Sgps() {
             <h1 className="mt-4 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">
               Same game parlays
             </h1>
-            <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">
-              Legs from tonight&apos;s board, grouped by game. A leg is the Over
-              or Under side of a main line, or a synced alt rung, with a quoted
-              price. Only legs that pass the SGP rules show: L5 hit rate 40% or
-              more, H2H 50% or more, and a matchup of A+, A, A- or B+ for Overs,
-              or C+, C, D or F for Unders. Odds do not filter or rank the legs.
-              Combined hit rate multiplies the leg estimates and treats each leg
-              as independent. Together counts past games in the board&apos;s
-              game log where every leg hit.
-            </p>
             {!hasAlt ? (
               <p className="mt-3 max-w-3xl border-l-2 border-border pl-2.5 text-[11px] leading-5 text-muted-foreground">
                 This snapshot has no alt lines yet, so only main-line legs show
@@ -312,18 +302,7 @@ export default function Sgps() {
           )}
 
           <div className="border-t border-border pt-5 text-[10px] leading-5 text-muted-foreground">
-            Leg hit rate shrinks each window toward 50% and blends L10 (40%),
-            season (35%) and L5 (25%). Hit is the product of the leg rates, so
-            it assumes legs are independent; legs in one game can be correlated.
-            Fair odds are 1 / Hit. Together is the count of games in the
-            players&apos; logs where all legs hit; pushes are skipped. Odds do
-            not filter legs; only the L5, H2H and matchup rules do. Alt rungs
-            come from any quoted book; the sync keeps
-            the four rungs closest to the main line on each side of each prop.
-            Leg prices multiply to the payout with no same-game
-            correlation adjustment. Highest odds ranks each game&apos;s parlays
-            by the product of the leg prices. {live ? "Live board" : "Snapshot"} ·{" "}
-            {board.meta.source}.
+            {live ? "Live board" : "Snapshot"} · {board.meta.source}.
           </div>
         </div>
       </main>

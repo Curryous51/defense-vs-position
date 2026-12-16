@@ -740,13 +740,6 @@ export default function HitRate() {
                 ) : null}
               </div>
             </div>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-              Every prop on tonight's board, graded against today's line over the
-              last five games, in similar matchups — this season's games against
-              defenses ranked within three places of tonight's — head to head
-              against the opponent across three seasons, and against that
-              defense's position rank.
-            </p>
             {refreshError ? (
               <p className="mt-3 max-w-2xl border-l-2 border-match-tough-strong pl-2.5 text-[11px] leading-5 text-match-tough-strong">
                 Refresh failed: {refreshError}
@@ -1068,21 +1061,6 @@ export default function HitRate() {
           </div>
 
           <div className="border-t border-border pt-5 text-[10px] leading-5 text-muted-foreground">
-            L5 counts this season's completed games against today's line; pushes
-            are dropped from the sample. P.T.A (play type analysis) counts the
-            play types above 20% of a player's scoring, free throws aside, and
-            grades tonight's defense against each: a rank above #15 is a good
-            matchup, #15 or better is tough. The cell shows good matchups over
-            the play types counted; hover it to see which. S.M. (similar matchups) is
-            the same line over this season's games against defenses ranked within
-            three places of tonight's opponent for this position and stat. H2H
-            reaches back across this season and the previous two. Edge blends L10
-            (45%), season (30%) and H2H (25%), shrinks small samples toward 50%,
-            then shifts up to six points on the matchup rank. Matchup grade comes
-            from the opponent's defense-vs-position rank (30 = softest, 1 =
-            toughest). Alt lines shows alternate rungs priced below 1.60
-            decimal odds; L5, H2H, S.M. and the rest read that rung's own line
-            and side. Lines are a consensus of the major books.{" "}
             {live ? "Live board" : "Snapshot"} · data through{" "}
             {throughLabel(board.meta.throughDate)} · {board.meta.source}.
           </div>

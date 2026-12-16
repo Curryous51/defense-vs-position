@@ -437,12 +437,6 @@ export default function PlayerProfile() {
               })}
             </div>
 
-            <p className="mt-5 border-t border-border pt-4 text-[10px] leading-5 text-muted-foreground">
-              No prop line for this player on the current board, so there are no
-              hit rates or game log to grade. The averages are his season line
-              from the DvP snapshot; the rank is where the opposing defense sits
-              in that category against his position.
-            </p>
           </div>
         ) : !row ? (
           <div className="mt-10 border-t border-border pt-8">
@@ -764,17 +758,6 @@ export default function PlayerProfile() {
               opponentAbbr={row.opponentAbbr}
             />
 
-            <div className="mt-5 border-t border-border pt-4 text-[10px] leading-5 text-muted-foreground">
-              Plot filters narrow the bars only; the hit rates above stay the
-              full samples. Similar matchups keeps games against defenses ranked
-              within three of tonight's opponent for this position and stat.
-              Bars are coloured against the current line: green over, red under.
-              Hover or tap a bar for the box score, the opponent's
-              defense-vs-position rank for this stat, and what that defense
-              allows. Where tracking data is available, assists and rebounds
-              also show potential assists or rebound chances and the share
-              converted. Pushes are dropped from the hit-rate samples.
-            </div>
           </>
         )}
       </main>

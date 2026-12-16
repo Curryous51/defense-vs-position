@@ -108,10 +108,6 @@ export default function Toughest() {
             <h1 className="mt-4 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">
               Toughest matchups
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
-              The hardest spots on the whole slate, read from what every defense
-              gives up to each position. Rank 1 allows the fewest, 30 the most.
-            </p>
           </div>
 
           {/* Position tab strip */}
@@ -133,10 +129,6 @@ export default function Toughest() {
                 {games.length} games · whole slate
               </span>
             </div>
-            <p className="mt-2 max-w-2xl text-[12px] leading-6 text-muted-foreground">
-              Every category, split by position — the five stingiest defenses
-              each offense can face on this slate.
-            </p>
 
             <div
               className="mt-5 grid gap-8 sm:grid-cols-1 xl:grid-cols-2"
@@ -186,10 +178,6 @@ export default function Toughest() {
                 Tough read · three per offense
               </span>
             </div>
-            <p className="mt-3 max-w-2xl text-[13px] leading-6 text-muted-foreground">
-              The three toughest spots each offense walks into tonight, one per
-              position.
-            </p>
             <GameReadCards data={data} games={games} mode="tough" />
           </section>
 

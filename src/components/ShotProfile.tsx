@@ -435,14 +435,6 @@ export function ShootingZones({
         </>
       )}
 
-      <p className="mt-4 border-t border-border pt-3 text-[10px] leading-5 text-muted-foreground">
-        Where his shots come from this season, drawn on the half court.{" "}
-        {hasRanks
-          ? `Each zone is shaded by how ${opponentAbbr} ranks league-wide against shots from that spot — clay where the defense is stingy, sage where it is soft — with his own percentage and makes/attempts inside. The rank strip repeats the numbers (1 = allows the fewest).`
-          : `Opponent zone ranks are not in the snapshot yet, so each zone is shaded against the tracked pool's average from that spot — clay where he trails it, sage where he beats it. Run the shot sync to fill in ${opponentAbbr}'s ranks.`}{" "}
-        Hover or tap a zone for its share of his shots. Corner threes combine
-        both corners.
-      </p>
     </section>
   );
 }
@@ -548,15 +540,6 @@ export function ShotTypeAnalysis({
         </div>
       )}
 
-      <p className="mt-4 border-t border-border pt-3 text-[10px] leading-5 text-muted-foreground">
-        Field-goal percentage by shot type, with the defense's rank against it
-        where the data supports one. Catch-and-shoot and pull-up splits come
-        from the league's shot-type tracking; under ten feet comes from the shot
-        chart. The two defensive ranks are the opponent shooting dashboard's own
-        splits, 1 = allows the lowest percentage. Until a shot sync writes them,
-        they fall back to {opponentAbbr}'s Synergy play-type ranks — spot up for
-        the catch-and-shoot, pick-and-roll ball handler for the pull-up.
-      </p>
     </section>
   );
 }

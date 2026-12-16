@@ -147,12 +147,6 @@ export function PlayTypeBreakdown({
         </>
       )}
 
-      <p className="mt-4 border-t border-border pt-3 text-[10px] leading-5 text-muted-foreground">
-        Points per game created out of each action, the share of his scoring it
-        accounts for, and where tonight's opponent ranks league-wide defending
-        it (1 = allows the least, 30 = the most). Free throws come from the box
-        score; the rest are Synergy season splits, refreshed weekly.
-      </p>
     </section>
   );
 }
