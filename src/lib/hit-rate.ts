@@ -16,6 +16,8 @@ export interface HitRateRow {
   line: number;
   /** Best available over price at the consensus line. */
   overPrice: number;
+  /** Best available under price at the consensus line. Missing on older boards. */
+  underPrice?: number;
   gameId: string;
   tipoff: string;
   l5: { hits: number; n: number };
@@ -119,6 +121,26 @@ export interface HitRateContext {
   allowed: Record<string, Record<Position, Record<StatKey, number>>>;
 }
 
+export type PropSide = "over" | "under";
+
+/**
+ * One short-odds alternate line on the slate. The team, opponent, position and
+ * injury details come from the matching main row (same player and stat), so an
+ * alt row only carries what changes from rung to rung.
+ */
+export interface AltLineRow {
+  playerId: string;
+  stat: StatKey;
+  line: number;
+  side: PropSide;
+  /** Best available American price on this side at this rung. */
+  price: number;
+  l5: { hits: number; n: number };
+  l10: { hits: number; n: number };
+  season?: { hits: number; n: number };
+  h2h: { hits: number; n: number };
+}
+
 export interface HitRateBoard {
   meta: {
     generatedAt: string;
@@ -130,6 +152,8 @@ export interface HitRateBoard {
     throughDate: string | null;
   };
   rows: HitRateRow[];
+  /** Alternate rungs priced under 1.45 decimal. Absent on older snapshots. */
+  alt?: AltLineRow[];
   /** Completed games per player, newest first. Absent on older snapshots. */
   history?: Record<string, GameLine[]>;
   /** Whole-league DvP context. Absent on older snapshots. */

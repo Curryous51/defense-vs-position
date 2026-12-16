@@ -8,6 +8,7 @@ const NAV = [
   { to: "/easiest", label: "Easiest matchups", hint: "Top of the slate" },
   { to: "/toughest", label: "Toughest matchups", hint: "Stingiest defenses" },
   { to: "/hit-rate", label: "Hit rate dashboard", hint: "L5 · S.M. · H2H" },
+  { to: "/sgps", label: "SGPs", hint: "Same game parlays" },
 ];
 
 function NavItems({ compact = false }: { compact?: boolean }) {

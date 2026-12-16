@@ -18,11 +18,14 @@
  * L5 and L10 are over-rates against today's line; H2H is the same against the
  * opponent this player faces tonight. Pushes are dropped from the denominator.
  */
-import type {
-  GameLine,
-  HitRateBoard,
-  HitRateContext,
-  HitRateRow,
+import {
+  priceDecimal,
+  type AltLineRow,
+  type GameLine,
+  type HitRateBoard,
+  type HitRateContext,
+  type HitRateRow,
+  type PropSide,
 } from "../lib/hit-rate";
 import type { BuiltSnapshot, Position, StatKey } from "./nbaBuilder";
 import { fetchVerifiedLineups, type LineupPosition } from "./lineups";
@@ -178,6 +181,28 @@ interface PropLine {
   homeId: string;
   awayId: string;
 }
+
+interface PropAltLine {
+  name: string;
+  teamName: string | null;
+  stat: StatKey;
+  line: number;
+  side: PropSide;
+  /** Best available American price on this side at this rung. */
+  price: number;
+  books: number;
+  gameId: string;
+  tipoff: string;
+  homeId: string;
+  awayId: string;
+}
+
+/** Alternate rungs only stay on the board while the best price is under 1.45. */
+export const ALT_MAX_DECIMAL = 1.45;
+/** A rung must be quoted by at least this many books to count as a consensus. */
+const ALT_MIN_BOOKS = 2;
+/** Keeps the board small: the rungs nearest 1.45 on each side of each prop. */
+const ALT_MAX_PER_SIDE = 4;
 
 interface RosterPlayer {
   id: string;
@@ -447,7 +472,7 @@ function summarize(outcomes: Array<boolean | null>): { hits: number; n: number }
 function consensusLines(
   events: PropEvent[],
   teamIdByName: Map<string, string>,
-): PropLine[] {
+): { lines: PropLine[]; alts: PropAltLine[] } {
   interface Bucket {
     over: number[];
     under: number[];
@@ -497,6 +522,8 @@ function consensusLines(
         }
 
         for (const [key, entry] of perPlayer) {
+          // Milestone outcomes (not named Over/Under) leave no prices behind.
+          if (!entry.over.length && !entry.under.length) continue;
           const point = Number(key.split("|")[1]);
           const groupKey = `${normalizeName(entry.name)}|${stat}`;
           const row = grouped.get(groupKey) ?? {
@@ -520,8 +547,12 @@ function consensusLines(
   }
 
   const lines: PropLine[] = [];
+  const altCandidates: PropAltLine[] = [];
   for (const row of grouped.values()) {
-    const chosen = [...row.points.entries()].sort(
+    const quoted = [...row.points.entries()].filter(
+      ([, bucket]) => bucket.over.length || bucket.under.length,
+    );
+    const chosen = quoted.sort(
       (a, b) =>
         b[1].books.size - a[1].books.size ||
         b[1].over.length - a[1].over.length ||
@@ -529,21 +560,70 @@ function consensusLines(
     )[0];
     if (!chosen) continue;
     const [line, bucket] = chosen;
-    lines.push({
+    const meta = {
       name: row.name,
       teamName: row.teamName,
       stat: row.stat,
-      line,
-      overPrice: bucket.over.length ? Math.max(...bucket.over) : 0,
-      underPrice: bucket.under.length ? Math.max(...bucket.under) : 0,
-      books: bucket.books.size,
       gameId: row.event.id ?? "",
       tipoff: row.event.commence_time ?? "",
       homeId: row.homeId,
       awayId: row.awayId,
+    };
+    lines.push({
+      ...meta,
+      line,
+      overPrice: bucket.over.length ? Math.max(...bucket.over) : 0,
+      underPrice: bucket.under.length ? Math.max(...bucket.under) : 0,
+      books: bucket.books.size,
     });
+
+    for (const [point, other] of quoted) {
+      if (point === line || other.books.size < ALT_MIN_BOOKS) continue;
+      const overPrice = other.over.length ? Math.max(...other.over) : 0;
+      const underPrice = other.under.length ? Math.max(...other.under) : 0;
+      const overDec = priceDecimal(overPrice);
+      const underDec = priceDecimal(underPrice);
+      if (overDec !== null && overDec < ALT_MAX_DECIMAL) {
+        altCandidates.push({
+          ...meta,
+          line: point,
+          side: "over",
+          price: overPrice,
+          books: other.books.size,
+        });
+      }
+      if (underDec !== null && underDec < ALT_MAX_DECIMAL) {
+        altCandidates.push({
+          ...meta,
+          line: point,
+          side: "under",
+          price: underPrice,
+          books: other.books.size,
+        });
+      }
+    }
   }
-  return lines;
+
+  // Keep only the nearest rungs to 1.45 on each side, so a deep ladder cannot
+  // flood the board.
+  const bySide = new Map<string, PropAltLine[]>();
+  for (const alt of altCandidates) {
+    const key = `${normalizeName(alt.name)}|${alt.stat}|${alt.side}`;
+    const list = bySide.get(key) ?? [];
+    list.push(alt);
+    bySide.set(key, list);
+  }
+  const alts: PropAltLine[] = [];
+  for (const list of bySide.values()) {
+    list.sort(
+      (a, b) =>
+        (priceDecimal(b.price) ?? 0) - (priceDecimal(a.price) ?? 0) ||
+        b.books - a.books ||
+        a.line - b.line,
+    );
+    alts.push(...list.slice(0, ALT_MAX_PER_SIDE));
+  }
+  return { lines, alts };
 }
 
 /**
@@ -683,6 +763,7 @@ export async function buildHitRateBoard(
         throughDate: snapshot.meta.throughDate,
       },
       rows: [],
+      alt: [],
     };
   }
 
@@ -825,8 +906,10 @@ export async function buildHitRateBoard(
     log(`Lines ${away} @ ${home}: ${books.length ? books.join(", ") : "no book quoted it"}`);
   }
 
-  const lines = consensusLines([...slateEvents, ...extraEvents], teamIdByName);
-  log(`Consensus lines: ${lines.length} player/stat props`);
+  const { lines, alts } = consensusLines([...slateEvents, ...extraEvents], teamIdByName);
+  log(
+    `Consensus lines: ${lines.length} player/stat props, ${alts.length} alt rungs under ${ALT_MAX_DECIMAL}`,
+  );
 
   log("Fetching rosters and depth charts");
   const rosterEntries = await mapLimit([...slateTeamIds], 6, async (teamId) => {
@@ -938,6 +1021,20 @@ export async function buildHitRateBoard(
     rosterByName.set(key, [...(rosterByName.get(key) ?? []), player]);
   }
 
+  const matchLine = <T extends { name: string; teamName: string | null; homeId: string; awayId: string }>(
+    line: T,
+  ): { line: T; player: RosterPlayer; teamId: string; opponentId: string } | null => {
+    const key = normalizeName(line.name);
+    const candidates = rosterByName.get(key) ?? [];
+    const teamName = line.teamName ? teamIdByName.get(normalizeName(line.teamName)) : null;
+    const player =
+      candidates.find((candidate) => candidate.teamId === teamName) ?? candidates[0];
+    if (!player) return null;
+    const teamId = player.teamId;
+    const opponentId = line.homeId === teamId ? line.awayId : line.homeId;
+    if (!slateTeamIds.has(teamId) || !teamById.has(opponentId)) return null;
+    return { line, player, teamId, opponentId };
+  };
   const matched: Array<{
     line: PropLine;
     player: RosterPlayer;
@@ -946,21 +1043,26 @@ export async function buildHitRateBoard(
   }> = [];
   let unmatched = 0;
   for (const line of lines) {
-    const key = normalizeName(line.name);
-    const candidates = rosterByName.get(key) ?? [];
-    const teamName = line.teamName ? teamIdByName.get(normalizeName(line.teamName)) : null;
-    const player =
-      candidates.find((candidate) => candidate.teamId === teamName) ?? candidates[0];
-    if (!player) {
+    const hit = matchLine(line);
+    if (!hit) {
       unmatched += 1;
       continue;
     }
-    const teamId = player.teamId;
-    const opponentId = line.homeId === teamId ? line.awayId : line.homeId;
-    if (!slateTeamIds.has(teamId) || !teamById.has(opponentId)) continue;
-    matched.push({ line, player, teamId, opponentId });
+    matched.push(hit);
   }
-  log(`Matched ${matched.length} props to ESPN players (${unmatched} unmatched)`);
+  const matchedAlts: Array<{
+    line: PropAltLine;
+    player: RosterPlayer;
+    teamId: string;
+    opponentId: string;
+  }> = [];
+  for (const line of alts) {
+    const hit = matchLine(line);
+    if (hit) matchedAlts.push(hit);
+  }
+  log(
+    `Matched ${matched.length} props to ESPN players (${unmatched} unmatched), ${matchedAlts.length} alt rungs`,
+  );
 
   const playerIds = [...new Set(matched.map((row) => row.player.id))];
   const seasons = Array.from(
@@ -1066,6 +1168,7 @@ export async function buildHitRateBoard(
       stat: line.stat,
       line: line.line,
       overPrice: line.overPrice,
+      underPrice: line.underPrice,
       gameId: line.gameId,
       tipoff: line.tipoff,
       l5: summarize(outcomes.slice(0, 5)),
@@ -1087,7 +1190,37 @@ export async function buildHitRateBoard(
       a.name.localeCompare(b.name),
   );
 
-  log(`Built ${rows.length} rows`);
+  // Alt rungs ride on the same game log as the main row, so the SGPs page can
+  // read a hit rate for every short-odds rung without another data pull.
+  const mainKeys = new Set(rows.map((row) => `${row.playerId}|${row.stat}`));
+  const altRows: AltLineRow[] = [];
+  for (const { line, player, opponentId } of matchedAlts) {
+    if (!mainKeys.has(`${player.id}|${line.stat}`)) continue;
+    const history = (logsByPlayer.get(player.id) ?? [])
+      .filter((entry) => new Date(entry.date).getTime() < new Date(line.tipoff).getTime())
+      .sort((a, b) => b.date.localeCompare(a.date));
+    const logs = history.filter((entry) => entry.season === currentSeason);
+    if (logs.length < 3) continue;
+    const outcomeFor = (value: number): boolean | null =>
+      value === line.line ? null : line.side === "over" ? value > line.line : value < line.line;
+    const outcomes = logs.map((entry) => outcomeFor(entry[line.stat]));
+    const againstOpponent = history
+      .filter((entry) => entry.opponentId === opponentId)
+      .map((entry) => outcomeFor(entry[line.stat]));
+    altRows.push({
+      playerId: player.id,
+      stat: line.stat,
+      line: line.line,
+      side: line.side,
+      price: line.price,
+      l5: summarize(outcomes.slice(0, 5)),
+      l10: summarize(outcomes.slice(0, 10)),
+      season: summarize(outcomes),
+      h2h: summarize(againstOpponent),
+    });
+  }
+
+  log(`Built ${rows.length} rows, ${altRows.length} alt rungs`);
 
   return {
     meta: {
@@ -1100,6 +1233,7 @@ export async function buildHitRateBoard(
       throughDate: snapshot.meta.throughDate,
     },
     rows,
+    alt: altRows,
     history: packHistory(rows, logsByPlayer, currentSeason),
     context: packContext(snapshot),
   };
