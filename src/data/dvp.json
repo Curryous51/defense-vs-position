@@ -2,9 +2,9 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-16T01:49:18.883Z",
-    "gamesSampled": 381,
-    "throughDate": "2026-12-15T03:00Z"
+    "generatedAt": "2026-12-16T04:40:38.735Z",
+    "gamesSampled": 382,
+    "throughDate": "2026-12-16T01:00Z"
   },
   "teams": [
     {
@@ -2447,12 +2447,12 @@
         "positions": [
           "PG"
         ],
-        "games": 23,
-        "starts": 23,
-        "mpg": 33.6,
-        "pts": 18.7,
+        "games": 24,
+        "starts": 24,
+        "mpg": 33.7,
+        "pts": 18.9,
         "reb": 4.6,
-        "ast": 6.3,
+        "ast": 6.5,
         "tpm": 2.8
       },
       {
@@ -2464,29 +2464,30 @@
           "SF",
           "SG"
         ],
-        "games": 24,
-        "starts": 24,
-        "mpg": 33.7,
-        "pts": 25.6,
+        "games": 25,
+        "starts": 25,
+        "mpg": 33.8,
+        "pts": 25.5,
         "reb": 4.5,
-        "ast": 5.1,
+        "ast": 5.2,
         "tpm": 2.6
       },
       {
         "slot": "SF",
-        "id": "4576087",
-        "name": "Peyton Watson",
+        "id": "5041951",
+        "name": "Meleek Thomas",
         "positions": [
-          "PF",
-          "SF"
+          "PG",
+          "SF",
+          "SG"
         ],
         "games": 21,
-        "starts": 20,
-        "mpg": 27.7,
-        "pts": 11,
-        "reb": 4.4,
-        "ast": 2.3,
-        "tpm": 1.2
+        "starts": 4,
+        "mpg": 22.4,
+        "pts": 12,
+        "reb": 2.6,
+        "ast": 1.8,
+        "tpm": 2.2
       },
       {
         "slot": "PF",
@@ -2496,12 +2497,12 @@
           "C",
           "PF"
         ],
-        "games": 14,
-        "starts": 14,
-        "mpg": 31.9,
-        "pts": 16.4,
-        "reb": 7.4,
-        "ast": 3.4,
+        "games": 15,
+        "starts": 15,
+        "mpg": 32.1,
+        "pts": 16.1,
+        "reb": 7.5,
+        "ast": 3.5,
         "tpm": 1.7
       },
       {
@@ -2511,11 +2512,11 @@
         "positions": [
           "C"
         ],
-        "games": 22,
-        "starts": 22,
-        "mpg": 27.9,
-        "pts": 12.7,
-        "reb": 8.3,
+        "games": 23,
+        "starts": 23,
+        "mpg": 28,
+        "pts": 12.8,
+        "reb": 8.4,
         "ast": 1.7,
         "tpm": 0.1
       }
@@ -4004,20 +4005,20 @@
     "24": [
       {
         "slot": "PG",
-        "id": "5037871",
-        "name": "Dylan Harper",
+        "id": "4395630",
+        "name": "Devin Vassell",
         "positions": [
-          "PG",
+          "PF",
           "SF",
           "SG"
         ],
-        "games": 21,
-        "starts": 19,
-        "mpg": 30.1,
-        "pts": 18.5,
-        "reb": 4.9,
-        "ast": 4.4,
-        "tpm": 1
+        "games": 26,
+        "starts": 26,
+        "mpg": 31.6,
+        "pts": 12.1,
+        "reb": 3.8,
+        "ast": 2.9,
+        "tpm": 1.9
       },
       {
         "slot": "SG",
@@ -4028,12 +4029,12 @@
           "SF",
           "SG"
         ],
-        "games": 26,
-        "starts": 26,
-        "mpg": 31.4,
-        "pts": 17.5,
-        "reb": 5.5,
-        "ast": 6.3,
+        "games": 27,
+        "starts": 27,
+        "mpg": 31.6,
+        "pts": 17.7,
+        "reb": 5.6,
+        "ast": 6.6,
         "tpm": 2.5
       },
       {
@@ -4045,29 +4046,29 @@
           "SF",
           "SG"
         ],
-        "games": 27,
-        "starts": 12,
-        "mpg": 27.9,
-        "pts": 10.3,
-        "reb": 4.6,
+        "games": 28,
+        "starts": 13,
+        "mpg": 28,
+        "pts": 10.1,
+        "reb": 4.5,
         "ast": 1.7,
-        "tpm": 2.6
+        "tpm": 2.5
       },
       {
         "slot": "PF",
-        "id": "6578",
-        "name": "Harrison Barnes",
+        "id": "5061568",
+        "name": "Carter Bryant",
         "positions": [
-          "C",
-          "PF"
+          "PF",
+          "SF"
         ],
-        "games": 24,
-        "starts": 3,
-        "mpg": 14.1,
-        "pts": 4.6,
-        "reb": 1.3,
-        "ast": 0.8,
-        "tpm": 0.8
+        "games": 27,
+        "starts": 1,
+        "mpg": 14.9,
+        "pts": 4,
+        "reb": 2.3,
+        "ast": 0.9,
+        "tpm": 1
       },
       {
         "slot": "C",
@@ -4076,12 +4077,12 @@
         "positions": [
           "C"
         ],
-        "games": 25,
-        "starts": 25,
+        "games": 26,
+        "starts": 26,
         "mpg": 32,
-        "pts": 32.1,
+        "pts": 32.3,
         "reb": 12.4,
-        "ast": 3.2,
+        "ast": 3.1,
         "tpm": 2.2
       }
     ],
@@ -4911,21 +4912,20 @@
     ],
     "5": [
       {
-        "slot": "SG",
-        "id": "4683747",
-        "name": "Jaylon Tyson",
+        "slot": "PF",
+        "id": "4576087",
+        "name": "Peyton Watson",
         "positions": [
           "PF",
-          "SF",
-          "SG"
+          "SF"
         ],
-        "games": 15,
-        "starts": 6,
-        "mpg": 24.6,
-        "pts": 7.5,
-        "reb": 3.5,
-        "ast": 2.3,
-        "tpm": 1.3
+        "games": 22,
+        "starts": 20,
+        "mpg": 27.4,
+        "pts": 11,
+        "reb": 4.3,
+        "ast": 2.2,
+        "tpm": 1.2
       },
       {
         "slot": "SG",
@@ -4935,30 +4935,30 @@
           "SF",
           "SG"
         ],
-        "games": 19,
-        "starts": 4,
-        "mpg": 23.6,
-        "pts": 7.9,
+        "games": 20,
+        "starts": 5,
+        "mpg": 23.9,
+        "pts": 8.2,
         "reb": 2.7,
         "ast": 2,
-        "tpm": 1.6
+        "tpm": 1.7
       },
       {
-        "slot": "PG",
-        "id": "5041951",
-        "name": "Meleek Thomas",
+        "slot": "SG",
+        "id": "4683747",
+        "name": "Jaylon Tyson",
         "positions": [
-          "PG",
+          "PF",
           "SF",
           "SG"
         ],
-        "games": 20,
-        "starts": 4,
-        "mpg": 22.7,
-        "pts": 11.9,
-        "reb": 2.6,
-        "ast": 1.8,
-        "tpm": 2.2
+        "games": 16,
+        "starts": 6,
+        "mpg": 23.9,
+        "pts": 7.1,
+        "reb": 3.3,
+        "ast": 2.1,
+        "tpm": 1.3
       },
       {
         "slot": "PG",
@@ -4969,13 +4969,13 @@
           "SF",
           "SG"
         ],
-        "games": 24,
+        "games": 25,
         "starts": 5,
-        "mpg": 19.8,
-        "pts": 7.7,
-        "reb": 2.7,
-        "ast": 2.2,
-        "tpm": 1.3
+        "mpg": 19.2,
+        "pts": 7.4,
+        "reb": 2.6,
+        "ast": 2.1,
+        "tpm": 1.2
       },
       {
         "slot": "PF",
@@ -6328,21 +6328,21 @@
     ],
     "24": [
       {
-        "slot": "SG",
-        "id": "4395630",
-        "name": "Devin Vassell",
+        "slot": "PG",
+        "id": "5037871",
+        "name": "Dylan Harper",
         "positions": [
-          "PF",
+          "PG",
           "SF",
           "SG"
         ],
-        "games": 25,
-        "starts": 25,
-        "mpg": 31.4,
-        "pts": 11.9,
-        "reb": 3.9,
-        "ast": 3,
-        "tpm": 1.9
+        "games": 21,
+        "starts": 19,
+        "mpg": 30.1,
+        "pts": 18.5,
+        "reb": 4.9,
+        "ast": 4.4,
+        "tpm": 1
       },
       {
         "slot": "PG",
@@ -6964,12 +6964,6 @@
     }
   },
   "matchups": [
-    {
-      "id": "401910115",
-      "date": "2026-12-16T01:00Z",
-      "home": "5",
-      "away": "24"
-    },
     {
       "id": "401910116",
       "date": "2026-12-16T04:00Z",
@@ -7683,6 +7677,12 @@
       "date": "2026-12-31T20:00Z",
       "home": "11",
       "away": "19"
+    },
+    {
+      "id": "401910230",
+      "date": "2026-12-31T21:00Z",
+      "home": "16",
+      "away": "7"
     }
   ]
 }
