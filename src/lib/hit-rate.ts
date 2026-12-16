@@ -26,6 +26,13 @@ export interface HitRateRow {
    *  written before the season sample was added. */
   season?: { hits: number; n: number };
   h2h: { hits: number; n: number };
+  /** Hit rates for the Under side of the main line. Missing on older boards. */
+  under?: {
+    l5: { hits: number; n: number };
+    l10: { hits: number; n: number };
+    season?: { hits: number; n: number };
+    h2h: { hits: number; n: number };
+  };
   /** Opponent's defense-vs-position rank (1 = fewest allowed, 30 = most). */
   rank: number;
   injuryStatus: string | null;
@@ -124,7 +131,7 @@ export interface HitRateContext {
 export type PropSide = "over" | "under";
 
 /**
- * One short-odds alternate line on the slate. The team, opponent, position and
+ * One alternate line on the slate. The team, opponent, position and
  * injury details come from the matching main row (same player and stat), so an
  * alt row only carries what changes from rung to rung.
  */
@@ -152,7 +159,7 @@ export interface HitRateBoard {
     throughDate: string | null;
   };
   rows: HitRateRow[];
-  /** Alternate rungs priced under 1.45 decimal. Absent on older snapshots. */
+  /** Alternate rungs quoted by the books. Absent on older snapshots. */
   alt?: AltLineRow[];
   /** Completed games per player, newest first. Absent on older snapshots. */
   history?: Record<string, GameLine[]>;

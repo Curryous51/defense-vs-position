@@ -197,11 +197,7 @@ interface PropAltLine {
   awayId: string;
 }
 
-/** Alternate rungs only stay on the board while the best price is under 1.45. */
-export const ALT_MAX_DECIMAL = 1.45;
-/** A rung must be quoted by at least this many books to count as a consensus. */
-const ALT_MIN_BOOKS = 2;
-/** Keeps the board small: the rungs nearest 1.45 on each side of each prop. */
+/** Keeps the board small: the rungs closest to the main line on each side. */
 const ALT_MAX_PER_SIDE = 4;
 
 interface RosterPlayer {
@@ -472,7 +468,7 @@ function summarize(outcomes: Array<boolean | null>): { hits: number; n: number }
 function consensusLines(
   events: PropEvent[],
   teamIdByName: Map<string, string>,
-): { lines: PropLine[]; alts: PropAltLine[] } {
+): { lines: PropLine[]; alts: PropAltLine[]; altPoints: number; singleBookAltPoints: number } {
   interface Bucket {
     over: number[];
     under: number[];
@@ -548,6 +544,8 @@ function consensusLines(
 
   const lines: PropLine[] = [];
   const altCandidates: PropAltLine[] = [];
+  let altPoints = 0;
+  let singleBookAltPoints = 0;
   for (const row of grouped.values()) {
     const quoted = [...row.points.entries()].filter(
       ([, bucket]) => bucket.over.length || bucket.under.length,
@@ -578,12 +576,14 @@ function consensusLines(
     });
 
     for (const [point, other] of quoted) {
-      if (point === line || other.books.size < ALT_MIN_BOOKS) continue;
+      if (point === line) continue;
+      altPoints += 1;
+      if (other.books.size === 1) singleBookAltPoints += 1;
       const overPrice = other.over.length ? Math.max(...other.over) : 0;
       const underPrice = other.under.length ? Math.max(...other.under) : 0;
       const overDec = priceDecimal(overPrice);
       const underDec = priceDecimal(underPrice);
-      if (overDec !== null && overDec < ALT_MAX_DECIMAL) {
+      if (overDec !== null) {
         altCandidates.push({
           ...meta,
           line: point,
@@ -592,7 +592,7 @@ function consensusLines(
           books: other.books.size,
         });
       }
-      if (underDec !== null && underDec < ALT_MAX_DECIMAL) {
+      if (underDec !== null) {
         altCandidates.push({
           ...meta,
           line: point,
@@ -604,8 +604,8 @@ function consensusLines(
     }
   }
 
-  // Keep only the nearest rungs to 1.45 on each side, so a deep ladder cannot
-  // flood the board.
+  // Keep only the rungs closest to the main line on each side, so a deep
+  // ladder cannot flood the board.
   const bySide = new Map<string, PropAltLine[]>();
   for (const alt of altCandidates) {
     const key = `${normalizeName(alt.name)}|${alt.stat}|${alt.side}`;
@@ -623,7 +623,7 @@ function consensusLines(
     );
     alts.push(...list.slice(0, ALT_MAX_PER_SIDE));
   }
-  return { lines, alts };
+  return { lines, alts, altPoints, singleBookAltPoints };
 }
 
 /**
@@ -906,9 +906,12 @@ export async function buildHitRateBoard(
     log(`Lines ${away} @ ${home}: ${books.length ? books.join(", ") : "no book quoted it"}`);
   }
 
-  const { lines, alts } = consensusLines([...slateEvents, ...extraEvents], teamIdByName);
+  const { lines, alts, altPoints, singleBookAltPoints } = consensusLines(
+    [...slateEvents, ...extraEvents],
+    teamIdByName,
+  );
   log(
-    `Consensus lines: ${lines.length} player/stat props, ${alts.length} alt rungs under ${ALT_MAX_DECIMAL}`,
+    `Consensus lines: ${lines.length} player/stat props, ${alts.length} alt rungs (${altPoints} alt points seen, ${singleBookAltPoints} from one book)`,
   );
 
   log("Fetching rosters and depth charts");
@@ -1152,10 +1155,16 @@ export async function buildHitRateBoard(
 
     const outcomeFor = (value: number): boolean | null =>
       value > line.line ? true : value === line.line ? null : false;
+    const outcomeUnder = (value: number): boolean | null =>
+      value < line.line ? true : value === line.line ? null : false;
     const outcomes = logs.map((entry) => outcomeFor(entry[line.stat]));
     const againstOpponent = history
       .filter((entry) => entry.opponentId === opponentId)
       .map((entry) => outcomeFor(entry[line.stat]));
+    const underOutcomes = logs.map((entry) => outcomeUnder(entry[line.stat]));
+    const againstOpponentUnder = history
+      .filter((entry) => entry.opponentId === opponentId)
+      .map((entry) => outcomeUnder(entry[line.stat]));
 
     rows.push({
       playerId: player.id,
@@ -1175,6 +1184,12 @@ export async function buildHitRateBoard(
       l10: summarize(outcomes.slice(0, 10)),
       season: summarize(outcomes),
       h2h: summarize(againstOpponent),
+      under: {
+        l5: summarize(underOutcomes.slice(0, 5)),
+        l10: summarize(underOutcomes.slice(0, 10)),
+        season: summarize(underOutcomes),
+        h2h: summarize(againstOpponentUnder),
+      },
       rank,
       injuryStatus: injuries.get(player.id) ?? null,
     });
@@ -1191,7 +1206,7 @@ export async function buildHitRateBoard(
   );
 
   // Alt rungs ride on the same game log as the main row, so the SGPs page can
-  // read a hit rate for every short-odds rung without another data pull.
+  // read a hit rate for every rung without another data pull.
   const mainKeys = new Set(rows.map((row) => `${row.playerId}|${row.stat}`));
   const altRows: AltLineRow[] = [];
   for (const { line, player, opponentId } of matchedAlts) {

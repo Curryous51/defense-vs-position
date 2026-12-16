@@ -7,9 +7,6 @@ import {
   type StatKey,
 } from "./hit-rate";
 
-/** Legs must be priced under this decimal odds to count as SGP legs. */
-export const SGP_MAX_DECIMAL = 1.45;
-
 /** Where each market sits in a {@link GameLine} tuple. */
 const STAT_INDEX: Record<StatKey, number> = { pts: 5, reb: 6, ast: 7, tpm: 8 };
 
@@ -99,7 +96,7 @@ function makeLeg(
   line: number,
 ): SgpLeg | null {
   const decimal = priceDecimal(price);
-  if (decimal === null || decimal >= SGP_MAX_DECIMAL) return null;
+  if (decimal === null) return null;
   const probability = legProbability(sources);
   if (probability === null) return null;
   return {
@@ -124,8 +121,9 @@ function makeLeg(
 }
 
 /**
- * Every short-odds leg on the board: the over and under sides of each main
- * line, plus the alt rungs synced under 1.45. Injured-out players are left off.
+ * Every leg on the board with a quoted price: the over and under sides of each
+ * main line, plus every synced alt rung. No odds cut-off applies; the hit
+ * estimate decides what gets used. Injured-out players are left off.
  */
 export function collectLegs(board: HitRateBoard): SgpLeg[] {
   const legs = new Map<string, SgpLeg>();
@@ -135,8 +133,8 @@ export function collectLegs(board: HitRateBoard): SgpLeg[] {
     if (row.injuryStatus === "Out") continue;
     const over = makeLeg(row, "over", row.overPrice, row, row.line);
     if (over) legs.set(over.key, over);
-    if (typeof row.underPrice === "number") {
-      const under = makeLeg(row, "under", row.underPrice, row, row.line);
+    if (typeof row.underPrice === "number" && row.under) {
+      const under = makeLeg(row, "under", row.underPrice, row.under, row.line);
       if (under) legs.set(under.key, under);
     }
   }

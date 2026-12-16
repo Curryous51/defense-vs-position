@@ -41,16 +41,17 @@ export default function Sgps() {
               Same game parlays
             </h1>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">
-              Short-odds legs from tonight&apos;s board, grouped by game. A leg is
-              a main line or an alt line priced under 1.45 decimal. Combined hit
-              rate multiplies the leg estimates and treats each leg as
-              independent. Together counts past games in the board&apos;s game
-              log where every leg hit.
+              Legs from tonight&apos;s board, grouped by game. A leg is the Over
+              or Under side of a main line, or a synced alt rung, with a quoted
+              price. Odds do not filter or rank the legs; legs are picked by hit
+              rate alone. Combined hit rate multiplies the leg estimates
+              and treats each leg as independent. Together counts past games in
+              the board&apos;s game log where every leg hit.
             </p>
             {!hasAlt ? (
               <p className="mt-3 max-w-3xl border-l-2 border-border pl-2.5 text-[11px] leading-5 text-muted-foreground">
-                This snapshot has no alt lines yet, so only main-line legs under
-                1.45 show below. Run a lines refresh on the{" "}
+                This snapshot has no alt lines yet, so only main-line legs show
+                below. Run a lines refresh on the{" "}
                 <Link
                   to="/hit-rate"
                   className="underline underline-offset-4 hover:text-foreground"
@@ -81,7 +82,7 @@ export default function Sgps() {
               ))}
             </div>
             <span className="ml-auto text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              {legs.length} short-odds legs · {games.length} games
+              {legs.length} legs · {games.length} games
             </span>
           </div>
 
@@ -99,7 +100,7 @@ export default function Sgps() {
                       {game.label}
                     </h2>
                     <span className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                      {gameTime(game.tipoff)} · {game.legs} short-odds legs
+                      {gameTime(game.tipoff)} · {game.legs} legs
                     </span>
                   </div>
                   <div className="mt-4 grid gap-4 lg:grid-cols-2">
@@ -164,10 +165,10 @@ export default function Sgps() {
             season (35%) and L5 (25%). Hit is the product of the leg rates, so
             it assumes legs are independent; legs in one game can be correlated.
             Fair odds are 1 / Hit. Together is the count of games in the
-            players&apos; logs where all legs hit; pushes are skipped. Alt rungs
-            need quotes from at least two books and the best price must stay
-            under 1.45, keeping the four rungs nearest 1.45 on each side of each
-            prop. Leg prices multiply to the payout with no same-game
+            players&apos; logs where all legs hit; pushes are skipped. Odds do
+            not filter legs. Alt rungs come from any quoted book; the sync keeps
+            the four rungs closest to the main line on each side of each prop.
+            Leg prices multiply to the payout with no same-game
             correlation adjustment. {live ? "Live board" : "Snapshot"} ·{" "}
             {board.meta.source}.
           </div>
