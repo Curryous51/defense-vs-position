@@ -535,7 +535,11 @@ const chartCache = new Map<string, Promise<ResultSet>>();
 function clubChart(season: string, teamId: string): Promise<ResultSet> {
   const started = chartCache.get(teamId);
   if (started) return started;
-  const pending = teamShotChart(season, teamId);
+  const pending = teamShotChart(season, teamId).catch((error) => {
+    // A failed chart must not stay cached: a later section can retry it.
+    chartCache.delete(teamId);
+    throw error;
+  });
   chartCache.set(teamId, pending);
   return pending;
 }
@@ -698,7 +702,6 @@ const players: ShotProfileFile["players"] = {};
 const boardIdByNba = new Map<string, string>();
 /** NBA id → board id, written into meta so the app can still ask by ESPN id. */
 const boardIds: Record<string, string> = {};
-const missed: string[] = [];
 
 /**
  * The whole league in one request. The table is keyed by NBA player id, so every
@@ -741,7 +744,7 @@ if (layout) {
       zones,
     };
     if (!row.name || !row.id) continue;
-    const boardId = pickByName(boardByName, row.name, row.teamAbbr);
+    const boardId = pickByName(boardByName, row.name, appAbbr(row.teamAbbr));
     if (!boardId) continue;
     boardIdByNba.set(row.id, boardId);
     boardIds[row.id] = boardId;
@@ -835,27 +838,20 @@ if (!Object.keys(players).length) {
 
   // Written last, so a club whose chart was refused still has every shooter
   // the other 29 named: each player is written once, whichever chart listed him.
+  // Every shooter is stored under his NBA id, not only tonight's board players,
+  // so a player who first appears on a later slate already has a panel.
   for (const [nbaId, shooter] of shooters) {
-    const boardId = pickByName(boardByName, shooter.name, shooter.teamAbbr);
-    if (!boardId) {
-      missed.push(shooter.name);
-      continue;
-    }
     const zones = withShares(shooter.counts);
     if (!zones.arc3 && !zones.rim && !zones.mid) continue;
-    players[boardId] = {
+    players[nbaId] = {
       name: shooter.name,
-      teamAbbr: shooter.teamAbbr,
+      teamAbbr: appAbbr(shooter.teamAbbr),
       zones,
     };
+    const boardId = pickByName(boardByName, shooter.name, shooter.teamAbbr);
+    if (!boardId) continue;
     boardIdByNba.set(nbaId, boardId);
     boardIds[nbaId] = boardId;
-  }
-  if (missed.length) {
-    const names = [...new Set(missed)];
-    console.log(
-      `\n${names.length} shooter(s) took shots but have no page here: ${names.slice(0, 10).join(", ")}${names.length > 10 ? " …" : ""}.`,
-    );
   }
 }
 
@@ -1265,7 +1261,7 @@ for (const [measure, key, range] of SHOT_TYPES) {
             pickByName(
               boardByName,
               text(set, row, nameIndex),
-              text(set, row, teamIndex),
+              appAbbr(text(set, row, teamIndex)),
             ));
       if (!playerId) continue;
       const line: ShotTypeLine = {
@@ -1290,15 +1286,26 @@ if (!Object.values(players).some((player) => player.types)) {
 }
 
 if (!Object.keys(players).length) {
-  if (missed.length) {
-    console.log(
-      `\n${missed.length} board player(s) had no NBA id: ${missed.slice(0, 10).join(", ")}${missed.length > 10 ? " …" : ""}.`,
-    );
-  }
   console.log(
     "\nNothing came back, so public/shot-profile.json was left untouched — nothing empty to commit.",
   );
   process.exit(1);
+}
+
+// A partial run must not shrink the snapshot: carry forward players and ids
+// from the same season that today's run did not return.
+try {
+  const prior = JSON.parse(await readFile(OUT_FILE, "utf8")) as ShotProfileFile;
+  if (prior.meta?.season === season) {
+    for (const [id, line] of Object.entries(prior.players ?? {})) {
+      if (!players[id]) players[id] = line;
+    }
+    for (const [nbaId, boardId] of Object.entries(prior.meta.boardIds ?? {})) {
+      if (!boardIds[nbaId]) boardIds[nbaId] = boardId;
+    }
+  }
+} catch {
+  // No earlier snapshot to merge.
 }
 
 const output: ShotProfileFile = {
@@ -1326,6 +1333,52 @@ const boardMatched = Object.keys(boardIds).length;
 if (boardMatched) {
   console.log(
     `\n${boardMatched} player(s) also answer to their league (NBA) id.`,
+  );
+}
+
+// Coverage check against tonight's board: every player should have a panel.
+const boardPlayers = new Map<string, { name: string; teamAbbr: string }>();
+for (const row of board.rows) {
+  if (!boardPlayers.has(row.playerId)) {
+    boardPlayers.set(row.playerId, { name: row.name, teamAbbr: row.teamAbbr });
+  }
+}
+const aliasByBoard = new Map<string, string>();
+for (const [nbaId, boardId] of Object.entries(boardIds)) {
+  aliasByBoard.set(boardId, nbaId);
+}
+function playerLine(playerId: string, name: string, teamAbbr: string) {
+  const direct = players[playerId];
+  if (direct) return direct;
+  const alias = aliasByBoard.get(playerId);
+  if (alias && players[alias]) return players[alias];
+  const key = nameKey(name);
+  const matches = Object.values(players).filter(
+    (line) => line.name && nameKey(line.name) === key,
+  );
+  if (matches.length === 1) return matches[0];
+  return matches.find((line) => line.teamAbbr === teamAbbr);
+}
+const missingZones: string[] = [];
+const missingTypes: string[] = [];
+for (const [playerId, player] of boardPlayers) {
+  const line = playerLine(playerId, player.name, player.teamAbbr);
+  if (!line) missingZones.push(`${player.name} (${player.teamAbbr})`);
+  else if (!line.types || !Object.keys(line.types).length) {
+    missingTypes.push(`${player.name} (${player.teamAbbr})`);
+  }
+}
+console.log(
+  `\nBoard coverage: ${boardPlayers.size - missingZones.length}/${boardPlayers.size} players have shot zones, ${boardPlayers.size - missingTypes.length}/${boardPlayers.size} have shot types.`,
+);
+if (missingZones.length) {
+  console.log(
+    `Missing shot zones: ${missingZones.slice(0, 15).join(", ")}${missingZones.length > 15 ? " …" : ""}`,
+  );
+}
+if (missingTypes.length) {
+  console.log(
+    `Missing shot types: ${missingTypes.slice(0, 15).join(", ")}${missingTypes.length > 15 ? " …" : ""}`,
   );
 }
 
