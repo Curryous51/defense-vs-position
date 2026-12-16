@@ -30,6 +30,7 @@
  *   --force    refetch every date, including ones already in public/tracking.json
  *   --limit=N  fetch at most N missing dates, newest first (default 7)
  *   --all      fetch every missing date in one go, for a one-off backfill
+ *   --dates=2026-12-11,2026-12-12  fetch exactly those dates, stored or not
  *
  * A plain run stays near today: it takes the newest 7 dates that still need
  * fetching, so the rest of the season fills in over the following runs.
@@ -68,6 +69,16 @@ const REQUESTED_LIMIT = (() => {
   const arg = process.argv.find((value) => value.startsWith("--limit="));
   const parsed = arg ? Number(arg.slice("--limit=".length)) : NaN;
   return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+})();
+/** `--dates=2026-12-12,2026-12-13` fetches exactly those dates, stored or not. */
+const FORCED_DATES = (() => {
+  const arg = process.argv.find((value) => value.startsWith("--dates="));
+  if (!arg) return [] as string[];
+  return arg
+    .slice("--dates=".length)
+    .split(",")
+    .map((value) => value.trim())
+    .filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value));
 })();
 const LIMIT = ALL
   ? Infinity
@@ -570,17 +581,27 @@ for (const bucket of Object.values(players)) {
 }
 // No stored rows means the date has nothing to show, whatever its marker
 // says, so it is asked for again instead of freezing a blank night.
-const pending = [...allDates]
-  .filter(
-    (date) =>
-      !rowsByDate.get(date) || !covered.has(date) || recorded[date] !== FORMAT,
-  )
-  .sort();
-const todo = pending.slice(-LIMIT);
+const pending = FORCED_DATES.length
+  ? [...FORCED_DATES].sort()
+  : [...allDates]
+      .filter(
+        (date) =>
+          !rowsByDate.get(date) ||
+          !covered.has(date) ||
+          recorded[date] !== FORMAT,
+      )
+      .sort();
+const todo = FORCED_DATES.length ? pending : pending.slice(-LIMIT);
+
+if (FORCED_DATES.length) {
+  console.log(`Forcing ${todo.length} date(s): ${todo.join(", ")}`);
+}
 
 // Say which dates the file already covers, so a run that fetches two dates out
 // of five is easy to read: the other three were stored by an earlier run.
-const storedDates = [...allDates].filter((date) => !pending.includes(date)).sort();
+const storedDates = FORCED_DATES.length
+  ? []
+  : [...allDates].filter((date) => !pending.includes(date)).sort();
 if (storedDates.length) {
   console.log(
     `${storedDates.length} completed date(s) already have rows, so they were not fetched: ${storedDates.slice(-5).join(", ")}${storedDates.length > 5 ? " …" : ""}`,
