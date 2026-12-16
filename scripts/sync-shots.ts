@@ -1253,22 +1253,21 @@ for (const [measure, key, range] of SHOT_TYPES) {
     let matched = 0;
     for (const row of set.rowSet) {
       const nbaId = text(set, row, idIndex);
-      // The league table is keyed by NBA id; a fallback run is keyed by board id.
-      const playerId =
-        nbaId && players[nbaId]
-          ? nbaId
-          : (boardIdByNba.get(nbaId) ??
-            pickByName(
-              boardByName,
-              text(set, row, nameIndex),
-              appAbbr(text(set, row, teamIndex)),
-            ));
+      const name = text(set, row, nameIndex);
+      const teamAbbr = appAbbr(text(set, row, teamIndex));
+      // Every row is stored under its league (NBA) id, whether or not the
+      // player is on tonight's board or the zone section wrote him. Keeping
+      // only board and zone-section players dropped every other league player,
+      // so a full 498-row answer reported only 109 matched rows.
+      const playerId = nbaId || pickByName(boardByName, name, teamAbbr);
       if (!playerId) continue;
       const line: ShotTypeLine = {
         fga: Math.round(num(row, fgaIndex) * 10) / 10,
         fgPct: Math.round(num(row, pctIndex) * 1000) / 1000,
       };
       const bucket = (players[playerId] ??= { zones: {} });
+      bucket.name ??= name;
+      bucket.teamAbbr ??= teamAbbr;
       (bucket.types ??= {})[key] = line;
       matched += 1;
     }

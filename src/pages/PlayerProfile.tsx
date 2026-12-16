@@ -197,6 +197,9 @@ function backTarget(from?: string): { to: string; label: string } {
   if (from?.startsWith("/dashboard")) {
     return { to: from, label: "Matchup board" };
   }
+  if (from?.startsWith("/sgps")) {
+    return { to: "/sgps", label: "SGPs" };
+  }
   if (from === "/") {
     return { to: "/", label: "Home" };
   }
