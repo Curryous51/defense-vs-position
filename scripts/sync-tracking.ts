@@ -564,6 +564,20 @@ const pending = [...allDates]
   .sort();
 const todo = pending.slice(-LIMIT);
 
+// Say which dates the file already covers, so a run that fetches two dates out
+// of five is easy to read: the other three were stored by an earlier run.
+const storedDates = [...allDates].filter((date) => !pending.includes(date)).sort();
+if (storedDates.length) {
+  console.log(
+    `${storedDates.length} completed date(s) already have rows, so they were not fetched: ${storedDates.slice(-5).join(", ")}${storedDates.length > 5 ? " …" : ""}`,
+  );
+}
+if (pending.length) {
+  console.log(
+    `Missing ${pending.length} date(s): ${pending.slice(0, 10).join(", ")}${pending.length > 10 ? " …" : ""}`,
+  );
+}
+
 if (LIMIT !== Infinity && pending.length > todo.length) {
   console.log(
     `Capped at the newest ${LIMIT} of ${pending.length} date(s) — the rest fill in on later runs; pass --all to fetch them in one go.`,
@@ -641,10 +655,13 @@ for (const [index, date] of todo.entries()) {
       covered.add(date);
       recorded[date] = FORMAT;
     }
+    const answered = passing.rowSet.length + rebounding.rowSet.length;
     console.log(
       values.size
         ? `ok · ${values.size} player row(s)`
-        : "no rows — left for the next run",
+        : answered
+          ? `${answered} row(s) answered but none matched a page — left for the next run`
+          : "no rows — left for the next run",
     );
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
