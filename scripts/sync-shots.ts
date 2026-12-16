@@ -1229,7 +1229,11 @@ async function shotTypeSet(measure: string, range: string): Promise<ResultSet> {
   );
 }
 
-console.log("\nShot types · tracking feed");
+// This banner names the build, so an old checkout is easy to spot: a run that
+// does not print "every league row" is not this version of the script.
+console.log(
+  "\nShot types · tracking feed · every league row stored by its league id",
+);
 for (const [measure, key, range] of SHOT_TYPES) {
   process.stdout.write(`${measure} … `);
   try {
@@ -1250,7 +1254,12 @@ for (const [measure, key, range] of SHOT_TYPES) {
       throw new Error(`no FGA/FG_PCT · headers: ${set.headers.join(", ")}`);
     }
 
+    if (idIndex < 0) {
+      console.log("(no PLAYER_ID column — matching by name)");
+    }
     let matched = 0;
+    /** Board players whose page can read this line without a name match. */
+    let onBoard = 0;
     for (const row of set.rowSet) {
       const nbaId = text(set, row, idIndex);
       const name = text(set, row, nameIndex);
@@ -1259,8 +1268,16 @@ for (const [measure, key, range] of SHOT_TYPES) {
       // player is on tonight's board or the zone section wrote him. Keeping
       // only board and zone-section players dropped every other league player,
       // so a full 498-row answer reported only 109 matched rows.
-      const playerId = nbaId || pickByName(boardByName, name, teamAbbr);
+      const boardId = pickByName(boardByName, name, teamAbbr);
+      const playerId = nbaId || boardId;
       if (!playerId) continue;
+      // Alias a board player to this league id even when he has no zone line,
+      // so his profile finds the split by id, not only by name.
+      if (nbaId && boardId) {
+        boardIdByNba.set(nbaId, boardId);
+        boardIds[nbaId] = boardId;
+        onBoard += 1;
+      }
       const line: ShotTypeLine = {
         fga: Math.round(num(row, fgaIndex) * 10) / 10,
         fgPct: Math.round(num(row, pctIndex) * 1000) / 1000,
@@ -1271,7 +1288,9 @@ for (const [measure, key, range] of SHOT_TYPES) {
       (bucket.types ??= {})[key] = line;
       matched += 1;
     }
-    console.log(`${matched} player(s) of ${set.rowSet.length} row(s)`);
+    console.log(
+      `${matched} row(s) stored of ${set.rowSet.length} · ${onBoard} on tonight's board`,
+    );
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
     console.log(`failed · ${reason}`);
