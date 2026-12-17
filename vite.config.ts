@@ -9,7 +9,7 @@ import { defineConfig, type Plugin } from "vite";
 // fallback only. Write a real index.html for each fixed route as well: the CDN
 // once cached an empty 404 for /hit-rate, and a real file cannot hit that.
 function routeFiles(): Plugin {
-  const routes = ["dashboard", "easiest", "toughest", "hit-rate", "sgps"];
+  const routes = ["dashboard", "easiest", "toughest", "hit-rate"];
   return {
     name: "route-files",
     apply: "build",
