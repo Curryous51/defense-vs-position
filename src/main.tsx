@@ -14,7 +14,6 @@ const Dashboard = lazy(() => import("./pages/Dashboard.tsx"));
 const Easiest = lazy(() => import("./pages/Easiest.tsx"));
 const Toughest = lazy(() => import("./pages/Toughest.tsx"));
 const HitRate = lazy(() => import("./pages/HitRate.tsx"));
-const Sgps = lazy(() => import("./pages/Sgps.tsx"));
 const PlayerProfile = lazy(() => import("./pages/PlayerProfile.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
@@ -133,7 +132,6 @@ const app = (
           <Route path="/easiest" element={<Easiest />} />
           <Route path="/toughest" element={<Toughest />} />
           <Route path="/hit-rate" element={<HitRate />} />
-          <Route path="/sgps" element={<Sgps />} />
           <Route path="/hit-rate/player/:playerId" element={<PlayerProfile />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
