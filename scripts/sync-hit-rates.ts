@@ -26,6 +26,16 @@ const board = await buildHitRateBoard({
 });
 
 const outFile = path.resolve("src/data/hit-rate.json");
+const previous = (await Bun.file(outFile)
+  .json()
+  .catch(() => null)) as { rows?: unknown[] } | null;
+const previousRows = previous?.rows?.length ?? 0;
+if (board.rows.length === 0 && previousRows > 0) {
+  console.error(
+    `Refusing to overwrite ${outFile}: the new board has 0 props and the file has ${previousRows}. A feed with no lines must not blank the page.`,
+  );
+  process.exit(1);
+}
 await mkdir(path.dirname(outFile), { recursive: true });
 await writeFile(outFile, `${JSON.stringify(board, null, 2)}\n`);
 console.log(`Wrote ${outFile} (${board.rows.length} rows)`);
