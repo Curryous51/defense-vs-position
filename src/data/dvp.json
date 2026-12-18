@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-18T04:55:56.755Z",
+    "generatedAt": "2026-12-18T09:34:38.088Z",
     "gamesSampled": 399,
     "throughDate": "2026-12-18T02:00Z"
   },
@@ -13,7 +13,7 @@
       "location": "Atlanta",
       "nickname": "Hawks",
       "name": "Atlanta Hawks",
-      "games": 25,
+      "games": 26,
       "season": {
         "PG": {
           "pts": 22.21,
@@ -503,7 +503,7 @@
       "location": "Denver",
       "nickname": "Nuggets",
       "name": "Denver Nuggets",
-      "games": 24,
+      "games": 25,
       "season": {
         "PG": {
           "pts": 22.87,
