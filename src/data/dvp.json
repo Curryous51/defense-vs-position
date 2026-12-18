@@ -2,9 +2,9 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-17T19:09:58.775Z",
-    "gamesSampled": 396,
-    "throughDate": "2026-12-17T02:47Z"
+    "generatedAt": "2026-12-18T04:55:56.755Z",
+    "gamesSampled": 399,
+    "throughDate": "2026-12-18T02:00Z"
   },
   "teams": [
     {
@@ -433,7 +433,7 @@
       "location": "Dallas",
       "nickname": "Mavericks",
       "name": "Dallas Mavericks",
-      "games": 25,
+      "games": 26,
       "season": {
         "PG": {
           "pts": 24.13,
@@ -783,7 +783,7 @@
       "location": "Indiana",
       "nickname": "Pacers",
       "name": "Indiana Pacers",
-      "games": 26,
+      "games": 27,
       "season": {
         "PG": {
           "pts": 28.44,
@@ -1553,7 +1553,7 @@
       "location": "Philadelphia",
       "nickname": "76ers",
       "name": "Philadelphia 76ers",
-      "games": 27,
+      "games": 28,
       "season": {
         "PG": {
           "pts": 24,
@@ -1693,7 +1693,7 @@
       "location": "Portland",
       "nickname": "Trail Blazers",
       "name": "Portland Trail Blazers",
-      "games": 26,
+      "games": 27,
       "season": {
         "PG": {
           "pts": 26.91,
@@ -2118,13 +2118,13 @@
           "PG",
           "SG"
         ],
-        "games": 21,
-        "starts": 14,
-        "mpg": 24.5,
-        "pts": 7.9,
-        "reb": 2.9,
+        "games": 22,
+        "starts": 15,
+        "mpg": 25,
+        "pts": 8.4,
+        "reb": 3,
         "ast": 5,
-        "tpm": 0.5
+        "tpm": 0.6
       },
       {
         "slot": "SG",
@@ -2135,16 +2135,32 @@
           "SF",
           "SG"
         ],
-        "games": 25,
-        "starts": 25,
-        "mpg": 31.6,
-        "pts": 20.3,
+        "games": 26,
+        "starts": 26,
+        "mpg": 31.7,
+        "pts": 20.7,
         "reb": 3.3,
-        "ast": 2.8,
-        "tpm": 3.1
+        "ast": 2.9,
+        "tpm": 3.2
       },
       {
         "slot": "SF",
+        "id": "4397020",
+        "name": "Luguentz Dort",
+        "positions": [
+          "SF",
+          "SG"
+        ],
+        "games": 24,
+        "starts": 5,
+        "mpg": 25,
+        "pts": 9.7,
+        "reb": 3.1,
+        "ast": 1.4,
+        "tpm": 1.5
+      },
+      {
+        "slot": "PF",
         "id": "4869342",
         "name": "Dyson Daniels",
         "positions": [
@@ -2152,29 +2168,13 @@
           "SF",
           "SG"
         ],
-        "games": 25,
-        "starts": 25,
-        "mpg": 32.2,
-        "pts": 9.4,
-        "reb": 8.2,
-        "ast": 5.7,
-        "tpm": 0.4
-      },
-      {
-        "slot": "PF",
-        "id": "4701230",
-        "name": "Jalen Johnson",
-        "positions": [
-          "PF",
-          "SF"
-        ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 33,
-        "pts": 19.7,
-        "reb": 8.9,
-        "ast": 6.2,
-        "tpm": 0.9
+        "games": 26,
+        "starts": 26,
+        "mpg": 32.3,
+        "pts": 9.5,
+        "reb": 8.3,
+        "ast": 5.8,
+        "tpm": 0.3
       },
       {
         "slot": "C",
@@ -2184,13 +2184,13 @@
           "C",
           "PF"
         ],
-        "games": 25,
-        "starts": 25,
+        "games": 26,
+        "starts": 26,
         "mpg": 30.7,
-        "pts": 14.3,
+        "pts": 14.4,
         "reb": 7.9,
         "ast": 2.6,
-        "tpm": 1.8
+        "tpm": 1.9
       }
     ],
     "2": [
@@ -2545,13 +2545,13 @@
           "SF",
           "SG"
         ],
-        "games": 18,
-        "starts": 15,
+        "games": 19,
+        "starts": 16,
         "mpg": 22.8,
-        "pts": 6.7,
+        "pts": 6.4,
         "reb": 3.4,
         "ast": 2.7,
-        "tpm": 1.3
+        "tpm": 1.2
       },
       {
         "slot": "SF",
@@ -2562,30 +2562,29 @@
           "SF",
           "SG"
         ],
-        "games": 24,
-        "starts": 24,
-        "mpg": 34.8,
-        "pts": 26,
-        "reb": 6.6,
-        "ast": 7.5,
+        "games": 25,
+        "starts": 25,
+        "mpg": 35,
+        "pts": 25.8,
+        "reb": 6.8,
+        "ast": 7.7,
         "tpm": 1.5
       },
       {
         "slot": "PF",
-        "id": "4278078",
-        "name": "P.J. Washington",
+        "id": "4873153",
+        "name": "Morez Johnson Jr.",
         "positions": [
           "C",
-          "PF",
-          "SF"
+          "PF"
         ],
-        "games": 22,
-        "starts": 20,
-        "mpg": 30.6,
-        "pts": 14,
-        "reb": 6.7,
-        "ast": 1.2,
-        "tpm": 2.3
+        "games": 25,
+        "starts": 2,
+        "mpg": 18.1,
+        "pts": 6.5,
+        "reb": 4.8,
+        "ast": 1.4,
+        "tpm": 0.2
       },
       {
         "slot": "C",
@@ -2594,12 +2593,12 @@
         "positions": [
           "C"
         ],
-        "games": 25,
-        "starts": 25,
-        "mpg": 24,
-        "pts": 10.2,
-        "reb": 6.1,
-        "ast": 2.1,
+        "games": 26,
+        "starts": 26,
+        "mpg": 24.1,
+        "pts": 10.5,
+        "reb": 6.2,
+        "ast": 2,
         "tpm": 0.3
       }
     ],
@@ -2612,12 +2611,12 @@
           "PG",
           "SG"
         ],
-        "games": 23,
-        "starts": 23,
-        "mpg": 36,
-        "pts": 25.6,
-        "reb": 4.3,
-        "ast": 5.1,
+        "games": 24,
+        "starts": 24,
+        "mpg": 36.2,
+        "pts": 25.9,
+        "reb": 4.4,
+        "ast": 5.3,
         "tpm": 3.1
       },
       {
@@ -2628,13 +2627,13 @@
           "SF",
           "SG"
         ],
-        "games": 23,
-        "starts": 23,
+        "games": 24,
+        "starts": 24,
         "mpg": 33,
-        "pts": 13.2,
+        "pts": 12.9,
         "reb": 4.5,
         "ast": 2.6,
-        "tpm": 1.7
+        "tpm": 1.6
       },
       {
         "slot": "SF",
@@ -2645,29 +2644,29 @@
           "SF",
           "SG"
         ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 28.2,
-        "pts": 12.2,
+        "games": 22,
+        "starts": 22,
+        "mpg": 28.1,
+        "pts": 12,
         "reb": 3.3,
         "ast": 2.5,
         "tpm": 2
       },
       {
         "slot": "PF",
-        "id": "3064290",
-        "name": "Aaron Gordon",
+        "id": "4698719",
+        "name": "Trevon Brazile",
         "positions": [
-          "C",
-          "PF"
+          "PF",
+          "SF"
         ],
-        "games": 23,
-        "starts": 23,
-        "mpg": 28.2,
-        "pts": 10,
-        "reb": 4.9,
-        "ast": 2.4,
-        "tpm": 0.9
+        "games": 25,
+        "starts": 3,
+        "mpg": 18,
+        "pts": 6.1,
+        "reb": 4.6,
+        "ast": 0.3,
+        "tpm": 0.7
       },
       {
         "slot": "C",
@@ -2676,10 +2675,10 @@
         "positions": [
           "C"
         ],
-        "games": 24,
-        "starts": 24,
-        "mpg": 36.3,
-        "pts": 24.1,
+        "games": 25,
+        "starts": 25,
+        "mpg": 36.4,
+        "pts": 24.3,
         "reb": 10.4,
         "ast": 8.8,
         "tpm": 1.3
@@ -2958,12 +2957,12 @@
           "PG",
           "SG"
         ],
-        "games": 22,
-        "starts": 22,
-        "mpg": 32.3,
-        "pts": 13.3,
-        "reb": 2.4,
-        "ast": 7.3,
+        "games": 23,
+        "starts": 23,
+        "mpg": 32.5,
+        "pts": 13.1,
+        "reb": 2.5,
+        "ast": 7.4,
         "tpm": 1.9
       },
       {
@@ -2974,13 +2973,13 @@
           "SF",
           "SG"
         ],
-        "games": 23,
-        "starts": 22,
-        "mpg": 28.5,
-        "pts": 12.1,
-        "reb": 3.6,
-        "ast": 2.4,
-        "tpm": 1.7
+        "games": 24,
+        "starts": 23,
+        "mpg": 28.7,
+        "pts": 12.5,
+        "reb": 3.5,
+        "ast": 2.3,
+        "tpm": 1.8
       },
       {
         "slot": "PF",
@@ -2991,13 +2990,13 @@
           "PF",
           "SF"
         ],
-        "games": 25,
-        "starts": 25,
-        "mpg": 31.2,
-        "pts": 22.1,
-        "reb": 5.5,
+        "games": 26,
+        "starts": 26,
+        "mpg": 31.3,
+        "pts": 21.9,
+        "reb": 5.3,
         "ast": 3.5,
-        "tpm": 1.9
+        "tpm": 1.8
       },
       {
         "slot": "C",
@@ -3006,10 +3005,10 @@
         "positions": [
           "C"
         ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 25.8,
-        "pts": 11.6,
+        "games": 22,
+        "starts": 22,
+        "mpg": 25.9,
+        "pts": 11.8,
         "reb": 10.2,
         "ast": 2,
         "tpm": 0
@@ -3679,13 +3678,13 @@
           "PG",
           "SG"
         ],
-        "games": 26,
-        "starts": 26,
-        "mpg": 35.2,
-        "pts": 24.3,
+        "games": 27,
+        "starts": 27,
+        "mpg": 35.1,
+        "pts": 24.5,
         "reb": 3.3,
         "ast": 5.3,
-        "tpm": 2
+        "tpm": 2.1
       },
       {
         "slot": "SG",
@@ -3695,29 +3694,30 @@
           "PG",
           "SG"
         ],
-        "games": 26,
-        "starts": 26,
-        "mpg": 34.1,
-        "pts": 13.3,
+        "games": 27,
+        "starts": 27,
+        "mpg": 34.3,
+        "pts": 13.4,
         "reb": 5.7,
         "ast": 4.6,
         "tpm": 1.6
       },
       {
         "slot": "SF",
-        "id": "4870562",
-        "name": "Dominick Barlow",
+        "id": "3917376",
+        "name": "Jaylen Brown",
         "positions": [
-          "C",
-          "PF"
+          "PF",
+          "SF",
+          "SG"
         ],
-        "games": 9,
-        "starts": 5,
-        "mpg": 18.6,
-        "pts": 9.7,
-        "reb": 5,
-        "ast": 0.7,
-        "tpm": 0.2
+        "games": 17,
+        "starts": 17,
+        "mpg": 32.8,
+        "pts": 20.5,
+        "reb": 5.8,
+        "ast": 3.4,
+        "tpm": 1.6
       },
       {
         "slot": "PF",
@@ -3728,13 +3728,13 @@
           "PG",
           "SF"
         ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 32.6,
-        "pts": 17.5,
-        "reb": 6.4,
+        "games": 22,
+        "starts": 22,
+        "mpg": 32.8,
+        "pts": 17.7,
+        "reb": 6.5,
         "ast": 6.4,
-        "tpm": 1.6
+        "tpm": 1.7
       },
       {
         "slot": "C",
@@ -3743,12 +3743,12 @@
         "positions": [
           "C"
         ],
-        "games": 20,
-        "starts": 20,
-        "mpg": 31.9,
-        "pts": 19.6,
-        "reb": 9.1,
-        "ast": 4.5,
+        "games": 21,
+        "starts": 21,
+        "mpg": 31.8,
+        "pts": 20.1,
+        "reb": 8.8,
+        "ast": 4.3,
         "tpm": 0.5
       }
     ],
@@ -3843,12 +3843,12 @@
           "PG",
           "SG"
         ],
-        "games": 11,
-        "starts": 11,
-        "mpg": 29.5,
-        "pts": 17.5,
-        "reb": 2.9,
-        "ast": 4.6,
+        "games": 12,
+        "starts": 12,
+        "mpg": 30.1,
+        "pts": 17.8,
+        "reb": 3.1,
+        "ast": 5.3,
         "tpm": 1.6
       },
       {
@@ -3858,13 +3858,13 @@
         "positions": [
           "SF"
         ],
-        "games": 15,
-        "starts": 4,
-        "mpg": 13.1,
-        "pts": 4.5,
-        "reb": 1.8,
-        "ast": 0.3,
-        "tpm": 1.1
+        "games": 16,
+        "starts": 5,
+        "mpg": 14.4,
+        "pts": 5.1,
+        "reb": 1.9,
+        "ast": 0.4,
+        "tpm": 1.3
       },
       {
         "slot": "SF",
@@ -3875,13 +3875,13 @@
           "SF",
           "SG"
         ],
-        "games": 26,
-        "starts": 26,
-        "mpg": 31.4,
-        "pts": 12.8,
+        "games": 27,
+        "starts": 27,
+        "mpg": 31.6,
+        "pts": 13,
         "reb": 4.3,
-        "ast": 1.6,
-        "tpm": 2.7
+        "ast": 1.5,
+        "tpm": 2.8
       },
       {
         "slot": "PF",
@@ -3892,11 +3892,11 @@
           "SF",
           "SG"
         ],
-        "games": 24,
-        "starts": 24,
-        "mpg": 32.9,
-        "pts": 24.1,
-        "reb": 7.1,
+        "games": 25,
+        "starts": 25,
+        "mpg": 33,
+        "pts": 24,
+        "reb": 7.2,
         "ast": 6.2,
         "tpm": 2.2
       },
@@ -3907,11 +3907,11 @@
         "positions": [
           "C"
         ],
-        "games": 26,
-        "starts": 26,
-        "mpg": 27.4,
+        "games": 27,
+        "starts": 27,
+        "mpg": 27.5,
         "pts": 11.3,
-        "reb": 11.1,
+        "reb": 11,
         "ast": 2.2,
         "tpm": 0.8
       }
@@ -3935,22 +3935,6 @@
       },
       {
         "slot": "SG",
-        "id": "4065732",
-        "name": "De'Andre Hunter",
-        "positions": [
-          "PF",
-          "SF"
-        ],
-        "games": 23,
-        "starts": 23,
-        "mpg": 34.3,
-        "pts": 14.9,
-        "reb": 4.6,
-        "ast": 2,
-        "tpm": 2.1
-      },
-      {
-        "slot": "SF",
         "id": "3064440",
         "name": "Zach LaVine",
         "positions": [
@@ -3966,20 +3950,36 @@
         "tpm": 2.7
       },
       {
-        "slot": "PF",
-        "id": "4395650",
-        "name": "Leaky Black",
+        "slot": "SF",
+        "id": "4065732",
+        "name": "De'Andre Hunter",
         "positions": [
           "PF",
           "SF"
         ],
-        "games": 20,
-        "starts": 3,
-        "mpg": 17.5,
-        "pts": 3.8,
-        "reb": 3,
+        "games": 23,
+        "starts": 23,
+        "mpg": 34.3,
+        "pts": 14.9,
+        "reb": 4.6,
+        "ast": 2,
+        "tpm": 2.1
+      },
+      {
+        "slot": "PF",
+        "id": "4594327",
+        "name": "Keegan Murray",
+        "positions": [
+          "PF",
+          "SF"
+        ],
+        "games": 17,
+        "starts": 15,
+        "mpg": 30.7,
+        "pts": 10.8,
+        "reb": 4.6,
         "ast": 1.5,
-        "tpm": 0.9
+        "tpm": 1.2
       },
       {
         "slot": "C",
@@ -4582,21 +4582,20 @@
   "bench": {
     "1": [
       {
-        "slot": "SG",
-        "id": "4397183",
-        "name": "Aaron Wiggins",
+        "slot": "PF",
+        "id": "4701230",
+        "name": "Jalen Johnson",
         "positions": [
           "PF",
-          "SF",
-          "SG"
+          "SF"
         ],
-        "games": 25,
-        "starts": 2,
-        "mpg": 26.4,
-        "pts": 14.2,
-        "reb": 3.4,
-        "ast": 2.2,
-        "tpm": 2.8
+        "games": 21,
+        "starts": 21,
+        "mpg": 33,
+        "pts": 19.7,
+        "reb": 8.9,
+        "ast": 6.2,
+        "tpm": 0.9
       },
       {
         "slot": "PG",
@@ -4616,19 +4615,51 @@
       },
       {
         "slot": "SG",
-        "id": "4397020",
-        "name": "Luguentz Dort",
+        "id": "4397183",
+        "name": "Aaron Wiggins",
+        "positions": [
+          "PF",
+          "SF",
+          "SG"
+        ],
+        "games": 26,
+        "starts": 2,
+        "mpg": 25.8,
+        "pts": 13.7,
+        "reb": 3.3,
+        "ast": 2.2,
+        "tpm": 2.7
+      },
+      {
+        "slot": "SF",
+        "id": "4280151",
+        "name": "Corey Kispert",
         "positions": [
           "SF",
           "SG"
         ],
-        "games": 23,
-        "starts": 4,
-        "mpg": 24.7,
-        "pts": 9.6,
-        "reb": 3,
-        "ast": 1.3,
-        "tpm": 1.6
+        "games": 19,
+        "starts": 0,
+        "mpg": 15.4,
+        "pts": 9.4,
+        "reb": 2.9,
+        "ast": 1.1,
+        "tpm": 1.8
+      },
+      {
+        "slot": "C",
+        "id": "3146557",
+        "name": "Jock Landale",
+        "positions": [
+          "C"
+        ],
+        "games": 13,
+        "starts": 0,
+        "mpg": 15.1,
+        "pts": 7.2,
+        "reb": 4.6,
+        "ast": 1.4,
+        "tpm": 0.8
       }
     ],
     "2": [
@@ -4978,16 +5009,33 @@
     ],
     "6": [
       {
+        "slot": "PF",
+        "id": "4278078",
+        "name": "P.J. Washington",
+        "positions": [
+          "C",
+          "PF",
+          "SF"
+        ],
+        "games": 22,
+        "starts": 20,
+        "mpg": 30.6,
+        "pts": 14,
+        "reb": 6.7,
+        "ast": 1.2,
+        "tpm": 2.3
+      },
+      {
         "slot": "SF",
         "id": "5211175",
         "name": "Zaccharie Risacher",
         "positions": [
           "SF"
         ],
-        "games": 25,
-        "starts": 9,
-        "mpg": 24,
-        "pts": 8.9,
+        "games": 26,
+        "starts": 10,
+        "mpg": 23.9,
+        "pts": 9,
         "reb": 4.4,
         "ast": 1.1,
         "tpm": 1
@@ -5001,29 +5049,13 @@
           "SF",
           "SG"
         ],
-        "games": 22,
+        "games": 23,
         "starts": 2,
-        "mpg": 22.9,
-        "pts": 10.3,
+        "mpg": 23,
+        "pts": 10.5,
         "reb": 2.4,
         "ast": 3,
         "tpm": 1
-      },
-      {
-        "slot": "PF",
-        "id": "4873153",
-        "name": "Morez Johnson Jr.",
-        "positions": [
-          "C",
-          "PF"
-        ],
-        "games": 24,
-        "starts": 1,
-        "mpg": 18.5,
-        "pts": 6.6,
-        "reb": 4.9,
-        "ast": 1.5,
-        "tpm": 0.2
       },
       {
         "slot": "PG",
@@ -5032,13 +5064,13 @@
         "positions": [
           "PG"
         ],
-        "games": 24,
+        "games": 25,
         "starts": 0,
-        "mpg": 16.6,
-        "pts": 7.2,
-        "reb": 2.3,
+        "mpg": 16.5,
+        "pts": 7.3,
+        "reb": 2.2,
         "ast": 2.8,
-        "tpm": 1.2
+        "tpm": 1.3
       },
       {
         "slot": "SG",
@@ -5048,16 +5080,48 @@
           "SF",
           "SG"
         ],
-        "games": 22,
+        "games": 23,
         "starts": 8,
-        "mpg": 16.5,
-        "pts": 6,
-        "reb": 2.4,
-        "ast": 0.9,
+        "mpg": 16.3,
+        "pts": 5.9,
+        "reb": 2.3,
+        "ast": 0.8,
         "tpm": 1.3
+      },
+      {
+        "slot": "PF",
+        "id": "4593125",
+        "name": "Santi Aldama",
+        "positions": [
+          "PF",
+          "SF"
+        ],
+        "games": 17,
+        "starts": 1,
+        "mpg": 16,
+        "pts": 7.4,
+        "reb": 3.3,
+        "ast": 1.1,
+        "tpm": 0.9
       }
     ],
     "7": [
+      {
+        "slot": "PF",
+        "id": "3064290",
+        "name": "Aaron Gordon",
+        "positions": [
+          "C",
+          "PF"
+        ],
+        "games": 23,
+        "starts": 23,
+        "mpg": 28.2,
+        "pts": 10,
+        "reb": 4.9,
+        "ast": 2.4,
+        "tpm": 0.9
+      },
       {
         "slot": "SG",
         "id": "3978",
@@ -5067,12 +5131,12 @@
           "SF",
           "SG"
         ],
-        "games": 22,
+        "games": 23,
         "starts": 0,
-        "mpg": 21.9,
-        "pts": 10.4,
-        "reb": 2.1,
-        "ast": 2.2,
+        "mpg": 21.8,
+        "pts": 10.5,
+        "reb": 2.2,
+        "ast": 2.3,
         "tpm": 0.2
       },
       {
@@ -5084,13 +5148,13 @@
           "SF",
           "SG"
         ],
-        "games": 8,
+        "games": 9,
         "starts": 1,
-        "mpg": 18.3,
-        "pts": 11,
-        "reb": 3.3,
-        "ast": 2.3,
-        "tpm": 1.6
+        "mpg": 18.7,
+        "pts": 10.9,
+        "reb": 3,
+        "ast": 2.2,
+        "tpm": 1.7
       },
       {
         "slot": "PF",
@@ -5107,22 +5171,6 @@
         "reb": 2.3,
         "ast": 0.6,
         "tpm": 0.6
-      },
-      {
-        "slot": "PF",
-        "id": "4698719",
-        "name": "Trevon Brazile",
-        "positions": [
-          "PF",
-          "SF"
-        ],
-        "games": 24,
-        "starts": 2,
-        "mpg": 17.5,
-        "pts": 5.9,
-        "reb": 4.4,
-        "ast": 0.3,
-        "tpm": 0.7
       }
     ],
     "8": [
@@ -5377,13 +5425,13 @@
           "PF",
           "SF"
         ],
-        "games": 24,
+        "games": 25,
         "starts": 14,
-        "mpg": 26.3,
-        "pts": 13.6,
+        "mpg": 26.2,
+        "pts": 13.4,
         "reb": 3.6,
-        "ast": 1.1,
-        "tpm": 1.8
+        "ast": 1,
+        "tpm": 1.7
       },
       {
         "slot": "PG",
@@ -5409,13 +5457,13 @@
           "PF",
           "SF"
         ],
-        "games": 23,
+        "games": 24,
         "starts": 0,
         "mpg": 20.3,
-        "pts": 11.2,
-        "reb": 4,
+        "pts": 11.1,
+        "reb": 3.9,
         "ast": 1.5,
-        "tpm": 1.4
+        "tpm": 1.5
       },
       {
         "slot": "PF",
@@ -5425,12 +5473,12 @@
           "PF",
           "SF"
         ],
-        "games": 21,
+        "games": 22,
         "starts": 2,
-        "mpg": 16.8,
-        "pts": 5.4,
-        "reb": 4.3,
-        "ast": 1.7,
+        "mpg": 16.1,
+        "pts": 5.1,
+        "reb": 4.1,
+        "ast": 1.6,
         "tpm": 0.7
       },
       {
@@ -5441,12 +5489,12 @@
           "PG",
           "SG"
         ],
-        "games": 15,
-        "starts": 7,
-        "mpg": 15.8,
-        "pts": 4.5,
+        "games": 16,
+        "starts": 8,
+        "mpg": 15.2,
+        "pts": 4.2,
         "reb": 1.6,
-        "ast": 3.3,
+        "ast": 3.2,
         "tpm": 0.5
       }
     ],
@@ -6029,23 +6077,6 @@
     ],
     "20": [
       {
-        "slot": "SG",
-        "id": "3917376",
-        "name": "Jaylen Brown",
-        "positions": [
-          "PF",
-          "SF",
-          "SG"
-        ],
-        "games": 16,
-        "starts": 16,
-        "mpg": 33.3,
-        "pts": 21.4,
-        "reb": 6,
-        "ast": 3.4,
-        "tpm": 1.8
-      },
-      {
         "slot": "PF",
         "id": "3912848",
         "name": "Dean Wade",
@@ -6053,12 +6084,12 @@
           "PF",
           "SF"
         ],
-        "games": 15,
+        "games": 16,
         "starts": 6,
-        "mpg": 26.7,
-        "pts": 4.7,
+        "mpg": 26.5,
+        "pts": 4.6,
         "reb": 4.4,
-        "ast": 1.7,
+        "ast": 1.8,
         "tpm": 0.9
       },
       {
@@ -6069,10 +6100,10 @@
           "PG",
           "SG"
         ],
-        "games": 27,
+        "games": 28,
         "starts": 6,
-        "mpg": 24.3,
-        "pts": 6.3,
+        "mpg": 24,
+        "pts": 6,
         "reb": 2.5,
         "ast": 1.5,
         "tpm": 1.4
@@ -6085,13 +6116,29 @@
           "PG",
           "SG"
         ],
-        "games": 27,
+        "games": 28,
         "starts": 1,
-        "mpg": 22.1,
-        "pts": 9.7,
+        "mpg": 21.8,
+        "pts": 9.5,
         "reb": 1.6,
         "ast": 1.1,
-        "tpm": 2.2
+        "tpm": 2.1
+      },
+      {
+        "slot": "PF",
+        "id": "4870562",
+        "name": "Dominick Barlow",
+        "positions": [
+          "C",
+          "PF"
+        ],
+        "games": 10,
+        "starts": 5,
+        "mpg": 18.5,
+        "pts": 8.9,
+        "reb": 4.9,
+        "ast": 0.6,
+        "tpm": 0.2
       }
     ],
     "21": [
@@ -6218,13 +6265,13 @@
           "PF",
           "SG"
         ],
-        "games": 26,
+        "games": 27,
         "starts": 15,
-        "mpg": 25.6,
+        "mpg": 25.7,
         "pts": 7.9,
         "reb": 3.9,
-        "ast": 1.9,
-        "tpm": 1.3
+        "ast": 1.8,
+        "tpm": 1.4
       },
       {
         "slot": "PG",
@@ -6234,13 +6281,13 @@
           "PG",
           "SG"
         ],
-        "games": 26,
+        "games": 27,
         "starts": 5,
-        "mpg": 25.1,
-        "pts": 11.8,
+        "mpg": 25,
+        "pts": 11.6,
         "reb": 2.7,
-        "ast": 2,
-        "tpm": 1.5
+        "ast": 2.1,
+        "tpm": 1.6
       },
       {
         "slot": "C",
@@ -6249,32 +6296,16 @@
         "positions": [
           "C"
         ],
-        "games": 20,
+        "games": 21,
         "starts": 0,
         "mpg": 16.4,
-        "pts": 5.3,
+        "pts": 5.6,
         "reb": 6.4,
         "ast": 0.9,
         "tpm": 0
       }
     ],
     "23": [
-      {
-        "slot": "PF",
-        "id": "4594327",
-        "name": "Keegan Murray",
-        "positions": [
-          "PF",
-          "SF"
-        ],
-        "games": 17,
-        "starts": 15,
-        "mpg": 30.7,
-        "pts": 10.8,
-        "reb": 4.6,
-        "ast": 1.5,
-        "tpm": 1.2
-      },
       {
         "slot": "PF",
         "id": "4431679",
@@ -6305,6 +6336,22 @@
         "reb": 4.4,
         "ast": 2.8,
         "tpm": 0.4
+      },
+      {
+        "slot": "PF",
+        "id": "4395650",
+        "name": "Leaky Black",
+        "positions": [
+          "PF",
+          "SF"
+        ],
+        "games": 20,
+        "starts": 3,
+        "mpg": 17.5,
+        "pts": 3.8,
+        "reb": 3,
+        "ast": 1.5,
+        "tpm": 0.9
       },
       {
         "slot": "PG",
@@ -6977,24 +7024,6 @@
     }
   },
   "matchups": [
-    {
-      "id": "401910131",
-      "date": "2026-12-18T00:00Z",
-      "home": "20",
-      "away": "6"
-    },
-    {
-      "id": "401910130",
-      "date": "2026-12-18T00:00Z",
-      "home": "11",
-      "away": "22"
-    },
-    {
-      "id": "401910132",
-      "date": "2026-12-18T02:00Z",
-      "home": "7",
-      "away": "1"
-    },
     {
       "id": "401910133",
       "date": "2026-12-19T00:00Z",
@@ -7696,6 +7725,24 @@
       "date": "2027-01-03T00:00Z",
       "home": "3",
       "away": "14"
+    },
+    {
+      "id": "401910245",
+      "date": "2027-01-03T00:30Z",
+      "home": "1",
+      "away": "6"
+    },
+    {
+      "id": "401910246",
+      "date": "2027-01-03T01:00Z",
+      "home": "4",
+      "away": "13"
+    },
+    {
+      "id": "401910247",
+      "date": "2027-01-03T01:00Z",
+      "home": "25",
+      "away": "26"
     }
   ]
 }
