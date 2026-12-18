@@ -90,7 +90,6 @@ interface SavedFilters {
   stat: StatKey | "all";
   gameId: string;
   query: string;
-  hideOut: boolean;
   sort: SortKey;
   direction: "asc" | "desc";
   l5Min: string;
@@ -399,7 +398,7 @@ function RangeFilter({
         inputMode="numeric"
         placeholder="0"
         aria-label={`${label} minimum hit rate`}
-        className="h-8 w-12 rounded-[3px] border border-border bg-transparent px-1.5 text-center text-[11px] tabular-nums outline-none placeholder:text-muted-foreground/60 focus:border-foreground/40"
+        className="h-7 w-10 rounded-[3px] border border-border bg-transparent px-1 text-center text-[10px] tabular-nums outline-none placeholder:text-muted-foreground/60 focus:border-foreground/40"
       />
       <span className="text-[10px] text-muted-foreground">–</span>
       <input
@@ -408,7 +407,7 @@ function RangeFilter({
         inputMode="numeric"
         placeholder="100"
         aria-label={`${label} maximum hit rate`}
-        className="h-8 w-12 rounded-[3px] border border-border bg-transparent px-1.5 text-center text-[11px] tabular-nums outline-none placeholder:text-muted-foreground/60 focus:border-foreground/40"
+        className="h-7 w-10 rounded-[3px] border border-border bg-transparent px-1 text-center text-[10px] tabular-nums outline-none placeholder:text-muted-foreground/60 focus:border-foreground/40"
       />
       <span className="text-[10px] text-muted-foreground">%</span>
     </div>
@@ -425,7 +424,6 @@ export default function HitRate() {
   });
   const [gameId, setGameId] = useState<string>(saved?.gameId ?? "all");
   const [query, setQuery] = useState(saved?.query ?? "");
-  const [hideOut, setHideOut] = useState(saved?.hideOut ?? true);
   const [sort, setSort] = useState<SortKey>(() => {
     const found = COLUMNS.find((column) => column.key === saved?.sort);
     return found ? found.key : "sm";
@@ -460,7 +458,6 @@ export default function HitRate() {
       stat,
       gameId,
       query,
-      hideOut,
       sort,
       direction,
       l5Min,
@@ -475,7 +472,6 @@ export default function HitRate() {
     stat,
     gameId,
     query,
-    hideOut,
     sort,
     direction,
     l5Min,
@@ -589,7 +585,7 @@ export default function HitRate() {
       const { row } = entry;
       if (gameId !== "all" && row.gameId !== gameId) return false;
       if (stat !== "all" && row.stat !== stat) return false;
-      if (hideOut && row.injuryStatus === "Out") return false;
+      if (row.injuryStatus === "Out") return false;
       if (!inRange(pct(entry.l5), l5Min, l5Max)) return false;
       if (!inRange(pct(entry.h2h), h2hMin, h2hMax)) return false;
       if (grades.length && !grades.includes(matchupGrade(row.rank))) return false;
@@ -623,7 +619,6 @@ export default function HitRate() {
     grades,
     h2hMax,
     h2hMin,
-    hideOut,
     l5Max,
     l5Min,
     minOddsNumeric,
@@ -639,7 +634,6 @@ export default function HitRate() {
     stat !== "all" ||
     gameId !== "all" ||
     query.trim() !== "" ||
-    !hideOut ||
     l5Min.trim() !== "" ||
     l5Max.trim() !== "" ||
     h2hMin.trim() !== "" ||
@@ -652,7 +646,6 @@ export default function HitRate() {
     setStat("all");
     setGameId("all");
     setQuery("");
-    setHideOut(true);
     setL5Min("");
     setL5Max("");
     setH2hMin("");
@@ -779,23 +772,19 @@ export default function HitRate() {
             </div>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <label className="flex items-center gap-1.5">
-                <span className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
-                  Match
-                </span>
-                <select
-                  value={gameId}
-                  onChange={(event) => setGameId(event.target.value)}
-                  className="h-8 max-w-[11rem] rounded-[3px] border border-border bg-background px-1.5 text-[10px] uppercase tracking-[0.12em] text-foreground outline-none focus:border-foreground/40"
-                >
-                  <option value="all">All matches</option>
-                  {games.map((game) => (
-                    <option key={game.id} value={game.id}>
-                      {game.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <select
+                value={gameId}
+                onChange={(event) => setGameId(event.target.value)}
+                aria-label="Match"
+                className="h-7 max-w-[11rem] rounded-[3px] border border-border bg-background px-1.5 text-[10px] uppercase tracking-[0.12em] text-foreground outline-none focus:border-foreground/40"
+              >
+                <option value="all">All matches</option>
+                {games.map((game) => (
+                  <option key={game.id} value={game.id}>
+                    {game.label}
+                  </option>
+                ))}
+              </select>
 
               <RangeFilter
                 label="L5 hit"
@@ -862,7 +851,7 @@ export default function HitRate() {
                   inputMode="decimal"
                   placeholder="1.90"
                   aria-label="Minimum decimal odds"
-                  className="h-8 w-12 rounded-[3px] border border-border bg-transparent px-1 text-center text-[11px] tabular-nums outline-none placeholder:text-muted-foreground/60 focus:border-foreground/40"
+                  className="h-7 w-10 rounded-[3px] border border-border bg-transparent px-1 text-center text-[10px] tabular-nums outline-none placeholder:text-muted-foreground/60 focus:border-foreground/40"
                 />
               </label>
 
@@ -880,24 +869,25 @@ export default function HitRate() {
                 Alt lines
               </button>
 
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search players or teams"
-                className="h-8 w-40 rounded-[3px] border border-border bg-transparent px-2.5 text-[11px] outline-none placeholder:text-muted-foreground focus:border-foreground/40"
-              />
-              <button
-                type="button"
-                onClick={() => setHideOut((value) => !value)}
-                className={cn(
-                  "h-8 rounded-[3px] border px-2.5 text-[10px] uppercase tracking-[0.12em] transition-colors",
-                  hideOut
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border text-muted-foreground hover:text-foreground",
-                )}
-              >
-                Hide out
-              </button>
+              <div className="relative">
+                <input
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Search players or teams"
+                  className="h-7 w-36 rounded-[3px] border border-border bg-transparent pl-2 pr-6 text-[10px] outline-none placeholder:text-muted-foreground focus:border-foreground/40"
+                />
+                {query ? (
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    aria-label="Clear search"
+                    title="Clear search"
+                    className="absolute right-1 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-[2px] text-[12px] leading-none text-muted-foreground hover:text-foreground"
+                  >
+                    ×
+                  </button>
+                ) : null}
+              </div>
               {filtered ? (
                 <button
                   type="button"
