@@ -24,6 +24,7 @@ const ENDPOINT = "https://stats.nba.com/stats/synergyplaytypes";
 const OUT_FILE = path.resolve("public/play-types.json");
 const BOARD_FILE = path.resolve("src/data/hit-rate.json");
 const DVP_FILE = path.resolve("src/data/dvp.json");
+const SHOT_FILE = path.resolve("public/shot-profile.json");
 
 /**
  * Synergy's play-type keys, in the order the profile prefers to show them.
@@ -295,15 +296,30 @@ const season = board.meta.season;
 
 /** name -> candidates, so an ambiguous name can be split by team. */
 const byName = new Map<string, Array<{ playerId: string; teamAbbr: string }>>();
+/** "n|claxton" -> candidates, so "Nicolas Claxton" still finds Nic. */
+const byShort = new Map<string, Array<{ playerId: string; teamAbbr: string }>>();
+
+function shortKey(name: string): string | null {
+  const words = nameKey(name).split(" ").filter(Boolean);
+  if (words.length < 2) return null;
+  return `${words[0][0]}|${words[words.length - 1]}`;
+}
 
 function remember(name: string, playerId: string, teamAbbr: string): void {
   if (!name || !playerId) return;
-  const key = nameKey(name);
-  const list = byName.get(key) ?? [];
-  if (!list.some((entry) => entry.playerId === playerId)) {
-    list.push({ playerId, teamAbbr });
+  const entries: Array<[Map<string, Array<{ playerId: string; teamAbbr: string }>>, string]> = [
+    [byName, nameKey(name)],
+  ];
+  const short = shortKey(name);
+  if (short) entries.push([byShort, short]);
+  for (const [index, key] of entries) {
+    if (!key) continue;
+    const list = index.get(key) ?? [];
+    if (!list.some((entry) => entry.playerId === playerId)) {
+      list.push({ playerId, teamAbbr });
+    }
+    index.set(key, list);
   }
-  byName.set(key, list);
 }
 
 for (const row of board.rows) remember(row.name, row.playerId, row.teamAbbr);
@@ -328,18 +344,55 @@ try {
   // The DvP snapshot is optional; the board alone still maps the slate.
 }
 
-function matchPlayer(name: string, teamAbbr: string): string | null {
-  const candidates = byName.get(nameKey(name));
+/**
+ * The shot sync writes every board player's league (NBA) id, and every Synergy
+ * row carries PLAYER_ID, so a player the feed spells differently still lands on
+ * his board id. Optional: without the file the name index still works.
+ */
+const byNbaId = new Map<string, string>();
+try {
+  const shot = JSON.parse(await readFile(SHOT_FILE, "utf8")) as {
+    meta?: { boardIds?: Record<string, string> };
+  };
+  for (const [nbaId, boardId] of Object.entries(shot.meta?.boardIds ?? {})) {
+    if (nbaId && boardId) byNbaId.set(nbaId, boardId);
+  }
+} catch {
+  // The shot profile is optional; matching by name still covers the board.
+}
+
+function pickCandidate(
+  candidates: Array<{ playerId: string; teamAbbr: string }> | undefined,
+  teamAbbr: string,
+): string | null {
   if (!candidates?.length) return null;
   if (candidates.length === 1) return candidates[0].playerId;
   const byTeam = candidates.find((entry) => entry.teamAbbr === teamAbbr);
   return byTeam?.playerId ?? null;
 }
 
+function matchPlayer(
+  name: string,
+  teamAbbr: string,
+  nbaId: string,
+): string | null {
+  const exact = pickCandidate(byName.get(nameKey(name)), teamAbbr);
+  if (exact) return exact;
+  if (nbaId) {
+    const mapped = byNbaId.get(nbaId);
+    if (mapped) return mapped;
+  }
+  const short = shortKey(name);
+  if (!short) return null;
+  return pickCandidate(byShort.get(short), teamAbbr);
+}
+
 const players: Record<string, Record<string, PlayTypeLine>> = {};
 const rawDefense: Record<string, Record<string, { points: number; ppp: number }>> = {};
 const covered: string[] = [];
 const failed: string[] = [];
+/** Feed players no index could place, with their points, for the summary. */
+const unmatchedFeed = new Map<string, number>();
 
 for (const [index, playType] of PLAY_TYPES.entries()) {
   process.stdout.write(`[${index + 1}/${PLAY_TYPES.length}] ${playType} … `);
@@ -347,21 +400,29 @@ for (const [index, playType] of PLAY_TYPES.entries()) {
     const offense = await fetchSet(playType, "offense", season);
     const nameIndex = column(offense, "PLAYER_NAME");
     const teamIndex = column(offense, "TEAM_ABBREVIATION");
+    const idIndex = column(offense, "PLAYER_ID");
     const pointsIndex = column(offense, "PTS", "POINTS");
     const pppIndex = column(offense, "PPP");
 
     let matched = 0;
     let unmatched = 0;
     for (const row of offense.rowSet) {
+      const name = text(offense, row, nameIndex);
+      const teamAbbr = text(offense, row, teamIndex);
       const playerId = matchPlayer(
-        text(offense, row, nameIndex),
-        text(offense, row, teamIndex),
+        name,
+        teamAbbr,
+        idIndex >= 0 ? text(offense, row, idIndex) : "",
       );
+      const points = cell(offense, row, pointsIndex);
       if (!playerId) {
         unmatched += 1;
+        if (name && points > 0) {
+          const label = teamAbbr ? `${name} (${teamAbbr})` : name;
+          unmatchedFeed.set(label, Math.max(unmatchedFeed.get(label) ?? 0, points));
+        }
         continue;
       }
-      const points = cell(offense, row, pointsIndex);
       if (points <= 0) continue;
       const bucket = (players[playerId] ??= {});
       bucket[playType] = {
@@ -465,6 +526,18 @@ const uncovered = [...new Map(board.rows.map((row) => [row.playerId, row.name]))
 if (uncovered.length) {
   console.log(
     `\n${uncovered.length} board player(s) came back with no Synergy rows: ${uncovered.join(", ")}`,
+  );
+}
+
+if (unmatchedFeed.size) {
+  const named = [...unmatchedFeed.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 20)
+    .map(([label, points]) => `${label} ${points.toFixed(1)} pts`);
+  console.log(
+    `\n${unmatchedFeed.size} feed player(s) matched no board id: ${named.join(", ")}${
+      unmatchedFeed.size > 20 ? " …" : ""
+    }`,
   );
 }
 
