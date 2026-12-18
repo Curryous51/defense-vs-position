@@ -305,6 +305,45 @@ export function edgeScore(row: HitRateRow): number {
   return Math.max(0, Math.min(100, Math.round(sampleScore + matchup)));
 }
 
+/** Average stat value across some games, or null when there are none. */
+function averageOfGames(games: GameLine[], stat: StatKey): number | null {
+  if (!games.length) return null;
+  const index = STAT_INDEX[stat];
+  let total = 0;
+  for (const game of games) total += Number(game[index]);
+  return total / games.length;
+}
+
+/**
+ * Average stat value over the last five games of this season — the same games
+ * the L5 hit rate counts.
+ */
+export function l5Average(
+  row: HitRateRow,
+  history: GameLine[] | undefined,
+  season?: string,
+): number | null {
+  if (!history?.length) return null;
+  const window = seasonWindow(season);
+  const games = history
+    .filter((game) => inSeason(game[0], window))
+    .sort((a, b) => Date.parse(b[0]) - Date.parse(a[0]))
+    .slice(0, 5);
+  return averageOfGames(games, row.stat);
+}
+
+/** Average stat value in the games against tonight's opponent — the H2H games. */
+export function h2hAverage(
+  row: HitRateRow,
+  history: GameLine[] | undefined,
+): number | null {
+  if (!history?.length) return null;
+  const games = history
+    .filter((game) => game[1] === row.opponentId)
+    .sort((a, b) => Date.parse(b[0]) - Date.parse(a[0]));
+  return averageOfGames(games, row.stat);
+}
+
 /** Percent colouring: green above 60, red below 40, neutral in between. */
 export function hitRateTone(sample: { hits: number; n: number }): string {
   const rate = hitRate(sample);

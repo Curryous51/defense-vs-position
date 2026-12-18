@@ -10,8 +10,10 @@ import {
 import { CATEGORY_LABELS, STATS, gameTime, type StatKey } from "@/lib/dvp";
 import {
   gradeTone,
+  h2hAverage,
   hitRateLabel,
   hitRateTone,
+  l5Average,
   matchupGrade,
   priceDecimal,
   priceLabel,
@@ -213,15 +215,40 @@ function inRange(value: number | null, min: string, max: string): boolean {
   return value >= low && value <= high;
 }
 
-function Sample({ value }: { value: { hits: number; n: number } }) {
+function Sample({
+  value,
+  average,
+  line,
+}: {
+  value: { hits: number; n: number };
+  /** When set, the second line shows this stat average instead of hits/n. */
+  average?: number | null;
+  line?: number;
+}) {
+  const showAverage = average !== undefined;
   return (
     <div className="flex flex-col">
       <span className={cn("text-[12px] tabular-nums", hitRateTone(value))}>
         {hitRateLabel(value)}
       </span>
-      <span className="text-[9px] tabular-nums text-muted-foreground">
-        {value.n ? `${value.hits}/${value.n}` : "—"}
-      </span>
+      {showAverage ? (
+        <span
+          className={cn(
+            "text-[9px] tabular-nums",
+            average === null || line === undefined
+              ? "text-muted-foreground"
+              : average > line
+                ? "text-match-favorable-strong"
+                : "text-match-tough-strong",
+          )}
+        >
+          {average === null ? "—" : average.toFixed(1)}
+        </span>
+      ) : (
+        <span className="text-[9px] tabular-nums text-muted-foreground">
+          {value.n ? `${value.hits}/${value.n}` : "—"}
+        </span>
+      )}
     </div>
   );
 }
@@ -932,6 +959,9 @@ export default function HitRate() {
               <div className="divide-y divide-border/70">
                 {rows.map((entry) => {
                   const { row } = entry;
+                  const history = board.history?.[row.playerId];
+                  const l5Avg = l5Average(row, history, board.meta.season);
+                  const h2hAvg = h2hAverage(row, history);
                   return (
                     <Link
                       key={entry.key}
@@ -982,7 +1012,11 @@ export default function HitRate() {
                         </span>
                       </div>
 
-                      <Sample value={entry.l5} />
+                      <Sample
+                        value={entry.l5}
+                        average={l5Avg}
+                        line={entry.line}
+                      />
                       <Sample value={entry.similar} />
                       {(() => {
                         const pta = entry.pta;
@@ -1015,7 +1049,11 @@ export default function HitRate() {
                           </div>
                         );
                       })()}
-                      <Sample value={entry.h2h} />
+                      <Sample
+                        value={entry.h2h}
+                        average={h2hAvg}
+                        line={entry.line}
+                      />
 
                       <span
                         className={cn(
