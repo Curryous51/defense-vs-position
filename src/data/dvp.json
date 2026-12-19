@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-19T12:17:29.143Z",
+    "generatedAt": "2026-12-19T18:38:36.845Z",
     "gamesSampled": 411,
     "throughDate": "2026-12-19T01:00Z"
   },
@@ -3121,7 +3121,7 @@
         "starts": 21,
         "mpg": 36.2,
         "pts": 25.8,
-        "reb": 4.2,
+        "reb": 4.1,
         "ast": 5,
         "tpm": 2.6
       },
