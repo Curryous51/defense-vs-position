@@ -453,10 +453,15 @@ if (!season) {
 
 /** name -> candidates, so an ambiguous name can be split by team. */
 const byName = new Map<string, PlayerRow[]>();
+/** site id -> "Name (TEAM)", only for the end-of-run missing-player report. */
+const labels = new Map<string, string>();
 
 function remember(playerId: string, name: string, teamAbbr: string): void {
   const key = nameKey(name);
   if (!key || !playerId) return;
+  if (!labels.has(playerId)) {
+    labels.set(playerId, teamAbbr ? `${name} (${teamAbbr})` : name);
+  }
   const list = byName.get(key) ?? [];
   if (!list.some((entry) => entry.playerId === playerId)) {
     list.push({ playerId, teamAbbr });
@@ -567,6 +572,27 @@ for (const bucket of Object.values(players)) {
   }
 }
 
+// Players the board or DvP names who still have no tracking rows at all.
+// A row is only written for the dates a run has seen the player in the nightly
+// tables. When a player joins the board or a roster after earlier dates were
+// fetched, those dates are already marked covered and are not asked for again,
+// so the gap closes only with a backfill (--all). Evaluated live because a run
+// may fill them.
+function unfilledPlayers(): string[] {
+  if (FORCE || legacy) return [];
+  return [...labels.entries()]
+    .filter(([playerId]) => !players[playerId])
+    .map(([, label]) => label);
+}
+
+function reportUnfilled(): void {
+  const missing = unfilledPlayers();
+  if (!missing.length) return;
+  console.log(
+    `\n${missing.length} player(s) named by the board or DvP have no tracking rows yet: ${missing.slice(0, 12).join(", ")}${missing.length > 12 ? " …" : ""}. Their earlier games were fetched before the player was in the board or rosters, so those dates were skipped. Backfill once with:\n\n  bun scripts/sync-tracking.ts --all\n`,
+  );
+}
+
 const covered = new Set<string>(FORCE ? [] : (existing?.meta.dates ?? []));
 const recorded: Record<string, number> = FORCE
   ? {}
@@ -630,6 +656,7 @@ if (!todo.length) {
   console.log(
     `All ${allDates.size} dates are already in public/tracking.json at format ${FORMAT} — nothing to fetch, so the file was left untouched. Pass --force to refetch anyway.`,
   );
+  reportUnfilled();
   process.exit(0);
 }
 
@@ -775,6 +802,8 @@ if (failed.length) {
   }
   process.exit(1);
 }
+
+reportUnfilled();
 
 console.log(
   '\nNext: git add public/tracking.json && git commit -m "Add tracking stats" && git push',
