@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-20T10:59:02.129Z",
+    "generatedAt": "2026-12-20T18:40:44.392Z",
     "gamesSampled": 415,
     "throughDate": "2026-12-20T02:00Z"
   },
@@ -3689,6 +3689,7 @@
         "name": "VJ Edgecombe",
         "positions": [
           "PG",
+          "SF",
           "SG"
         ],
         "games": 27,
@@ -4115,20 +4116,19 @@
       },
       {
         "slot": "SF",
-        "id": "4900671",
-        "name": "Ajay Mitchell",
+        "id": "3133626",
+        "name": "Kenrich Williams",
         "positions": [
-          "PG",
-          "SF",
-          "SG"
+          "C",
+          "PF"
         ],
-        "games": 25,
-        "starts": 22,
-        "mpg": 28.9,
-        "pts": 17.2,
-        "reb": 3.5,
-        "ast": 4,
-        "tpm": 1
+        "games": 27,
+        "starts": 13,
+        "mpg": 22.7,
+        "pts": 8.5,
+        "reb": 4.1,
+        "ast": 1.6,
+        "tpm": 1.6
       },
       {
         "slot": "PF",
@@ -6232,6 +6232,7 @@
         "name": "Jrue Holiday",
         "positions": [
           "PG",
+          "SF",
           "SG"
         ],
         "games": 23,
@@ -6423,20 +6424,21 @@
     ],
     "25": [
       {
-        "slot": "C",
-        "id": "3133626",
-        "name": "Kenrich Williams",
+        "slot": "PG",
+        "id": "4900671",
+        "name": "Ajay Mitchell",
         "positions": [
-          "C",
-          "PF"
+          "PG",
+          "SF",
+          "SG"
         ],
-        "games": 27,
-        "starts": 13,
-        "mpg": 22.7,
-        "pts": 8.5,
-        "reb": 4.1,
-        "ast": 1.6,
-        "tpm": 1.6
+        "games": 25,
+        "starts": 22,
+        "mpg": 28.9,
+        "pts": 17.2,
+        "reb": 3.5,
+        "ast": 4,
+        "tpm": 1
       },
       {
         "slot": "PF",
