@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-21T13:21:40.295Z",
+    "generatedAt": "2026-12-21T22:09:39.730Z",
     "gamesSampled": 425,
     "throughDate": "2026-12-21T03:00Z"
   },
@@ -3605,6 +3605,22 @@
       },
       {
         "slot": "SG",
+        "id": "4277847",
+        "name": "Wendell Carter Jr.",
+        "positions": [
+          "C",
+          "PF"
+        ],
+        "games": 26,
+        "starts": 26,
+        "mpg": 31.6,
+        "pts": 11.9,
+        "reb": 8.8,
+        "ast": 1.4,
+        "tpm": 1
+      },
+      {
+        "slot": "SF",
         "id": "4066320",
         "name": "Desmond Bane",
         "positions": [
@@ -3621,7 +3637,7 @@
         "tpm": 4.2
       },
       {
-        "slot": "SF",
+        "slot": "PF",
         "id": "4702382",
         "name": "Tristan da Silva",
         "positions": [
@@ -3635,22 +3651,6 @@
         "reb": 3.6,
         "ast": 1.6,
         "tpm": 3.4
-      },
-      {
-        "slot": "PF",
-        "id": "4277847",
-        "name": "Wendell Carter Jr.",
-        "positions": [
-          "C",
-          "PF"
-        ],
-        "games": 26,
-        "starts": 26,
-        "mpg": 31.6,
-        "pts": 11.9,
-        "reb": 8.8,
-        "ast": 1.4,
-        "tpm": 1
       },
       {
         "slot": "C",
@@ -4138,7 +4138,8 @@
         "name": "Kenrich Williams",
         "positions": [
           "C",
-          "PF"
+          "PF",
+          "SF"
         ],
         "games": 28,
         "starts": 14,
@@ -4397,19 +4398,18 @@
       },
       {
         "slot": "C",
-        "id": "5093267",
-        "name": "Collin Murray-Boyles",
+        "id": "3134908",
+        "name": "Jakob Poeltl",
         "positions": [
-          "C",
-          "PF"
+          "C"
         ],
-        "games": 22,
-        "starts": 9,
-        "mpg": 24,
-        "pts": 10.8,
-        "reb": 5.3,
-        "ast": 2,
-        "tpm": 0.5
+        "games": 25,
+        "starts": 22,
+        "mpg": 25.9,
+        "pts": 10.6,
+        "reb": 7.2,
+        "ast": 1.7,
+        "tpm": 0
       }
     ],
     "29": [
@@ -6768,19 +6768,20 @@
         "tpm": 2.2
       },
       {
-        "slot": "C",
-        "id": "3134908",
-        "name": "Jakob Poeltl",
+        "slot": "PF",
+        "id": "5093267",
+        "name": "Collin Murray-Boyles",
         "positions": [
-          "C"
+          "C",
+          "PF"
         ],
-        "games": 25,
-        "starts": 22,
-        "mpg": 25.9,
-        "pts": 10.6,
-        "reb": 7.2,
-        "ast": 1.7,
-        "tpm": 0
+        "games": 22,
+        "starts": 9,
+        "mpg": 24,
+        "pts": 10.8,
+        "reb": 5.3,
+        "ast": 2,
+        "tpm": 0.5
       },
       {
         "slot": "PF",
