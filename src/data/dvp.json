@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-22T12:52:34.707Z",
+    "generatedAt": "2026-12-22T20:28:31.784Z",
     "gamesSampled": 435,
     "throughDate": "2026-12-22T03:30Z"
   },
@@ -2933,22 +2933,6 @@
     "11": [
       {
         "slot": "PG",
-        "id": "4398207",
-        "name": "Jalen Slawson",
-        "positions": [
-          "PF",
-          "SF"
-        ],
-        "games": 26,
-        "starts": 3,
-        "mpg": 14.6,
-        "pts": 4.5,
-        "reb": 3.5,
-        "ast": 1.5,
-        "tpm": 0.5
-      },
-      {
-        "slot": "SG",
         "id": "4395712",
         "name": "Andrew Nembhard",
         "positions": [
@@ -2964,7 +2948,7 @@
         "tpm": 1.9
       },
       {
-        "slot": "SF",
+        "slot": "SG",
         "id": "4396909",
         "name": "Aaron Nesmith",
         "positions": [
@@ -2978,6 +2962,22 @@
         "reb": 3.5,
         "ast": 2.4,
         "tpm": 1.9
+      },
+      {
+        "slot": "SF",
+        "id": "4398207",
+        "name": "Jalen Slawson",
+        "positions": [
+          "PF",
+          "SF"
+        ],
+        "games": 26,
+        "starts": 3,
+        "mpg": 14.6,
+        "pts": 4.5,
+        "reb": 3.5,
+        "ast": 1.5,
+        "tpm": 0.5
       },
       {
         "slot": "PF",
@@ -3605,21 +3605,6 @@
       },
       {
         "slot": "SG",
-        "id": "6478",
-        "name": "Nikola Vucevic",
-        "positions": [
-          "C"
-        ],
-        "games": 25,
-        "starts": 2,
-        "mpg": 14.6,
-        "pts": 4.8,
-        "reb": 4.3,
-        "ast": 1.4,
-        "tpm": 0.6
-      },
-      {
-        "slot": "SF",
         "id": "4066320",
         "name": "Desmond Bane",
         "positions": [
@@ -3636,7 +3621,7 @@
         "tpm": 4.3
       },
       {
-        "slot": "PF",
+        "slot": "SF",
         "id": "4702382",
         "name": "Tristan da Silva",
         "positions": [
@@ -3652,7 +3637,7 @@
         "tpm": 3.4
       },
       {
-        "slot": "C",
+        "slot": "PF",
         "id": "4277847",
         "name": "Wendell Carter Jr.",
         "positions": [
@@ -3666,6 +3651,21 @@
         "reb": 8.7,
         "ast": 1.4,
         "tpm": 0.9
+      },
+      {
+        "slot": "C",
+        "id": "6478",
+        "name": "Nikola Vucevic",
+        "positions": [
+          "C"
+        ],
+        "games": 25,
+        "starts": 2,
+        "mpg": 14.6,
+        "pts": 4.8,
+        "reb": 4.3,
+        "ast": 1.4,
+        "tpm": 0.6
       }
     ],
     "20": [
@@ -3929,7 +3929,7 @@
         "mpg": 36.4,
         "pts": 24.5,
         "reb": 3.5,
-        "ast": 7.2,
+        "ast": 7.1,
         "tpm": 2.8
       },
       {
