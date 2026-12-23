@@ -2,9 +2,9 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-22T20:28:31.784Z",
-    "gamesSampled": 435,
-    "throughDate": "2026-12-22T03:30Z"
+    "generatedAt": "2026-12-23T04:22:02.337Z",
+    "gamesSampled": 437,
+    "throughDate": "2026-12-23T01:00Z"
   },
   "teams": [
     {
@@ -573,7 +573,7 @@
       "location": "Detroit",
       "nickname": "Pistons",
       "name": "Detroit Pistons",
-      "games": 28,
+      "games": 29,
       "season": {
         "PG": {
           "pts": 21.51,
@@ -1413,7 +1413,7 @@
       "location": "Oklahoma City",
       "nickname": "Thunder",
       "name": "Oklahoma City Thunder",
-      "games": 28,
+      "games": 29,
       "season": {
         "PG": {
           "pts": 22.68,
@@ -1903,7 +1903,7 @@
       "location": "Toronto",
       "nickname": "Raptors",
       "name": "Toronto Raptors",
-      "games": 28,
+      "games": 29,
       "season": {
         "PG": {
           "pts": 25.11,
@@ -2043,7 +2043,7 @@
       "location": "Washington",
       "nickname": "Wizards",
       "name": "Washington Wizards",
-      "games": 29,
+      "games": 30,
       "season": {
         "PG": {
           "pts": 23.61,
@@ -2693,13 +2693,13 @@
           "PG",
           "SG"
         ],
-        "games": 28,
-        "starts": 20,
-        "mpg": 31.5,
-        "pts": 15.3,
+        "games": 29,
+        "starts": 21,
+        "mpg": 31.7,
+        "pts": 15.5,
         "reb": 3.3,
         "ast": 4.4,
-        "tpm": 2.4
+        "tpm": 2.5
       },
       {
         "slot": "SG",
@@ -2709,13 +2709,13 @@
           "SF",
           "SG"
         ],
-        "games": 21,
-        "starts": 21,
-        "mpg": 30.1,
-        "pts": 15.4,
-        "reb": 2,
+        "games": 22,
+        "starts": 22,
+        "mpg": 30.2,
+        "pts": 15.7,
+        "reb": 2.1,
         "ast": 2.3,
-        "tpm": 3.3
+        "tpm": 3.4
       },
       {
         "slot": "SF",
@@ -2726,12 +2726,12 @@
           "SF",
           "SG"
         ],
-        "games": 27,
-        "starts": 27,
+        "games": 28,
+        "starts": 28,
         "mpg": 30,
-        "pts": 11.4,
-        "reb": 8.6,
-        "ast": 5.6,
+        "pts": 11.5,
+        "reb": 8.5,
+        "ast": 5.9,
         "tpm": 0
       },
       {
@@ -2742,10 +2742,10 @@
           "C",
           "PF"
         ],
-        "games": 28,
-        "starts": 28,
-        "mpg": 26.1,
-        "pts": 12.5,
+        "games": 29,
+        "starts": 29,
+        "mpg": 26.3,
+        "pts": 12.7,
         "reb": 5.7,
         "ast": 1,
         "tpm": 1.7
@@ -2758,13 +2758,13 @@
           "SF",
           "SG"
         ],
-        "games": 17,
-        "starts": 9,
-        "mpg": 26.2,
-        "pts": 13.6,
-        "reb": 2.5,
-        "ast": 2.9,
-        "tpm": 2.7
+        "games": 18,
+        "starts": 10,
+        "mpg": 26.4,
+        "pts": 13.7,
+        "reb": 2.3,
+        "ast": 3.2,
+        "tpm": 2.8
       }
     ],
     "9": [
@@ -4090,13 +4090,13 @@
           "PG",
           "SG"
         ],
-        "games": 27,
-        "starts": 27,
+        "games": 28,
+        "starts": 28,
         "mpg": 34.4,
         "pts": 30.9,
-        "reb": 4.2,
-        "ast": 5.2,
-        "tpm": 2.2
+        "reb": 4.1,
+        "ast": 5.1,
+        "tpm": 2.1
       },
       {
         "slot": "SG",
@@ -4106,9 +4106,9 @@
           "PG",
           "SG"
         ],
-        "games": 28,
-        "starts": 18,
-        "mpg": 28.6,
+        "games": 29,
+        "starts": 19,
+        "mpg": 28.7,
         "pts": 15.3,
         "reb": 2.9,
         "ast": 1.7,
@@ -4116,22 +4116,6 @@
       },
       {
         "slot": "SF",
-        "id": "5241364",
-        "name": "Bennett Stirtz",
-        "positions": [
-          "PG",
-          "SG"
-        ],
-        "games": 28,
-        "starts": 5,
-        "mpg": 20.3,
-        "pts": 8.8,
-        "reb": 1.8,
-        "ast": 1.6,
-        "tpm": 2
-      },
-      {
-        "slot": "PF",
         "id": "3133626",
         "name": "Kenrich Williams",
         "positions": [
@@ -4139,13 +4123,29 @@
           "PF",
           "SF"
         ],
-        "games": 28,
-        "starts": 14,
-        "mpg": 22.9,
-        "pts": 8.7,
+        "games": 29,
+        "starts": 15,
+        "mpg": 23,
+        "pts": 8.9,
         "reb": 4,
-        "ast": 1.6,
+        "ast": 1.5,
         "tpm": 1.6
+      },
+      {
+        "slot": "PF",
+        "id": "5241364",
+        "name": "Bennett Stirtz",
+        "positions": [
+          "PG",
+          "SG"
+        ],
+        "games": 29,
+        "starts": 6,
+        "mpg": 20.5,
+        "pts": 8.7,
+        "reb": 1.8,
+        "ast": 1.7,
+        "tpm": 1.9
       },
       {
         "slot": "C",
@@ -4155,13 +4155,13 @@
           "C",
           "PF"
         ],
-        "games": 26,
-        "starts": 26,
-        "mpg": 26.8,
-        "pts": 8,
+        "games": 27,
+        "starts": 27,
+        "mpg": 27.1,
+        "pts": 8.4,
         "reb": 11.1,
         "ast": 3.5,
-        "tpm": 0
+        "tpm": 0.1
       }
     ],
     "26": [
@@ -4253,13 +4253,13 @@
         "positions": [
           "PG"
         ],
-        "games": 29,
-        "starts": 29,
+        "games": 30,
+        "starts": 30,
         "mpg": 34.1,
-        "pts": 17.4,
+        "pts": 17.3,
         "reb": 2.6,
-        "ast": 8.9,
-        "tpm": 2.4
+        "ast": 9,
+        "tpm": 2.3
       },
       {
         "slot": "SG",
@@ -4269,12 +4269,12 @@
           "SF",
           "SG"
         ],
-        "games": 29,
-        "starts": 29,
-        "mpg": 33.6,
-        "pts": 17.1,
+        "games": 30,
+        "starts": 30,
+        "mpg": 33.7,
+        "pts": 17.3,
         "reb": 4.8,
-        "ast": 4.3,
+        "ast": 4.2,
         "tpm": 2.4
       },
       {
@@ -4286,12 +4286,12 @@
           "SF",
           "SG"
         ],
-        "games": 25,
-        "starts": 25,
+        "games": 26,
+        "starts": 26,
         "mpg": 34.5,
-        "pts": 16.8,
+        "pts": 17.1,
         "reb": 7.4,
-        "ast": 3.1,
+        "ast": 3.2,
         "tpm": 1.1
       },
       {
@@ -4302,12 +4302,12 @@
           "C",
           "PF"
         ],
-        "games": 25,
-        "starts": 25,
-        "mpg": 34.7,
-        "pts": 24.7,
-        "reb": 11.1,
-        "ast": 2.6,
+        "games": 26,
+        "starts": 26,
+        "mpg": 34.6,
+        "pts": 24.3,
+        "reb": 11.3,
+        "ast": 2.5,
         "tpm": 0.6
       },
       {
@@ -4318,11 +4318,11 @@
           "C",
           "PF"
         ],
-        "games": 28,
-        "starts": 28,
+        "games": 29,
+        "starts": 29,
         "mpg": 26.4,
-        "pts": 10.4,
-        "reb": 6.2,
+        "pts": 10.5,
+        "reb": 6.1,
         "ast": 1.6,
         "tpm": 1.2
       }
@@ -4336,13 +4336,13 @@
           "PG",
           "SG"
         ],
-        "games": 25,
-        "starts": 25,
-        "mpg": 32.5,
-        "pts": 17.2,
-        "reb": 3.8,
+        "games": 26,
+        "starts": 26,
+        "mpg": 32.6,
+        "pts": 18,
+        "reb": 3.7,
         "ast": 7.2,
-        "tpm": 2.5
+        "tpm": 2.6
       },
       {
         "slot": "SG",
@@ -4352,12 +4352,12 @@
           "PG",
           "SG"
         ],
-        "games": 28,
-        "starts": 5,
-        "mpg": 23.4,
+        "games": 29,
+        "starts": 6,
+        "mpg": 23.7,
         "pts": 7.8,
-        "reb": 1.7,
-        "ast": 6,
+        "reb": 1.8,
+        "ast": 5.9,
         "tpm": 0.9
       },
       {
@@ -4369,16 +4369,32 @@
           "SF",
           "SG"
         ],
-        "games": 19,
-        "starts": 19,
+        "games": 20,
+        "starts": 20,
         "mpg": 33.5,
-        "pts": 19.8,
-        "reb": 6.1,
+        "pts": 19.3,
+        "reb": 6,
         "ast": 4.2,
         "tpm": 1.4
       },
       {
         "slot": "PF",
+        "id": "5093267",
+        "name": "Collin Murray-Boyles",
+        "positions": [
+          "C",
+          "PF"
+        ],
+        "games": 23,
+        "starts": 10,
+        "mpg": 24.5,
+        "pts": 11.3,
+        "reb": 5.5,
+        "ast": 2,
+        "tpm": 0.5
+      },
+      {
+        "slot": "C",
         "id": "5149115",
         "name": "Allen Graves",
         "positions": [
@@ -4386,28 +4402,13 @@
           "PF",
           "SF"
         ],
-        "games": 28,
-        "starts": 11,
-        "mpg": 20.1,
-        "pts": 6.4,
+        "games": 29,
+        "starts": 12,
+        "mpg": 20.2,
+        "pts": 6.2,
         "reb": 4.1,
-        "ast": 0.8,
-        "tpm": 0.9
-      },
-      {
-        "slot": "C",
-        "id": "3134908",
-        "name": "Jakob Poeltl",
-        "positions": [
-          "C"
-        ],
-        "games": 25,
-        "starts": 22,
-        "mpg": 25.9,
-        "pts": 10.6,
-        "reb": 7.2,
-        "ast": 1.7,
-        "tpm": 0
+        "ast": 0.7,
+        "tpm": 0.8
       }
     ],
     "29": [
@@ -5227,12 +5228,12 @@
           "SF",
           "SG"
         ],
-        "games": 27,
+        "games": 28,
         "starts": 7,
-        "mpg": 27.1,
-        "pts": 10.2,
+        "mpg": 27,
+        "pts": 10.1,
         "reb": 3,
-        "ast": 3.2,
+        "ast": 3.1,
         "tpm": 1.4
       },
       {
@@ -5243,13 +5244,13 @@
           "C",
           "PF"
         ],
-        "games": 22,
+        "games": 23,
         "starts": 7,
-        "mpg": 24.9,
+        "mpg": 24.7,
         "pts": 11,
         "reb": 6.8,
         "ast": 2,
-        "tpm": 0.4
+        "tpm": 0.3
       },
       {
         "slot": "SG",
@@ -5260,13 +5261,13 @@
           "SF",
           "SG"
         ],
-        "games": 23,
+        "games": 24,
         "starts": 3,
-        "mpg": 18,
+        "mpg": 17.6,
         "pts": 6.8,
-        "reb": 2.8,
+        "reb": 2.7,
         "ast": 0.4,
-        "tpm": 1.1
+        "tpm": 1.2
       },
       {
         "slot": "PF",
@@ -5276,13 +5277,13 @@
           "PF",
           "SF"
         ],
-        "games": 25,
+        "games": 26,
         "starts": 0,
-        "mpg": 16.7,
-        "pts": 6.5,
-        "reb": 3.6,
-        "ast": 1.8,
-        "tpm": 0.6
+        "mpg": 16.5,
+        "pts": 6.6,
+        "reb": 3.5,
+        "ast": 1.7,
+        "tpm": 0.7
       }
     ],
     "9": [
@@ -6511,12 +6512,12 @@
           "C",
           "PF"
         ],
-        "games": 23,
+        "games": 24,
         "starts": 8,
-        "mpg": 23.7,
-        "pts": 11,
+        "mpg": 24,
+        "pts": 11.2,
         "reb": 7.7,
-        "ast": 1.9,
+        "ast": 2.1,
         "tpm": 0
       },
       {
@@ -6575,12 +6576,12 @@
           "PG",
           "SG"
         ],
-        "games": 12,
+        "games": 13,
         "starts": 0,
         "mpg": 15.8,
-        "pts": 2.7,
-        "reb": 1.6,
-        "ast": 0.8,
+        "pts": 2.5,
+        "reb": 1.8,
+        "ast": 0.9,
         "tpm": 0.5
       }
     ],
@@ -6739,12 +6740,12 @@
           "PF",
           "SF"
         ],
-        "games": 28,
+        "games": 29,
         "starts": 6,
-        "mpg": 23.6,
+        "mpg": 23.7,
         "pts": 6.3,
         "reb": 3.6,
-        "ast": 0.8,
+        "ast": 0.7,
         "tpm": 0.7
       },
       {
@@ -6755,13 +6756,13 @@
           "PG",
           "SG"
         ],
-        "games": 26,
+        "games": 27,
         "starts": 0,
-        "mpg": 18.8,
-        "pts": 8.1,
+        "mpg": 18.6,
+        "pts": 7.9,
         "reb": 1.7,
         "ast": 0.8,
-        "tpm": 1.5
+        "tpm": 1.4
       }
     ],
     "28": [
@@ -6790,29 +6791,28 @@
           "SF",
           "SG"
         ],
-        "games": 28,
+        "games": 29,
         "starts": 22,
         "mpg": 31.4,
-        "pts": 11.5,
+        "pts": 11.3,
         "reb": 3.9,
         "ast": 2.1,
-        "tpm": 2.2
+        "tpm": 2.1
       },
       {
-        "slot": "PF",
-        "id": "5093267",
-        "name": "Collin Murray-Boyles",
+        "slot": "C",
+        "id": "3134908",
+        "name": "Jakob Poeltl",
         "positions": [
-          "C",
-          "PF"
+          "C"
         ],
-        "games": 22,
-        "starts": 9,
-        "mpg": 24,
-        "pts": 10.8,
-        "reb": 5.3,
-        "ast": 2,
-        "tpm": 0.5
+        "games": 25,
+        "starts": 22,
+        "mpg": 25.9,
+        "pts": 10.6,
+        "reb": 7.2,
+        "ast": 1.7,
+        "tpm": 0
       },
       {
         "slot": "PF",
@@ -6823,9 +6823,9 @@
           "PF",
           "SF"
         ],
-        "games": 26,
+        "games": 27,
         "starts": 3,
-        "mpg": 20.3,
+        "mpg": 20.4,
         "pts": 9.8,
         "reb": 3.1,
         "ast": 0.5,
@@ -7075,18 +7075,6 @@
     }
   },
   "matchups": [
-    {
-      "id": "401910169",
-      "date": "2026-12-23T00:00Z",
-      "home": "27",
-      "away": "28"
-    },
-    {
-      "id": "401910170",
-      "date": "2026-12-23T01:00Z",
-      "home": "25",
-      "away": "8"
-    },
     {
       "id": "401910171",
       "date": "2026-12-23T03:30Z",
@@ -7794,6 +7782,18 @@
       "date": "2027-01-08T00:30Z",
       "home": "17",
       "away": "14"
+    },
+    {
+      "id": "401910284",
+      "date": "2027-01-08T00:30Z",
+      "home": "28",
+      "away": "16"
+    },
+    {
+      "id": "401910285",
+      "date": "2027-01-08T01:00Z",
+      "home": "6",
+      "away": "22"
     }
   ]
 }
