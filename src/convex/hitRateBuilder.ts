@@ -134,6 +134,22 @@ const teamKey = (name: string): string => {
   return TEAM_NAME_ALIASES[key] ?? key;
 };
 
+/** First word and the rest of a name, normalized: "Cam Johnson" -> cam / johnson. */
+function nameParts(name: string): { first: string; rest: string } | null {
+  const tokens = name.trim().split(/\s+/);
+  if (tokens.length < 2) return null;
+  const first = normalizeName(tokens[0]);
+  const rest = normalizeName(tokens.slice(1).join(" "));
+  return first && rest ? { first, rest } : null;
+}
+
+/** "Alex" and "Alexandre" are one first name; "Al" and "Alexander" are not. */
+function sameFirstName(a: string, b: string): boolean {
+  if (a === b) return true;
+  const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  return short.length >= 3 && long.startsWith(short);
+}
+
 const num = (value: unknown): number => {
   if (typeof value === "number") return Number.isFinite(value) ? value : 0;
   if (typeof value !== "string") return 0;
@@ -482,6 +498,7 @@ function summarize(outcomes: Array<boolean | null>): { hits: number; n: number }
 function consensusLines(
   events: PropEvent[],
   teamIdByName: Map<string, string>,
+  espnName: (rawName: string, teamName: string | null, teamIds: string[]) => string,
 ): { lines: PropLine[]; alts: PropAltLine[]; altPoints: number; singleBookAltPoints: number } {
   interface Bucket {
     over: number[];
@@ -515,14 +532,18 @@ function consensusLines(
         // One book, one market row per player: gather its point and prices.
         const perPlayer = new Map<string, { name: string; team: string | null; over: number[]; under: number[] }>();
         for (const outcome of market.outcomes ?? []) {
-          const name = outcome.description?.trim();
+          const rawName = outcome.description?.trim();
           const point = outcome.point;
           const price = outcome.price;
-          if (!name || typeof point !== "number" || typeof price !== "number") continue;
+          if (!rawName || typeof point !== "number" || typeof price !== "number") continue;
+          const team = outcome.player_team ?? null;
+          // Books spell the same player differently ("Cam" vs "Cameron");
+          // fold each spelling onto the ESPN roster name before grouping.
+          const name = espnName(rawName, team, [homeId, awayId]);
           const entry =
             perPlayer.get(`${normalizeName(name)}|${point}`) ?? {
               name,
-              team: outcome.player_team ?? null,
+              team,
               over: [],
               under: [],
             };
@@ -927,14 +948,6 @@ export async function buildHitRateBoard(
     log(`Lines ${away} @ ${home}: ${books.length ? books.join(", ") : "no book quoted it"}`);
   }
 
-  const { lines, alts, altPoints, singleBookAltPoints } = consensusLines(
-    [...slateEvents, ...extraEvents],
-    teamIdByName,
-  );
-  log(
-    `Consensus lines: ${lines.length} player/stat props, ${alts.length} alt rungs (${altPoints} alt points seen, ${singleBookAltPoints} from one book)`,
-  );
-
   log("Fetching rosters and depth charts");
   const rosterEntries = await mapLimit([...slateTeamIds], 6, async (teamId) => {
     try {
@@ -959,6 +972,66 @@ export async function buildHitRateBoard(
     }
   });
   const roster = new Map(rosterEntries.flat().map((player) => [player.id, player]));
+
+  // Match each prop to an ESPN athlete id.
+  const rosterByName = new Map<string, RosterPlayer[]>();
+  for (const player of roster.values()) {
+    const key = normalizeName(player.name);
+    rosterByName.set(key, [...(rosterByName.get(key) ?? []), player]);
+  }
+
+  // Books disagree on a player's first name: one writes "Cam Johnson",
+  // another "Cameron Johnson", and ESPN may use either ("Alex Sarr" vs
+  // "Alexandre Sarr"). Resolve every spelling to the ESPN roster name for the
+  // same team, so all books share one consensus line and the player matches.
+  const resolvedNames = new Map<string, string>();
+  const espnName = (
+    rawName: string,
+    teamName: string | null,
+    teamIds: string[],
+  ): string => {
+    const cacheKey = `${rawName}|${teamName ?? ""}|${teamIds.join(",")}`;
+    const cached = resolvedNames.get(cacheKey);
+    if (cached) return cached;
+    let resolved = rawName;
+    const key = normalizeName(rawName);
+    const teamId = teamName ? teamIdByName.get(teamKey(teamName)) : null;
+    const exact = rosterByName.get(key);
+    if (exact?.length) {
+      resolved =
+        exact.find((player) => player.teamId === teamId)?.name ??
+        exact.find((player) => teamIds.includes(player.teamId))?.name ??
+        exact[0].name;
+    } else {
+      const parts = nameParts(rawName);
+      if (parts) {
+        const allowed = new Set(
+          teamId && teamIds.includes(teamId) ? [teamId] : teamIds,
+        );
+        const matches = [...roster.values()].filter((player) => {
+          if (!allowed.has(player.teamId)) return false;
+          const candidate = nameParts(player.name);
+          return (
+            !!candidate &&
+            candidate.rest === parts.rest &&
+            sameFirstName(candidate.first, parts.first)
+          );
+        });
+        if (matches.length === 1) resolved = matches[0].name;
+      }
+    }
+    resolvedNames.set(cacheKey, resolved);
+    return resolved;
+  };
+
+  const { lines, alts, altPoints, singleBookAltPoints } = consensusLines(
+    [...slateEvents, ...extraEvents],
+    teamIdByName,
+    espnName,
+  );
+  log(
+    `Consensus lines: ${lines.length} player/stat props, ${alts.length} alt rungs (${altPoints} alt points seen, ${singleBookAltPoints} from one book)`,
+  );
 
   let depth: Map<string, Map<string, DepthEntry>> = new Map();
   try {
@@ -1036,13 +1109,6 @@ export async function buildHitRateBoard(
     log(`Injuries: ${injuries.size} players`);
   } catch (err) {
     log(`injuries failed: ${(err as Error).message}`);
-  }
-
-  // Match each prop to an ESPN athlete id.
-  const rosterByName = new Map<string, RosterPlayer[]>();
-  for (const player of roster.values()) {
-    const key = normalizeName(player.name);
-    rosterByName.set(key, [...(rosterByName.get(key) ?? []), player]);
   }
 
   const matchLine = <T extends { name: string; teamName: string | null; homeId: string; awayId: string }>(
