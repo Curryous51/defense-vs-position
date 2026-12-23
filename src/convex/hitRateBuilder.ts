@@ -120,6 +120,20 @@ const normalizeName = (name: string) =>
     .replace(/\b(jr|sr|ii|iii|iv)\b/g, "")
     .replace(/[^a-z]/g, "");
 
+/**
+ * ESPN and PropLine shorten a few team names differently: ESPN calls the
+ * Clippers "LA Clippers", PropLine calls them "Los Angeles Clippers".
+ */
+const TEAM_NAME_ALIASES: Record<string, string> = {
+  losangelesclippers: "laclippers",
+};
+
+/** Team lookup key: the normalized name with known aliases folded together. */
+const teamKey = (name: string): string => {
+  const key = normalizeName(name);
+  return TEAM_NAME_ALIASES[key] ?? key;
+};
+
 const num = (value: unknown): number => {
   if (typeof value === "number") return Number.isFinite(value) ? value : 0;
   if (typeof value !== "string") return 0;
@@ -488,8 +502,8 @@ function consensusLines(
   >();
 
   for (const event of events) {
-    const homeId = teamIdByName.get(normalizeName(event.home_team ?? ""));
-    const awayId = teamIdByName.get(normalizeName(event.away_team ?? ""));
+    const homeId = teamIdByName.get(teamKey(event.home_team ?? ""));
+    const awayId = teamIdByName.get(teamKey(event.away_team ?? ""));
     if (!homeId || !awayId || !event.id || !event.commence_time) continue;
 
     for (const book of event.bookmakers ?? []) {
@@ -769,9 +783,14 @@ export async function buildHitRateBoard(
 
   const teamById = new Map(snapshot.teams.map((team) => [team.id, team]));
   const teamIdByName = new Map(
-    snapshot.teams.map((team) => [normalizeName(team.name), team.id]),
+    snapshot.teams.map((team) => [teamKey(team.name), team.id]),
   );
   const slateTeamIds = new Set(games.flatMap((game) => [game.home, game.away]));
+  // Tonight's pairings and day, so a later meeting between two of these teams
+  // (for example a Christmas Day game) cannot leak onto this slate.
+  const slateKeys = new Set(
+    games.map((game) => `${gamePair(game.home, game.away)}|${easternDay(game.date)}`),
+  );
   const seasonEnd = snapshot.meta.season.split("-")[1] ?? "27";
   const currentSeason = 2000 + Number(seasonEnd.slice(-2));
 
@@ -780,8 +799,8 @@ export async function buildHitRateBoard(
   const propsUrl = `${PROPS}?markets=${PROP_MARKETS}&bookmakers=${BOOKS}&apiKey=${apiKey}`;
 
   const eventTeams = (event: PropEvent) => ({
-    home: teamIdByName.get(normalizeName(event.home_team ?? "")),
-    away: teamIdByName.get(normalizeName(event.away_team ?? "")),
+    home: teamIdByName.get(teamKey(event.home_team ?? "")),
+    away: teamIdByName.get(teamKey(event.away_team ?? "")),
   });
   // A game leaves the board at tip-off, so a refresh never resurrects one.
   const onSlate = (event: PropEvent): boolean => {
@@ -789,7 +808,9 @@ export async function buildHitRateBoard(
     if (!home || !away) return false;
     if (!event.commence_time) return false;
     if (new Date(event.commence_time).getTime() <= now) return false;
-    return slateTeamIds.has(home) && slateTeamIds.has(away);
+    return slateKeys.has(
+      `${gamePair(home, away)}|${easternDay(event.commence_time)}`,
+    );
   };
 
   /** Books with actual markets, per game. */
@@ -1029,7 +1050,7 @@ export async function buildHitRateBoard(
   ): { line: T; player: RosterPlayer; teamId: string; opponentId: string } | null => {
     const key = normalizeName(line.name);
     const candidates = rosterByName.get(key) ?? [];
-    const teamName = line.teamName ? teamIdByName.get(normalizeName(line.teamName)) : null;
+    const teamName = line.teamName ? teamIdByName.get(teamKey(line.teamName)) : null;
     const player =
       candidates.find((candidate) => candidate.teamId === teamName) ?? candidates[0];
     if (!player) return null;
