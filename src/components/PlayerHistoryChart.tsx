@@ -120,12 +120,10 @@ export function PlayerHistoryChart({
 
   const values = games.map((game) => game[stat]);
   // The dashed candle behind a bar is the game's volume above what the player
-  // recorded: shots taken (FGA) for points, three-point attempts (3PA) for
-  // threes, and NBA tracking's ceiling — potential assists and rebound chances —
-  // for assists and rebounds. It is only worth drawing when that number is
-  // above the bar.
+  // recorded: three-point attempts (3PA) for threes, and NBA tracking's ceiling
+  // — potential assists and rebound chances — for assists and rebounds. It is
+  // only worth drawing when that number is above the bar.
   const potentialOf = (game: GameLineFields): number | null => {
-    if (stat === "pts") return game.fga > game.pts ? game.fga : null;
     if (stat === "tpm") return game.tpa > game.tpm ? game.tpa : null;
     const sample = trackingRow(tracking, game.date);
     if (!sample) return null;
@@ -523,9 +521,7 @@ export function PlayerHistoryChart({
             ? "potential assists"
             : stat === "reb"
               ? "rebound chances"
-              : stat === "pts"
-                ? "field goal attempts (FGA)"
-                : "three-point attempts (3PA)"}
+              : "three-point attempts (3PA)"}
         </p>
       ) : null}
     </div>
