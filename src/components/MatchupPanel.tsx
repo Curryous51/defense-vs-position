@@ -5,6 +5,7 @@ import {
   formatStat,
   ordinal,
   rankTone,
+  starterStat,
   type Starter,
   type Team,
 } from "@/lib/dvp";
@@ -74,7 +75,7 @@ export function MatchupPanel({
                     onDark ? "text-white" : "text-foreground",
                   )}
                 >
-                  {formatStat(player[stat])}
+                  {formatStat(starterStat(player, stat))}
                 </div>
                 <div
                   className={cn(
@@ -112,14 +113,13 @@ export function MatchupPanel({
       </header>
 
       <div className="mt-6 overflow-x-auto">
-        <table className="w-full min-w-[420px] table-fixed border-separate border-spacing-0">
+        <table className="w-full min-w-[480px] table-fixed border-separate border-spacing-0">
           <colgroup>
             <col className="w-8" />
             <col />
-            <col className="w-[3.5rem] sm:w-[4.25rem]" />
-            <col className="w-[3.5rem] sm:w-[4.25rem]" />
-            <col className="w-[3.5rem] sm:w-[4.25rem]" />
-            <col className="w-[3.5rem] sm:w-[4.25rem]" />
+            {STATS.map((stat) => (
+              <col key={stat} className="w-[3.5rem] sm:w-[4.25rem]" />
+            ))}
           </colgroup>
           <thead>
             <tr className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
@@ -147,7 +147,7 @@ export function MatchupPanel({
                 <tr>
                   <th
                     scope="colgroup"
-                    colSpan={6}
+                    colSpan={2 + STATS.length}
                     className="border-t border-border pb-1 pt-4 text-left text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground"
                   >
                     Bench · 15+ MPG

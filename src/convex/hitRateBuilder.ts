@@ -44,11 +44,12 @@ const MARKET_STAT: Record<string, StatKey> = {
   player_rebounds: "reb",
   player_assists: "ast",
   player_threes: "tpm",
+  player_points_rebounds_assists: "pra",
 };
 /** Four major books keeps the response small; the line is a consensus anyway. */
 const BOOKS = "draftkings,fanduel,betmgm,caesars,espnbet,fanatics";
 const PROP_MARKETS =
-  "player_points,player_rebounds,player_assists,player_threes";
+  "player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists";
 
 /** Identifies a game whatever order the books list its teams in. */
 function gamePair(a: string, b: string): string {
@@ -736,6 +737,47 @@ function packHistory(
   return history;
 }
 
+/** One game's value for a prop stat. PRA is points + rebounds + assists. */
+function logStat(entry: GameLog, stat: StatKey): number {
+  if (stat === "pra") return entry.pts + entry.reb + entry.ast;
+  return entry[stat];
+}
+
+/**
+ * PRA rank for a snapshot built before PRA was a stat: add each defense's
+ * points, rebounds and assists allowed to this position and rank the sums the
+ * same way (1 allows the fewest, 30 the most). Null when the row is missing.
+ */
+function praRank(
+  snapshot: BuiltSnapshot,
+  opponentId: string,
+  position: Position,
+): number | null {
+  const allowedOf = (teamId: string): number | null => {
+    const row = snapshot.teams.find((team) => team.id === teamId)?.season?.[
+      position
+    ] as Record<string, number> | undefined;
+    if (!row) return null;
+    if (typeof row.pra === "number") return row.pra;
+    if (
+      typeof row.pts !== "number" ||
+      typeof row.reb !== "number" ||
+      typeof row.ast !== "number"
+    ) {
+      return null;
+    }
+    return row.pts + row.reb + row.ast;
+  };
+  const mine = allowedOf(opponentId);
+  if (mine === null) return null;
+  const others = snapshot.teams
+    .filter((team) => team.id !== opponentId)
+    .map((team) => allowedOf(team.id))
+    .filter((value): value is number => value !== null);
+  if (!others.length) return null;
+  return others.filter((value) => value > mine).length + 1;
+}
+
 /** Whole-league DvP ranks and averages, so any opponent on a profile is graded. */
 function packContext(snapshot: BuiltSnapshot): HitRateContext {
   const ranks: HitRateContext["ranks"] = {};
@@ -752,7 +794,15 @@ function packContext(snapshot: BuiltSnapshot): HitRateContext {
         reb: season.reb,
         ast: season.ast,
         tpm: season.tpm,
+        pra:
+          typeof season.pra === "number"
+            ? season.pra
+            : season.pts + season.reb + season.ast,
       };
+      if (typeof ranks[team.id][position].pra !== "number") {
+        const rank = praRank(snapshot, team.id, position);
+        if (rank !== null) ranks[team.id][position].pra = rank;
+      }
     }
   }
   return { ranks, allowed };
@@ -1237,21 +1287,26 @@ export async function buildHitRateBoard(
       ) ??
       (player.coarse === "C" ? "C" : player.coarse === "G" ? "SG" : "SF");
 
-    const rank = opponent.season[position]?.ranks?.[line.stat];
+    const ranks = opponent.season[position]?.ranks as
+      | Record<string, number>
+      | undefined;
+    const rank =
+      ranks?.[line.stat] ??
+      (line.stat === "pra" ? praRank(snapshot, opponentId, position) : null);
     if (typeof rank !== "number") continue;
 
     const outcomeFor = (value: number): boolean | null =>
       value > line.line ? true : value === line.line ? null : false;
     const outcomeUnder = (value: number): boolean | null =>
       value < line.line ? true : value === line.line ? null : false;
-    const outcomes = logs.map((entry) => outcomeFor(entry[line.stat]));
+    const outcomes = logs.map((entry) => outcomeFor(logStat(entry, line.stat)));
     const againstOpponent = history
       .filter((entry) => entry.opponentId === opponentId)
-      .map((entry) => outcomeFor(entry[line.stat]));
-    const underOutcomes = logs.map((entry) => outcomeUnder(entry[line.stat]));
+      .map((entry) => outcomeFor(logStat(entry, line.stat)));
+    const underOutcomes = logs.map((entry) => outcomeUnder(logStat(entry, line.stat)));
     const againstOpponentUnder = history
       .filter((entry) => entry.opponentId === opponentId)
-      .map((entry) => outcomeUnder(entry[line.stat]));
+      .map((entry) => outcomeUnder(logStat(entry, line.stat)));
 
     rows.push({
       playerId: player.id,
@@ -1305,10 +1360,10 @@ export async function buildHitRateBoard(
     if (logs.length < 3) continue;
     const outcomeFor = (value: number): boolean | null =>
       value === line.line ? null : line.side === "over" ? value > line.line : value < line.line;
-    const outcomes = logs.map((entry) => outcomeFor(entry[line.stat]));
+    const outcomes = logs.map((entry) => outcomeFor(logStat(entry, line.stat)));
     const againstOpponent = history
       .filter((entry) => entry.opponentId === opponentId)
-      .map((entry) => outcomeFor(entry[line.stat]));
+      .map((entry) => outcomeFor(logStat(entry, line.stat)));
     altRows.push({
       playerId: player.id,
       stat: line.stat,

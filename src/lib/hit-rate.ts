@@ -1,6 +1,6 @@
 /** Structural copies of the DvP types, so the Convex builder can share this file. */
 export type Position = "PG" | "SG" | "SF" | "PF" | "C";
-export type StatKey = "pts" | "reb" | "ast" | "tpm";
+export type StatKey = "pts" | "reb" | "ast" | "tpm" | "pra";
 
 /** One prop on the slate, with the numbers the hit-rate dashboard shows. */
 export interface HitRateRow {
@@ -74,6 +74,8 @@ export interface GameLineFields {
   reb: number;
   ast: number;
   tpm: number;
+  /** Points + rebounds + assists, derived from the three counting stats. */
+  pra: number;
   fgm: number;
   fga: number;
   tpa: number;
@@ -110,6 +112,7 @@ export function unpackGame(line: GameLine): GameLineFields {
     reb,
     ast,
     tpm,
+    pra: pts + reb + ast,
     fgm,
     fga,
     tpa,
@@ -173,8 +176,19 @@ export interface HitRateBoard {
  */
 export const SIMILAR_RANK_SPAN = 3;
 
-/** Where each market sits in a {@link GameLine} tuple. */
-const STAT_INDEX: Record<StatKey, number> = { pts: 5, reb: 6, ast: 7, tpm: 8 };
+/** Where each counted stat sits in a {@link GameLine} tuple. */
+const STAT_INDEX: Record<Exclude<StatKey, "pra">, number> = {
+  pts: 5,
+  reb: 6,
+  ast: 7,
+  tpm: 8,
+};
+
+/** One game's value for a stat. PRA is points + rebounds + assists. */
+export function gameStat(game: GameLine, stat: StatKey): number {
+  if (stat === "pra") return Number(game[5]) + Number(game[6]) + Number(game[7]);
+  return Number(game[STAT_INDEX[stat]]);
+}
 
 /**
  * The board's season as a stretch of time: July 1 of its opening year to July 1
@@ -212,7 +226,6 @@ export function similarMatchups(
   side: PropSide = "over",
 ): { hits: number; n: number } {
   if (!history?.length || !context) return { hits: 0, n: 0 };
-  const index = STAT_INDEX[row.stat];
   const window = seasonWindow(season);
   let hits = 0;
   let n = 0;
@@ -221,7 +234,7 @@ export function similarMatchups(
     const rank = context.ranks[game[1]]?.[row.position]?.[row.stat];
     if (typeof rank !== "number") continue;
     if (Math.abs(rank - row.rank) > SIMILAR_RANK_SPAN) continue;
-    const value = Number(game[index]);
+    const value = gameStat(game, row.stat);
     if (value === row.line) continue;
     n += 1;
     if (side === "under" ? value < row.line : value > row.line) hits += 1;
@@ -308,9 +321,8 @@ export function edgeScore(row: HitRateRow): number {
 /** Average stat value across some games, or null when there are none. */
 function averageOfGames(games: GameLine[], stat: StatKey): number | null {
   if (!games.length) return null;
-  const index = STAT_INDEX[stat];
   let total = 0;
-  for (const game of games) total += Number(game[index]);
+  for (const game of games) total += gameStat(game, stat);
   return total / games.length;
 }
 

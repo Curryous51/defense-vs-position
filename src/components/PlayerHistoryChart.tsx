@@ -119,21 +119,25 @@ export function PlayerHistoryChart({
   }
 
   const values = games.map((game) => game[stat]);
-  // NBA tracking puts a ceiling on a game: potential assists and rebound
-  // chances. Only assists and rebounds have one, and only for games the local
-  // sync has seen, so most bars carry no ghost. The ghost is only worth drawing
-  // when the ceiling is above what the player actually recorded.
+  // The dashed candle behind a bar is the game's volume above what the player
+  // recorded: shots taken (FGA) for points, three-point attempts (3PA) for
+  // threes, and NBA tracking's ceiling — potential assists and rebound chances —
+  // for assists and rebounds. It is only worth drawing when that number is
+  // above the bar.
   const potentialOf = (game: GameLineFields): number | null => {
+    if (stat === "pts") return game.fga > game.pts ? game.fga : null;
+    if (stat === "tpm") return game.tpa > game.tpm ? game.tpa : null;
     const sample = trackingRow(tracking, game.date);
     if (!sample) return null;
     const total = stat === "ast" ? sample[0] : stat === "reb" ? sample[1] : 0;
     return total > game[stat] ? total : null;
   };
   const potentials = games.map(potentialOf);
-  // A readable y-axis per market: points in fives, assists and rebounds in
-  // twos, threes in ones. Bars and the line are then just value / axisMax of
-  // the plot height, so a bar under the line is always drawn under it.
-  const step = stat === "pts" ? 5 : stat === "tpm" ? 1 : 2;
+  // A readable y-axis per market: points and PRA in fives, assists and
+  // rebounds in twos, threes in ones. Bars and the line are then just
+  // value / axisMax of the plot height, so a bar under the line is always
+  // drawn under it.
+  const step = stat === "pts" || stat === "pra" ? 5 : stat === "tpm" ? 1 : 2;
   const top = Math.max(
     line,
     ...values,
@@ -515,7 +519,13 @@ export function PlayerHistoryChart({
       {potentials.some((value) => value !== null) ? (
         <p className="mt-1 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
           Dashed outline · that game's{" "}
-          {stat === "ast" ? "potential assists" : "rebound chances"}
+          {stat === "ast"
+            ? "potential assists"
+            : stat === "reb"
+              ? "rebound chances"
+              : stat === "pts"
+                ? "field goal attempts (FGA)"
+                : "three-point attempts (3PA)"}
         </p>
       ) : null}
     </div>

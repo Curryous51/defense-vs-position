@@ -15,7 +15,7 @@
 import { fetchVerifiedLineups, type LineupPosition } from "./lineups";
 
 export const POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;
-export const STATS = ["pts", "reb", "ast", "tpm"] as const;
+export const STATS = ["pts", "reb", "ast", "tpm", "pra"] as const;
 
 export type Position = (typeof POSITIONS)[number];
 export type StatKey = (typeof STATS)[number];
@@ -58,6 +58,7 @@ export interface BuiltStarter {
   reb: number;
   ast: number;
   tpm: number;
+  pra: number;
 }
 
 export interface BuiltMatchup {
@@ -88,6 +89,7 @@ interface PlayerLine {
   reb: number;
   ast: number;
   tpm: number;
+  pra: number;
 }
 
 interface PlayerAggregate {
@@ -211,11 +213,16 @@ function parseFantasyPros(html: string): Map<Position, FpRow[]> {
     const nums = [...body.matchAll(/<b>([\d.]+)<\/b>/g)].map((m) => Number(m[1]));
     if (!abbr || !name || nums.length < 5) continue;
     const rows = byPosition.get(position) ?? [];
+    // PRA allowed is the three counting stats this table lists, added together.
+    const base = { pts: nums[1], reb: nums[2], ast: nums[3], tpm: nums[4] };
     rows.push({
       abbr,
       name,
       games: nums[0],
-      stats: { pts: nums[1], reb: nums[2], ast: nums[3], tpm: nums[4] },
+      stats: {
+        ...base,
+        pra: Number((base.pts + base.reb + base.ast).toFixed(2)),
+      },
     });
     byPosition.set(position, rows);
   }
@@ -496,8 +503,8 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
             games: 0,
             starts: 0,
             minutes: 0,
-            totals: { pts: 0, reb: 0, ast: 0, tpm: 0 },
-            perGame: { pts: 0, reb: 0, ast: 0, tpm: 0 },
+            totals: { pts: 0, reb: 0, ast: 0, tpm: 0, pra: 0 },
+            perGame: { pts: 0, reb: 0, ast: 0, tpm: 0, pra: 0 },
           };
           players.set(id, entry);
         }
@@ -508,11 +515,15 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
         entry.starts += row.starter ? 1 : 0;
         entry.minutes += minutes;
 
+        const pts = iPts >= 0 ? num(row.stats?.[iPts]) : 0;
+        const reb = iReb >= 0 ? num(row.stats?.[iReb]) : 0;
+        const ast = iAst >= 0 ? num(row.stats?.[iAst]) : 0;
         const line: PlayerLine = {
-          pts: iPts >= 0 ? num(row.stats?.[iPts]) : 0,
-          reb: iReb >= 0 ? num(row.stats?.[iReb]) : 0,
-          ast: iAst >= 0 ? num(row.stats?.[iAst]) : 0,
+          pts,
+          reb,
+          ast,
           tpm: iTpm >= 0 ? num(row.stats?.[iTpm]) : 0,
+          pra: pts + reb + ast,
         };
         STATS.forEach((stat) => (entry!.totals[stat] += line[stat]));
       }
@@ -534,6 +545,7 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
       reb: player.totals.reb / player.games,
       ast: player.totals.ast / player.games,
       tpm: player.totals.tpm / player.games,
+      pra: player.totals.pra / player.games,
     };
     if (!player.eligibility.length) {
       player.eligibility = [
@@ -615,6 +627,7 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
     reb: round(player.perGame.reb),
     ast: round(player.perGame.ast),
     tpm: round(player.perGame.tpm),
+    pra: round(player.perGame.pra),
   });
 
   const lineups: Record<string, BuiltStarter[]> = {};
@@ -673,6 +686,7 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
           reb: round(row.reb, 2),
           ast: round(row.ast, 2),
           tpm: round(row.tpm, 2),
+          pra: round(row.pra, 2),
           ranks: ranks.get(t.id)![pos],
         };
       }

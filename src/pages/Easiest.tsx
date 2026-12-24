@@ -174,7 +174,7 @@ export default function Easiest() {
                       Top 5 per category
                     </span>
                   </div>
-                  <div className="mt-4 grid gap-x-8 gap-y-8 sm:grid-cols-2 xl:grid-cols-4">
+                  <div className="mt-4 grid gap-x-8 gap-y-8 sm:grid-cols-2 xl:grid-cols-5">
                     {STATS.map((stat) => (
                       <CategoryColumn
                         key={stat}

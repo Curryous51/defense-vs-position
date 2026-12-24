@@ -1,7 +1,11 @@
 import { api } from "@/convex/_generated/api";
 import { useLiveQuery } from "@/hooks/use-live-query";
-import { fallbackSnapshot, type Snapshot } from "@/lib/dvp";
-import { useEffect, useState } from "react";
+import {
+  fallbackSnapshot,
+  normalizeSnapshot,
+  type Snapshot,
+} from "@/lib/dvp";
+import { useEffect, useMemo, useState } from "react";
 
 /**
  * The live snapshot written by the daily Convex sync. Falls back to the
@@ -10,10 +14,15 @@ import { useEffect, useState } from "react";
  */
 export function useDvpSnapshot(): { data: Snapshot; live: boolean } {
   const stored = useLiveQuery(api.nba.latest);
-  if (stored?.payload) {
-    return { data: stored.payload as Snapshot, live: true };
+  const payload = stored?.payload as Snapshot | undefined;
+  const data = useMemo(
+    () => (payload ? normalizeSnapshot(payload) : fallbackSnapshot),
+    [payload],
+  );
+  if (payload) {
+    return { data, live: true };
   }
-  return { data: fallbackSnapshot, live: false };
+  return { data, live: false };
 }
 
 /** Re-renders on an interval so finished games drop off without a reload. */

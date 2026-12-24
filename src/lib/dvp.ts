@@ -1,7 +1,7 @@
 import raw from "@/data/dvp.json";
 
 export const POSITIONS = ["PG", "SG", "SF", "PF", "C"] as const;
-export const STATS = ["pts", "reb", "ast", "tpm"] as const;
+export const STATS = ["pts", "reb", "ast", "tpm", "pra"] as const;
 
 export type Position = (typeof POSITIONS)[number];
 export type StatKey = (typeof STATS)[number];
@@ -11,6 +11,7 @@ export const STAT_LABELS: Record<StatKey, string> = {
   reb: "REB",
   ast: "AST",
   tpm: "3PM",
+  pra: "PRA",
 };
 
 export const STAT_NAMES: Record<StatKey, string> = {
@@ -18,6 +19,7 @@ export const STAT_NAMES: Record<StatKey, string> = {
   reb: "rebounds",
   ast: "assists",
   tpm: "threes",
+  pra: "points, rebounds and assists",
 };
 
 /** Column headings for the easiest-matchup page. */
@@ -26,6 +28,7 @@ export const CATEGORY_LABELS: Record<StatKey, string> = {
   reb: "Rebounds",
   ast: "Assists",
   tpm: "Threes",
+  pra: "PRA",
 };
 
 export const POSITION_NAMES: Record<Position, string> = {
@@ -62,6 +65,8 @@ export interface Starter {
   reb: number;
   ast: number;
   tpm: number;
+  /** Points + rebounds + assists. Absent on snapshots built before PRA. */
+  pra?: number;
 }
 
 export interface Matchup {
@@ -87,8 +92,63 @@ export interface Snapshot {
   matchups: Matchup[];
 }
 
+/**
+ * A player's season average in one stat. PRA is the sum of the three counting
+ * stats, so it also works for snapshots that carry no pra field yet.
+ */
+export function starterStat(player: Starter, stat: StatKey): number {
+  if (stat === "pra") return player.pra ?? player.pts + player.reb + player.ast;
+  return player[stat];
+}
+
+/**
+ * Older snapshots were built before PRA was a stat, so they carry no pra
+ * average or rank. PRA allowed is points + rebounds + assists allowed, ranked
+ * the same way: 1 allows the fewest, 30 the most. Fills in only what is
+ * missing, so a fresh snapshot passes through untouched.
+ */
+export function normalizeSnapshot(snapshot: Snapshot): Snapshot {
+  const teams = snapshot.teams ?? [];
+  for (const position of POSITIONS) {
+    const values = new Map<string, number>();
+    for (const team of teams) {
+      const season = team.season?.[position];
+      if (!season) continue;
+      if (typeof season.pra !== "number") {
+        season.pra = Number((season.pts + season.reb + season.ast).toFixed(2));
+      }
+      values.set(team.id, season.pra);
+    }
+    if (!values.size) continue;
+    const ordered = [...values.entries()].sort((a, b) => b[1] - a[1]);
+    ordered.forEach(([teamId], index) => {
+      const rank = ordered.length - index;
+      const ranks = (teams.find((team) => team.id === teamId)!.season[position].ranks ??= {} as Record<StatKey, number>);
+      if (typeof ranks.pra !== "number") ranks.pra = rank;
+    });
+  }
+  const fillPlayer = (player: Starter) => {
+    if (typeof player.pra !== "number") {
+      player.pra = Number((player.pts + player.reb + player.ast).toFixed(1));
+    }
+  };
+  for (const players of [
+    ...Object.values(snapshot.lineups ?? {}),
+    ...Object.values(snapshot.bench ?? {}),
+  ]) {
+    players.forEach(fillPlayer);
+  }
+  for (const position of POSITIONS) {
+    const average = snapshot.leagueAverage?.[position];
+    if (average && typeof average.pra !== "number") {
+      average.pra = Number(((average.pts ?? 0) + (average.reb ?? 0) + (average.ast ?? 0)).toFixed(2));
+    }
+  }
+  return snapshot;
+}
+
 /** Checked-in snapshot, used until the first Convex sync lands. */
-export const fallbackSnapshot = raw as unknown as Snapshot;
+export const fallbackSnapshot = normalizeSnapshot(raw as unknown as Snapshot);
 
 export function teamById(data: Snapshot, id: string | undefined): Team | undefined {
   if (!id) return undefined;

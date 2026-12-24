@@ -13,6 +13,7 @@ import {
   gameTime,
   ordinal,
   rankTone,
+  starterStat,
   teamById,
   upcomingMatchups,
   type StatKey,
@@ -413,7 +414,7 @@ export default function PlayerProfile() {
                       {CATEGORY_LABELS[stat]}
                     </p>
                     <p className="mt-1 text-lg font-medium tabular-nums">
-                      {formatStat(starter.player[stat])}
+                      {formatStat(starterStat(starter.player, stat))}
                     </p>
                     <p className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
                       season avg
