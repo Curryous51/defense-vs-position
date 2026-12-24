@@ -1022,7 +1022,10 @@ export default function HitRate() {
                         const pta = entry.pta;
                         if (!pta) {
                           return (
-                            <span className="text-[12px] tabular-nums text-muted-foreground">
+                            <span
+                              title="No Synergy play-type rows for this player yet"
+                              className="text-[12px] tabular-nums text-muted-foreground"
+                            >
                               —
                             </span>
                           );

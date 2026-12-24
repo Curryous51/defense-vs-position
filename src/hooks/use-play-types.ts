@@ -64,9 +64,11 @@ export interface PlayTypeMatchup {
 }
 
 /**
- * P.T.A looks only at the actions that make up more than 20% of a player's
- * scoring, free throws aside, and asks how good tonight's defense is against
- * each one: a rank above #15 is a good matchup, #15 or better is a tough one.
+ * P.T.A looks at the actions that make up more than 20% of a player's scoring,
+ * free throws aside, and asks how good tonight's defense is against each one: a
+ * rank above #15 is a good matchup, #15 or better is a tough one. Some players
+ * spread their scoring so evenly that no action clears the 20% cut (Sengun's
+ * top action is 19.4%); then the top action(s) count instead of a dash.
  */
 export function playTypeMatchup(
   data: PlayTypesFile | null,
@@ -77,13 +79,17 @@ export function playTypeMatchup(
   if (!bucket) return null;
   const defense = data?.defenses[opponentAbbr];
 
-  const counted: Array<{ label: string; rank: number }> = [];
+  const ranked: Array<{ label: string; rank: number; share: number }> = [];
   for (const [key, line] of Object.entries(bucket)) {
     if (key === "FreeThrows") continue;
-    if (line.share <= PTA_MIN_SHARE) continue;
     const rank = defense?.[key]?.rank;
     if (!rank) continue;
-    counted.push({ label: PLAY_TYPE_LABELS[key] ?? key, rank });
+    ranked.push({ label: PLAY_TYPE_LABELS[key] ?? key, rank, share: line.share });
+  }
+  let counted = ranked.filter((row) => row.share > PTA_MIN_SHARE);
+  if (!counted.length && ranked.length) {
+    const top = Math.max(...ranked.map((row) => row.share));
+    counted = ranked.filter((row) => row.share === top);
   }
   if (!counted.length) return null;
 

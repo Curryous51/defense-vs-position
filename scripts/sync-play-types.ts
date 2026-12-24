@@ -294,20 +294,48 @@ function text(
 const board = JSON.parse(await readFile(BOARD_FILE, "utf8")) as HitRateBoard;
 const season = board.meta.season;
 
-/** name -> candidates, so an ambiguous name can be split by team. */
-const byName = new Map<string, Array<{ playerId: string; teamAbbr: string }>>();
-/** "n|claxton" -> candidates, so "Nicolas Claxton" still finds Nic. */
-const byShort = new Map<string, Array<{ playerId: string; teamAbbr: string }>>();
+/** One index entry: the board id, its team, and the normalized name words. */
+interface PlayerCandidate {
+  playerId: string;
+  teamAbbr: string;
+  first: string;
+  rest: string;
+}
 
-function shortKey(name: string): string | null {
+/** name -> candidates, so an ambiguous name can be split by team. */
+const byName = new Map<string, PlayerCandidate[]>();
+/** "n|claxton" -> candidates, so "Nicolas Claxton" still finds Nic. */
+const byShort = new Map<string, PlayerCandidate[]>();
+
+/** First word and the rest of a normalized name: "Nic Claxton" -> nic / claxton. */
+function nameParts(name: string): { first: string; rest: string } | null {
   const words = nameKey(name).split(" ").filter(Boolean);
   if (words.length < 2) return null;
-  return `${words[0][0]}|${words[words.length - 1]}`;
+  return { first: words[0], rest: words.slice(1).join(" ") };
+}
+
+/** "Nic" and "Nicolas" are one first name; "Jalen" and "Jaylin" are not. */
+function sameFirstName(a: string, b: string): boolean {
+  if (a === b) return true;
+  const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
+  return shorter.length >= 3 && longer.startsWith(shorter);
+}
+
+function shortKey(name: string): string | null {
+  const parts = nameParts(name);
+  return parts ? `${parts.first[0]}|${parts.rest}` : null;
 }
 
 function remember(name: string, playerId: string, teamAbbr: string): void {
   if (!name || !playerId) return;
-  const entries: Array<[Map<string, Array<{ playerId: string; teamAbbr: string }>>, string]> = [
+  const parts = nameParts(name);
+  const candidate: PlayerCandidate = {
+    playerId,
+    teamAbbr,
+    first: parts?.first ?? "",
+    rest: parts?.rest ?? "",
+  };
+  const entries: Array<[Map<string, PlayerCandidate[]>, string]> = [
     [byName, nameKey(name)],
   ];
   const short = shortKey(name);
@@ -316,7 +344,7 @@ function remember(name: string, playerId: string, teamAbbr: string): void {
     if (!key) continue;
     const list = index.get(key) ?? [];
     if (!list.some((entry) => entry.playerId === playerId)) {
-      list.push({ playerId, teamAbbr });
+      list.push(candidate);
     }
     index.set(key, list);
   }
@@ -362,7 +390,7 @@ try {
 }
 
 function pickCandidate(
-  candidates: Array<{ playerId: string; teamAbbr: string }> | undefined,
+  candidates: PlayerCandidate[] | undefined,
   teamAbbr: string,
 ): string | null {
   if (!candidates?.length) return null;
@@ -382,9 +410,18 @@ function matchPlayer(
     const mapped = byNbaId.get(nbaId);
     if (mapped) return mapped;
   }
+  // A short name only matches when the first names agree: the league writes
+  // "Nicolas Claxton" where ESPN writes "Nic", and "Cam" for "Cameron", but
+  // "Jalen Williams" and "Jaylin Williams" are two different players, so the
+  // shared first letter must not merge them.
+  const parts = nameParts(name);
   const short = shortKey(name);
-  if (!short) return null;
-  return pickCandidate(byShort.get(short), teamAbbr);
+  if (!parts || !short) return null;
+  const candidates = (byShort.get(short) ?? []).filter(
+    (entry) =>
+      entry.rest === parts.rest && sameFirstName(entry.first, parts.first),
+  );
+  return pickCandidate(candidates, teamAbbr);
 }
 
 const players: Record<string, Record<string, PlayTypeLine>> = {};
@@ -494,6 +531,30 @@ for (const playType of covered) {
       rank: rank + 1,
     });
   }
+}
+
+// A partial run must not shrink the snapshot: carry forward players, play types
+// and defense ranks from the same season that today's run did not return, so a
+// player who dropped off tonight's board keeps his splits.
+try {
+  const prior = JSON.parse(await readFile(OUT_FILE, "utf8")) as PlayTypesFile;
+  if (prior.meta?.season === season) {
+    for (const playType of prior.meta.playTypes ?? []) {
+      if (!covered.includes(playType)) covered.push(playType);
+    }
+    for (const [playerId, bucket] of Object.entries(prior.players ?? {})) {
+      if (!players[playerId]) players[playerId] = bucket;
+    }
+    for (const [abbr, bucket] of Object.entries(prior.defenses ?? {})) {
+      for (const [playType, line] of Object.entries(bucket)) {
+        if (!defenses[abbr]?.[playType]) {
+          (defenses[abbr] ??= {})[playType] = line;
+        }
+      }
+    }
+  }
+} catch {
+  // No earlier snapshot to merge.
 }
 
 const output: PlayTypesFile = {
