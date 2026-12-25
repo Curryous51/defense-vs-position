@@ -2,9 +2,9 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2026-12-25T15:06:20.936Z",
-    "gamesSampled": 453,
-    "throughDate": "2026-12-24T03:30Z"
+    "generatedAt": "2026-12-25T19:58:03.982Z",
+    "gamesSampled": 454,
+    "throughDate": "2026-12-25T17:00Z"
   },
   "teams": [
     {
@@ -3371,19 +3371,20 @@
     "12": [
       {
         "slot": "PG",
-        "id": "4396907",
-        "name": "Darius Garland",
+        "id": "5254165",
+        "name": "Keaton Wagler",
         "positions": [
-          "PG"
+          "PG",
+          "SG"
         ],
         "games": 28,
-        "starts": 28,
-        "mpg": 31.3,
-        "pts": 18.9,
-        "reb": 2,
-        "ast": 6.8,
-        "tpm": 2.3,
-        "pra": 27.7
+        "starts": 1,
+        "mpg": 21.6,
+        "pts": 11.2,
+        "reb": 3.4,
+        "ast": 2.4,
+        "tpm": 1.3,
+        "pra": 17
       },
       {
         "slot": "SG",
@@ -3423,20 +3424,20 @@
       },
       {
         "slot": "PF",
-        "id": "4065778",
-        "name": "Max Strus",
+        "id": "3064290",
+        "name": "Aaron Gordon",
         "positions": [
-          "PF",
-          "SF"
+          "C",
+          "PF"
         ],
-        "games": 23,
-        "starts": 3,
-        "mpg": 25.1,
-        "pts": 8.4,
-        "reb": 4.4,
-        "ast": 2.7,
-        "tpm": 2.1,
-        "pra": 15.6
+        "games": 25,
+        "starts": 25,
+        "mpg": 28.1,
+        "pts": 10.5,
+        "reb": 5,
+        "ast": 2.4,
+        "tpm": 0.9,
+        "pra": 17.9
       },
       {
         "slot": "C",
@@ -3897,14 +3898,14 @@
         "positions": [
           "PG"
         ],
-        "games": 29,
-        "starts": 29,
-        "mpg": 35.3,
-        "pts": 25.5,
-        "reb": 2.8,
-        "ast": 6.1,
+        "games": 30,
+        "starts": 30,
+        "mpg": 35.4,
+        "pts": 25.7,
+        "reb": 3,
+        "ast": 6,
         "tpm": 2.4,
-        "pra": 34.4
+        "pra": 34.7
       },
       {
         "slot": "SG",
@@ -3915,14 +3916,14 @@
           "SF",
           "SG"
         ],
-        "games": 25,
-        "starts": 25,
-        "mpg": 31.8,
-        "pts": 8.2,
-        "reb": 6.5,
-        "ast": 4.8,
+        "games": 26,
+        "starts": 26,
+        "mpg": 31.9,
+        "pts": 8.5,
+        "reb": 6.7,
+        "ast": 4.7,
         "tpm": 1.5,
-        "pra": 19.5
+        "pra": 19.9
       },
       {
         "slot": "SF",
@@ -3933,14 +3934,14 @@
           "SF",
           "SG"
         ],
-        "games": 30,
-        "starts": 30,
-        "mpg": 30.2,
-        "pts": 11.8,
+        "games": 31,
+        "starts": 31,
+        "mpg": 30.5,
+        "pts": 11.4,
         "reb": 3.7,
-        "ast": 2.9,
-        "tpm": 1.8,
-        "pra": 18.4
+        "ast": 3,
+        "tpm": 1.7,
+        "pra": 18.1
       },
       {
         "slot": "PF",
@@ -3950,14 +3951,14 @@
           "PF",
           "SF"
         ],
-        "games": 24,
-        "starts": 24,
-        "mpg": 33.5,
-        "pts": 16.1,
-        "reb": 5.5,
+        "games": 25,
+        "starts": 25,
+        "mpg": 33.6,
+        "pts": 15.8,
+        "reb": 5.6,
         "ast": 2.2,
-        "tpm": 2.2,
-        "pra": 23.8
+        "tpm": 2.1,
+        "pra": 23.6
       },
       {
         "slot": "C",
@@ -3967,14 +3968,14 @@
           "C",
           "PF"
         ],
-        "games": 28,
-        "starts": 28,
-        "mpg": 33,
-        "pts": 21.4,
-        "reb": 13.5,
-        "ast": 4.1,
-        "tpm": 1.8,
-        "pra": 38.9
+        "games": 29,
+        "starts": 29,
+        "mpg": 33.1,
+        "pts": 21.1,
+        "reb": 13.4,
+        "ast": 4,
+        "tpm": 1.7,
+        "pra": 38.5
       }
     ],
     "19": [
@@ -4424,14 +4425,14 @@
           "SF",
           "SG"
         ],
-        "games": 26,
-        "starts": 24,
-        "mpg": 30.7,
-        "pts": 19,
-        "reb": 5,
-        "ast": 4.6,
+        "games": 27,
+        "starts": 25,
+        "mpg": 30.8,
+        "pts": 18.5,
+        "reb": 4.9,
+        "ast": 4.7,
         "tpm": 1,
-        "pra": 28.6
+        "pra": 28.1
       },
       {
         "slot": "SG",
@@ -4442,17 +4443,35 @@
           "SF",
           "SG"
         ],
-        "games": 32,
-        "starts": 32,
-        "mpg": 31.7,
-        "pts": 17.8,
+        "games": 33,
+        "starts": 33,
+        "mpg": 31.8,
+        "pts": 17.3,
         "reb": 5.1,
         "ast": 6.8,
         "tpm": 2.4,
-        "pra": 29.7
+        "pra": 29.2
       },
       {
         "slot": "SF",
+        "id": "4395630",
+        "name": "Devin Vassell",
+        "positions": [
+          "PF",
+          "SF",
+          "SG"
+        ],
+        "games": 31,
+        "starts": 31,
+        "mpg": 31.7,
+        "pts": 12.1,
+        "reb": 3.9,
+        "ast": 2.9,
+        "tpm": 1.9,
+        "pra": 18.9
+      },
+      {
+        "slot": "PF",
         "id": "4592479",
         "name": "Julian Champagnie",
         "positions": [
@@ -4460,31 +4479,14 @@
           "SF",
           "SG"
         ],
-        "games": 33,
-        "starts": 18,
-        "mpg": 28.7,
-        "pts": 10.5,
+        "games": 34,
+        "starts": 19,
+        "mpg": 28.9,
+        "pts": 10.4,
         "reb": 4.9,
         "ast": 1.7,
         "tpm": 2.5,
-        "pra": 17.1
-      },
-      {
-        "slot": "PF",
-        "id": "5061568",
-        "name": "Carter Bryant",
-        "positions": [
-          "PF",
-          "SF"
-        ],
-        "games": 32,
-        "starts": 2,
-        "mpg": 16.3,
-        "pts": 4.8,
-        "reb": 2.5,
-        "ast": 0.9,
-        "tpm": 1.1,
-        "pra": 8.2
+        "pra": 17
       },
       {
         "slot": "C",
@@ -4493,14 +4495,14 @@
         "positions": [
           "C"
         ],
-        "games": 30,
-        "starts": 30,
-        "mpg": 32,
-        "pts": 31.6,
+        "games": 31,
+        "starts": 31,
+        "mpg": 32.1,
+        "pts": 31.9,
         "reb": 12.7,
-        "ast": 2.9,
+        "ast": 2.8,
         "tpm": 2.1,
-        "pra": 47.2
+        "pra": 47.4
       }
     ],
     "25": [
@@ -5592,23 +5594,6 @@
     "7": [
       {
         "slot": "PF",
-        "id": "3064290",
-        "name": "Aaron Gordon",
-        "positions": [
-          "C",
-          "PF"
-        ],
-        "games": 25,
-        "starts": 25,
-        "mpg": 28.1,
-        "pts": 10.5,
-        "reb": 5,
-        "ast": 2.4,
-        "tpm": 0.9,
-        "pra": 17.9
-      },
-      {
-        "slot": "PF",
         "id": "3936099",
         "name": "Derrick Jones Jr.",
         "positions": [
@@ -6078,20 +6063,36 @@
     "12": [
       {
         "slot": "PG",
-        "id": "5254165",
-        "name": "Keaton Wagler",
+        "id": "4396907",
+        "name": "Darius Garland",
         "positions": [
-          "PG",
-          "SG"
+          "PG"
         ],
         "games": 28,
-        "starts": 1,
-        "mpg": 21.6,
-        "pts": 11.2,
-        "reb": 3.4,
-        "ast": 2.4,
-        "tpm": 1.3,
-        "pra": 17
+        "starts": 28,
+        "mpg": 31.3,
+        "pts": 18.9,
+        "reb": 2,
+        "ast": 6.8,
+        "tpm": 2.3,
+        "pra": 27.7
+      },
+      {
+        "slot": "PF",
+        "id": "4065778",
+        "name": "Max Strus",
+        "positions": [
+          "PF",
+          "SF"
+        ],
+        "games": 23,
+        "starts": 3,
+        "mpg": 25.1,
+        "pts": 8.4,
+        "reb": 4.4,
+        "ast": 2.7,
+        "tpm": 2.1,
+        "pra": 15.6
       },
       {
         "slot": "C",
@@ -7019,24 +7020,6 @@
     ],
     "24": [
       {
-        "slot": "SG",
-        "id": "4395630",
-        "name": "Devin Vassell",
-        "positions": [
-          "PF",
-          "SF",
-          "SG"
-        ],
-        "games": 30,
-        "starts": 30,
-        "mpg": 31.6,
-        "pts": 12,
-        "reb": 3.8,
-        "ast": 3,
-        "tpm": 1.8,
-        "pra": 18.8
-      },
-      {
         "slot": "PG",
         "id": "4066259",
         "name": "De'Aaron Fox",
@@ -7076,14 +7059,31 @@
         "positions": [
           "PF"
         ],
-        "games": 5,
+        "games": 6,
         "starts": 0,
         "mpg": 21.8,
-        "pts": 9.6,
-        "reb": 6.6,
-        "ast": 2,
+        "pts": 9.3,
+        "reb": 6.8,
+        "ast": 1.8,
         "tpm": 1,
-        "pra": 18.2
+        "pra": 18
+      },
+      {
+        "slot": "PF",
+        "id": "5061568",
+        "name": "Carter Bryant",
+        "positions": [
+          "PF",
+          "SF"
+        ],
+        "games": 33,
+        "starts": 2,
+        "mpg": 16.3,
+        "pts": 4.8,
+        "reb": 2.5,
+        "ast": 0.9,
+        "tpm": 1.1,
+        "pra": 8.2
       }
     ],
     "25": [
@@ -7714,12 +7714,6 @@
     }
   },
   "matchups": [
-    {
-      "id": "401909097",
-      "date": "2026-12-25T17:00Z",
-      "home": "18",
-      "away": "24"
-    },
     {
       "id": "401909098",
       "date": "2026-12-25T19:30Z",
@@ -8433,6 +8427,12 @@
       "date": "2027-01-10T00:00Z",
       "home": "11",
       "away": "15"
+    },
+    {
+      "id": "401910302",
+      "date": "2027-01-10T01:30Z",
+      "home": "9",
+      "away": "4"
     }
   ]
 }
