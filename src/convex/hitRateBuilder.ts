@@ -46,8 +46,6 @@ const MARKET_STAT: Record<string, StatKey> = {
   player_threes: "tpm",
   player_points_rebounds_assists: "pra",
 };
-/** Four major books keeps the response small; the line is a consensus anyway. */
-const BOOKS = "draftkings,fanduel,betmgm,caesars,espnbet,fanatics";
 const PROP_MARKETS =
   "player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists";
 
@@ -867,7 +865,11 @@ export async function buildHitRateBoard(
 
   log(`Slate: ${games.length} games, ${slateTeamIds.size} teams`);
 
-  const propsUrl = `${PROPS}?markets=${PROP_MARKETS}&bookmakers=${BOOKS}&apiKey=${apiKey}`;
+  // No `bookmakers` filter: the feed then answers with every book it carries.
+  // The big US books skip most bench players, and a bench player that only an
+  // offshore book prices is exactly the line a deep-board reader wants, so the
+  // merge has to see every book from the first pull.
+  const propsUrl = `${PROPS}?markets=${PROP_MARKETS}&apiKey=${apiKey}`;
 
   const eventTeams = (event: PropEvent) => ({
     home: teamIdByName.get(teamKey(event.home_team ?? "")),
@@ -904,7 +906,6 @@ export async function buildHitRateBoard(
     games.filter((game) => map.get(gamePair(game.home, game.away))?.size).length;
 
   let slateEvents: PropEvent[] = [];
-  let extraEvents: PropEvent[] = [];
   let coverage = new Map<string, Set<string>>();
   let quotedGames = 0;
 
@@ -920,48 +921,7 @@ export async function buildHitRateBoard(
     const propEvents = await getJson<PropEvent[] | { data?: PropEvent[] }>(propsUrl);
     const events = Array.isArray(propEvents) ? propEvents : propEvents.data ?? [];
     const passEvents = events.filter(onSlate);
-    const passExtra: PropEvent[] = [];
-    let passCoverage = booksFor(passEvents);
-
-    // The big US books post props late, and a game none of them quote yet is
-    // dropped from the reply entirely while offshore and exchange books already
-    // have it. Those games get a second, unfiltered pull (`bookmakers` omitted
-    // returns every book) so the board shows the whole slate.
-    const missing = games.filter(
-      (game) => !passCoverage.get(gamePair(game.home, game.away))?.size,
-    );
-    if (missing.length) {
-      const labels = missing.map((game) => {
-        const home = teamById.get(game.home)?.abbr ?? game.home;
-        const away = teamById.get(game.away)?.abbr ?? game.away;
-        return `${away} @ ${home}`;
-      });
-      log(`No lines from ${BOOKS} for ${labels.join(", ")} — asking every book`);
-      try {
-        const wide = await getJson<PropEvent[] | { data?: PropEvent[] }>(
-          `${PROPS}?markets=${PROP_MARKETS}&apiKey=${apiKey}`,
-        );
-        const wideEvents = Array.isArray(wide) ? wide : wide.data ?? [];
-        const wanted = new Set(missing.map((game) => gamePair(game.home, game.away)));
-        for (const event of wideEvents) {
-          const { home, away } = eventTeams(event);
-          if (!home || !away) continue;
-          const key = gamePair(home, away);
-          // Only games still short of lines, and only from this slate.
-          if (!wanted.has(key) || !onSlate(event)) continue;
-          const books = booksFor([event]).get(key);
-          if (!books?.size) continue;
-          passExtra.push(event);
-          wanted.delete(key);
-        }
-        passCoverage = booksFor([...passEvents, ...passExtra]);
-        log(
-          `Every-book request: ${wideEvents.length} events, ${passExtra.length} of ${missing.length} games recovered`,
-        );
-      } catch (err) {
-        log(`Every-book request failed: ${(err as Error).message}`);
-      }
-    }
+    const passCoverage = booksFor(passEvents);
 
     const quoted = gamesQuoted(passCoverage);
     log(
@@ -971,7 +931,6 @@ export async function buildHitRateBoard(
     if (quoted >= quotedGames) {
       quotedGames = quoted;
       slateEvents = passEvents;
-      extraEvents = passExtra;
       coverage = passCoverage;
     }
     if (quoted >= games.length) break;
@@ -1075,7 +1034,7 @@ export async function buildHitRateBoard(
   };
 
   const { lines, alts, altPoints, singleBookAltPoints } = consensusLines(
-    [...slateEvents, ...extraEvents],
+    slateEvents,
     teamIdByName,
     espnName,
   );
