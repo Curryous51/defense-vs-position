@@ -772,7 +772,9 @@ export default function PlayerProfile() {
                         params.set("stat", next);
                         return params;
                       },
-                      { replace: true },
+                      // Keep the origin, so the back link still returns to the
+                      // board this profile was opened from after a stat change.
+                      { replace: true, state: location.state },
                     );
                   }}
                   className="h-8 rounded-[3px] border border-border bg-background px-2 text-[11px] text-foreground outline-none focus:border-foreground/40"
