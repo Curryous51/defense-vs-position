@@ -92,7 +92,8 @@ export function PlayerHistoryChart({
   tracking,
 }: {
   games: GameLineFields[];
-  line: number;
+  /** Null until the reader types a line: bars stay neutral and none is drawn. */
+  line: number | null;
   stat: StatKey;
   position: Position;
   context: HitRateContext | undefined;
@@ -137,7 +138,7 @@ export function PlayerHistoryChart({
   // drawn under it.
   const step = stat === "pts" || stat === "pra" ? 5 : stat === "tpm" ? 1 : 2;
   const top = Math.max(
-    line,
+    line ?? 0,
     ...values,
     ...potentials.filter((value): value is number => value !== null),
     1,
@@ -214,19 +215,27 @@ export function PlayerHistoryChart({
               />
             ))}
           {/* the line */}
-          <div
-            className="pointer-events-none absolute inset-x-0 z-10 border-t border-dashed border-foreground/45"
-            style={{ bottom: (line / axisMax) * PLOT_HEIGHT }}
-          >
-          <span className="absolute -top-2 right-0 bg-background pl-1.5 text-[10px] font-medium tabular-nums text-foreground">
-            {line}
-          </span>
-        </div>
+          {line !== null ? (
+            <div
+              className="pointer-events-none absolute inset-x-0 z-10 border-t border-dashed border-foreground/45"
+              style={{ bottom: (line / axisMax) * PLOT_HEIGHT }}
+            >
+              <span className="absolute -top-2 right-0 bg-background pl-1.5 text-[10px] font-medium tabular-nums text-foreground">
+                {line}
+              </span>
+            </div>
+          ) : null}
 
         {games.map((game, index) => {
           const value = game[stat];
           const tone =
-            value > line ? "favourable" : value < line ? "tough" : "push";
+            line === null
+              ? "push"
+              : value > line
+                ? "favourable"
+                : value < line
+                  ? "tough"
+                  : "push";
           const isActive = active === index;
           const height = Math.max((value / axisMax) * PLOT_HEIGHT, 2);
           const potential = potentials[index];
@@ -239,7 +248,7 @@ export function PlayerHistoryChart({
               onFocus={() => setHover(index)}
               onBlur={() => setHover(null)}
               onClick={() => setPinned((current) => (current === index ? null : index))}
-              aria-label={`${fullDayLabel(game.date)} ${game.home ? "vs" : "at"} ${game.opponentAbbr}: ${value} ${statLabel} against a line of ${line}`}
+              aria-label={`${fullDayLabel(game.date)} ${game.home ? "vs" : "at"} ${game.opponentAbbr}: ${value} ${statLabel}${line === null ? "" : ` against a line of ${line}`}`}
               className="group relative flex h-full flex-1 cursor-pointer items-end justify-center outline-none"
             >
               {potential ? (
@@ -405,19 +414,30 @@ export function PlayerHistoryChart({
             <span
               className={cn(
                 "text-lg font-medium tabular-nums",
-                activeGame[stat] > line
-                  ? "text-match-favorable-strong"
-                  : activeGame[stat] < line
-                    ? "text-match-tough-strong"
-                    : "text-foreground",
+                line === null
+                  ? "text-foreground"
+                  : activeGame[stat] > line
+                    ? "text-match-favorable-strong"
+                    : activeGame[stat] < line
+                      ? "text-match-tough-strong"
+                      : "text-foreground",
               )}
             >
               {activeGame[stat]}
             </span>
             <span className="text-[11px] text-muted-foreground">
-              {CATEGORY_LABELS[stat]} ·{" "}
-              {activeGame[stat] > line ? "over" : activeGame[stat] < line ? "under" : "push"}{" "}
-              {line}
+              {CATEGORY_LABELS[stat]}
+              {line === null ? null : (
+                <>
+                  {" · "}
+                  {activeGame[stat] > line
+                    ? "over"
+                    : activeGame[stat] < line
+                      ? "under"
+                      : "push"}{" "}
+                  {line}
+                </>
+              )}
             </span>
           </div>
 
@@ -488,7 +508,7 @@ export function PlayerHistoryChart({
           </p>
 
           <div className="mt-2 border-t border-border pt-2">
-            <BoxLine label="Line" value={`o${line}`} />
+            <BoxLine label="Line" value={line === null ? "none" : `o${line}`} />
             <BoxLine label="Stat" value={CATEGORY_LABELS[stat]} />
           </div>
 
