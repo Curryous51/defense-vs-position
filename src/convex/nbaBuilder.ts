@@ -59,6 +59,8 @@ export interface BuiltStarter {
   ast: number;
   tpm: number;
   pra: number;
+  /** ESPN injury report: "Out", "Day-To-Day", "Questionable", … or null. */
+  injuryStatus: string | null;
 }
 
 export interface BuiltMatchup {
@@ -390,6 +392,21 @@ interface EspnBoxscore {
   };
 }
 
+interface EspnInjuries {
+  injuries?: Array<{
+    team?: { id?: string };
+    injuries?: Array<{
+      id?: string;
+      status?: string;
+      athlete?: {
+        id?: string;
+        headshot?: { href?: string };
+        links?: Array<{ href?: string }>;
+      };
+    }>;
+  }>;
+}
+
 export interface BuildOptions {
   /** ESPN season year: 2027 is the 2026-27 season. */
   season?: number;
@@ -615,6 +632,28 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
     { season, before: now, onProgress: log },
   );
 
+  // ESPN's injury report: one status per athlete id ("Out", "Day-To-Day", …).
+  // A failed fetch leaves every status empty instead of failing the snapshot.
+  const injuries = new Map<string, string>();
+  try {
+    const json = await getJson<EspnInjuries>(`${ESPN}/injuries`);
+    for (const group of json.injuries ?? []) {
+      for (const entry of group.injuries ?? []) {
+        // The record `id` is the injury, not the athlete; the athlete id lives
+        // in the headshot and player-card links.
+        const athlete = entry.athlete;
+        const id =
+          athlete?.id ??
+          athlete?.headshot?.href?.match(/\/id\/(\d+)\./)?.[1] ??
+          athlete?.links?.find((link) => link.href?.includes("/id/"))?.href?.match(/\/id\/(\d+)/)?.[1];
+        if (id && entry.status) injuries.set(String(id), entry.status);
+      }
+    }
+    log(`Injuries: ${injuries.size} players`);
+  } catch (err) {
+    log(`injuries failed: ${(err as Error).message}`);
+  }
+
   const toStarter = (slot: Position, player: RosterPlayer): BuiltStarter => ({
     slot,
     id: player.id,
@@ -628,6 +667,7 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
     ast: round(player.perGame.ast),
     tpm: round(player.perGame.tpm),
     pra: round(player.perGame.pra),
+    injuryStatus: injuries.get(player.id) ?? null,
   });
 
   const lineups: Record<string, BuiltStarter[]> = {};

@@ -67,6 +67,8 @@ export interface Starter {
   tpm: number;
   /** Points + rebounds + assists. Absent on snapshots built before PRA. */
   pra?: number;
+  /** ESPN injury report: "Out", "Day-To-Day", … Absent on older snapshots. */
+  injuryStatus?: string | null;
 }
 
 export interface Matchup {

@@ -2425,7 +2425,8 @@
         "reb": 2.9,
         "ast": 5.2,
         "tpm": 0.6,
-        "pra": 17.3
+        "pra": 17.3,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -2443,7 +2444,8 @@
         "reb": 3.4,
         "ast": 3,
         "tpm": 3,
-        "pra": 26.5
+        "pra": 26.5,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -2460,7 +2462,8 @@
         "reb": 3.4,
         "ast": 1.4,
         "tpm": 1.7,
-        "pra": 15.1
+        "pra": 15.1,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -2478,7 +2481,8 @@
         "reb": 8.4,
         "ast": 5.7,
         "tpm": 0.4,
-        "pra": 23.7
+        "pra": 23.7,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -2495,7 +2499,8 @@
         "reb": 7.9,
         "ast": 2.7,
         "tpm": 2.1,
-        "pra": 25.8
+        "pra": 25.8,
+        "injuryStatus": null
       }
     ],
     "2": [
@@ -2514,7 +2519,8 @@
         "reb": 3.6,
         "ast": 5,
         "tpm": 2.1,
-        "pra": 22.6
+        "pra": 22.6,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -2531,7 +2537,8 @@
         "reb": 3.1,
         "ast": 0.5,
         "tpm": 1,
-        "pra": 9.3
+        "pra": 9.3,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -2548,7 +2555,8 @@
         "reb": 7.4,
         "ast": 6.9,
         "tpm": 3.1,
-        "pra": 41.6
+        "pra": 41.6,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -2566,7 +2574,8 @@
         "reb": 4.8,
         "ast": 3.7,
         "tpm": 3.1,
-        "pra": 27.1
+        "pra": 27.1,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -2582,7 +2591,8 @@
         "reb": 7.6,
         "ast": 2.2,
         "tpm": 0.4,
-        "pra": 20.8
+        "pra": 20.8,
+        "injuryStatus": null
       }
     ],
     "3": [
@@ -2601,7 +2611,8 @@
         "reb": 4.5,
         "ast": 5.2,
         "tpm": 1.1,
-        "pra": 24.9
+        "pra": 24.9,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -2618,7 +2629,8 @@
         "reb": 3.5,
         "ast": 3.1,
         "tpm": 1.4,
-        "pra": 20.5
+        "pra": 20.5,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -2636,7 +2648,8 @@
         "reb": 7.1,
         "ast": 1.9,
         "tpm": 3,
-        "pra": 28.4
+        "pra": 28.4,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -2653,7 +2666,8 @@
         "reb": 5.5,
         "ast": 3,
         "tpm": 0.5,
-        "pra": 31.2
+        "pra": 31.2,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -2669,7 +2683,8 @@
         "reb": 7.5,
         "ast": 1.2,
         "tpm": 0,
-        "pra": 14.2
+        "pra": 14.2,
+        "injuryStatus": null
       }
     ],
     "4": [
@@ -2688,7 +2703,8 @@
         "reb": 6.7,
         "ast": 8.9,
         "tpm": 1.1,
-        "pra": 25.9
+        "pra": 25.9,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -2705,7 +2721,8 @@
         "reb": 2.4,
         "ast": 2.1,
         "tpm": 2.4,
-        "pra": 25.8
+        "pra": 25.8,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -2722,7 +2739,8 @@
         "reb": 2.7,
         "ast": 1.8,
         "tpm": 1.1,
-        "pra": 12.4
+        "pra": 12.4,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -2739,7 +2757,8 @@
         "reb": 4.8,
         "ast": 2.1,
         "tpm": 2.1,
-        "pra": 22.5
+        "pra": 22.5,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -2756,7 +2775,8 @@
         "reb": 5.3,
         "ast": 1.4,
         "tpm": 0,
-        "pra": 15.7
+        "pra": 15.7,
+        "injuryStatus": null
       }
     ],
     "5": [
@@ -2774,7 +2794,8 @@
         "reb": 4.5,
         "ast": 6.7,
         "tpm": 2.9,
-        "pra": 30.8
+        "pra": 30.8,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -2792,7 +2813,8 @@
         "reb": 4.2,
         "ast": 5.2,
         "tpm": 2.7,
-        "pra": 34.7
+        "pra": 34.7,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -2809,7 +2831,8 @@
         "reb": 2.8,
         "ast": 2.2,
         "tpm": 2.1,
-        "pra": 14
+        "pra": 14,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -2826,7 +2849,8 @@
         "reb": 8,
         "ast": 3.3,
         "tpm": 1.7,
-        "pra": 27.7
+        "pra": 27.7,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -2842,7 +2866,8 @@
         "reb": 8.4,
         "ast": 1.9,
         "tpm": 0.1,
-        "pra": 23.3
+        "pra": 23.3,
+        "injuryStatus": null
       }
     ],
     "6": [
@@ -2860,7 +2885,8 @@
         "reb": 4.3,
         "ast": 1.1,
         "tpm": 1,
-        "pra": 15
+        "pra": 15,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -2878,7 +2904,8 @@
         "reb": 3.4,
         "ast": 2.8,
         "tpm": 1.5,
-        "pra": 14.2
+        "pra": 14.2,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -2896,7 +2923,8 @@
         "reb": 6.9,
         "ast": 8.2,
         "tpm": 1.5,
-        "pra": 42.7
+        "pra": 42.7,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -2913,7 +2941,8 @@
         "reb": 5.4,
         "ast": 1.6,
         "tpm": 0.2,
-        "pra": 14.4
+        "pra": 14.4,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -2929,7 +2958,8 @@
         "reb": 6.4,
         "ast": 2.1,
         "tpm": 0.3,
-        "pra": 19
+        "pra": 19,
+        "injuryStatus": null
       }
     ],
     "7": [
@@ -2948,7 +2978,8 @@
         "reb": 4.4,
         "ast": 5.5,
         "tpm": 3.3,
-        "pra": 36.5
+        "pra": 36.5,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -2965,7 +2996,8 @@
         "reb": 4.3,
         "ast": 2.4,
         "tpm": 1.5,
-        "pra": 19
+        "pra": 19,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -2983,7 +3015,8 @@
         "reb": 3.5,
         "ast": 2.3,
         "tpm": 1.9,
-        "pra": 17.8
+        "pra": 17.8,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -3000,7 +3033,8 @@
         "reb": 4.7,
         "ast": 1,
         "tpm": 1.4,
-        "pra": 16.4
+        "pra": 16.4,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -3016,7 +3050,8 @@
         "reb": 10,
         "ast": 9.2,
         "tpm": 1.3,
-        "pra": 42.4
+        "pra": 42.4,
+        "injuryStatus": null
       }
     ],
     "8": [
@@ -3035,7 +3070,8 @@
         "reb": 3.3,
         "ast": 4.7,
         "tpm": 2.4,
-        "pra": 22.9
+        "pra": 22.9,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -3052,7 +3088,8 @@
         "reb": 2.1,
         "ast": 2.4,
         "tpm": 3.4,
-        "pra": 19.8
+        "pra": 19.8,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -3069,7 +3106,8 @@
         "reb": 2.3,
         "ast": 3.1,
         "tpm": 2.9,
-        "pra": 19.9
+        "pra": 19.9,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -3086,7 +3124,8 @@
         "reb": 5.3,
         "ast": 1,
         "tpm": 1.7,
-        "pra": 18.5
+        "pra": 18.5,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -3103,7 +3142,8 @@
         "reb": 6.9,
         "ast": 2,
         "tpm": 0.3,
-        "pra": 19.9
+        "pra": 19.9,
+        "injuryStatus": null
       }
     ],
     "9": [
@@ -3121,7 +3161,8 @@
         "reb": 4.1,
         "ast": 3.9,
         "tpm": 4.8,
-        "pra": 36.5
+        "pra": 36.5,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -3138,7 +3179,8 @@
         "reb": 4.8,
         "ast": 4,
         "tpm": 2.9,
-        "pra": 25.8
+        "pra": 25.8,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -3155,7 +3197,8 @@
         "reb": 3.9,
         "ast": 2.1,
         "tpm": 1,
-        "pra": 14.9
+        "pra": 14.9,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -3173,7 +3216,8 @@
         "reb": 7.3,
         "ast": 4.3,
         "tpm": 1.8,
-        "pra": 30.2
+        "pra": 30.2,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -3190,7 +3234,8 @@
         "reb": 4.5,
         "ast": 5.7,
         "tpm": 0.6,
-        "pra": 14.4
+        "pra": 14.4,
+        "injuryStatus": null
       }
     ],
     "10": [
@@ -3208,7 +3253,8 @@
         "reb": 2.6,
         "ast": 5.6,
         "tpm": 2.5,
-        "pra": 20.3
+        "pra": 20.3,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -3226,7 +3272,8 @@
         "reb": 7,
         "ast": 3.1,
         "tpm": 0.6,
-        "pra": 26.7
+        "pra": 26.7,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -3243,7 +3290,8 @@
         "reb": 4.8,
         "ast": 3.8,
         "tpm": 1.6,
-        "pra": 30
+        "pra": 30,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -3260,7 +3308,8 @@
         "reb": 6.3,
         "ast": 1.9,
         "tpm": 2.1,
-        "pra": 23.1
+        "pra": 23.1,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -3277,7 +3326,8 @@
         "reb": 9.2,
         "ast": 7.3,
         "tpm": 0.9,
-        "pra": 39.5
+        "pra": 39.5,
+        "injuryStatus": null
       }
     ],
     "11": [
@@ -3296,7 +3346,8 @@
         "reb": 2.7,
         "ast": 7.5,
         "tpm": 1.8,
-        "pra": 22.8
+        "pra": 22.8,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -3313,7 +3364,8 @@
         "reb": 3.4,
         "ast": 2.4,
         "tpm": 2,
-        "pra": 19.5
+        "pra": 19.5,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -3330,7 +3382,8 @@
         "reb": 3.7,
         "ast": 0.9,
         "tpm": 1.7,
-        "pra": 17.8
+        "pra": 17.8,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -3348,7 +3401,8 @@
         "reb": 5.4,
         "ast": 3.5,
         "tpm": 1.8,
-        "pra": 30.7
+        "pra": 30.7,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -3364,7 +3418,8 @@
         "reb": 10.3,
         "ast": 1.9,
         "tpm": 0,
-        "pra": 24.2
+        "pra": 24.2,
+        "injuryStatus": null
       }
     ],
     "12": [
@@ -3383,7 +3438,8 @@
         "reb": 3.5,
         "ast": 2.5,
         "tpm": 1.3,
-        "pra": 17.3
+        "pra": 17.3,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -3401,7 +3457,8 @@
         "reb": 4.4,
         "ast": 3.9,
         "tpm": 1.4,
-        "pra": 24.4
+        "pra": 24.4,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -3418,7 +3475,8 @@
         "reb": 4.6,
         "ast": 2.8,
         "tpm": 2,
-        "pra": 15.7
+        "pra": 15.7,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -3435,7 +3493,8 @@
         "reb": 5.1,
         "ast": 2.6,
         "tpm": 0.9,
-        "pra": 18.3
+        "pra": 18.3,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -3451,7 +3510,8 @@
         "reb": 5,
         "ast": 1.6,
         "tpm": 2,
-        "pra": 20.1
+        "pra": 20.1,
+        "injuryStatus": null
       }
     ],
     "13": [
@@ -3470,7 +3530,8 @@
         "reb": 3,
         "ast": 3.1,
         "tpm": 1.9,
-        "pra": 19.1
+        "pra": 19.1,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -3487,7 +3548,8 @@
         "reb": 4.1,
         "ast": 5.3,
         "tpm": 2.5,
-        "pra": 35.1
+        "pra": 35.1,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -3504,7 +3566,8 @@
         "reb": 2.4,
         "ast": 1,
         "tpm": 1.4,
-        "pra": 9.9
+        "pra": 9.9,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -3521,7 +3584,8 @@
         "reb": 4.3,
         "ast": 1.9,
         "tpm": 1,
-        "pra": 13.2
+        "pra": 13.2,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -3537,7 +3601,8 @@
         "reb": 11.3,
         "ast": 2,
         "tpm": 0,
-        "pra": 25.3
+        "pra": 25.3,
+        "injuryStatus": null
       }
     ],
     "14": [
@@ -3556,7 +3621,8 @@
         "reb": 2.5,
         "ast": 8.6,
         "tpm": 1.9,
-        "pra": 25.9
+        "pra": 25.9,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -3574,7 +3640,8 @@
         "reb": 2,
         "ast": 2.1,
         "tpm": 3.5,
-        "pra": 17.9
+        "pra": 17.9,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -3591,7 +3658,8 @@
         "reb": 3.2,
         "ast": 2.9,
         "tpm": 1.2,
-        "pra": 17.1
+        "pra": 17.1,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -3608,7 +3676,8 @@
         "reb": 12.3,
         "ast": 5.1,
         "tpm": 0.7,
-        "pra": 44.6
+        "pra": 44.6,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -3625,7 +3694,8 @@
         "reb": 8.6,
         "ast": 3.5,
         "tpm": 1,
-        "pra": 31.5
+        "pra": 31.5,
+        "injuryStatus": null
       }
     ],
     "15": [
@@ -3644,7 +3714,8 @@
         "reb": 4.2,
         "ast": 4.4,
         "tpm": 1.8,
-        "pra": 21.2
+        "pra": 21.2,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -3661,7 +3732,8 @@
         "reb": 4.1,
         "ast": 4.6,
         "tpm": 3,
-        "pra": 29.3
+        "pra": 29.3,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -3679,7 +3751,8 @@
         "reb": 2.6,
         "ast": 1.4,
         "tpm": 1.1,
-        "pra": 9.6
+        "pra": 9.6,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -3696,7 +3769,8 @@
         "reb": 5,
         "ast": 2.5,
         "tpm": 1.7,
-        "pra": 20.6
+        "pra": 20.6,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -3713,7 +3787,8 @@
         "reb": 8.2,
         "ast": 1.4,
         "tpm": 0.9,
-        "pra": 21.3
+        "pra": 21.3,
+        "injuryStatus": null
       }
     ],
     "16": [
@@ -3732,7 +3807,8 @@
         "reb": 4.4,
         "ast": 6.4,
         "tpm": 3.4,
-        "pra": 29.8
+        "pra": 29.8,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -3749,7 +3825,8 @@
         "reb": 4.2,
         "ast": 3.7,
         "tpm": 2.1,
-        "pra": 25.5
+        "pra": 25.5,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -3766,7 +3843,8 @@
         "reb": 5.5,
         "ast": 2.6,
         "tpm": 1.6,
-        "pra": 22.5
+        "pra": 22.5,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -3783,7 +3861,8 @@
         "reb": 6.4,
         "ast": 3.8,
         "tpm": 1.5,
-        "pra": 27.5
+        "pra": 27.5,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -3799,7 +3878,8 @@
         "reb": 10.6,
         "ast": 2.2,
         "tpm": 0,
-        "pra": 22.6
+        "pra": 22.6,
+        "injuryStatus": null
       }
     ],
     "17": [
@@ -3818,7 +3898,8 @@
         "reb": 2.4,
         "ast": 3.9,
         "tpm": 2.7,
-        "pra": 21.4
+        "pra": 21.4,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -3835,7 +3916,8 @@
         "reb": 4.6,
         "ast": 2.6,
         "tpm": 2.7,
-        "pra": 24.1
+        "pra": 24.1,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -3853,7 +3935,8 @@
         "reb": 5.6,
         "ast": 2.1,
         "tpm": 2,
-        "pra": 16.4
+        "pra": 16.4,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -3870,7 +3953,8 @@
         "reb": 6.7,
         "ast": 4.2,
         "tpm": 1.8,
-        "pra": 33.4
+        "pra": 33.4,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -3886,7 +3970,8 @@
         "reb": 7.9,
         "ast": 4,
         "tpm": 0.3,
-        "pra": 20.9
+        "pra": 20.9,
+        "injuryStatus": null
       }
     ],
     "18": [
@@ -3904,7 +3989,8 @@
         "reb": 3,
         "ast": 6.1,
         "tpm": 2.3,
-        "pra": 34.8
+        "pra": 34.8,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -3922,7 +4008,8 @@
         "reb": 6.8,
         "ast": 4.8,
         "tpm": 1.5,
-        "pra": 19.9
+        "pra": 19.9,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -3940,7 +4027,8 @@
         "reb": 3.6,
         "ast": 3,
         "tpm": 1.8,
-        "pra": 18.5
+        "pra": 18.5,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -3957,7 +4045,8 @@
         "reb": 5.4,
         "ast": 2.2,
         "tpm": 2.1,
-        "pra": 23.3
+        "pra": 23.3,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -3974,7 +4063,8 @@
         "reb": 13.4,
         "ast": 4,
         "tpm": 1.7,
-        "pra": 38.6
+        "pra": 38.6,
+        "injuryStatus": null
       }
     ],
     "19": [
@@ -3993,7 +4083,8 @@
         "reb": 5.5,
         "ast": 5,
         "tpm": 1.7,
-        "pra": 23.5
+        "pra": 23.5,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -4011,7 +4102,8 @@
         "reb": 3.4,
         "ast": 3.2,
         "tpm": 4.2,
-        "pra": 26.4
+        "pra": 26.4,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -4028,7 +4120,8 @@
         "reb": 3.7,
         "ast": 1.6,
         "tpm": 3.3,
-        "pra": 19.4
+        "pra": 19.4,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -4045,7 +4138,8 @@
         "reb": 8.6,
         "ast": 1.7,
         "tpm": 1,
-        "pra": 22.2
+        "pra": 22.2,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -4061,7 +4155,8 @@
         "reb": 4.8,
         "ast": 1.6,
         "tpm": 0.6,
-        "pra": 11.6
+        "pra": 11.6,
+        "injuryStatus": null
       }
     ],
     "20": [
@@ -4080,7 +4175,8 @@
         "reb": 3.4,
         "ast": 5.1,
         "tpm": 2.2,
-        "pra": 33.2
+        "pra": 33.2,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -4098,7 +4194,8 @@
         "reb": 5.6,
         "ast": 4.5,
         "tpm": 1.6,
-        "pra": 23.5
+        "pra": 23.5,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -4116,7 +4213,8 @@
         "reb": 5.6,
         "ast": 3.3,
         "tpm": 1.5,
-        "pra": 28.8
+        "pra": 28.8,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -4134,7 +4232,8 @@
         "reb": 6.6,
         "ast": 6.5,
         "tpm": 1.8,
-        "pra": 31.2
+        "pra": 31.2,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -4150,7 +4249,8 @@
         "reb": 8.9,
         "ast": 4.3,
         "tpm": 0.5,
-        "pra": 33.1
+        "pra": 33.1,
+        "injuryStatus": null
       }
     ],
     "21": [
@@ -4169,7 +4269,8 @@
         "reb": 3.8,
         "ast": 3.6,
         "tpm": 0.8,
-        "pra": 19.3
+        "pra": 19.3,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -4186,7 +4287,8 @@
         "reb": 3.1,
         "ast": 4.9,
         "tpm": 2.2,
-        "pra": 34.7
+        "pra": 34.7,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -4203,7 +4305,8 @@
         "reb": 3.9,
         "ast": 1.1,
         "tpm": 0.6,
-        "pra": 9.3
+        "pra": 9.3,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -4220,7 +4323,8 @@
         "reb": 6.5,
         "ast": 2.7,
         "tpm": 1.7,
-        "pra": 24.4
+        "pra": 24.4,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -4236,7 +4340,8 @@
         "reb": 6.5,
         "ast": 0.8,
         "tpm": 0.1,
-        "pra": 15
+        "pra": 15,
+        "injuryStatus": null
       }
     ],
     "22": [
@@ -4255,7 +4360,8 @@
         "reb": 3.3,
         "ast": 5.7,
         "tpm": 1.7,
-        "pra": 27.8
+        "pra": 27.8,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -4271,7 +4377,8 @@
         "reb": 2.1,
         "ast": 0.3,
         "tpm": 1.1,
-        "pra": 6.9
+        "pra": 6.9,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -4289,7 +4396,8 @@
         "reb": 4.7,
         "ast": 1.6,
         "tpm": 3.1,
-        "pra": 20.4
+        "pra": 20.4,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -4307,7 +4415,8 @@
         "reb": 7.5,
         "ast": 6.3,
         "tpm": 1.9,
-        "pra": 36.4
+        "pra": 36.4,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -4323,7 +4432,8 @@
         "reb": 10.8,
         "ast": 2,
         "tpm": 0.8,
-        "pra": 24.1
+        "pra": 24.1,
+        "injuryStatus": null
       }
     ],
     "23": [
@@ -4342,7 +4452,8 @@
         "reb": 3.4,
         "ast": 7.2,
         "tpm": 3,
-        "pra": 35.6
+        "pra": 35.6,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -4359,7 +4470,8 @@
         "reb": 3.7,
         "ast": 2.6,
         "tpm": 2.7,
-        "pra": 26
+        "pra": 26,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -4376,7 +4488,8 @@
         "reb": 4.7,
         "ast": 2.1,
         "tpm": 2.1,
-        "pra": 21.3
+        "pra": 21.3,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -4393,7 +4506,8 @@
         "reb": 5.7,
         "ast": 1.2,
         "tpm": 0.3,
-        "pra": 17
+        "pra": 17,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -4410,7 +4524,8 @@
         "reb": 12.7,
         "ast": 4.5,
         "tpm": 0.2,
-        "pra": 31.7
+        "pra": 31.7,
+        "injuryStatus": null
       }
     ],
     "24": [
@@ -4430,7 +4545,8 @@
         "reb": 4.9,
         "ast": 4.9,
         "tpm": 1.1,
-        "pra": 28.5
+        "pra": 28.5,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -4448,7 +4564,8 @@
         "reb": 5,
         "ast": 6.8,
         "tpm": 2.4,
-        "pra": 29.3
+        "pra": 29.3,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -4466,7 +4583,8 @@
         "reb": 5,
         "ast": 1.7,
         "tpm": 2.5,
-        "pra": 17.1
+        "pra": 17.1,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -4484,7 +4602,8 @@
         "reb": 4,
         "ast": 3,
         "tpm": 1.9,
-        "pra": 19
+        "pra": 19,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -4500,7 +4619,8 @@
         "reb": 12.7,
         "ast": 2.8,
         "tpm": 2.1,
-        "pra": 47.4
+        "pra": 47.4,
+        "injuryStatus": null
       }
     ],
     "25": [
@@ -4519,7 +4639,8 @@
         "reb": 4.1,
         "ast": 5.2,
         "tpm": 2.2,
-        "pra": 40
+        "pra": 40,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -4536,7 +4657,8 @@
         "reb": 3.1,
         "ast": 1.8,
         "tpm": 2.6,
-        "pra": 21.3
+        "pra": 21.3,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -4553,7 +4675,8 @@
         "reb": 3.6,
         "ast": 0.6,
         "tpm": 0.5,
-        "pra": 7.6
+        "pra": 7.6,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -4570,7 +4693,8 @@
         "reb": 7.7,
         "ast": 2.2,
         "tpm": 0.1,
-        "pra": 21.7
+        "pra": 21.7,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -4587,7 +4711,8 @@
         "reb": 11,
         "ast": 3.5,
         "tpm": 0.2,
-        "pra": 23.1
+        "pra": 23.1,
+        "injuryStatus": null
       }
     ],
     "26": [
@@ -4606,7 +4731,8 @@
         "reb": 3.7,
         "ast": 7.3,
         "tpm": 2.2,
-        "pra": 31.2
+        "pra": 31.2,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -4623,7 +4749,8 @@
         "reb": 2.1,
         "ast": 1.6,
         "tpm": 1.6,
-        "pra": 10.6
+        "pra": 10.6,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -4640,7 +4767,8 @@
         "reb": 6.1,
         "ast": 1.8,
         "tpm": 3.6,
-        "pra": 26.4
+        "pra": 26.4,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -4657,7 +4785,8 @@
         "reb": 4.5,
         "ast": 1.8,
         "tpm": 1,
-        "pra": 19.7
+        "pra": 19.7,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -4675,7 +4804,8 @@
         "reb": 3.7,
         "ast": 1.6,
         "tpm": 2,
-        "pra": 16.9
+        "pra": 16.9,
+        "injuryStatus": null
       }
     ],
     "27": [
@@ -4693,7 +4823,8 @@
         "reb": 2.8,
         "ast": 9.1,
         "tpm": 2.4,
-        "pra": 29.2
+        "pra": 29.2,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -4710,7 +4841,8 @@
         "reb": 3.5,
         "ast": 0.9,
         "tpm": 0.7,
-        "pra": 10.7
+        "pra": 10.7,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -4728,7 +4860,8 @@
         "reb": 7,
         "ast": 3.2,
         "tpm": 1,
-        "pra": 27.5
+        "pra": 27.5,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -4745,7 +4878,8 @@
         "reb": 11.3,
         "ast": 2.4,
         "tpm": 0.7,
-        "pra": 37.9
+        "pra": 37.9,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -4762,7 +4896,8 @@
         "reb": 6.1,
         "ast": 1.6,
         "tpm": 1.4,
-        "pra": 18.4
+        "pra": 18.4,
+        "injuryStatus": null
       }
     ],
     "28": [
@@ -4781,7 +4916,8 @@
         "reb": 3.8,
         "ast": 7,
         "tpm": 2.5,
-        "pra": 28.6
+        "pra": 28.6,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -4798,7 +4934,8 @@
         "reb": 1.8,
         "ast": 5.8,
         "tpm": 0.9,
-        "pra": 15.4
+        "pra": 15.4,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -4816,7 +4953,8 @@
         "reb": 6,
         "ast": 4.1,
         "tpm": 1.4,
-        "pra": 29.9
+        "pra": 29.9,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -4833,7 +4971,8 @@
         "reb": 5.7,
         "ast": 2.1,
         "tpm": 0.6,
-        "pra": 19.2
+        "pra": 19.2,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -4849,7 +4988,8 @@
         "reb": 7.3,
         "ast": 1.7,
         "tpm": 0,
-        "pra": 19.3
+        "pra": 19.3,
+        "injuryStatus": null
       }
     ],
     "29": [
@@ -4869,7 +5009,8 @@
         "reb": 3.3,
         "ast": 6.2,
         "tpm": 2.2,
-        "pra": 23.7
+        "pra": 23.7,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -4886,7 +5027,8 @@
         "reb": 7.7,
         "ast": 3.4,
         "tpm": 2.7,
-        "pra": 28.8
+        "pra": 28.8,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -4903,7 +5045,8 @@
         "reb": 3.4,
         "ast": 1.3,
         "tpm": 1.7,
-        "pra": 14.6
+        "pra": 14.6,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -4920,7 +5063,8 @@
         "reb": 8.3,
         "ast": 4.8,
         "tpm": 1.6,
-        "pra": 28.6
+        "pra": 28.6,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -4936,7 +5080,8 @@
         "reb": 7,
         "ast": 0.9,
         "tpm": 0.1,
-        "pra": 16.9
+        "pra": 16.9,
+        "injuryStatus": null
       }
     ],
     "30": [
@@ -4955,7 +5100,8 @@
         "reb": 1.9,
         "ast": 2.5,
         "tpm": 1.5,
-        "pra": 11.4
+        "pra": 11.4,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -4972,7 +5118,8 @@
         "reb": 2.6,
         "ast": 4.2,
         "tpm": 0.9,
-        "pra": 16.4
+        "pra": 16.4,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -4990,7 +5137,8 @@
         "reb": 4.7,
         "ast": 3.2,
         "tpm": 2.7,
-        "pra": 27.8
+        "pra": 27.8,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5007,7 +5155,8 @@
         "reb": 8.7,
         "ast": 2.6,
         "tpm": 2.4,
-        "pra": 28.9
+        "pra": 28.9,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -5023,7 +5172,8 @@
         "reb": 5.4,
         "ast": 1.5,
         "tpm": 0,
-        "pra": 12
+        "pra": 12,
+        "injuryStatus": null
       }
     ]
   },
@@ -5044,7 +5194,8 @@
         "reb": 8.9,
         "ast": 6.2,
         "tpm": 0.9,
-        "pra": 34.7
+        "pra": 34.7,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -5061,7 +5212,8 @@
         "reb": 3.1,
         "ast": 3.9,
         "tpm": 1.8,
-        "pra": 21.4
+        "pra": 21.4,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -5079,7 +5231,8 @@
         "reb": 3.3,
         "ast": 2.2,
         "tpm": 2.7,
-        "pra": 19.2
+        "pra": 19.2,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -5096,7 +5249,8 @@
         "reb": 2.9,
         "ast": 1.3,
         "tpm": 1.8,
-        "pra": 13.7
+        "pra": 13.7,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5113,7 +5267,8 @@
         "reb": 4,
         "ast": 1.2,
         "tpm": 0.7,
-        "pra": 11.4
+        "pra": 11.4,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -5129,7 +5284,8 @@
         "reb": 4.6,
         "ast": 1.6,
         "tpm": 0.7,
-        "pra": 13.4
+        "pra": 13.4,
+        "injuryStatus": null
       }
     ],
     "2": [
@@ -5148,7 +5304,8 @@
         "reb": 2.8,
         "ast": 4.2,
         "tpm": 2.2,
-        "pra": 20.5
+        "pra": 20.5,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5165,7 +5322,8 @@
         "reb": 2.8,
         "ast": 1.3,
         "tpm": 2.1,
-        "pra": 11.8
+        "pra": 11.8,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -5183,7 +5341,8 @@
         "reb": 4.5,
         "ast": 1.6,
         "tpm": 1.5,
-        "pra": 13.4
+        "pra": 13.4,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -5199,7 +5358,8 @@
         "reb": 6.4,
         "ast": 0.8,
         "tpm": 0,
-        "pra": 12.5
+        "pra": 12.5,
+        "injuryStatus": null
       }
     ],
     "3": [
@@ -5218,7 +5378,8 @@
         "reb": 4.5,
         "ast": 2.3,
         "tpm": 2,
-        "pra": 21
+        "pra": 21,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -5235,7 +5396,8 @@
         "reb": 2.5,
         "ast": 1.4,
         "tpm": 0.9,
-        "pra": 9.5
+        "pra": 9.5,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -5252,7 +5414,8 @@
         "reb": 6.9,
         "ast": 2.1,
         "tpm": 0.4,
-        "pra": 20.1
+        "pra": 20.1,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5268,7 +5431,8 @@
         "reb": 3.4,
         "ast": 1.2,
         "tpm": 0.5,
-        "pra": 10.1
+        "pra": 10.1,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5285,7 +5449,8 @@
         "reb": 3.5,
         "ast": 0.8,
         "tpm": 0.9,
-        "pra": 9.8
+        "pra": 9.8,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -5302,7 +5467,8 @@
         "reb": 1.6,
         "ast": 1.1,
         "tpm": 0.7,
-        "pra": 9.1
+        "pra": 9.1,
+        "injuryStatus": null
       }
     ],
     "4": [
@@ -5321,7 +5487,8 @@
         "reb": 6,
         "ast": 1.9,
         "tpm": 2.1,
-        "pra": 25.8
+        "pra": 25.8,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5338,7 +5505,8 @@
         "reb": 7.5,
         "ast": 2.4,
         "tpm": 2,
-        "pra": 22.7
+        "pra": 22.7,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -5356,7 +5524,8 @@
         "reb": 2.5,
         "ast": 4.6,
         "tpm": 0.3,
-        "pra": 19.7
+        "pra": 19.7,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5372,7 +5541,8 @@
         "reb": 3,
         "ast": 1.5,
         "tpm": 1.3,
-        "pra": 11
+        "pra": 11,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -5388,7 +5558,8 @@
         "reb": 3.2,
         "ast": 2.1,
         "tpm": 2.6,
-        "pra": 15.8
+        "pra": 15.8,
+        "injuryStatus": null
       }
     ],
     "5": [
@@ -5407,7 +5578,8 @@
         "reb": 4.2,
         "ast": 2,
         "tpm": 1.1,
-        "pra": 17.2
+        "pra": 17.2,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -5425,7 +5597,8 @@
         "reb": 3.1,
         "ast": 2,
         "tpm": 1.2,
-        "pra": 11.7
+        "pra": 11.7,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -5443,7 +5616,8 @@
         "reb": 2.6,
         "ast": 1.8,
         "tpm": 2,
-        "pra": 15.4
+        "pra": 15.4,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -5461,7 +5635,8 @@
         "reb": 2.5,
         "ast": 2,
         "tpm": 1.1,
-        "pra": 11.3
+        "pra": 11.3,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5478,7 +5653,8 @@
         "reb": 4.9,
         "ast": 1.5,
         "tpm": 1,
-        "pra": 14
+        "pra": 14,
+        "injuryStatus": null
       }
     ],
     "6": [
@@ -5497,7 +5673,8 @@
         "reb": 3.6,
         "ast": 5,
         "tpm": 2.6,
-        "pra": 28
+        "pra": 28,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5515,7 +5692,8 @@
         "reb": 6.7,
         "ast": 1.2,
         "tpm": 2.3,
-        "pra": 21.9
+        "pra": 21.9,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5533,7 +5711,8 @@
         "reb": 2.4,
         "ast": 2.8,
         "tpm": 0.9,
-        "pra": 15.3
+        "pra": 15.3,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5550,7 +5729,8 @@
         "reb": 3.6,
         "ast": 1.4,
         "tpm": 1,
-        "pra": 12.6
+        "pra": 12.6,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -5567,7 +5747,8 @@
         "reb": 2.3,
         "ast": 0.8,
         "tpm": 1.6,
-        "pra": 9.8
+        "pra": 9.8,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -5583,7 +5764,8 @@
         "reb": 1.9,
         "ast": 2.8,
         "tpm": 1.2,
-        "pra": 11.7
+        "pra": 11.7,
+        "injuryStatus": null
       }
     ],
     "7": [
@@ -5602,7 +5784,8 @@
         "reb": 6.1,
         "ast": 1.5,
         "tpm": 2.3,
-        "pra": 21.7
+        "pra": 21.7,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -5619,7 +5802,8 @@
         "reb": 3.7,
         "ast": 3.8,
         "tpm": 0.6,
-        "pra": 13.4
+        "pra": 13.4,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -5637,7 +5821,8 @@
         "reb": 2.3,
         "ast": 2.2,
         "tpm": 0.2,
-        "pra": 14.2
+        "pra": 14.2,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -5655,7 +5840,8 @@
         "reb": 3.1,
         "ast": 2.1,
         "tpm": 1.6,
-        "pra": 16.9
+        "pra": 16.9,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5672,7 +5858,8 @@
         "reb": 4.6,
         "ast": 0.3,
         "tpm": 0.7,
-        "pra": 11
+        "pra": 11,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5689,7 +5876,8 @@
         "reb": 2,
         "ast": 0.6,
         "tpm": 0.7,
-        "pra": 6
+        "pra": 6,
+        "injuryStatus": null
       }
     ],
     "8": [
@@ -5707,7 +5895,8 @@
         "reb": 5.1,
         "ast": 8.3,
         "tpm": 1.9,
-        "pra": 37.6
+        "pra": 37.6,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -5725,7 +5914,8 @@
         "reb": 8.5,
         "ast": 5.8,
         "tpm": 0,
-        "pra": 25.6
+        "pra": 25.6,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -5742,7 +5932,8 @@
         "reb": 3.1,
         "ast": 3.3,
         "tpm": 1.5,
-        "pra": 16.8
+        "pra": 16.8,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -5760,7 +5951,8 @@
         "reb": 2.4,
         "ast": 0.4,
         "tpm": 1,
-        "pra": 9
+        "pra": 9,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5777,7 +5969,8 @@
         "reb": 3.5,
         "ast": 1.6,
         "tpm": 0.6,
-        "pra": 12.3
+        "pra": 12.3,
+        "injuryStatus": null
       }
     ],
     "9": [
@@ -5796,7 +5989,8 @@
         "reb": 3.8,
         "ast": 3.2,
         "tpm": 2.3,
-        "pra": 16.9
+        "pra": 16.9,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -5812,7 +6006,8 @@
         "reb": 6.6,
         "ast": 1.1,
         "tpm": 0,
-        "pra": 16.8
+        "pra": 16.8,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -5830,7 +6025,8 @@
         "reb": 2.3,
         "ast": 1.1,
         "tpm": 0.9,
-        "pra": 9
+        "pra": 9,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5846,7 +6042,8 @@
         "reb": 2.4,
         "ast": 1.4,
         "tpm": 1.1,
-        "pra": 10.1
+        "pra": 10.1,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -5863,7 +6060,8 @@
         "reb": 3.7,
         "ast": 1.8,
         "tpm": 1,
-        "pra": 9.8
+        "pra": 9.8,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -5879,7 +6077,8 @@
         "reb": 2.1,
         "ast": 2.2,
         "tpm": 0.7,
-        "pra": 15
+        "pra": 15,
+        "injuryStatus": null
       }
     ],
     "10": [
@@ -5898,7 +6097,8 @@
         "reb": 5.8,
         "ast": 1.6,
         "tpm": 1.3,
-        "pra": 18.3
+        "pra": 18.3,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -5916,7 +6116,8 @@
         "reb": 2.7,
         "ast": 2.9,
         "tpm": 1.3,
-        "pra": 12.8
+        "pra": 12.8,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -5933,7 +6134,8 @@
         "reb": 1.7,
         "ast": 2.4,
         "tpm": 1.9,
-        "pra": 12.7
+        "pra": 12.7,
+        "injuryStatus": null
       }
     ],
     "11": [
@@ -5952,7 +6154,8 @@
         "reb": 3.4,
         "ast": 7.9,
         "tpm": 2.8,
-        "pra": 31.1
+        "pra": 31.1,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -5969,7 +6172,8 @@
         "reb": 3.2,
         "ast": 2.6,
         "tpm": 1,
-        "pra": 14.9
+        "pra": 14.9,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -5986,7 +6190,8 @@
         "reb": 4,
         "ast": 1.5,
         "tpm": 1.8,
-        "pra": 17.2
+        "pra": 17.2,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -6003,7 +6208,8 @@
         "reb": 4,
         "ast": 1.6,
         "tpm": 0.8,
-        "pra": 11
+        "pra": 11,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6020,7 +6226,8 @@
         "reb": 1.6,
         "ast": 3.2,
         "tpm": 0.5,
-        "pra": 8.9
+        "pra": 8.9,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6036,7 +6243,8 @@
         "reb": 2.3,
         "ast": 4.6,
         "tpm": 0.1,
-        "pra": 14.3
+        "pra": 14.3,
+        "injuryStatus": null
       }
     ],
     "12": [
@@ -6054,7 +6262,8 @@
         "reb": 2,
         "ast": 6.8,
         "tpm": 2.3,
-        "pra": 27.7
+        "pra": 27.7,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -6072,7 +6281,8 @@
         "reb": 2.2,
         "ast": 1.6,
         "tpm": 1.4,
-        "pra": 10.8
+        "pra": 10.8,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -6088,7 +6298,8 @@
         "reb": 4.5,
         "ast": 1.5,
         "tpm": 0.1,
-        "pra": 13.1
+        "pra": 13.1,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -6105,7 +6316,8 @@
         "reb": 3.3,
         "ast": 0.9,
         "tpm": 0.8,
-        "pra": 10.7
+        "pra": 10.7,
+        "injuryStatus": null
       }
     ],
     "13": [
@@ -6123,7 +6335,8 @@
         "reb": 6.5,
         "ast": 7.8,
         "tpm": 4.8,
-        "pra": 50.3
+        "pra": 50.3,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -6140,7 +6353,8 @@
         "reb": 2.7,
         "ast": 1.4,
         "tpm": 1.6,
-        "pra": 12.7
+        "pra": 12.7,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -6157,7 +6371,8 @@
         "reb": 3.9,
         "ast": 1.4,
         "tpm": 1.1,
-        "pra": 13.2
+        "pra": 13.2,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6174,7 +6389,8 @@
         "reb": 1.8,
         "ast": 2.3,
         "tpm": 1,
-        "pra": 14.3
+        "pra": 14.3,
+        "injuryStatus": null
       }
     ],
     "14": [
@@ -6194,7 +6410,8 @@
         "reb": 2.6,
         "ast": 1.4,
         "tpm": 1.2,
-        "pra": 12.3
+        "pra": 12.3,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6211,7 +6428,8 @@
         "reb": 1.7,
         "ast": 1.6,
         "tpm": 1.9,
-        "pra": 11.4
+        "pra": 11.4,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -6228,7 +6446,8 @@
         "reb": 5.3,
         "ast": 1.1,
         "tpm": 1.4,
-        "pra": 13.7
+        "pra": 13.7,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -6246,7 +6465,8 @@
         "reb": 2.6,
         "ast": 2.2,
         "tpm": 1.1,
-        "pra": 10.3
+        "pra": 10.3,
+        "injuryStatus": null
       }
     ],
     "15": [
@@ -6266,7 +6486,8 @@
         "reb": 5,
         "ast": 3,
         "tpm": 1.7,
-        "pra": 22.8
+        "pra": 22.8,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -6282,7 +6503,8 @@
         "reb": 6.4,
         "ast": 2.5,
         "tpm": 1.4,
-        "pra": 16.8
+        "pra": 16.8,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6299,7 +6521,8 @@
         "reb": 5.5,
         "ast": 2.8,
         "tpm": 1.2,
-        "pra": 20.7
+        "pra": 20.7,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -6316,7 +6539,8 @@
         "reb": 3.1,
         "ast": 0.7,
         "tpm": 0.8,
-        "pra": 10.8
+        "pra": 10.8,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -6334,7 +6558,8 @@
         "reb": 2.7,
         "ast": 3.1,
         "tpm": 0.9,
-        "pra": 11.7
+        "pra": 11.7,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -6351,7 +6576,8 @@
         "reb": 1.8,
         "ast": 1.3,
         "tpm": 2,
-        "pra": 10
+        "pra": 10,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6368,7 +6594,8 @@
         "reb": 2.6,
         "ast": 3,
         "tpm": 0.9,
-        "pra": 13.9
+        "pra": 13.9,
+        "injuryStatus": null
       }
     ],
     "16": [
@@ -6388,7 +6615,8 @@
         "reb": 3,
         "ast": 3,
         "tpm": 1.5,
-        "pra": 19.7
+        "pra": 19.7,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -6405,7 +6633,8 @@
         "reb": 4.9,
         "ast": 1.3,
         "tpm": 1.3,
-        "pra": 13.6
+        "pra": 13.6,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6422,7 +6651,8 @@
         "reb": 2.2,
         "ast": 3.4,
         "tpm": 2.7,
-        "pra": 18.5
+        "pra": 18.5,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -6438,7 +6668,8 @@
         "reb": 6.2,
         "ast": 0.6,
         "tpm": 0,
-        "pra": 12.1
+        "pra": 12.1,
+        "injuryStatus": null
       }
     ],
     "17": [
@@ -6456,7 +6687,8 @@
         "reb": 1.6,
         "ast": 2.7,
         "tpm": 1.5,
-        "pra": 17.2
+        "pra": 17.2,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6473,7 +6705,8 @@
         "reb": 2.1,
         "ast": 2.8,
         "tpm": 2,
-        "pra": 16.2
+        "pra": 16.2,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -6490,7 +6723,8 @@
         "reb": 3.8,
         "ast": 1.2,
         "tpm": 1.2,
-        "pra": 12.6
+        "pra": 12.6,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6507,7 +6741,8 @@
         "reb": 1.6,
         "ast": 2.3,
         "tpm": 1.7,
-        "pra": 14.4
+        "pra": 14.4,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6524,7 +6759,8 @@
         "reb": 1.7,
         "ast": 1.4,
         "tpm": 0.9,
-        "pra": 7.7
+        "pra": 7.7,
+        "injuryStatus": null
       },
       {
         "slot": "SF",
@@ -6541,7 +6777,8 @@
         "reb": 3.2,
         "ast": 2.5,
         "tpm": 0.1,
-        "pra": 8.5
+        "pra": 8.5,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -6557,7 +6794,8 @@
         "reb": 3,
         "ast": 1.6,
         "tpm": 1,
-        "pra": 12.6
+        "pra": 12.6,
+        "injuryStatus": null
       }
     ],
     "18": [
@@ -6576,7 +6814,8 @@
         "reb": 2.4,
         "ast": 1.9,
         "tpm": 2.5,
-        "pra": 15.7
+        "pra": 15.7,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6593,7 +6832,8 @@
         "reb": 1.8,
         "ast": 1,
         "tpm": 1.8,
-        "pra": 9.4
+        "pra": 9.4,
+        "injuryStatus": null
       }
     ],
     "19": [
@@ -6612,7 +6852,8 @@
         "reb": 6.8,
         "ast": 7.7,
         "tpm": 1.1,
-        "pra": 39.2
+        "pra": 39.2,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6630,7 +6871,8 @@
         "reb": 5.1,
         "ast": 5,
         "tpm": 1.6,
-        "pra": 23.8
+        "pra": 23.8,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -6646,7 +6888,8 @@
         "reb": 6.1,
         "ast": 0.9,
         "tpm": 0,
-        "pra": 12.7
+        "pra": 12.7,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6663,7 +6906,8 @@
         "reb": 3.7,
         "ast": 2.3,
         "tpm": 1.1,
-        "pra": 17.3
+        "pra": 17.3,
+        "injuryStatus": null
       }
     ],
     "20": [
@@ -6682,7 +6926,8 @@
         "reb": 4.2,
         "ast": 1.8,
         "tpm": 1.1,
-        "pra": 10.7
+        "pra": 10.7,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6699,7 +6944,8 @@
         "reb": 2.5,
         "ast": 1.4,
         "tpm": 1.3,
-        "pra": 9.8
+        "pra": 9.8,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6716,7 +6962,8 @@
         "reb": 1.6,
         "ast": 1.2,
         "tpm": 2.2,
-        "pra": 12.4
+        "pra": 12.4,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -6733,7 +6980,8 @@
         "reb": 4.3,
         "ast": 0.5,
         "tpm": 0.1,
-        "pra": 12.9
+        "pra": 12.9,
+        "injuryStatus": null
       }
     ],
     "21": [
@@ -6753,7 +7001,8 @@
         "reb": 3.4,
         "ast": 2.3,
         "tpm": 2,
-        "pra": 23
+        "pra": 23,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6770,7 +7019,8 @@
         "reb": 3.3,
         "ast": 4,
         "tpm": 2.4,
-        "pra": 17.8
+        "pra": 17.8,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -6786,7 +7036,8 @@
         "reb": 4.8,
         "ast": 2.9,
         "tpm": 0,
-        "pra": 13.2
+        "pra": 13.2,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -6803,7 +7054,8 @@
         "reb": 4.4,
         "ast": 2.6,
         "tpm": 1.7,
-        "pra": 15
+        "pra": 15,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6821,7 +7073,8 @@
         "reb": 1.7,
         "ast": 1.4,
         "tpm": 1.4,
-        "pra": 9.8
+        "pra": 9.8,
+        "injuryStatus": null
       }
     ],
     "22": [
@@ -6840,7 +7093,8 @@
         "reb": 3.2,
         "ast": 4.2,
         "tpm": 3.1,
-        "pra": 28.3
+        "pra": 28.3,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6858,7 +7112,8 @@
         "reb": 3.9,
         "ast": 4.6,
         "tpm": 2.3,
-        "pra": 22.2
+        "pra": 22.2,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6875,7 +7130,8 @@
         "reb": 2.7,
         "ast": 2,
         "tpm": 1.6,
-        "pra": 16.3
+        "pra": 16.3,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -6893,7 +7149,8 @@
         "reb": 3.5,
         "ast": 1.8,
         "tpm": 1.3,
-        "pra": 12.5
+        "pra": 12.5,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -6909,7 +7166,8 @@
         "reb": 6.6,
         "ast": 0.9,
         "tpm": 0,
-        "pra": 13.1
+        "pra": 13.1,
+        "injuryStatus": null
       }
     ],
     "23": [
@@ -6928,7 +7186,8 @@
         "reb": 4.6,
         "ast": 1.5,
         "tpm": 1.2,
-        "pra": 16.9
+        "pra": 16.9,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -6945,7 +7204,8 @@
         "reb": 3,
         "ast": 1.3,
         "tpm": 0.8,
-        "pra": 8
+        "pra": 8,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6962,7 +7222,8 @@
         "reb": 1.3,
         "ast": 0.8,
         "tpm": 1,
-        "pra": 7.1
+        "pra": 7.1,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -6978,7 +7239,8 @@
         "reb": 4.3,
         "ast": 2.6,
         "tpm": 0.2,
-        "pra": 14.5
+        "pra": 14.5,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -6995,7 +7257,8 @@
         "reb": 1.2,
         "ast": 2.9,
         "tpm": 1.1,
-        "pra": 12
+        "pra": 12,
+        "injuryStatus": null
       }
     ],
     "24": [
@@ -7013,7 +7276,8 @@
         "reb": 4.1,
         "ast": 5.7,
         "tpm": 0.9,
-        "pra": 22.1
+        "pra": 22.1,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -7030,7 +7294,8 @@
         "reb": 5.2,
         "ast": 2.2,
         "tpm": 0.4,
-        "pra": 15.7
+        "pra": 15.7,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -7046,7 +7311,8 @@
         "reb": 6.9,
         "ast": 2,
         "tpm": 1.1,
-        "pra": 18.4
+        "pra": 18.4,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -7063,7 +7329,8 @@
         "reb": 2.5,
         "ast": 0.9,
         "tpm": 1.2,
-        "pra": 8.7
+        "pra": 8.7,
+        "injuryStatus": null
       }
     ],
     "25": [
@@ -7083,7 +7350,8 @@
         "reb": 3.5,
         "ast": 4,
         "tpm": 1,
-        "pra": 24.6
+        "pra": 24.6,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -7101,7 +7369,8 @@
         "reb": 4.1,
         "ast": 1.7,
         "tpm": 1.5,
-        "pra": 14.5
+        "pra": 14.5,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -7118,7 +7387,8 @@
         "reb": 3.5,
         "ast": 2.9,
         "tpm": 1.5,
-        "pra": 15.2
+        "pra": 15.2,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -7135,7 +7405,8 @@
         "reb": 2,
         "ast": 1.9,
         "tpm": 1.9,
-        "pra": 12.7
+        "pra": 12.7,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -7152,7 +7423,8 @@
         "reb": 4,
         "ast": 1.4,
         "tpm": 0.7,
-        "pra": 8.2
+        "pra": 8.2,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -7169,7 +7441,8 @@
         "reb": 2,
         "ast": 0.9,
         "tpm": 0.5,
-        "pra": 5.6
+        "pra": 5.6,
+        "injuryStatus": null
       }
     ],
     "26": [
@@ -7189,7 +7462,8 @@
         "reb": 5.4,
         "ast": 1.8,
         "tpm": 1.8,
-        "pra": 22.1
+        "pra": 22.1,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -7206,7 +7480,8 @@
         "reb": 4,
         "ast": 3.9,
         "tpm": 1.6,
-        "pra": 23.5
+        "pra": 23.5,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -7223,7 +7498,8 @@
         "reb": 6.2,
         "ast": 1.7,
         "tpm": 0,
-        "pra": 17.8
+        "pra": 17.8,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -7239,7 +7515,8 @@
         "reb": 8,
         "ast": 6.8,
         "tpm": 0.5,
-        "pra": 21.9
+        "pra": 21.9,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -7256,7 +7533,8 @@
         "reb": 1.8,
         "ast": 0.9,
         "tpm": 0.8,
-        "pra": 7.1
+        "pra": 7.1,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -7272,7 +7550,8 @@
         "reb": 5.6,
         "ast": 0.9,
         "tpm": 0.4,
-        "pra": 13.4
+        "pra": 13.4,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -7289,7 +7568,8 @@
         "reb": 2.1,
         "ast": 2.9,
         "tpm": 1.3,
-        "pra": 16.2
+        "pra": 16.2,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -7306,7 +7586,8 @@
         "reb": 2.6,
         "ast": 1,
         "tpm": 0.6,
-        "pra": 7.3
+        "pra": 7.3,
+        "injuryStatus": null
       }
     ],
     "27": [
@@ -7325,7 +7606,8 @@
         "reb": 4.7,
         "ast": 4.3,
         "tpm": 2.4,
-        "pra": 26.6
+        "pra": 26.6,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -7342,7 +7624,8 @@
         "reb": 1.8,
         "ast": 0.9,
         "tpm": 1.5,
-        "pra": 11
+        "pra": 11,
+        "injuryStatus": null
       }
     ],
     "28": [
@@ -7362,7 +7645,8 @@
         "reb": 6.8,
         "ast": 5.5,
         "tpm": 0.9,
-        "pra": 40.4
+        "pra": 40.4,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -7379,7 +7663,8 @@
         "reb": 3.7,
         "ast": 2.1,
         "tpm": 2.1,
-        "pra": 16.6
+        "pra": 16.6,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -7397,7 +7682,8 @@
         "reb": 4.3,
         "ast": 0.7,
         "tpm": 0.8,
-        "pra": 11.2
+        "pra": 11.2,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -7415,7 +7701,8 @@
         "reb": 3.1,
         "ast": 0.5,
         "tpm": 2.1,
-        "pra": 13.4
+        "pra": 13.4,
+        "injuryStatus": null
       }
     ],
     "29": [
@@ -7434,7 +7721,8 @@
         "reb": 3.4,
         "ast": 4.8,
         "tpm": 2.3,
-        "pra": 30.2
+        "pra": 30.2,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -7451,7 +7739,8 @@
         "reb": 2,
         "ast": 1.7,
         "tpm": 1.7,
-        "pra": 14.1
+        "pra": 14.1,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -7469,7 +7758,8 @@
         "reb": 3.2,
         "ast": 1.6,
         "tpm": 0.6,
-        "pra": 9.2
+        "pra": 9.2,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -7486,7 +7776,8 @@
         "reb": 4.4,
         "ast": 0.6,
         "tpm": 0.8,
-        "pra": 15.3
+        "pra": 15.3,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -7503,7 +7794,8 @@
         "reb": 2.7,
         "ast": 4.2,
         "tpm": 1.2,
-        "pra": 15.1
+        "pra": 15.1,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -7520,7 +7812,8 @@
         "reb": 3.4,
         "ast": 0.7,
         "tpm": 0.9,
-        "pra": 12.7
+        "pra": 12.7,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -7536,7 +7829,8 @@
         "reb": 2.1,
         "ast": 1.9,
         "tpm": 0.9,
-        "pra": 11.9
+        "pra": 11.9,
+        "injuryStatus": null
       }
     ],
     "30": [
@@ -7555,7 +7849,8 @@
         "reb": 10.2,
         "ast": 2.2,
         "tpm": 0,
-        "pra": 22.2
+        "pra": 22.2,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -7572,7 +7867,8 @@
         "reb": 3.3,
         "ast": 3,
         "tpm": 2.9,
-        "pra": 20.7
+        "pra": 20.7,
+        "injuryStatus": null
       },
       {
         "slot": "PG",
@@ -7589,7 +7885,8 @@
         "reb": 2.5,
         "ast": 4.2,
         "tpm": 2.4,
-        "pra": 24.9
+        "pra": 24.9,
+        "injuryStatus": null
       },
       {
         "slot": "SG",
@@ -7606,7 +7903,8 @@
         "reb": 3.1,
         "ast": 2.2,
         "tpm": 0.9,
-        "pra": 10.3
+        "pra": 10.3,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -7622,7 +7920,8 @@
         "reb": 2.6,
         "ast": 0.7,
         "tpm": 1.8,
-        "pra": 11.6
+        "pra": 11.6,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -7639,7 +7938,8 @@
         "reb": 2.8,
         "ast": 0.7,
         "tpm": 1.3,
-        "pra": 8.3
+        "pra": 8.3,
+        "injuryStatus": null
       }
     ]
   },
