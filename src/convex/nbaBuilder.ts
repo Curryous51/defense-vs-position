@@ -21,6 +21,8 @@ export type Position = (typeof POSITIONS)[number];
 export type StatKey = (typeof STATS)[number];
 
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
+// The web host also answers the injury report; the api host blocks it.
+const ESPN_WEB = "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba";
 const FP_TABLE =
   "https://www.fantasypros.com/daily-fantasy/nba/fanduel-defense-vs-position.php?position=PG";
 // Games are treated as still relevant for this long after tip-off. The picker
@@ -636,7 +638,7 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
   // A failed fetch leaves every status empty instead of failing the snapshot.
   const injuries = new Map<string, string>();
   try {
-    const json = await getJson<EspnInjuries>(`${ESPN}/injuries`);
+    const json = await getJson<EspnInjuries>(`${ESPN_WEB}/injuries`);
     for (const group of json.injuries ?? []) {
       for (const entry of group.injuries ?? []) {
         // The record `id` is the injury, not the athlete; the athlete id lives

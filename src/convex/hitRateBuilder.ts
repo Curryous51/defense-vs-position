@@ -33,6 +33,9 @@ import { fetchVerifiedLineups, type LineupPosition } from "./lineups";
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
 const ESPN_WEB =
   "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba";
+// The web host also answers the injury report; the api host blocks it.
+const ESPN_SITE_WEB =
+  "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba";
 const ESPN_CORE =
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba";
 const PROPS = "https://api.prop-line.com/v1/sports/basketball_nba/odds";
@@ -1102,7 +1105,7 @@ export async function buildHitRateBoard(
 
   const injuries = new Map<string, string>();
   try {
-    const json = await getJson<EspnInjuries>(`${ESPN}/injuries`);
+    const json = await getJson<EspnInjuries>(`${ESPN_SITE_WEB}/injuries`);
     for (const group of json.injuries ?? []) {
       for (const entry of group.injuries ?? []) {
         // The entry `id` is the injury record; the athlete id only appears in
