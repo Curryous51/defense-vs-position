@@ -285,7 +285,7 @@ export function ShootingZones({
         </Empty>
       ) : (
         <>
-          <div className="mt-5 flex flex-wrap items-start gap-x-6 gap-y-4">
+          <div className="mt-5 flex flex-col gap-4">
             {/*
              * The court is turned a half turn, so the hoop sits at the top and
              * the half-court line at the bottom. Every label gets its own half
@@ -296,7 +296,7 @@ export function ShootingZones({
               viewBox="0 0 500 470"
               role="img"
               aria-label={`Shooting zones, ${data?.meta.season ?? "season"}: ${described}`}
-              className="w-full max-w-[23rem]"
+              className="mx-auto w-full max-w-[24.875rem]"
             >
               <g transform="rotate(180 250 235)">
                 {COURT_ZONES.map((zone) => {
@@ -378,7 +378,7 @@ export function ShootingZones({
               </g>
             </svg>
 
-            <div className="min-w-[10rem] flex-1">
+            <div className="w-full">
               <p className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
                 {hasRanks
                   ? `${opponentAbbr} defense by zone`
