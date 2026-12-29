@@ -190,6 +190,30 @@ function tipoffLabel(iso: string): string {
   }).format(new Date(iso));
 }
 
+function PropTiles({
+  options, selected, onPick,
+}: {
+  options: { stat: StatKey; line?: number }[];
+  selected: StatKey;
+  onPick: (next: StatKey) => void;
+}) {
+  return (
+    <div role="group" aria-label="Prop" className="flex flex-wrap items-center gap-1.5">
+      {options.map(({ stat, line }) => (
+        <button
+          key={stat}
+          type="button"
+          aria-pressed={selected === stat}
+          onClick={() => { if (stat !== selected) onPick(stat); }}
+          className="h-8 rounded-[3px] border border-border px-2.5 text-[11px] tabular-nums transition-colors hover:border-foreground/50 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+        >
+          {CATEGORY_LABELS[stat]}{line != null && ` · o${line}`}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function Sample({
   label,
   sample,
@@ -533,58 +557,35 @@ export default function PlayerProfile() {
               })}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <label className="flex items-center gap-2">
-                <span className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
-                  Market
-                </span>
-                <select
-                  value={stat}
-                  onChange={(event) => {
-                    setOwnStat(event.target.value as StatKey);
-                    setManualLine("");
-                  }}
-                  className="h-8 rounded-[3px] border border-border bg-background px-2 text-[11px] text-foreground outline-none focus:border-foreground/40"
-                >
-                  {STATS.map((option) => (
-                    <option key={option} value={option}>
-                      {CATEGORY_LABELS[option]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <PropTiles
+                options={STATS.map((stat) => ({ stat }))}
+                selected={stat}
+                onPick={(next) => {
+                  setOwnStat(next);
+                  setManualLine("");
+                }}
+              />
               <LineField value={manualLine} onChange={setManualLine} />
-
-              <div className="flex items-center gap-1.5">
-                {WINDOWS.map((option) => (
-                  <button
-                    key={option.key}
-                    type="button"
-                    onClick={() => setWindow(option.key)}
-                    className={cn(
-                      "h-8 rounded-[3px] border px-2.5 text-[10px] uppercase tracking-[0.12em] transition-colors",
-                      window === option.key
-                        ? "border-foreground bg-foreground text-background"
-                        : "border-border text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-
-              <span className="ml-auto text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                {shown.length} games
-              </span>
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2">{controls}{summary}</div>
             {line === null ? (
+              <>
+                <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {WINDOWS.map((option) => (
+                    <button key={option.key} type="button" aria-pressed={window === option.key}
+                      onClick={() => setWindow(option.key)}
+                      className="border border-border px-3 py-2 text-left text-[10px] uppercase tracking-wider aria-pressed:border-foreground aria-pressed:bg-accent/40">
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
               <p className="mt-4 border border-dashed border-border px-3 py-2.5 text-[11px] leading-5 text-muted-foreground">
                 This player has no quoted line. Type one above to see how often
                 he has gone over it.
               </p>
+              </>
             ) : (
               <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
                 {(
@@ -624,6 +625,7 @@ export default function PlayerProfile() {
                         : window === "season"
                           ? "this season"
                           : "last 10"}
+                    {` · ${shown.length} games`}
                   </p>
                   <p
                     className={cn(
@@ -775,65 +777,20 @@ export default function PlayerProfile() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <label className="flex items-center gap-2">
-                <span className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
-                  Prop
-                </span>
-                <select
-                  value={row.stat}
-                  onChange={(event) => {
-                    const next = event.target.value;
-                    setManualLine("");
-                    setSearchParams(
-                      (current) => {
-                        const params = new URLSearchParams(current);
-                        params.set("stat", next);
-                        return params;
-                      },
-                      // Keep the origin, so the back link still returns to the
-                      // board this profile was opened from after a stat change.
-                      { replace: true, state: location.state },
-                    );
-                  }}
-                  className="h-8 rounded-[3px] border border-border bg-background px-2 text-[11px] text-foreground outline-none focus:border-foreground/40"
-                >
-                  {rows.map((option) => (
-                    <option key={option.stat} value={option.stat}>
-                      {CATEGORY_LABELS[option.stat]} · o{option.line}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <LineField
-                value={manualLine}
-                onChange={setManualLine}
-                fallback={row.line}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <PropTiles
+                options={rows}
+                selected={row.stat}
+                onPick={(next) => {
+                  setManualLine("");
+                  setSearchParams((current) => {
+                    const params = new URLSearchParams(current);
+                    params.set("stat", next);
+                    return params;
+                  }, { replace: true, state: location.state });
+                }}
               />
-
-              <div className="flex items-center gap-1.5">
-                {WINDOWS.map((option) => (
-                  <button
-                    key={option.key}
-                    type="button"
-                    onClick={() => setWindow(option.key)}
-                    className={cn(
-                      "h-8 rounded-[3px] border px-2.5 text-[10px] uppercase tracking-[0.12em] transition-colors",
-                      window === option.key
-                        ? "border-foreground bg-foreground text-background"
-                        : "border-border text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-
-              <span className="ml-auto text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                {shown.length}
-                {filtersActive(filters) ? ` of ${windowed.length}` : ""} games
-              </span>
+              <LineField value={manualLine} onChange={setManualLine} fallback={row.line} />
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border border-border px-3 py-2.5">
@@ -970,6 +927,7 @@ export default function PlayerProfile() {
                         : window === "season"
                           ? "this season"
                           : "last 10"}
+                    {` · ${shown.length} games`}
                   </p>
                   <p
                     className={cn(
