@@ -147,6 +147,11 @@ export function PlayerHistoryChart({
   const ticks: number[] = [];
   for (let tick = 0; tick <= axisMax; tick += step) ticks.push(tick);
   const statLabel = CATEGORY_LABELS[stat].toLowerCase();
+  // The Season window draws forty-odd bars in one row. Labels then sit on top
+  // of each other, so only every nth game keeps its logo and date, and the
+  // per-bar number is drawn for the active bar alone.
+  const dense = games.length > 16;
+  const labelEvery = dense ? Math.ceil(games.length / 8) : 1;
   const activeGame = active === null ? null : games[active];
   const activeScore = activeGame ? scoreParts(activeGame.score) : null;
   const activeRank = activeGame
@@ -268,19 +273,21 @@ export function PlayerHistoryChart({
                   </span>
                 </span>
               ) : null}
-              <span
-                className={cn(
-                  "pointer-events-none absolute left-1/2 -translate-x-1/2 text-[10px] font-medium tabular-nums transition-colors",
-                  tone === "favourable"
-                    ? "text-match-favorable-strong"
-                    : tone === "tough"
-                      ? "text-match-tough-strong"
-                      : "text-muted-foreground",
-                )}
-                style={{ bottom: height + 4 }}
-              >
-                {value}
-              </span>
+              {!dense || isActive ? (
+                <span
+                  className={cn(
+                    "pointer-events-none absolute left-1/2 -translate-x-1/2 text-[10px] font-medium tabular-nums transition-colors",
+                    tone === "favourable"
+                      ? "text-match-favorable-strong"
+                      : tone === "tough"
+                        ? "text-match-tough-strong"
+                        : "text-muted-foreground",
+                  )}
+                  style={{ bottom: height + 4 }}
+                >
+                  {value}
+                </span>
+              ) : null}
               <span
                 className={cn(
                   "w-full max-w-10 rounded-t-[2px] transition-opacity",
@@ -332,24 +339,32 @@ export function PlayerHistoryChart({
       <div className="mt-2 flex gap-2">
         <div className="w-7 shrink-0" />
         <div className="flex flex-1 gap-1.5 sm:gap-2">
-          {games.map((game) => (
-            <div
-              key={`label-${game.date}-${game.opponentId}`}
-              className="flex flex-1 flex-col items-center gap-1"
-            >
-              <img
-                src={LOGO(game.opponentAbbr)}
-                alt=""
-                className="size-4 opacity-80"
-                onError={(event) => {
-                  event.currentTarget.style.visibility = "hidden";
-                }}
-              />
-              <span className="text-[9px] uppercase tracking-[0.06em] text-muted-foreground">
-                {dayLabel(game.date)}
-              </span>
-            </div>
-          ))}
+          {games.map((game, index) => {
+            const shown =
+              index % labelEvery === 0 || index === games.length - 1;
+            return (
+              <div
+                key={`label-${game.date}-${game.opponentId}`}
+                className="flex min-w-0 flex-1 flex-col items-center gap-1"
+              >
+                {shown ? (
+                  <>
+                    <img
+                      src={LOGO(game.opponentAbbr)}
+                      alt=""
+                      className="size-4 opacity-80"
+                      onError={(event) => {
+                        event.currentTarget.style.visibility = "hidden";
+                      }}
+                    />
+                    <span className="whitespace-nowrap text-[9px] uppercase tracking-[0.06em] text-muted-foreground">
+                      {dayLabel(game.date)}
+                    </span>
+                  </>
+                ) : null}
+              </div>
+            );
+          })}
           {tonight ? (
             <div className="flex flex-1 flex-col items-center gap-1">
               <img

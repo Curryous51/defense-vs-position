@@ -664,7 +664,7 @@ function consensusLines(
 }
 
 /**
- * The profile page's game log: this season's recent games plus every game
+ * The profile page's game log: every game of this season plus every game
  * against the opponent, packed as tuples.
  *
  * Shared by the snapshot builder (the backend-free build ships the log inside
@@ -679,9 +679,9 @@ export function packPlayerGames(
   const played = logs
     .filter((entry) => new Date(entry.date).getTime() < tipoff)
     .sort((a, b) => b.date.localeCompare(a.date));
-  const recent = played
-    .filter((entry) => entry.season === options.currentSeason)
-    .slice(0, 12);
+  // The Season window on the profile draws the whole season, so the log is not
+  // trimmed to the last dozen games: every game this season is kept.
+  const recent = played.filter((entry) => entry.season === options.currentSeason);
   const vsOpponent = played
     .filter((entry) => entry.opponentId === options.opponentId)
     .slice(0, 8);
@@ -699,9 +699,7 @@ export function packPlayerGames(
     merged.push(entry);
   }
 
-  return merged
-    .slice(0, 18)
-    .map((entry): GameLine => [
+  return merged.map((entry): GameLine => [
       entry.date,
       entry.opponentId,
       entry.opponentAbbr ?? "—",

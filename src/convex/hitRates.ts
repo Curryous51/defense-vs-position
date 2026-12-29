@@ -26,8 +26,8 @@ export const current = internalQuery({
 });
 
 /**
- * Recent games plus every game against tonight's opponent, for the profile
- * chart. Read per player so the shared board payload stays small.
+ * Every game this season plus every game against tonight's opponent, for the
+ * profile chart. Read per player so the shared board payload stays small.
  */
 export const playerHistory = query({
   args: {
