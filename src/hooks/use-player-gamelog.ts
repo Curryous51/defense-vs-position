@@ -124,6 +124,16 @@ function parse(data: EspnGamelog): GameLineFields[] {
  * ESPN game log for one player and season. Only fetched when asked for, so
  * board players keep using the snapshot they already have.
  */
+export async function fetchPlayerGames(
+  playerId: string,
+  season: number,
+): Promise<GameLineFields[]> {
+  const response = await fetch(
+    `${GAMELOG}/${encodeURIComponent(playerId)}/gamelog?season=${season}`,
+  );
+  return response.ok ? parse(await response.json()) : [];
+}
+
 export function usePlayerGamelog(
   playerId: string | undefined,
   season: number,
@@ -141,10 +151,9 @@ export function usePlayerGamelog(
     let active = true;
     setLoading(true);
     setGames([]);
-    fetch(`${GAMELOG}/${encodeURIComponent(playerId)}/gamelog?season=${season}`)
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: EspnGamelog | null) => {
-        if (active) setGames(data ? parse(data) : []);
+    fetchPlayerGames(playerId, season)
+      .then((data) => {
+        if (active) setGames(data);
       })
       .catch(() => {
         if (active) setGames([]);

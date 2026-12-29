@@ -339,7 +339,7 @@ export default function PlayerProfile() {
     teamId ? (board.context?.ranks[teamId]?.[position]?.[stat] ?? null) : null;
   const tonightRank = row ? row.rank : rankFor(opponentId);
 
-  const { controls, active, filtered } = useTeammateSplit(
+  const { controls, active, filtered, summary, reset } = useTeammateSplit(
     dvp, row?.teamId ?? starter?.team?.id ?? "", playerId ?? "",
     games, currentSeason, stat, line, board.history,
   );
@@ -578,7 +578,7 @@ export default function PlayerProfile() {
               </span>
             </div>
 
-            {controls}
+            <div className="mt-4 flex flex-wrap gap-2">{controls}{summary}</div>
             {line === null ? (
               <p className="mt-4 border border-dashed border-border px-3 py-2.5 text-[11px] leading-5 text-muted-foreground">
                 This player has no quoted line. Type one above to see how often
@@ -646,7 +646,7 @@ export default function PlayerProfile() {
                 <p className="mt-6 px-4 py-10 text-center text-[12px] text-muted-foreground">
                   Loading game log…
                 </p>
-              ) : games.length ? (
+              ) : active && !filtered.length ? null : games.length ? (
                 <div className="mt-6">
                   <PlayerHistoryChart
                     games={shown}
@@ -882,6 +882,7 @@ export default function PlayerProfile() {
                 }
                 hint="1-30"
               />
+              <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() =>
@@ -905,18 +906,20 @@ export default function PlayerProfile() {
               >
                 Similar matchups ±{SIMILAR_RANK_SPAN}
               </button>
-              {filtersActive(filters) ? (
+                {controls}
+              </div>
+              {filtersActive(filters) || active ? (
                 <button
                   type="button"
-                  onClick={() => setFilters(NO_FILTERS)}
+                  onClick={() => { setFilters(NO_FILTERS); reset(); }}
                   className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
                 >
                   Clear
                 </button>
               ) : null}
+              {summary}
             </div>
 
-            {controls}
             <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
               <Sample
                 label="Last 5"
@@ -978,7 +981,7 @@ export default function PlayerProfile() {
                 <p className="mt-6 px-4 py-10 text-center text-[12px] text-muted-foreground">
                   Loading game log…
                 </p>
-              ) : games.length ? (
+              ) : active && !filtered.length ? null : games.length ? (
                 <div className="mt-6">
                   <PlayerHistoryChart
                     games={shown}

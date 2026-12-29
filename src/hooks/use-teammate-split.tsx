@@ -1,7 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { CATEGORY_LABELS, type Snapshot, type StatKey } from "@/lib/dvp";
 import { type GameLine, type GameLineFields } from "@/lib/hit-rate";
-import { usePlayerGamelog } from "@/hooks/use-player-gamelog";
+import { fetchPlayerGames } from "@/hooks/use-player-gamelog";
 
 type Side = "With" | "Without";
 const dateKey = new Intl.DateTimeFormat("en-CA", {
@@ -11,29 +16,28 @@ const dateKey = new Intl.DateTimeFormat("en-CA", {
   day: "2-digit",
 });
 const day = (iso: string) => dateKey.format(new Date(iso));
+type Dates = Record<string, Set<string>>;
 
-export function splitGames(
+export function filterTeammates(
   games: GameLineFields[],
   player: string,
-  mate: string,
+  selected: string[],
+  side: Side,
   boxes: Record<string, string[]> | undefined,
-  dates: Set<string> | null,
+  dates: Dates,
 ) {
-  const groups: { With: GameLineFields[]; Without: GameLineFields[] } = {
-    With: [],
-    Without: [],
-  };
-  for (const game of games) {
+  if (!selected.length) return games;
+  return games.filter((game) => {
     const key = day(game.date);
     const ids = boxes?.[key];
-    if (boxes && !ids?.includes(player)) continue;
-    if (!ids && !dates) continue;
-    const together = ids
-      ? ids.includes(mate)
-      : dates?.has(key + ":" + game.opponentId);
-    groups[together ? "With" : "Without"].push(game);
-  }
-  return groups;
+    if (boxes && !ids?.includes(player)) return false;
+    return selected.every((id) => {
+      const appeared = ids
+        ? ids.includes(id)
+        : dates[id]?.has(key + ":" + game.opponentId);
+      return appeared === (side === "With");
+    });
+  });
 }
 
 export function useTeammateSplit(
@@ -46,142 +50,188 @@ export function useTeammateSplit(
   line: number | null,
   history?: Record<string, GameLine[]>,
 ) {
-  const [choice, choose] = useState({
-    player: "",
-    id: "",
-    side: null as Side | null,
-  });
+  const initial = { player, side: "With" as Side, ids: [] as string[] };
+  const [choice, setChoice] = useState(initial);
   const roster = [...(dvp.lineups[team] ?? []), ...(dvp.bench?.[team] ?? [])];
   const options = roster.filter((p) => p.id !== player);
-  const mate =
-    choice.player === player
-      ? options.find((p) => p.id === choice.id)
-      : undefined;
+  const { ids, side } = choice.player === player ? choice : initial;
+  const selected = options.filter((p) => ids.includes(p.id));
+  const active = selected.length > 0;
   const boxes = dvp.appearances?.[team];
-  const inSeason = (date: string) => {
-    const d = new Date(date);
+  const inSeason = (iso: string) => {
+    const d = new Date(iso);
     return d.getUTCFullYear() + Number(d.getUTCMonth() >= 8) === season;
   };
   const played = games.filter((g) => inSeason(g.date) && g.minutes > 0);
-  const logs = mate ? history?.[mate.id] : undefined;
-  const remote = usePlayerGamelog(mate?.id, season, !!mate && !boxes && !logs);
-  // Before the first box-score sync, only use logs matching the roster's season totals.
-  const dates = new Set(
-    logs
-      ? logs
+  const dates: Dates = {};
+  const [remote, setRemote] = useState<Record<string, string[]>>({});
+  const needed: string[] = [];
+  if (!boxes)
+    for (const mate of selected) {
+      const local = new Set(
+        (history?.[mate.id] ?? [])
           .filter((g) => inSeason(g[0]) && g[4] > 0)
-          .map((g) => day(g[0]) + ":" + g[1])
-      : remote.games
-          .filter((g) => inSeason(g.date) && g.minutes > 0)
-          .map((g) => day(g.date) + ":" + g.opponentId),
-  );
-  const complete =
-    mate &&
-    dates.size === mate.games &&
-    dates.size > 0 &&
-    roster.find((p) => p.id === player)?.games === played.length;
-  const groups = splitGames(
-    played,
-    player,
-    mate?.id ?? "",
-    boxes,
-    complete ? dates : null,
-  );
-  const covered = groups.With.length + groups.Without.length;
-  const active = mate && covered ? choice.side : null;
+          .map((g) => day(g[0]) + ":" + g[1]),
+      );
+      const key = season + ":" + mate.id;
+      if (local.size !== mate.games && !remote[key]) needed.push(mate.id);
+      const verified = local.size === mate.games ? local : new Set(remote[key]);
+      if (verified.size && verified.size === mate.games)
+        dates[mate.id] = verified;
+    }
+  const missing = needed.join(",");
+  useEffect(() => {
+    if (!missing) return;
+    let cancelled = false;
+    void Promise.all(
+      missing.split(",").map(async (id) => {
+        const rows = await fetchPlayerGames(id, season).catch(() => []);
+        return [
+          season + ":" + id,
+          rows
+            .filter((g) => g.minutes > 0)
+            .map((g) => day(g.date) + ":" + g.opponentId),
+        ] as const;
+      }),
+    ).then((entries) => {
+      if (!cancelled)
+        setRemote((prev) => ({ ...prev, ...Object.fromEntries(entries) }));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [missing, season]);
+  const ready = boxes
+    ? played.some((g) => boxes[day(g.date)]?.includes(player))
+    : roster.find((p) => p.id === player)?.games === played.length &&
+      selected.every((p) => dates[p.id]);
+  const filtered = !active
+    ? games
+    : ready
+      ? filterTeammates(
+          played,
+          player,
+          selected.map((p) => p.id),
+          side,
+          boxes,
+          dates,
+        )
+      : [];
+  const reset = () => setChoice(initial);
+  const select = (id: string) =>
+    setChoice({
+      player,
+      side,
+      ids: ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id],
+    });
   const controls = options.length ? (
-    <section className="mt-4 border border-border p-3">
-      <div className="flex flex-wrap items-center gap-3">
-        <label
-          htmlFor="teammate"
-          className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground"
-        >
-          With / Without
-        </label>
-        <select
-          id="teammate"
-          className="max-w-full border border-border bg-background px-2 py-1.5 text-xs"
-          value={mate?.id ?? ""}
-          onChange={(e) => choose({ player, id: e.target.value, side: null })}
-        >
-          <option value="">Select teammate</option>
-          {options.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.name}
-              {p.injuryStatus ? " · " + p.injuryStatus : ""}
-            </option>
-          ))}
-        </select>
-        {mate && (
+    <div className="flex flex-wrap items-center gap-2">
+      <div
+        role="group"
+        aria-label="Teammate availability"
+        className="inline-flex"
+      >
+        {(["With", "Without"] as const).map((mode) => (
           <button
             type="button"
-            className="ml-auto text-xs underline"
-            onClick={() => choose({ player, id: "", side: null })}
+            key={mode}
+            aria-pressed={side === mode}
+            onClick={() => setChoice({ player, side: mode, ids })}
+            className="h-7 border border-border px-2 text-[9px] uppercase tracking-[0.12em] first:rounded-l-[3px] last:rounded-r-[3px] aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
           >
-            Clear
+            {mode}
           </button>
-        )}
-      </div>
-      {mate &&
-        (covered ? (
-          <>
-            <p className="mt-3 text-[11px] text-muted-foreground">
-              This season · {CATEGORY_LABELS[stat]}
-              {line !== null ? " · Over " + line : ""} · {covered} of{" "}
-              {played.length} games matched. Select a split to filter the chart
-              and hit rates.
-            </p>
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              {(["With", "Without"] as const).map((side) => {
-                const list = groups[side];
-                const values = list.map((g) => g[stat]);
-                const decisions = values.filter((v) => v !== line);
-                const hits =
-                  line === null ? 0 : decisions.filter((v) => v > line).length;
-                return (
-                  <button
-                    type="button"
-                    key={side}
-                    disabled={!list.length}
-                    aria-pressed={active === side}
-                    onClick={() =>
-                      choose({ ...choice, side: active === side ? null : side })
-                    }
-                    className="border border-border p-3 text-left text-xs tabular-nums hover:border-foreground aria-pressed:border-foreground aria-pressed:bg-muted disabled:opacity-60"
-                  >
-                    <span className="block font-medium">
-                      {side} · {list.length}{" "}
-                      {list.length === 1 ? "game" : "games"}
-                    </span>
-                    <span className="mt-1 block">
-                      {list.length
-                        ? (
-                            values.reduce((a, b) => a + b, 0) / list.length
-                          ).toFixed(1) + " avg"
-                        : "—"}
-                      {line !== null && decisions.length > 0
-                        ? " · " +
-                          Math.round((hits * 100) / decisions.length) +
-                          "% over (" +
-                          hits +
-                          "/" +
-                          decisions.length +
-                          ")"
-                        : ""}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </>
-        ) : (
-          <p className="mt-2 text-xs text-muted-foreground">
-            {remote.loading
-              ? "Loading teammate games…"
-              : "No verified games available for this split."}
-          </p>
         ))}
-    </section>
+      </div>
+      <Popover>
+        <PopoverTrigger
+          className="h-7 max-w-48 truncate rounded-[3px] border border-border px-2 text-[11px]"
+          title={selected.map((p) => p.name).join(", ")}
+        >
+          {selected.length === 1
+            ? selected[0].name
+            : active
+              ? selected.length + " teammates"
+              : "Select teammates"}{" "}
+          ▾
+        </PopoverTrigger>
+        <PopoverContent align="start" className="max-w-[90vw] p-3 text-xs">
+          <div className="mb-2 flex justify-between gap-2">
+            <span>
+              {side === "With"
+                ? "All selected players played"
+                : "None of the selected players played"}
+            </span>
+            <button
+              type="button"
+              onClick={() => setChoice({ player, side, ids: [] })}
+              className="underline"
+            >
+              Clear
+            </button>
+          </div>
+          {options.map((p) => (
+            <label
+              key={p.id}
+              className="flex cursor-pointer items-center gap-2 py-1.5"
+            >
+              <input
+                type="checkbox"
+                checked={ids.includes(p.id)}
+                onChange={() => select(p.id)}
+              />
+              {p.name}
+              <span className="ml-auto text-[10px] text-muted-foreground">
+                {p.injuryStatus}
+              </span>
+            </label>
+          ))}
+        </PopoverContent>
+      </Popover>
+    </div>
   ) : null;
-  return { controls, active, filtered: active ? groups[active] : games };
+  const decisions =
+    line === null ? [] : filtered.filter((g) => g[stat] !== line);
+  const hits =
+    line === null ? 0 : decisions.filter((g) => g[stat] > line).length;
+  const summary = active ? (
+    <div className="flex w-full flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+      {selected.map((p) => (
+        <button
+          key={p.id}
+          type="button"
+          onClick={() => select(p.id)}
+          aria-label={"Remove " + p.name}
+          className="rounded-sm bg-muted px-2 py-1"
+        >
+          {p.name} ×
+        </button>
+      ))}
+      {missing
+        ? "Loading teammate games…"
+        : !ready
+          ? "Teammate game records unavailable"
+          : filtered.length
+            ? "Season · " +
+              filtered.length +
+              " games · " +
+              (
+                filtered.reduce((sum, g) => sum + g[stat], 0) / filtered.length
+              ).toFixed(1) +
+              " " +
+              CATEGORY_LABELS[stat] +
+              " avg" +
+              (decisions.length
+                ? " · " +
+                  Math.round((100 * hits) / decisions.length) +
+                  "% over (" +
+                  hits +
+                  "/" +
+                  decisions.length +
+                  ")"
+                : "")
+            : "No matching games this season"}
+    </div>
+  ) : null;
+  return { controls, active, filtered, summary, reset };
 }
