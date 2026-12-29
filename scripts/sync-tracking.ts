@@ -27,6 +27,7 @@
  *
  * Usage: bun scripts/sync-tracking.ts [--force] [--limit=N] [--all]
  *
+ *   --archive=2025-26  backfill one completed season into public/tracking-history/2026.json
  *   --force    refetch every date, including ones already in public/tracking.json
  *   --limit=N  fetch at most N missing dates, newest first (default 7)
  *   --all      fetch every missing date in one go, for a one-off backfill
@@ -40,6 +41,7 @@
  *
  * After it finishes: git add public/tracking.json && git commit && git push.
  */
+import { archiveSeason, type FeedRow } from "./archive-tracking";
 import { execFile } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -280,6 +282,7 @@ async function fetchMeasure(
   measure: "Passing" | "Rebounding",
   date: string,
   season: string,
+  seasonType = "Regular Season",
 ): Promise<ResultSet> {
   const params = new URLSearchParams({
     LeagueID: "00",
@@ -287,7 +290,7 @@ async function fetchMeasure(
     PlayerOrTeam: "Player",
     PtMeasureType: measure,
     Season: season,
-    SeasonType: "Regular Season",
+    SeasonType: seasonType,
     DateFrom: nbaDateParam(date),
     DateTo: nbaDateParam(date),
     LastNGames: "0",
@@ -397,6 +400,7 @@ async function getJson<T>(url: string, attempts = 3): Promise<T> {
 async function fetchSeasonDates(
   teamIds: string[],
   seasonYear: number,
+  targetSeason = season,
 ): Promise<Set<string> | null> {
   const answers = await Promise.allSettled(
     teamIds.map((teamId) =>
@@ -417,7 +421,7 @@ async function fetchSeasonDates(
       if (event.season?.type !== undefined && event.season.type !== 2) continue;
       if (event.competitions?.[0]?.status?.type?.state !== "post") continue;
       const date = easternDate(event.date);
-      if (seasonOf(date) === season) dates.add(date);
+      if (seasonOf(date) === targetSeason) dates.add(date);
     }
   }
   return answered ? dates : null;
@@ -505,6 +509,30 @@ function matchPlayer(name: string, teamAbbr: string): string | null {
 }
 
 const teamIds = [...abbrs.keys()];
+const archiveArg = process.argv.find((arg) => arg.startsWith("--archive="));
+if (archiveArg) {
+  const target = archiveArg.split("=")[1];
+  const year = Number(target.slice(0, 4)) + 1;
+  if (!/^20\d{2}-\d{2}$/.test(target) || seasonOf(year + "-01-01") !== target || target >= season) {
+    throw new Error("Choose a completed season, e.g. --archive=2025-26");
+  }
+  const days = await fetchSeasonDates(teamIds, year, target);
+  if (!days?.size) throw new Error("No historical schedule for " + target);
+  await archiveSeason(year, [...days], async (date, measure) => {
+    let set = await fetchMeasure(measure, date, target);
+    // Cup finals appear in ESPN schedules but use a separate NBA season type.
+    if (!set.rowSet.length && date.slice(5, 7) === "12") {
+      await sleep(700);
+      set = await fetchMeasure(measure, date, target, "IST");
+    }
+    const cols = ["PLAYER_ID", "PLAYER_NAME", "TEAM_ABBREVIATION",
+      measure === "Passing" ? "POTENTIAL_AST" : "REB_CHANCES"].map(k => column(set,k));
+    if (cols.includes(-1)) throw new Error("Missing tracking column for " + date);
+    await sleep(700);
+    return set.rowSet.map(row => cols.map(i => row[i]) as FeedRow);
+  });
+  process.exit(0);
+}
 const seasonYear = 2000 + Number(season.slice(-2));
 const scheduled = teamIds.length
   ? await fetchSeasonDates(teamIds, seasonYear)

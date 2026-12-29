@@ -273,7 +273,6 @@ export default function PlayerProfile() {
   const back = backTarget((location.state as { from?: string } | null)?.from);
   const { data: board } = useHitRateBoard();
   const { data: dvp } = useDvpSnapshot();
-  const tracking = useTracking();
   const [searchParams, setSearchParams] = useSearchParams();
   // The dashboard links straight to the prop that was clicked, so the assists
   // row opens assists instead of whichever prop happens to sort first.
@@ -469,6 +468,14 @@ export default function PlayerProfile() {
     }
     return { hits, n };
   }, [shown, stat, line]);
+  // Fetch only the archived seasons represented in this chart.
+  const trackingSeasons = stat === "ast" || stat === "reb"
+    ? [...new Set(shown.map(game => seasonOf(game.date)))]
+        .filter(year => year < currentSeason && year >= 2024)
+        .sort().join(",")
+    : "";
+  const tracking = useTracking(playerId, row?.name ?? starter?.player.name ?? "", trackingSeasons);
+
   const tonight =
     opponentId && opponentAbbr && tonightRank !== null
       ? { opponentId, opponentAbbr, rank: tonightRank }
@@ -659,7 +666,7 @@ export default function PlayerProfile() {
                       position={position}
                       context={board.context}
                       tonight={window === "h2h" ? null : tonight}
-                      tracking={playerId ? tracking?.players[playerId] : undefined}
+                      tracking={tracking}
                     />
                   </div>
                 ) : (
@@ -961,9 +968,7 @@ export default function PlayerProfile() {
                       position={position}
                       context={board.context}
                       tonight={window === "h2h" ? null : tonight}
-                      tracking={
-                        playerId ? tracking?.players[playerId] : undefined
-                      }
+                      tracking={tracking}
                     />
                   </div>
                 ) : (

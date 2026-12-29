@@ -129,7 +129,7 @@ export function PlayerHistoryChart({
     const sample = trackingRow(tracking, game.date);
     if (!sample) return null;
     const total = stat === "ast" ? sample[0] : stat === "reb" ? sample[1] : 0;
-    return total > game[stat] ? total : null;
+    return total != null && total > game[stat] ? total : null;
   };
   const potentials = games.map(potentialOf);
   // A readable y-axis per market: points and PRA in fives, assists and
@@ -161,19 +161,18 @@ export function PlayerHistoryChart({
   const activeAllowed = activeGame
     ? (context?.allowed[activeGame.opponentId]?.[position]?.[stat] ?? null)
     : null;
-  // Tracking is only pulled for assists and rebounds, and only for games the
-  // local sync has seen: potential assists and rebound chances.
+  // Missing tracking values remain distinct from recorded zeroes.
   const activeTracking = activeGame
     ? trackingRow(tracking, activeGame.date)
     : undefined;
   const trackingLine = activeGame
-    ? stat === "ast" && activeTracking && activeTracking[0] > 0
+    ? stat === "ast" && activeTracking?.[0] != null
       ? {
           label: "Potential assists",
           total: activeTracking[0],
           made: activeGame.ast,
         }
-      : stat === "reb" && activeTracking && activeTracking[1] > 0
+      : stat === "reb" && activeTracking?.[1] != null
         ? {
             label: "Rebound chances",
             total: activeTracking[1],
@@ -471,7 +470,7 @@ export function PlayerHistoryChart({
             <div className="mt-2 border-t border-border pt-2">
               <BoxLine
                 label={trackingLine.label}
-                value={`${trackingLine.total} · ${Math.round(
+                value={trackingLine.total === 0 ? "0" : `${trackingLine.total} · ${Math.round(
                   (trackingLine.made / trackingLine.total) * 100,
                 )}%`}
               />
