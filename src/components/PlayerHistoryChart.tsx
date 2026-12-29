@@ -147,9 +147,10 @@ export function PlayerHistoryChart({
   const ticks: number[] = [];
   for (let tick = 0; tick <= axisMax; tick += step) ticks.push(tick);
   const statLabel = CATEGORY_LABELS[stat].toLowerCase();
-  // The Season window draws forty-odd bars in one row. Labels then sit on top
-  // of each other, so only every nth game keeps its logo and date, and the
-  // per-bar number is drawn for the active bar alone.
+  // The Season window draws forty-odd bars in one row. The logos and dates
+  // then sit on top of each other, so only every nth game keeps its logo and
+  // date. The value stays on every bar, one size down, so the numbers still
+  // fit the narrow columns.
   const dense = games.length > 16;
   const labelEvery = dense ? Math.ceil(games.length / 8) : 1;
   const activeGame = active === null ? null : games[active];
@@ -273,21 +274,20 @@ export function PlayerHistoryChart({
                   </span>
                 </span>
               ) : null}
-              {!dense || isActive ? (
-                <span
-                  className={cn(
-                    "pointer-events-none absolute left-1/2 -translate-x-1/2 text-[10px] font-medium tabular-nums transition-colors",
-                    tone === "favourable"
-                      ? "text-match-favorable-strong"
-                      : tone === "tough"
-                        ? "text-match-tough-strong"
-                        : "text-muted-foreground",
-                  )}
-                  style={{ bottom: height + 4 }}
-                >
-                  {value}
-                </span>
-              ) : null}
+              <span
+                className={cn(
+                  "pointer-events-none absolute left-1/2 -translate-x-1/2 font-medium tabular-nums transition-colors",
+                  dense ? "text-[9px] leading-none" : "text-[10px]",
+                  tone === "favourable"
+                    ? "text-match-favorable-strong"
+                    : tone === "tough"
+                      ? "text-match-tough-strong"
+                      : "text-muted-foreground",
+                )}
+                style={{ bottom: height + (dense ? 3 : 4) }}
+              >
+                {value}
+              </span>
               <span
                 className={cn(
                   "w-full max-w-10 rounded-t-[2px] transition-opacity",
