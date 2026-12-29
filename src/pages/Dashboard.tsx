@@ -1,15 +1,6 @@
 import { AppShell } from "@/components/AppShell";
 import { MatchupBoard } from "@/components/MatchupBoard";
-import { TeamBadge } from "@/components/TeamBadge";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useDvpSnapshot, useNow } from "@/hooks/use-dvp-snapshot";
 import {
   applyInjuryReport,
@@ -24,7 +15,6 @@ import {
   gameTime,
   groupedMatchups,
   matchupShort,
-  teamById,
   upcomingMatchups,
 } from "@/lib/dvp";
 import { useMemo, useState } from "react";
@@ -116,8 +106,10 @@ export default function Dashboard() {
     );
   }
 
-  const away = teamById(data, game.away);
-  const home = teamById(data, game.home);
+  const dayIndex = groups.findIndex(({ games }) =>
+    games.some((option) => option.id === game.id),
+  );
+  const slate = groups[dayIndex];
 
   return (
     <AppShell season={data.meta.season}>
@@ -154,59 +146,54 @@ export default function Dashboard() {
             </p>
           ) : null}
 
-          <div className="flex flex-col gap-4 border-y border-border py-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4">
-              {away && home ? (
-                <div className="flex items-center gap-2">
-                  <TeamBadge team={away} className="size-7" />
-                  <span className="text-[11px] text-muted-foreground">at</span>
-                  <TeamBadge team={home} className="size-7" />
-                </div>
-              ) : null}
-              <div>
-                <p className="text-[13px] font-medium leading-tight">
-                  {gameLongDate(game.date)}
-                </p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                  {gameTime(game.date)} · {data.meta.gamesSampled} games read ·
-                  synced daily
-                </p>
-              </div>
-            </div>
-
-            <label className="flex w-full flex-col gap-1.5 sm:w-[19rem]">
-              <span className="text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
-                Upcoming games
-              </span>
-              <Select value={game.id} onValueChange={selectGame}>
-                <SelectTrigger className="h-9 w-full rounded-[3px] border-border bg-background text-[13px] shadow-none focus-visible:ring-1">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent
-                  align="end"
-                  position="popper"
-                  className="max-h-[22rem] rounded-[3px]"
+          <section aria-label="Upcoming games" className="border-y border-border py-3">
+            <div className="mb-2.5 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous game date"
+                  disabled={dayIndex === 0}
+                  onClick={() => selectGame(groups[dayIndex - 1].games[0].id)}
+                  className="grid size-7 place-items-center rounded-[3px] border border-border hover:border-foreground disabled:opacity-30"
                 >
-                  {groups.map((group) => (
-                    <SelectGroup key={group.day}>
-                      <SelectLabel className="text-[9px] uppercase tracking-[0.16em]">
-                        {group.day}
-                      </SelectLabel>
-                      {group.games.map((option) => (
-                        <SelectItem
-                          key={option.id}
-                          value={option.id}
-                          className="text-[13px]"
-                        >
-                          {matchupShort(data, option)} · {gameTime(option.date)}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  ))}
-                </SelectContent>
-              </Select>
-            </label>
-          </div>
+                  <ChevronLeft size={14} />
+                </button>
+                <h2 aria-live="polite" className="text-xs font-medium sm:text-[13px]">
+                  {gameLongDate(game.date)}
+                </h2>
+                <button
+                  type="button"
+                  aria-label="Next game date"
+                  disabled={dayIndex === groups.length - 1}
+                  onClick={() => selectGame(groups[dayIndex + 1].games[0].id)}
+                  className="grid size-7 place-items-center rounded-[3px] border border-border hover:border-foreground disabled:opacity-30"
+                >
+                  <ChevronRight size={14} />
+                </button>
+              </div>
+              <span className="text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+                {slate.games.length} {slate.games.length === 1 ? "game" : "games"}
+              </span>
+            </div>
+            <div role="group" aria-label={slate.day} className="grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-1.5">
+              {slate.games.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={game.id === option.id}
+                  onClick={() => selectGame(option.id)}
+                  className="flex flex-col items-center gap-1 rounded-[3px] border border-border px-1 py-2 transition-colors hover:border-foreground/60 focus-visible:outline-offset-2 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+                >
+                  <span className="whitespace-nowrap text-[12px] font-medium">
+                    {matchupShort(data, option)}
+                  </span>
+                  <time dateTime={option.date} className="whitespace-nowrap text-[10px] tabular-nums opacity-75">
+                    {gameTime(option.date)}
+                  </time>
+                </button>
+              ))}
+            </div>
+          </section>
 
           <MatchupBoard game={game} data={data} />
 
