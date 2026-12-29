@@ -657,7 +657,7 @@ export default function PlayerProfile() {
               )}
             </div>
 
-            <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:[&_svg[role=img]]:w-[58%]">
+            <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
               <PlayTypeBreakdown
                 playerId={starter.player.id}
                 opponentAbbr={opponentAbbr}
@@ -989,7 +989,7 @@ export default function PlayerProfile() {
               )}
             </div>
 
-            <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:[&_svg[role=img]]:w-[58%]">
+            <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
               <PlayTypeBreakdown
                 playerId={row.playerId}
                 opponentAbbr={row.opponentAbbr}
