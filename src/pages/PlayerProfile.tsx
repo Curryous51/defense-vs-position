@@ -1,3 +1,4 @@
+import { KeyDefense } from "@/components/KeyDefense";
 import { useTeammateSplit } from "@/hooks/use-teammate-split";
 import { SimilarPosition } from "@/components/SimilarPosition";
 import { AppShell } from "@/components/AppShell";
@@ -610,59 +611,62 @@ export default function PlayerProfile() {
               </div>
             )}
 
-            <div className="mt-6 border border-border p-4 sm:p-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  {CATEGORY_LABELS[stat]}
-                  {line === null ? "" : ` · over ${line}`} ·{" "}
-                  {window === "h2h"
-                    ? `vs ${opponentAbbr}`
-                    : window === "l5"
-                      ? "last 5"
-                      : window === "season"
-                        ? "this season"
-                        : "last 10"}
-                </p>
-                <p
-                  className={cn(
-                    "text-sm font-medium tabular-nums",
-                    line === null ? "text-muted-foreground" : hitRateTone(chartSample),
-                  )}
-                >
-                  {line === null ? (
-                    "No line"
-                  ) : (
-                    <>
-                      {hitRateLabel(chartSample)}{" "}
-                      <span className="text-[10px] font-normal text-muted-foreground">
-                        {chartSample.hits}/{chartSample.n}
-                      </span>
-                    </>
-                  )}
-                </p>
-              </div>
-
-              {loading ? (
-                <p className="mt-6 px-4 py-10 text-center text-[12px] text-muted-foreground">
-                  Loading game log…
-                </p>
-              ) : active && !filtered.length ? null : games.length ? (
-                <div className="mt-6">
-                  <PlayerHistoryChart
-                    games={shown}
-                    line={line}
-                    stat={stat}
-                    position={position}
-                    context={board.context}
-                    tonight={window === "h2h" ? null : tonight}
-                    tracking={playerId ? tracking?.players[playerId] : undefined}
-                  />
+            <div className={opponentId ? "mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]" : "mt-6"}>
+              <div className="min-w-0 border border-border p-4 sm:p-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                    {CATEGORY_LABELS[stat]}
+                    {line === null ? "" : ` · over ${line}`} ·{" "}
+                    {window === "h2h"
+                      ? `vs ${opponentAbbr}`
+                      : window === "l5"
+                        ? "last 5"
+                        : window === "season"
+                          ? "this season"
+                          : "last 10"}
+                  </p>
+                  <p
+                    className={cn(
+                      "text-sm font-medium tabular-nums",
+                      line === null ? "text-muted-foreground" : hitRateTone(chartSample),
+                    )}
+                  >
+                    {line === null ? (
+                      "No line"
+                    ) : (
+                      <>
+                        {hitRateLabel(chartSample)}{" "}
+                        <span className="text-[10px] font-normal text-muted-foreground">
+                          {chartSample.hits}/{chartSample.n}
+                        </span>
+                      </>
+                    )}
+                  </p>
                 </div>
-              ) : (
-                <p className="mt-6 border border-dashed border-border px-4 py-10 text-center text-[12px] leading-5 text-muted-foreground">
-                  No game log found for this player yet.
-                </p>
-              )}
+  
+                {loading ? (
+                  <p className="mt-6 px-4 py-10 text-center text-[12px] text-muted-foreground">
+                    Loading game log…
+                  </p>
+                ) : active && !filtered.length ? null : games.length ? (
+                  <div className="mt-6">
+                    <PlayerHistoryChart
+                      games={shown}
+                      line={line}
+                      stat={stat}
+                      position={position}
+                      context={board.context}
+                      tonight={window === "h2h" ? null : tonight}
+                      tracking={playerId ? tracking?.players[playerId] : undefined}
+                    />
+                  </div>
+                ) : (
+                  <p className="mt-6 border border-dashed border-border px-4 py-10 text-center text-[12px] leading-5 text-muted-foreground">
+                    No game log found for this player yet.
+                  </p>
+                )}
+              </div>
+              {opponentId && <KeyDefense key={opponentId} id={opponentId} abbr={opponentAbbr} stat={stat} />}
             </div>
 
             <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
@@ -951,57 +955,60 @@ export default function PlayerProfile() {
               />
             </div>
 
-            <div className="mt-6 border border-border p-4 sm:p-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  {CATEGORY_LABELS[stat]}
-                  {line === null ? "" : ` · over ${line}`} ·{" "}
-                  {window === "h2h"
-                    ? `vs ${row.opponentAbbr}`
-                    : window === "l5"
-                      ? "last 5"
-                      : window === "season"
-                        ? "this season"
-                        : "last 10"}
-                </p>
-                <p
-                  className={cn(
-                    "text-sm font-medium tabular-nums",
-                    hitRateTone(chartSample),
-                  )}
-                >
-                  {hitRateLabel(chartSample)}{" "}
-                  <span className="text-[10px] font-normal text-muted-foreground">
-                    {chartSample.hits}/{chartSample.n}
-                  </span>
-                </p>
-              </div>
-
-              {loading ? (
-                <p className="mt-6 px-4 py-10 text-center text-[12px] text-muted-foreground">
-                  Loading game log…
-                </p>
-              ) : active && !filtered.length ? null : games.length ? (
-                <div className="mt-6">
-                  <PlayerHistoryChart
-                    games={shown}
-                    line={line}
-                    stat={stat}
-                    position={position}
-                    context={board.context}
-                    tonight={window === "h2h" ? null : tonight}
-                    tracking={
-                      playerId ? tracking?.players[playerId] : undefined
-                    }
-                  />
+            <div className={opponentId ? "mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]" : "mt-6"}>
+              <div className="min-w-0 border border-border p-4 sm:p-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                    {CATEGORY_LABELS[stat]}
+                    {line === null ? "" : ` · over ${line}`} ·{" "}
+                    {window === "h2h"
+                      ? `vs ${row.opponentAbbr}`
+                      : window === "l5"
+                        ? "last 5"
+                        : window === "season"
+                          ? "this season"
+                          : "last 10"}
+                  </p>
+                  <p
+                    className={cn(
+                      "text-sm font-medium tabular-nums",
+                      hitRateTone(chartSample),
+                    )}
+                  >
+                    {hitRateLabel(chartSample)}{" "}
+                    <span className="text-[10px] font-normal text-muted-foreground">
+                      {chartSample.hits}/{chartSample.n}
+                    </span>
+                  </p>
                 </div>
-              ) : (
-                <p className="mt-6 border border-dashed border-border px-4 py-10 text-center text-[12px] leading-5 text-muted-foreground">
-                  Game logs arrive with the next data refresh. The hit rates
-                  above are already final; the game-by-game chart fills in after
-                  the board rebuilds.
-                </p>
-              )}
+  
+                {loading ? (
+                  <p className="mt-6 px-4 py-10 text-center text-[12px] text-muted-foreground">
+                    Loading game log…
+                  </p>
+                ) : active && !filtered.length ? null : games.length ? (
+                  <div className="mt-6">
+                    <PlayerHistoryChart
+                      games={shown}
+                      line={line}
+                      stat={stat}
+                      position={position}
+                      context={board.context}
+                      tonight={window === "h2h" ? null : tonight}
+                      tracking={
+                        playerId ? tracking?.players[playerId] : undefined
+                      }
+                    />
+                  </div>
+                ) : (
+                  <p className="mt-6 border border-dashed border-border px-4 py-10 text-center text-[12px] leading-5 text-muted-foreground">
+                    Game logs arrive with the next data refresh. The hit rates
+                    above are already final; the game-by-game chart fills in after
+                    the board rebuilds.
+                  </p>
+                )}
+              </div>
+              {opponentId && <KeyDefense key={opponentId} id={opponentId} abbr={opponentAbbr} stat={stat} />}
             </div>
 
             <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">

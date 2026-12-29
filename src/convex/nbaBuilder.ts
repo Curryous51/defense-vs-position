@@ -411,6 +411,7 @@ interface EspnInjuries {
 }
 
 export interface BuildOptions {
+  onBox?: (summary: EspnBoxscore, eligibility: Map<string, string[]>) => void;
   /** ESPN season year: 2027 is the 2026-27 season. */
   season?: number;
   /** Clock used to decide which scheduled games are still upcoming. */
@@ -496,6 +497,7 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
       log(`box score failed for ${game.id}: ${(err as Error).message}`);
       return;
     }
+    options.onBox?.(summary, eligibilityByName);
     for (const group of summary.boxscore?.players ?? []) {
       const teamId = String(group.team?.id ?? "");
       if (!teamId) continue;
