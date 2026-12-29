@@ -128,21 +128,15 @@ function RangeField({
   );
 }
 
-/**
- * The line is editable: books do not always quote a player, and the reader may
- * want to test a line of his own. An empty box falls back to the prop's line.
- */
 function LineField({
   value,
   onChange,
-  fallback,
 }: {
   value: string;
   onChange: (value: string) => void;
-  fallback?: number;
 }) {
   return (
-    <label className="flex items-center gap-2">
+    <label className="inline-flex items-center gap-2">
       <span className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
         Line
       </span>
@@ -150,7 +144,7 @@ function LineField({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         inputMode="decimal"
-        placeholder={fallback === undefined ? "e.g. 24.5" : String(fallback)}
+        placeholder="e.g. 2.5"
         aria-label="Line"
         className="h-8 w-16 rounded-[3px] border border-border bg-transparent px-2 text-[11px] tabular-nums outline-none placeholder:text-muted-foreground/70 focus:border-foreground/40"
       />
@@ -215,6 +209,7 @@ function PropTiles({
 }
 
 function Sample({
+  needsLine = false,
   label,
   sample,
   caption,
@@ -222,6 +217,7 @@ function Sample({
   onClick,
 }: {
   label: string;
+  needsLine?: boolean;
   sample: { hits: number; n: number };
   caption: string;
   active: boolean;
@@ -247,7 +243,7 @@ function Sample({
         {hitRateLabel(sample)}
       </span>
       <span className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
-        {sample.n ? `${sample.hits}/${sample.n} · ${caption}` : "no games"}
+        {needsLine ? "Enter line below" : sample.n ? `${sample.hits}/${sample.n} · ${caption}` : "no games"}
       </span>
     </button>
   );
@@ -290,7 +286,7 @@ export default function PlayerProfile() {
   const [filters, setFilters] = useState<ChartFilters>(NO_FILTERS);
   // Players without a quoted line still pick a market and type a line.
   const [ownStat, setOwnStat] = useState<StatKey>(picked ?? "pts");
-  const [manualLine, setManualLine] = useState("");
+  const [draft, setDraft] = useState({ key: "", value: "" });
 
   const rows = useMemo(
     () =>
@@ -352,17 +348,24 @@ export default function PlayerProfile() {
   const games = stored.length ? stored : fetched.games;
   const loading = stored.length ? storedLoading : fetched.loading;
 
-  const stat: StatKey = row ? row.stat : ownStat;
+  const stat: StatKey = row ? picked ?? row.stat : ownStat;
+  const quote = rows.find((item) => item.stat === stat && Number.isFinite(item.line));
+  const draftKey = JSON.stringify([playerId, stat, row?.gameId ?? starter?.game?.date]);
+  const manualLine = !quote && draft.key === draftKey ? draft.value : "";
+  const setManualLine = (value: string) => setDraft({ key: draftKey, value });
   const position = row ? row.position : (starter?.player.slot ?? "PG");
   const opponentAbbr = row?.opponentAbbr ?? starter?.opponent?.abbr ?? "";
   const manual =
     manualLine.trim() === "" ? null : Number(manualLine.trim());
   const manualValue =
     manual !== null && Number.isFinite(manual) ? manual : null;
-  const line = manualValue ?? row?.line ?? null;
+  const line = quote?.line ?? manualValue;
+  const chartProp = quote ? CATEGORY_LABELS[stat] : (
+    <LineField value={manualLine} onChange={setManualLine} />
+  );
   const rankFor = (teamId: string | undefined): number | null =>
     teamId ? (board.context?.ranks[teamId]?.[position]?.[stat] ?? null) : null;
-  const tonightRank = row ? row.rank : rankFor(opponentId);
+  const tonightRank = quote?.rank ?? rankFor(opponentId);
 
   const { controls, active, filtered, summary, reset } = useTeammateSplit(
     dvp, row?.teamId ?? starter?.team?.id ?? "", playerId ?? "",
@@ -443,13 +446,11 @@ export default function PlayerProfile() {
       ),
     };
   }, [currentSeason, filtered, line, opponentId, stat]);
-  // A typed line replaces the book's numbers everywhere on the page, and a
-  // player with no quoted prop has nothing else to show.
-  const shownSamples = active || manualValue !== null || !row ? samples : null;
+  const shownSamples = active || !quote ? samples : null;
   const sample = (
     key: "l5" | "l10" | "season" | "h2h",
     fallback: { hits: number; n: number },
-  ) => shownSamples?.[key] ?? fallback;
+  ) => shownSamples?.[key] ?? (quote ? fallback : { hits: 0, n: 0 });
 
   //
   // The chart only draws the games that survived the plot filters, so the
@@ -566,7 +567,6 @@ export default function PlayerProfile() {
                   setManualLine("");
                 }}
               />
-              <LineField value={manualLine} onChange={setManualLine} />
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2">{controls}{summary}</div>
@@ -582,7 +582,7 @@ export default function PlayerProfile() {
                   ))}
                 </div>
               <p className="mt-4 border border-dashed border-border px-3 py-2.5 text-[11px] leading-5 text-muted-foreground">
-                This player has no quoted line. Type one above to see how often
+                This prop has no quoted line. Enter one in the chart below to see how often
                 he has gone over it.
               </p>
               </>
@@ -616,7 +616,7 @@ export default function PlayerProfile() {
               <div className="min-w-0 border border-border p-4 sm:p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    {CATEGORY_LABELS[stat]}
+                    {chartProp}
                     {line === null ? "" : ` · over ${line}`} ·{" "}
                     {window === "h2h"
                       ? `vs ${opponentAbbr}`
@@ -746,41 +746,44 @@ export default function PlayerProfile() {
                     Line
                   </p>
                   <p className="mt-1 text-xl font-medium tabular-nums">
-                    o{line ?? row.line}
+                    {line === null ? "—" : `o${line}`}
                   </p>
                   <p className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
-                    {priceLabel(row.overPrice)}
+                    {quote ? priceLabel(quote.overPrice) : "Manual"}
                   </p>
                 </div>
-                <div>
+                {tonightRank !== null && <div>
                   <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
                     Matchup
                   </p>
                   <p
                     className={cn(
                       "mt-1 inline-flex h-6 items-center justify-center rounded-[3px] px-1.5 text-[11px] font-medium",
-                      gradeTone(row.rank) === "soft"
+                      gradeTone(tonightRank) === "soft"
                         ? "bg-match-favorable-strong text-white"
-                        : gradeTone(row.rank) === "tough"
+                        : gradeTone(tonightRank) === "tough"
                           ? "bg-match-tough-strong text-white"
-                          : matchupGrade(row.rank) === "A-"
+                          : matchupGrade(tonightRank) === "A-"
                             ? "bg-match-favorable text-match-favorable-strong"
                             : "bg-match-neutral text-foreground",
                     )}
                   >
-                    {matchupGrade(row.rank)}
+                    {matchupGrade(tonightRank)}
                   </p>
                   <p className="mt-1 text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
-                    rank #{row.rank}
+                    rank #{tonightRank}
                   </p>
-                </div>
+                </div>}
               </div>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <PropTiles
-                options={rows}
-                selected={row.stat}
+                options={STATS.map((key) => ({
+                  stat: key,
+                  line: rows.find((item) => item.stat === key)?.line,
+                }))}
+                selected={stat}
                 onPick={(next) => {
                   setManualLine("");
                   setSearchParams((current) => {
@@ -790,7 +793,6 @@ export default function PlayerProfile() {
                   }, { replace: true, state: location.state });
                 }}
               />
-              <LineField value={manualLine} onChange={setManualLine} fallback={row.line} />
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border border-border px-3 py-2.5">
@@ -854,11 +856,11 @@ export default function PlayerProfile() {
                     similar: !current.similar,
                   }))
                 }
-                disabled={window === "h2h"}
+                disabled={window === "h2h" || tonightRank === null}
                 title={
                   window === "h2h"
                     ? "Every game here is already against tonight's opponent"
-                    : `Only defenses ranked ${Math.max(1, row.rank - SIMILAR_RANK_SPAN)}-${Math.min(30, row.rank + SIMILAR_RANK_SPAN)}`
+                    : tonightRank === null ? "No matchup rank available" : `Only defenses ranked ${Math.max(1, tonightRank - SIMILAR_RANK_SPAN)}-${Math.min(30, tonightRank + SIMILAR_RANK_SPAN)}`
                 }
                 className={cn(
                   "h-7 rounded-[3px] border px-2 text-[9px] uppercase tracking-[0.12em] transition-colors disabled:opacity-40",
@@ -885,6 +887,7 @@ export default function PlayerProfile() {
 
             <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
               <Sample
+                needsLine={line === null}
                 label="Last 5"
                 sample={sample("l5", row.l5)}
                 caption="vs line"
@@ -892,6 +895,7 @@ export default function PlayerProfile() {
                 onClick={() => setWindow("l5")}
               />
               <Sample
+                needsLine={line === null}
                 label="Last 10"
                 sample={sample("l10", row.l10)}
                 caption="vs line"
@@ -899,6 +903,7 @@ export default function PlayerProfile() {
                 onClick={() => setWindow("l10")}
               />
               <Sample
+                needsLine={line === null}
                 label="Season"
                 sample={sample("season", seasonSample)}
                 caption="vs line"
@@ -906,6 +911,7 @@ export default function PlayerProfile() {
                 onClick={() => setWindow("season")}
               />
               <Sample
+                needsLine={line === null}
                 label={`vs ${row.opponentAbbr}`}
                 sample={sample("h2h", row.h2h)}
                 caption={active ? "this season" : "3 seasons"}
@@ -918,7 +924,7 @@ export default function PlayerProfile() {
               <div className="min-w-0 border border-border p-4 sm:p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    {CATEGORY_LABELS[stat]}
+                    {chartProp}
                     {line === null ? "" : ` · over ${line}`} ·{" "}
                     {window === "h2h"
                       ? `vs ${row.opponentAbbr}`
@@ -935,10 +941,10 @@ export default function PlayerProfile() {
                       hitRateTone(chartSample),
                     )}
                   >
-                    {hitRateLabel(chartSample)}{" "}
+                    {line === null ? "No line" : <>{hitRateLabel(chartSample)}{" "}
                     <span className="text-[10px] font-normal text-muted-foreground">
                       {chartSample.hits}/{chartSample.n}
-                    </span>
+                    </span></>}
                   </p>
                 </div>
   
