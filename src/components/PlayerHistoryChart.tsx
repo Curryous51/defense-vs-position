@@ -92,7 +92,8 @@ export function PlayerHistoryChart({
   tracking,
 }: {
   games: GameLineFields[];
-  line: number;
+  /** Null until the reader types a line: bars stay neutral and none is drawn. */
+  line: number | null;
   stat: StatKey;
   position: Position;
   context: HitRateContext | undefined;
@@ -137,7 +138,7 @@ export function PlayerHistoryChart({
   // drawn under it.
   const step = stat === "pts" || stat === "pra" ? 5 : stat === "tpm" ? 1 : 2;
   const top = Math.max(
-    line,
+    line ?? 0,
     ...values,
     ...potentials.filter((value): value is number => value !== null),
     1,
@@ -146,6 +147,12 @@ export function PlayerHistoryChart({
   const ticks: number[] = [];
   for (let tick = 0; tick <= axisMax; tick += step) ticks.push(tick);
   const statLabel = CATEGORY_LABELS[stat].toLowerCase();
+  // The Season window draws forty-odd bars in one row. The logos and dates
+  // then sit on top of each other, so only every nth game keeps its logo and
+  // date. The value stays on every bar, one size down, so the numbers still
+  // fit the narrow columns.
+  const dense = games.length > 16;
+  const labelEvery = dense ? Math.ceil(games.length / 8) : 1;
   const activeGame = active === null ? null : games[active];
   const activeScore = activeGame ? scoreParts(activeGame.score) : null;
   const activeRank = activeGame
@@ -214,19 +221,27 @@ export function PlayerHistoryChart({
               />
             ))}
           {/* the line */}
-          <div
-            className="pointer-events-none absolute inset-x-0 z-10 border-t border-dashed border-foreground/45"
-            style={{ bottom: (line / axisMax) * PLOT_HEIGHT }}
-          >
-          <span className="absolute -top-2 right-0 bg-background pl-1.5 text-[10px] font-medium tabular-nums text-foreground">
-            {line}
-          </span>
-        </div>
+          {line !== null ? (
+            <div
+              className="pointer-events-none absolute inset-x-0 z-10 border-t border-dashed border-foreground/45"
+              style={{ bottom: (line / axisMax) * PLOT_HEIGHT }}
+            >
+              <span className="absolute -top-2 right-0 bg-background pl-1.5 text-[10px] font-medium tabular-nums text-foreground">
+                {line}
+              </span>
+            </div>
+          ) : null}
 
         {games.map((game, index) => {
           const value = game[stat];
           const tone =
-            value > line ? "favourable" : value < line ? "tough" : "push";
+            line === null
+              ? "push"
+              : value > line
+                ? "favourable"
+                : value < line
+                  ? "tough"
+                  : "push";
           const isActive = active === index;
           const height = Math.max((value / axisMax) * PLOT_HEIGHT, 2);
           const potential = potentials[index];
@@ -239,7 +254,7 @@ export function PlayerHistoryChart({
               onFocus={() => setHover(index)}
               onBlur={() => setHover(null)}
               onClick={() => setPinned((current) => (current === index ? null : index))}
-              aria-label={`${fullDayLabel(game.date)} ${game.home ? "vs" : "at"} ${game.opponentAbbr}: ${value} ${statLabel} against a line of ${line}`}
+              aria-label={`${fullDayLabel(game.date)} ${game.home ? "vs" : "at"} ${game.opponentAbbr}: ${value} ${statLabel}${line === null ? "" : ` against a line of ${line}`}`}
               className="group relative flex h-full flex-1 cursor-pointer items-end justify-center outline-none"
             >
               {potential ? (
@@ -261,14 +276,15 @@ export function PlayerHistoryChart({
               ) : null}
               <span
                 className={cn(
-                  "pointer-events-none absolute left-1/2 -translate-x-1/2 text-[10px] font-medium tabular-nums transition-colors",
+                  "pointer-events-none absolute left-1/2 -translate-x-1/2 font-medium tabular-nums transition-colors",
+                  dense ? "text-[9px] leading-none" : "text-[10px]",
                   tone === "favourable"
                     ? "text-match-favorable-strong"
                     : tone === "tough"
                       ? "text-match-tough-strong"
                       : "text-muted-foreground",
                 )}
-                style={{ bottom: height + 4 }}
+                style={{ bottom: height + (dense ? 3 : 4) }}
               >
                 {value}
               </span>
@@ -323,24 +339,32 @@ export function PlayerHistoryChart({
       <div className="mt-2 flex gap-2">
         <div className="w-7 shrink-0" />
         <div className="flex flex-1 gap-1.5 sm:gap-2">
-          {games.map((game) => (
-            <div
-              key={`label-${game.date}-${game.opponentId}`}
-              className="flex flex-1 flex-col items-center gap-1"
-            >
-              <img
-                src={LOGO(game.opponentAbbr)}
-                alt=""
-                className="size-4 opacity-80"
-                onError={(event) => {
-                  event.currentTarget.style.visibility = "hidden";
-                }}
-              />
-              <span className="text-[9px] uppercase tracking-[0.06em] text-muted-foreground">
-                {dayLabel(game.date)}
-              </span>
-            </div>
-          ))}
+          {games.map((game, index) => {
+            const shown =
+              index % labelEvery === 0 || index === games.length - 1;
+            return (
+              <div
+                key={`label-${game.date}-${game.opponentId}`}
+                className="flex min-w-0 flex-1 flex-col items-center gap-1"
+              >
+                {shown ? (
+                  <>
+                    <img
+                      src={LOGO(game.opponentAbbr)}
+                      alt=""
+                      className="size-4 opacity-80"
+                      onError={(event) => {
+                        event.currentTarget.style.visibility = "hidden";
+                      }}
+                    />
+                    <span className="whitespace-nowrap text-[9px] uppercase tracking-[0.06em] text-muted-foreground">
+                      {dayLabel(game.date)}
+                    </span>
+                  </>
+                ) : null}
+              </div>
+            );
+          })}
           {tonight ? (
             <div className="flex flex-1 flex-col items-center gap-1">
               <img
@@ -405,19 +429,30 @@ export function PlayerHistoryChart({
             <span
               className={cn(
                 "text-lg font-medium tabular-nums",
-                activeGame[stat] > line
-                  ? "text-match-favorable-strong"
-                  : activeGame[stat] < line
-                    ? "text-match-tough-strong"
-                    : "text-foreground",
+                line === null
+                  ? "text-foreground"
+                  : activeGame[stat] > line
+                    ? "text-match-favorable-strong"
+                    : activeGame[stat] < line
+                      ? "text-match-tough-strong"
+                      : "text-foreground",
               )}
             >
               {activeGame[stat]}
             </span>
             <span className="text-[11px] text-muted-foreground">
-              {CATEGORY_LABELS[stat]} ·{" "}
-              {activeGame[stat] > line ? "over" : activeGame[stat] < line ? "under" : "push"}{" "}
-              {line}
+              {CATEGORY_LABELS[stat]}
+              {line === null ? null : (
+                <>
+                  {" · "}
+                  {activeGame[stat] > line
+                    ? "over"
+                    : activeGame[stat] < line
+                      ? "under"
+                      : "push"}{" "}
+                  {line}
+                </>
+              )}
             </span>
           </div>
 
@@ -488,7 +523,7 @@ export function PlayerHistoryChart({
           </p>
 
           <div className="mt-2 border-t border-border pt-2">
-            <BoxLine label="Line" value={`o${line}`} />
+            <BoxLine label="Line" value={line === null ? "none" : `o${line}`} />
             <BoxLine label="Stat" value={CATEGORY_LABELS[stat]} />
           </div>
 

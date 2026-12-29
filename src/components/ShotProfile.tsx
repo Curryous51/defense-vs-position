@@ -285,7 +285,7 @@ export function ShootingZones({
         </Empty>
       ) : (
         <>
-          <div className="mt-5 flex flex-wrap items-start gap-x-6 gap-y-4">
+          <div className="mt-5 flex flex-col gap-4">
             {/*
              * The court is turned a half turn, so the hoop sits at the top and
              * the half-court line at the bottom. Every label gets its own half
@@ -296,7 +296,7 @@ export function ShootingZones({
               viewBox="0 0 500 470"
               role="img"
               aria-label={`Shooting zones, ${data?.meta.season ?? "season"}: ${described}`}
-              className="w-full max-w-[23rem]"
+              className="mx-auto w-full max-w-[24.875rem]"
             >
               <g transform="rotate(180 250 235)">
                 {COURT_ZONES.map((zone) => {
@@ -378,7 +378,7 @@ export function ShootingZones({
               </g>
             </svg>
 
-            <div className="min-w-[10rem] flex-1">
+            <div className="w-full">
               <p className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
                 {hasRanks
                   ? `${opponentAbbr} defense by zone`
@@ -516,7 +516,7 @@ export function ShotTypeAnalysis({
             : "Shot types are pulled from stats.nba.com, which only answers a home connection. Run `bun run sync:shots` on your PC, commit public/shot-profile.json, and this panel fills in."}
         </Empty>
       ) : (
-        <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="mt-5 grid grid-cols-1 gap-2">
           {tiles.map((tile) => (
             <div key={tile.key} className="border border-border px-3 py-2.5">
               <div className="flex items-baseline justify-between gap-2">

@@ -39,3 +39,6 @@ if (board.rows.length === 0 && previousRows > 0) {
 await mkdir(path.dirname(outFile), { recursive: true });
 await writeFile(outFile, `${JSON.stringify(board, null, 2)}\n`);
 console.log(`Wrote ${outFile} (${board.rows.length} rows)`);
+
+// Preserve pregame lines and settle past props from newly available logs.
+await import("./position-games.mjs");

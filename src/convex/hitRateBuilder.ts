@@ -33,6 +33,9 @@ import { fetchVerifiedLineups, type LineupPosition } from "./lineups";
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
 const ESPN_WEB =
   "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba";
+// The web host also answers the injury report; the api host blocks it.
+const ESPN_SITE_WEB =
+  "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba";
 const ESPN_CORE =
   "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba";
 const PROPS = "https://api.prop-line.com/v1/sports/basketball_nba/odds";
@@ -46,8 +49,6 @@ const MARKET_STAT: Record<string, StatKey> = {
   player_threes: "tpm",
   player_points_rebounds_assists: "pra",
 };
-/** Four major books keeps the response small; the line is a consensus anyway. */
-const BOOKS = "draftkings,fanduel,betmgm,caesars,espnbet,fanatics";
 const PROP_MARKETS =
   "player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists";
 
@@ -663,7 +664,7 @@ function consensusLines(
 }
 
 /**
- * The profile page's game log: this season's recent games plus every game
+ * The profile page's game log: every game of this season plus every game
  * against the opponent, packed as tuples.
  *
  * Shared by the snapshot builder (the backend-free build ships the log inside
@@ -678,9 +679,9 @@ export function packPlayerGames(
   const played = logs
     .filter((entry) => new Date(entry.date).getTime() < tipoff)
     .sort((a, b) => b.date.localeCompare(a.date));
-  const recent = played
-    .filter((entry) => entry.season === options.currentSeason)
-    .slice(0, 12);
+  // The Season window on the profile draws the whole season, so the log is not
+  // trimmed to the last dozen games: every game this season is kept.
+  const recent = played.filter((entry) => entry.season === options.currentSeason);
   const vsOpponent = played
     .filter((entry) => entry.opponentId === options.opponentId)
     .slice(0, 8);
@@ -698,9 +699,7 @@ export function packPlayerGames(
     merged.push(entry);
   }
 
-  return merged
-    .slice(0, 18)
-    .map((entry): GameLine => [
+  return merged.map((entry): GameLine => [
       entry.date,
       entry.opponentId,
       entry.opponentAbbr ?? "—",
@@ -867,7 +866,11 @@ export async function buildHitRateBoard(
 
   log(`Slate: ${games.length} games, ${slateTeamIds.size} teams`);
 
-  const propsUrl = `${PROPS}?markets=${PROP_MARKETS}&bookmakers=${BOOKS}&apiKey=${apiKey}`;
+  // No `bookmakers` filter: the feed then answers with every book it carries.
+  // The big US books skip most bench players, and a bench player that only an
+  // offshore book prices is exactly the line a deep-board reader wants, so the
+  // merge has to see every book from the first pull.
+  const propsUrl = `${PROPS}?markets=${PROP_MARKETS}&apiKey=${apiKey}`;
 
   const eventTeams = (event: PropEvent) => ({
     home: teamIdByName.get(teamKey(event.home_team ?? "")),
@@ -904,7 +907,6 @@ export async function buildHitRateBoard(
     games.filter((game) => map.get(gamePair(game.home, game.away))?.size).length;
 
   let slateEvents: PropEvent[] = [];
-  let extraEvents: PropEvent[] = [];
   let coverage = new Map<string, Set<string>>();
   let quotedGames = 0;
 
@@ -920,48 +922,7 @@ export async function buildHitRateBoard(
     const propEvents = await getJson<PropEvent[] | { data?: PropEvent[] }>(propsUrl);
     const events = Array.isArray(propEvents) ? propEvents : propEvents.data ?? [];
     const passEvents = events.filter(onSlate);
-    const passExtra: PropEvent[] = [];
-    let passCoverage = booksFor(passEvents);
-
-    // The big US books post props late, and a game none of them quote yet is
-    // dropped from the reply entirely while offshore and exchange books already
-    // have it. Those games get a second, unfiltered pull (`bookmakers` omitted
-    // returns every book) so the board shows the whole slate.
-    const missing = games.filter(
-      (game) => !passCoverage.get(gamePair(game.home, game.away))?.size,
-    );
-    if (missing.length) {
-      const labels = missing.map((game) => {
-        const home = teamById.get(game.home)?.abbr ?? game.home;
-        const away = teamById.get(game.away)?.abbr ?? game.away;
-        return `${away} @ ${home}`;
-      });
-      log(`No lines from ${BOOKS} for ${labels.join(", ")} — asking every book`);
-      try {
-        const wide = await getJson<PropEvent[] | { data?: PropEvent[] }>(
-          `${PROPS}?markets=${PROP_MARKETS}&apiKey=${apiKey}`,
-        );
-        const wideEvents = Array.isArray(wide) ? wide : wide.data ?? [];
-        const wanted = new Set(missing.map((game) => gamePair(game.home, game.away)));
-        for (const event of wideEvents) {
-          const { home, away } = eventTeams(event);
-          if (!home || !away) continue;
-          const key = gamePair(home, away);
-          // Only games still short of lines, and only from this slate.
-          if (!wanted.has(key) || !onSlate(event)) continue;
-          const books = booksFor([event]).get(key);
-          if (!books?.size) continue;
-          passExtra.push(event);
-          wanted.delete(key);
-        }
-        passCoverage = booksFor([...passEvents, ...passExtra]);
-        log(
-          `Every-book request: ${wideEvents.length} events, ${passExtra.length} of ${missing.length} games recovered`,
-        );
-      } catch (err) {
-        log(`Every-book request failed: ${(err as Error).message}`);
-      }
-    }
+    const passCoverage = booksFor(passEvents);
 
     const quoted = gamesQuoted(passCoverage);
     log(
@@ -971,7 +932,6 @@ export async function buildHitRateBoard(
     if (quoted >= quotedGames) {
       quotedGames = quoted;
       slateEvents = passEvents;
-      extraEvents = passExtra;
       coverage = passCoverage;
     }
     if (quoted >= games.length) break;
@@ -1075,7 +1035,7 @@ export async function buildHitRateBoard(
   };
 
   const { lines, alts, altPoints, singleBookAltPoints } = consensusLines(
-    [...slateEvents, ...extraEvents],
+    slateEvents,
     teamIdByName,
     espnName,
   );
@@ -1143,7 +1103,7 @@ export async function buildHitRateBoard(
 
   const injuries = new Map<string, string>();
   try {
-    const json = await getJson<EspnInjuries>(`${ESPN}/injuries`);
+    const json = await getJson<EspnInjuries>(`${ESPN_SITE_WEB}/injuries`);
     for (const group of json.injuries ?? []) {
       for (const entry of group.injuries ?? []) {
         // The entry `id` is the injury record; the athlete id only appears in

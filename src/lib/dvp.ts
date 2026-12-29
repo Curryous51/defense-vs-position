@@ -67,6 +67,8 @@ export interface Starter {
   tpm: number;
   /** Points + rebounds + assists. Absent on snapshots built before PRA. */
   pra?: number;
+  /** ESPN injury report: "Out", "Day-To-Day", … Absent on older snapshots. */
+  injuryStatus?: string | null;
 }
 
 export interface Matchup {
@@ -77,6 +79,7 @@ export interface Matchup {
 }
 
 export interface Snapshot {
+  appearances?: Record<string, Record<string, string[]>>;
   meta: {
     season: string;
     source: string;

@@ -1,9 +1,12 @@
+import { useTeammateSplit } from "@/hooks/use-teammate-split";
+import { SimilarPosition } from "@/components/SimilarPosition";
 import { AppShell } from "@/components/AppShell";
 import { PlayTypeBreakdown } from "@/components/PlayTypeBreakdown";
 import { ShootingZones, ShotTypeAnalysis } from "@/components/ShotProfile";
 import { PlayerHistoryChart } from "@/components/PlayerHistoryChart";
 import { useDvpSnapshot } from "@/hooks/use-dvp-snapshot";
 import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
+import { usePlayerGamelog } from "@/hooks/use-player-gamelog";
 import { usePlayerHistory } from "@/hooks/use-player-history";
 import { useTracking } from "@/hooks/use-tracking";
 import {
@@ -124,6 +127,45 @@ function RangeField({
   );
 }
 
+/**
+ * The line is editable: books do not always quote a player, and the reader may
+ * want to test a line of his own. An empty box falls back to the prop's line.
+ */
+function LineField({
+  value,
+  onChange,
+  fallback,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  fallback?: number;
+}) {
+  return (
+    <label className="flex items-center gap-2">
+      <span className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+        Line
+      </span>
+      <input
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        inputMode="decimal"
+        placeholder={fallback === undefined ? "e.g. 24.5" : String(fallback)}
+        aria-label="Line"
+        className="h-8 w-16 rounded-[3px] border border-border bg-transparent px-2 text-[11px] tabular-nums outline-none placeholder:text-muted-foreground/70 focus:border-foreground/40"
+      />
+      {value.trim() ? (
+        <button
+          type="button"
+          onClick={() => onChange("")}
+          className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+        >
+          Reset
+        </button>
+      ) : null}
+    </label>
+  );
+}
+
 const WINDOWS: Array<{ key: Window; label: string }> = [
   { key: "l5", label: "Last 5" },
   { key: "l10", label: "Last 10" },
@@ -221,6 +263,9 @@ export default function PlayerProfile() {
       : null;
   const [window, setWindow] = useState<Window>("l10");
   const [filters, setFilters] = useState<ChartFilters>(NO_FILTERS);
+  // Players without a quoted line still pick a market and type a line.
+  const [ownStat, setOwnStat] = useState<StatKey>(picked ?? "pts");
+  const [manualLine, setManualLine] = useState("");
 
   const rows = useMemo(
     () =>
@@ -269,17 +314,40 @@ export default function PlayerProfile() {
   }, [dvp, playerId, rows.length]);
 
   const currentSeason = 2000 + Number(board.meta.season.slice(-2));
-  const { games, loading } = usePlayerHistory(
+  const embedded = playerId ? board.history?.[playerId] : undefined;
+  const opponentId = row?.opponentId ?? starter?.opponent?.id;
+  const { games: stored, loading: storedLoading } = usePlayerHistory(
     playerId,
-    row?.opponentId,
+    opponentId,
     currentSeason,
-    playerId ? board.history?.[playerId] : undefined,
+    embedded,
+  );
+  /** No slot in the snapshot: ESPN fills the same chart from its own log. */
+  const fetched = usePlayerGamelog(playerId, currentSeason, !embedded);
+  const games = stored.length ? stored : fetched.games;
+  const loading = stored.length ? storedLoading : fetched.loading;
+
+  const stat: StatKey = row ? row.stat : ownStat;
+  const position = row ? row.position : (starter?.player.slot ?? "PG");
+  const opponentAbbr = row?.opponentAbbr ?? starter?.opponent?.abbr ?? "";
+  const manual =
+    manualLine.trim() === "" ? null : Number(manualLine.trim());
+  const manualValue =
+    manual !== null && Number.isFinite(manual) ? manual : null;
+  const line = manualValue ?? row?.line ?? null;
+  const rankFor = (teamId: string | undefined): number | null =>
+    teamId ? (board.context?.ranks[teamId]?.[position]?.[stat] ?? null) : null;
+  const tonightRank = row ? row.rank : rankFor(opponentId);
+
+  const { controls, active, filtered } = useTeammateSplit(
+    dvp, row?.teamId ?? starter?.team?.id ?? "", playerId ?? "",
+    games, currentSeason, stat, line, board.history,
   );
 
   const windowed = useMemo(() => {
-    const ordered = [...games].sort((a, b) => a.date.localeCompare(b.date));
+    const ordered = [...filtered].sort((a, b) => a.date.localeCompare(b.date));
     if (window === "h2h") {
-      return ordered.filter((game) => game.opponentId === row?.opponentId);
+      return ordered.filter((game) => game.opponentId === opponentId);
     }
     if (window === "season") {
       // The log also carries older H2H meetings, so the season view keeps only
@@ -287,14 +355,12 @@ export default function PlayerProfile() {
       return ordered.filter((game) => seasonOf(game.date) === currentSeason);
     }
     return ordered.slice(-(window === "l5" ? 5 : 10));
-  }, [currentSeason, games, row?.opponentId, window]);
+  }, [currentSeason, filtered, opponentId, window]);
 
   const shown = useMemo(() => {
     /** Today's rank for the defense this game was played against. */
-    const rankOf = (opponentId: string): number | null =>
-      (row
-        ? board.context?.ranks[opponentId]?.[row.position]?.[row.stat]
-        : null) ?? null;
+    const rankOf = (id: string): number | null =>
+      board.context?.ranks[id]?.[position]?.[stat] ?? null;
     return windowed.filter((game) => {
       if (!inRange(game.minutes, filters.minutesMin, filters.minutesMax))
         return false;
@@ -303,12 +369,12 @@ export default function PlayerProfile() {
       const rank = rankOf(game.opponentId);
       if (!inRange(rank, filters.rankMin, filters.rankMax)) return false;
       if (filters.similar) {
-        if (rank === null || !row) return false;
-        if (Math.abs(rank - row.rank) > SIMILAR_RANK_SPAN) return false;
+        if (rank === null || tonightRank === null) return false;
+        if (Math.abs(rank - tonightRank) > SIMILAR_RANK_SPAN) return false;
       }
       return true;
     });
-  }, [windowed, filters, row, board.context]);
+  }, [windowed, filters, position, stat, tonightRank, board.context]);
 
   /** Box-score averages for this season, the play-type table's denominators. */
   const seasonAverages = useMemo(() => {
@@ -324,8 +390,42 @@ export default function PlayerProfile() {
     };
   }, [currentSeason, games]);
 
-  const line = row?.line ?? 0;
   const seasonSample = row?.season ?? { hits: 0, n: 0 };
+
+  /** Samples against the typed line, taken from the whole game log. */
+  const samples = useMemo(() => {
+    if (line === null) return null;
+    const ordered = [...filtered].sort((a, b) => a.date.localeCompare(b.date));
+    const sampleOf = (list: typeof ordered) => {
+      let hits = 0;
+      let n = 0;
+      for (const game of list) {
+        const value = game[stat];
+        if (value === line) continue;
+        n += 1;
+        if (value > line) hits += 1;
+      }
+      return { hits, n };
+    };
+    return {
+      l5: sampleOf(ordered.slice(-5)),
+      l10: sampleOf(ordered.slice(-10)),
+      season: sampleOf(
+        ordered.filter((game) => seasonOf(game.date) === currentSeason),
+      ),
+      h2h: sampleOf(
+        ordered.filter((game) => game.opponentId === opponentId),
+      ),
+    };
+  }, [currentSeason, filtered, line, opponentId, stat]);
+  // A typed line replaces the book's numbers everywhere on the page, and a
+  // player with no quoted prop has nothing else to show.
+  const shownSamples = active || manualValue !== null || !row ? samples : null;
+  const sample = (
+    key: "l5" | "l10" | "season" | "h2h",
+    fallback: { hits: number; n: number },
+  ) => shownSamples?.[key] ?? fallback;
+
   //
   // The chart only draws the games that survived the plot filters, so the
   // header above it counts those same bars: a filtered log that keeps three
@@ -334,22 +434,19 @@ export default function PlayerProfile() {
   const chartSample = useMemo(() => {
     let hits = 0;
     let n = 0;
-    if (!row) return { hits, n };
+    if (line === null) return { hits, n };
     for (const game of shown) {
-      const value = game[row.stat];
+      const value = game[stat];
       if (value === line) continue;
       n += 1;
       if (value > line) hits += 1;
     }
     return { hits, n };
-  }, [shown, row, line]);
-  const tonight = row
-    ? {
-        opponentId: row.opponentId,
-        opponentAbbr: row.opponentAbbr,
-        rank: row.rank,
-      }
-    : null;
+  }, [shown, stat, line]);
+  const tonight =
+    opponentId && opponentAbbr && tonightRank !== null
+      ? { opponentId, opponentAbbr, rank: tonightRank }
+      : null;
 
   return (
     <AppShell season={board.meta.season}>
@@ -435,6 +532,163 @@ export default function PlayerProfile() {
               })}
             </div>
 
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+              <label className="flex items-center gap-2">
+                <span className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                  Market
+                </span>
+                <select
+                  value={stat}
+                  onChange={(event) => {
+                    setOwnStat(event.target.value as StatKey);
+                    setManualLine("");
+                  }}
+                  className="h-8 rounded-[3px] border border-border bg-background px-2 text-[11px] text-foreground outline-none focus:border-foreground/40"
+                >
+                  {STATS.map((option) => (
+                    <option key={option} value={option}>
+                      {CATEGORY_LABELS[option]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <LineField value={manualLine} onChange={setManualLine} />
+
+              <div className="flex items-center gap-1.5">
+                {WINDOWS.map((option) => (
+                  <button
+                    key={option.key}
+                    type="button"
+                    onClick={() => setWindow(option.key)}
+                    className={cn(
+                      "h-8 rounded-[3px] border px-2.5 text-[10px] uppercase tracking-[0.12em] transition-colors",
+                      window === option.key
+                        ? "border-foreground bg-foreground text-background"
+                        : "border-border text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+
+              <span className="ml-auto text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                {shown.length} games
+              </span>
+            </div>
+
+            {controls}
+            {line === null ? (
+              <p className="mt-4 border border-dashed border-border px-3 py-2.5 text-[11px] leading-5 text-muted-foreground">
+                This player has no quoted line. Type one above to see how often
+                he has gone over it.
+              </p>
+            ) : (
+              <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {(
+                  [
+                    { key: "l5", label: "Last 5", caption: "vs line" },
+                    { key: "l10", label: "Last 10", caption: "vs line" },
+                    { key: "season", label: "Season", caption: "vs line" },
+                    {
+                      key: "h2h",
+                      label: `vs ${opponentAbbr}`,
+                      caption: "this season",
+                    },
+                  ] as const
+                ).map((option) => (
+                  <Sample
+                    key={option.key}
+                    label={option.label}
+                    sample={sample(option.key, { hits: 0, n: 0 })}
+                    caption={option.caption}
+                    active={window === option.key}
+                    onClick={() => setWindow(option.key)}
+                  />
+                ))}
+              </div>
+            )}
+
+            <div className="mt-6 border border-border p-4 sm:p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                  {CATEGORY_LABELS[stat]}
+                  {line === null ? "" : ` · over ${line}`} ·{" "}
+                  {window === "h2h"
+                    ? `vs ${opponentAbbr}`
+                    : window === "l5"
+                      ? "last 5"
+                      : window === "season"
+                        ? "this season"
+                        : "last 10"}
+                </p>
+                <p
+                  className={cn(
+                    "text-sm font-medium tabular-nums",
+                    line === null ? "text-muted-foreground" : hitRateTone(chartSample),
+                  )}
+                >
+                  {line === null ? (
+                    "No line"
+                  ) : (
+                    <>
+                      {hitRateLabel(chartSample)}{" "}
+                      <span className="text-[10px] font-normal text-muted-foreground">
+                        {chartSample.hits}/{chartSample.n}
+                      </span>
+                    </>
+                  )}
+                </p>
+              </div>
+
+              {loading ? (
+                <p className="mt-6 px-4 py-10 text-center text-[12px] text-muted-foreground">
+                  Loading game log…
+                </p>
+              ) : games.length ? (
+                <div className="mt-6">
+                  <PlayerHistoryChart
+                    games={shown}
+                    line={line}
+                    stat={stat}
+                    position={position}
+                    context={board.context}
+                    tonight={window === "h2h" ? null : tonight}
+                    tracking={playerId ? tracking?.players[playerId] : undefined}
+                  />
+                </div>
+              ) : (
+                <p className="mt-6 border border-dashed border-border px-4 py-10 text-center text-[12px] leading-5 text-muted-foreground">
+                  No game log found for this player yet.
+                </p>
+              )}
+            </div>
+
+            <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
+              <PlayTypeBreakdown
+                playerId={starter.player.id}
+                opponentAbbr={opponentAbbr}
+                seasonPoints={seasonAverages.pts}
+                freeThrowPoints={seasonAverages.ftm}
+              />
+
+              <ShootingZones
+                playerId={starter.player.id}
+                playerName={starter.player.name}
+                teamAbbr={starter.team?.abbr ?? ""}
+                opponentAbbr={opponentAbbr}
+              />
+            </div>
+            <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
+              <ShotTypeAnalysis
+                playerId={starter.player.id}
+                playerName={starter.player.name}
+                teamAbbr={starter.team?.abbr ?? ""}
+                opponentAbbr={opponentAbbr}
+              />
+              <SimilarPosition position={position} opponent={opponentAbbr} stat={stat} />
+            </div>
           </div>
         ) : !row ? (
           <div className="mt-10 border-t border-border pt-8">
@@ -484,7 +738,7 @@ export default function PlayerProfile() {
                     Line
                   </p>
                   <p className="mt-1 text-xl font-medium tabular-nums">
-                    o{row.line}
+                    o{line ?? row.line}
                   </p>
                   <p className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
                     {priceLabel(row.overPrice)}
@@ -524,13 +778,16 @@ export default function PlayerProfile() {
                   value={row.stat}
                   onChange={(event) => {
                     const next = event.target.value;
+                    setManualLine("");
                     setSearchParams(
                       (current) => {
                         const params = new URLSearchParams(current);
                         params.set("stat", next);
                         return params;
                       },
-                      { replace: true },
+                      // Keep the origin, so the back link still returns to the
+                      // board this profile was opened from after a stat change.
+                      { replace: true, state: location.state },
                     );
                   }}
                   className="h-8 rounded-[3px] border border-border bg-background px-2 text-[11px] text-foreground outline-none focus:border-foreground/40"
@@ -542,6 +799,12 @@ export default function PlayerProfile() {
                   ))}
                 </select>
               </label>
+
+              <LineField
+                value={manualLine}
+                onChange={setManualLine}
+                fallback={row.line}
+              />
 
               <div className="flex items-center gap-1.5">
                 {WINDOWS.map((option) => (
@@ -653,32 +916,33 @@ export default function PlayerProfile() {
               ) : null}
             </div>
 
+            {controls}
             <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
               <Sample
                 label="Last 5"
-                sample={row.l5}
+                sample={sample("l5", row.l5)}
                 caption="vs line"
                 active={window === "l5"}
                 onClick={() => setWindow("l5")}
               />
               <Sample
                 label="Last 10"
-                sample={row.l10}
+                sample={sample("l10", row.l10)}
                 caption="vs line"
                 active={window === "l10"}
                 onClick={() => setWindow("l10")}
               />
               <Sample
                 label="Season"
-                sample={seasonSample}
+                sample={sample("season", seasonSample)}
                 caption="vs line"
                 active={window === "season"}
                 onClick={() => setWindow("season")}
               />
               <Sample
                 label={`vs ${row.opponentAbbr}`}
-                sample={row.h2h}
-                caption="3 seasons"
+                sample={sample("h2h", row.h2h)}
+                caption={active ? "this season" : "3 seasons"}
                 active={window === "h2h"}
                 onClick={() => setWindow("h2h")}
               />
@@ -687,7 +951,8 @@ export default function PlayerProfile() {
             <div className="mt-6 border border-border p-4 sm:p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  {CATEGORY_LABELS[row.stat]} · over {row.line} ·{" "}
+                  {CATEGORY_LABELS[stat]}
+                  {line === null ? "" : ` · over ${line}`} ·{" "}
                   {window === "h2h"
                     ? `vs ${row.opponentAbbr}`
                     : window === "l5"
@@ -718,8 +983,8 @@ export default function PlayerProfile() {
                   <PlayerHistoryChart
                     games={shown}
                     line={line}
-                    stat={row.stat}
-                    position={row.position}
+                    stat={stat}
+                    position={position}
                     context={board.context}
                     tonight={window === "h2h" ? null : tonight}
                     tracking={
@@ -736,25 +1001,30 @@ export default function PlayerProfile() {
               )}
             </div>
 
-            <PlayTypeBreakdown
-              playerId={row.playerId}
-              opponentAbbr={row.opponentAbbr}
-              seasonPoints={seasonAverages.pts}
-              freeThrowPoints={seasonAverages.ftm}
-            />
+            <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
+              <PlayTypeBreakdown
+                playerId={row.playerId}
+                opponentAbbr={row.opponentAbbr}
+                seasonPoints={seasonAverages.pts}
+                freeThrowPoints={seasonAverages.ftm}
+              />
 
-            <ShootingZones
-              playerId={row.playerId}
-              playerName={row.name}
-              teamAbbr={row.teamAbbr}
-              opponentAbbr={row.opponentAbbr}
-            />
-            <ShotTypeAnalysis
-              playerId={row.playerId}
-              playerName={row.name}
-              teamAbbr={row.teamAbbr}
-              opponentAbbr={row.opponentAbbr}
-            />
+              <ShootingZones
+                playerId={row.playerId}
+                playerName={row.name}
+                teamAbbr={row.teamAbbr}
+                opponentAbbr={row.opponentAbbr}
+              />
+            </div>
+            <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
+              <ShotTypeAnalysis
+                playerId={row.playerId}
+                playerName={row.name}
+                teamAbbr={row.teamAbbr}
+                opponentAbbr={row.opponentAbbr}
+              />
+              <SimilarPosition position={position} opponent={opponentAbbr} stat={stat} />
+            </div>
 
           </>
         )}

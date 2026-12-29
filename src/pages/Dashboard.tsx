@@ -12,6 +12,13 @@ import {
 } from "@/components/ui/select";
 import { useDvpSnapshot, useNow } from "@/hooks/use-dvp-snapshot";
 import {
+  applyInjuryReport,
+  fetchInjuryReport,
+  loadInjuryReport,
+  saveInjuryReport,
+  type InjuryReport,
+} from "@/lib/espn-injuries";
+import {
   dataThroughLabel,
   gameLongDate,
   gameTime,
@@ -20,7 +27,7 @@ import {
   teamById,
   upcomingMatchups,
 } from "@/lib/dvp";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 
 const LEGEND = [
@@ -31,8 +38,43 @@ const LEGEND = [
   { className: "bg-match-favorable-strong", label: "Softest" },
 ];
 
+/** "11:02 IST": when the live injury report was fetched in this browser. */
+function injuryTimeLabel(iso: string): string {
+  const time = new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "Asia/Kolkata",
+  }).format(new Date(iso));
+  return `${time} IST`;
+}
+
 export default function Dashboard() {
-  const { data } = useDvpSnapshot();
+  // Injury tags come from the snapshot; the button pulls the live report straight
+  // from ESPN in the browser, so tags change without waiting for the daily sync.
+  const [injuryReport, setInjuryReport] = useState<InjuryReport | null>(() =>
+    loadInjuryReport(),
+  );
+  const [updatingInjuries, setUpdatingInjuries] = useState(false);
+  const [injuryError, setInjuryError] = useState<string | null>(null);
+  const { data: snapshot } = useDvpSnapshot();
+  const data = useMemo(
+    () => applyInjuryReport(snapshot, injuryReport),
+    [snapshot, injuryReport],
+  );
+  const updateInjuries = async () => {
+    setUpdatingInjuries(true);
+    setInjuryError(null);
+    try {
+      const report = await fetchInjuryReport();
+      setInjuryReport(report);
+      saveInjuryReport(report);
+    } catch (caught) {
+      const message = caught instanceof Error ? caught.message : String(caught);
+      setInjuryError(`Could not load the ESPN injury report. ${message}`);
+    } finally {
+      setUpdatingInjuries(false);
+    }
+  };
   const now = useNow();
   const matchups = useMemo(() => upcomingMatchups(data, now), [data, now]);
   const groups = useMemo(() => groupedMatchups(matchups), [matchups]);
@@ -81,14 +123,36 @@ export default function Dashboard() {
     <AppShell season={data.meta.season}>
       <main className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
         <div className="flex flex-col gap-8">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Defense vs position
-            </p>
-            <h1 className="mt-3 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">
-              Matchup board
-            </h1>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                Defense vs position
+              </p>
+              <h1 className="mt-3 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">
+                Matchup board
+              </h1>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              {injuryReport ? (
+                <span className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                  Injuries · {injuryTimeLabel(injuryReport.fetchedAt)}
+                </span>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => void updateInjuries()}
+                disabled={updatingInjuries}
+                className="h-8 rounded-[3px] border border-border px-2.5 text-[10px] uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
+              >
+                {updatingInjuries ? "Updating…" : "Update injuries"}
+              </button>
+            </div>
           </div>
+          {injuryError ? (
+            <p className="max-w-2xl border-l-2 border-match-tough-strong pl-2.5 text-[11px] leading-5 text-match-tough-strong">
+              {injuryError}
+            </p>
+          ) : null}
 
           <div className="flex flex-col gap-4 border-y border-border py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
