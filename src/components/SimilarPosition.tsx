@@ -53,9 +53,9 @@ export function SimilarPosition({
             <thead className="sticky top-0 bg-background text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
               <tr className="border-b border-border">
                 <th className="pb-2 font-normal">Player</th>
-                <th className="pb-2 pl-2 text-right font-normal">Line</th>
+                <th className="pb-2 pl-2 pr-4 text-right font-normal">Line</th>
                 <th
-                  className="pb-2 pl-5 text-right font-normal"
+                  className="pb-2 pl-5 pr-4 text-right font-normal"
                   aria-label="Result"
                 >
                   Res
@@ -75,10 +75,10 @@ export function SimilarPosition({
                       {p.team}
                     </span>
                   </td>
-                  <td className="pl-2 text-right">{line ?? "—"}</td>
+                  <td className="pl-2 pr-4 text-right">{line ?? "—"}</td>
                   <td
                     className={
-                      "pl-5 text-right font-semibold " +
+                      "pl-5 pr-4 text-right font-semibold " +
                       (line == null
                         ? "text-foreground"
                         : result > line
