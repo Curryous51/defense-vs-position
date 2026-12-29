@@ -657,19 +657,21 @@ export default function PlayerProfile() {
               )}
             </div>
 
-            <PlayTypeBreakdown
-              playerId={starter.player.id}
-              opponentAbbr={opponentAbbr}
-              seasonPoints={seasonAverages.pts}
-              freeThrowPoints={seasonAverages.ftm}
-            />
+            <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:[&_svg[role=img]]:w-[58%]">
+              <PlayTypeBreakdown
+                playerId={starter.player.id}
+                opponentAbbr={opponentAbbr}
+                seasonPoints={seasonAverages.pts}
+                freeThrowPoints={seasonAverages.ftm}
+              />
 
-            <ShootingZones
-              playerId={starter.player.id}
-              playerName={starter.player.name}
-              teamAbbr={starter.team?.abbr ?? ""}
-              opponentAbbr={opponentAbbr}
-            />
+              <ShootingZones
+                playerId={starter.player.id}
+                playerName={starter.player.name}
+                teamAbbr={starter.team?.abbr ?? ""}
+                opponentAbbr={opponentAbbr}
+              />
+            </div>
             <ShotTypeAnalysis
               playerId={starter.player.id}
               playerName={starter.player.name}
@@ -987,19 +989,21 @@ export default function PlayerProfile() {
               )}
             </div>
 
-            <PlayTypeBreakdown
-              playerId={row.playerId}
-              opponentAbbr={row.opponentAbbr}
-              seasonPoints={seasonAverages.pts}
-              freeThrowPoints={seasonAverages.ftm}
-            />
+            <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:[&_svg[role=img]]:w-[58%]">
+              <PlayTypeBreakdown
+                playerId={row.playerId}
+                opponentAbbr={row.opponentAbbr}
+                seasonPoints={seasonAverages.pts}
+                freeThrowPoints={seasonAverages.ftm}
+              />
 
-            <ShootingZones
-              playerId={row.playerId}
-              playerName={row.name}
-              teamAbbr={row.teamAbbr}
-              opponentAbbr={row.opponentAbbr}
-            />
+              <ShootingZones
+                playerId={row.playerId}
+                playerName={row.name}
+                teamAbbr={row.teamAbbr}
+                opponentAbbr={row.opponentAbbr}
+              />
+            </div>
             <ShotTypeAnalysis
               playerId={row.playerId}
               playerName={row.name}
