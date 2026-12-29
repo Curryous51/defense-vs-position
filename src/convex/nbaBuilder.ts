@@ -73,6 +73,7 @@ export interface BuiltMatchup {
 }
 
 export interface BuiltSnapshot {
+  appearances?: Record<string, Record<string, string[]>>;
   meta: {
     season: string;
     source: string;
@@ -483,6 +484,10 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
   const players = new Map<string, PlayerAggregate>();
 
   let processed = 0;
+  const appearances: NonNullable<BuiltSnapshot["appearances"]> = {};
+  const day = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+  });
   await mapLimit(completedGames, 5, async (game) => {
     let summary: EspnBoxscore;
     try {
@@ -504,6 +509,7 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
       const iReb = index("rebounds");
       const iAst = index("assists");
 
+      const activeIds: string[] = [];
       for (const row of block.athletes) {
         const athlete = row.athlete;
         if (!athlete?.id) continue;
@@ -511,6 +517,7 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
         if (row.didNotPlay === true || minutes <= 0) continue;
 
         const id = String(athlete.id);
+        activeIds.push(id);
         let entry = players.get(id);
         if (!entry) {
           entry = {
@@ -545,6 +552,10 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
           pra: pts + reb + ast,
         };
         STATS.forEach((stat) => (entry!.totals[stat] += line[stat]));
+      }
+      if (activeIds.length >= 5) {
+        const dates = appearances[teamId] ??= {};
+        dates[day.format(new Date(game.date))] = activeIds;
       }
     }
     processed += 1;
@@ -739,6 +750,7 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
         season,
       };
     }),
+    appearances,
     lineups,
     bench,
     leagueAverage,

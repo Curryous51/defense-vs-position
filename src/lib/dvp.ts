@@ -79,6 +79,7 @@ export interface Matchup {
 }
 
 export interface Snapshot {
+  appearances?: Record<string, Record<string, string[]>>;
   meta: {
     season: string;
     source: string;

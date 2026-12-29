@@ -1,3 +1,4 @@
+import { useTeammateSplit } from "@/hooks/use-teammate-split";
 import { SimilarPosition } from "@/components/SimilarPosition";
 import { AppShell } from "@/components/AppShell";
 import { PlayTypeBreakdown } from "@/components/PlayTypeBreakdown";
@@ -338,8 +339,13 @@ export default function PlayerProfile() {
     teamId ? (board.context?.ranks[teamId]?.[position]?.[stat] ?? null) : null;
   const tonightRank = row ? row.rank : rankFor(opponentId);
 
+  const { controls, active, filtered } = useTeammateSplit(
+    dvp, row?.teamId ?? starter?.team?.id ?? "", playerId ?? "",
+    games, currentSeason, stat, line, board.history,
+  );
+
   const windowed = useMemo(() => {
-    const ordered = [...games].sort((a, b) => a.date.localeCompare(b.date));
+    const ordered = [...filtered].sort((a, b) => a.date.localeCompare(b.date));
     if (window === "h2h") {
       return ordered.filter((game) => game.opponentId === opponentId);
     }
@@ -349,7 +355,7 @@ export default function PlayerProfile() {
       return ordered.filter((game) => seasonOf(game.date) === currentSeason);
     }
     return ordered.slice(-(window === "l5" ? 5 : 10));
-  }, [currentSeason, games, opponentId, window]);
+  }, [currentSeason, filtered, opponentId, window]);
 
   const shown = useMemo(() => {
     /** Today's rank for the defense this game was played against. */
@@ -389,7 +395,7 @@ export default function PlayerProfile() {
   /** Samples against the typed line, taken from the whole game log. */
   const samples = useMemo(() => {
     if (line === null) return null;
-    const ordered = [...games].sort((a, b) => a.date.localeCompare(b.date));
+    const ordered = [...filtered].sort((a, b) => a.date.localeCompare(b.date));
     const sampleOf = (list: typeof ordered) => {
       let hits = 0;
       let n = 0;
@@ -411,10 +417,10 @@ export default function PlayerProfile() {
         ordered.filter((game) => game.opponentId === opponentId),
       ),
     };
-  }, [currentSeason, games, line, opponentId, stat]);
+  }, [currentSeason, filtered, line, opponentId, stat]);
   // A typed line replaces the book's numbers everywhere on the page, and a
   // player with no quoted prop has nothing else to show.
-  const shownSamples = manualValue !== null || !row ? samples : null;
+  const shownSamples = active || manualValue !== null || !row ? samples : null;
   const sample = (
     key: "l5" | "l10" | "season" | "h2h",
     fallback: { hits: number; n: number },
@@ -572,6 +578,7 @@ export default function PlayerProfile() {
               </span>
             </div>
 
+            {controls}
             {line === null ? (
               <p className="mt-4 border border-dashed border-border px-3 py-2.5 text-[11px] leading-5 text-muted-foreground">
                 This player has no quoted line. Type one above to see how often
@@ -909,6 +916,7 @@ export default function PlayerProfile() {
               ) : null}
             </div>
 
+            {controls}
             <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
               <Sample
                 label="Last 5"
@@ -934,7 +942,7 @@ export default function PlayerProfile() {
               <Sample
                 label={`vs ${row.opponentAbbr}`}
                 sample={sample("h2h", row.h2h)}
-                caption="3 seasons"
+                caption={active ? "this season" : "3 seasons"}
                 active={window === "h2h"}
                 onClick={() => setWindow("h2h")}
               />
