@@ -671,6 +671,8 @@ export default function PlayerProfile() {
 
             <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
               <PlayTypeBreakdown
+                opponentId={opponentId}
+                position={position}
                 playerId={starter.player.id}
                 opponentAbbr={opponentAbbr}
                 seasonPoints={seasonAverages.pts}
@@ -1013,6 +1015,8 @@ export default function PlayerProfile() {
 
             <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
               <PlayTypeBreakdown
+                opponentId={opponentId}
+                position={position}
                 playerId={row.playerId}
                 opponentAbbr={row.opponentAbbr}
                 seasonPoints={seasonAverages.pts}

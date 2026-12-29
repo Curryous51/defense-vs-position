@@ -1,3 +1,4 @@
+import { defenseRank } from "@/lib/defense-rank";
 import { useState } from "react";
 import raw from "@/data/defense.json";
 import { POSITIONS, type StatKey } from "@/lib/dvp";
@@ -109,13 +110,7 @@ export function KeyDefense({
             const key =
               metric === "paint" && tab !== "Overall" ? "fga" : metric;
             const value = team[tab][key];
-            const pool = Object.values(teams)
-              .map((t) => t[tab][key])
-              .filter((v): v is number => v != null);
-            const rank =
-              value != null && pool.length === 30
-                ? 1 + pool.filter((n) => n < value).length
-                : 0;
+            const rank = defenseRank(id, tab, key) ?? 0;
             const tone = rank <= 10 ? 0 : rank <= 20 ? 1 : 2;
             return (
               <tr key={key} className="border-b border-border/70">

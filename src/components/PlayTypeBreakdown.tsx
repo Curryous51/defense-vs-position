@@ -1,5 +1,6 @@
+import { defenseRank } from "@/lib/defense-rank";
 import { PLAY_TYPE_LABELS as LABELS, usePlayTypes } from "@/hooks/use-play-types";
-import { ordinal, rankTone } from "@/lib/dvp";
+import { ordinal, rankTone, type Position } from "@/lib/dvp";
 import { cn } from "@/lib/utils";
 import { useMemo } from "react";
 
@@ -23,11 +24,15 @@ interface PlayTypeRow {
 export function PlayTypeBreakdown({
   playerId,
   opponentAbbr,
+  opponentId,
+  position,
   seasonPoints,
   freeThrowPoints,
 }: {
   playerId: string;
   opponentAbbr: string;
+  opponentId?: string;
+  position: Position;
   /** Player's points per game this season, the denominator for the share. */
   seasonPoints: number;
   /** Player's made free throws per game this season. */
@@ -56,12 +61,12 @@ export function PlayTypeBreakdown({
         label: LABELS.FreeThrows,
         points: freeThrowPoints,
         share: total > 0 ? freeThrowPoints / total : 0,
-        rank: null,
+        rank: defenseRank(opponentId, position, "fta"),
       });
     }
 
     return list.sort((a, b) => b.points - a.points);
-  }, [data, freeThrowPoints, opponentAbbr, playerId, seasonPoints]);
+  }, [data, freeThrowPoints, opponentAbbr, opponentId, position, playerId, seasonPoints]);
 
   const season = data?.meta.season ?? "";
   const syncedAt = data?.meta.generatedAt
@@ -131,7 +136,9 @@ export function PlayTypeBreakdown({
                         rankTone(row.rank),
                         onDark ? "text-white" : "text-foreground",
                       )}
-                      title={`${opponentAbbr} is ${ordinal(row.rank)} in the league against ${row.label.toLowerCase()}`}
+                      title={row.key === "FreeThrows"
+                        ? `${opponentAbbr} ranks ${ordinal(row.rank)} in free throw attempts allowed to ${position}s`
+                        : `${opponentAbbr} is ${ordinal(row.rank)} in the league against ${row.label.toLowerCase()}`}
                     >
                       #{row.rank}
                     </span>
