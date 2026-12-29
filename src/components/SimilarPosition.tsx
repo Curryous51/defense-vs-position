@@ -30,7 +30,7 @@ export function SimilarPosition({
     Object.entries(games[date].players).flatMap(([id, p]) => {
       const line = p.lines[stat];
       const result = p.results?.[stat];
-      if (p.position !== position || line == null || result == null) return [];
+      if (p.position !== position || result == null) return [];
       return [{ date, id, p, line, result }];
     }),
   );
@@ -72,15 +72,17 @@ export function SimilarPosition({
                       {p.team}
                     </span>
                   </td>
-                  <td className="pl-2 text-right">{line}</td>
+                  <td className="pl-2 text-right">{line ?? "—"}</td>
                   <td
                     className={
                       "pl-5 text-right font-semibold " +
-                      (result > line
-                        ? "text-emerald-700"
-                        : result < line
-                          ? "text-red-700"
-                          : "")
+                      (line == null
+                        ? "text-foreground"
+                        : result > line
+                          ? "text-emerald-700"
+                          : result < line
+                            ? "text-red-700"
+                            : "")
                     }
                   >
                     {result}
@@ -92,7 +94,7 @@ export function SimilarPosition({
         </div>
       ) : (
         <p className="mt-6 text-xs text-muted-foreground">
-          No matching lines and results available.
+          No matching player results available.
         </p>
       )}
     </section>

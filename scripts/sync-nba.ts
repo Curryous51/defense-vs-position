@@ -11,6 +11,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { buildSnapshot } from "../src/convex/nbaBuilder";
 
+import { savePositionResults } from "./position-results.mjs";
 import { compactGame, saveDefense } from "./defense.mjs";
 
 const games = [];
@@ -29,6 +30,7 @@ console.log(`Wrote ${outFile}`);
 
 if (games.length >= snapshot.meta.gamesSampled * 0.95) {
   await saveDefense(games, snapshot);
+  await savePositionResults(games, snapshot);
   console.log("Updated defense panel from " + games.length + " games");
 } else {
   console.warn("Keeping previous defense panel due to incomplete box scores");

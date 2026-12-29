@@ -97,7 +97,7 @@ export function compactGame(s, eligibility) {
         eligible.find((p) => p.endsWith(role)) ??
         eligible[0] ??
         (role === "C" ? "C" : null);
-      players.push({ id: a.id, pos, values });
+      players.push({ id: a.id, name: a.displayName, pos, values });
     }
     if (players.length < 5) return;
     if (
@@ -111,7 +111,7 @@ export function compactGame(s, eligibility) {
   const pace =
     ((sides[0].possessions + sides[1].possessions) * 24) /
     (48 + 5 * (periods - 4));
-  return { sides, pace };
+  return { sides, pace, date: comp.date };
 }
 
 export async function saveDefense(games, snapshot) {
