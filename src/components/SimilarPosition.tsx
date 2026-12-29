@@ -1,7 +1,10 @@
 import archive from "@/data/position-games.json";
 import { CATEGORY_LABELS, type StatKey } from "@/lib/dvp";
 
+const MIN_MINUTES = 18;
+
 type Player = {
+  minutes?: number;
   name: string;
   team: string;
   position: string;
@@ -30,7 +33,7 @@ export function SimilarPosition({
     Object.entries(games[date].players).flatMap(([id, p]) => {
       const line = p.lines[stat];
       const result = p.results?.[stat];
-      if (p.position !== position || result == null) return [];
+      if (p.position !== position || result == null || (p.minutes ?? 0) < MIN_MINUTES) return [];
       return [{ date, id, p, line, result }];
     }),
   );
@@ -41,7 +44,7 @@ export function SimilarPosition({
           Similar position{opponent && " · " + position + " vs " + opponent}
         </h2>
         <span className="text-[9px] tracking-[0.1em]">
-          {CATEGORY_LABELS[stat]} · Last 5 games
+          {CATEGORY_LABELS[stat]} · Last 5 games · {MIN_MINUTES}+ min
         </span>
       </div>
       {rows.length ? (
@@ -63,7 +66,7 @@ export function SimilarPosition({
               {rows.map(({ date, id, p, line, result }) => (
                 <tr
                   key={date + id}
-                  title={date + " (ET)"}
+                  title={date + " (ET) · " + p.minutes + " min"}
                   className="border-b border-border/60 last:border-0"
                 >
                   <td className="py-2.5">

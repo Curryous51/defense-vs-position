@@ -32,7 +32,7 @@ export async function savePositionResults(games, snapshot) {
       const dates = (archive.teams[opponent] ??= {});
       const game = (dates[key] ??= { players: {} });
       game.final = true;
-      for (const { id, name, pos, values } of side.players) {
+      for (const { id, name, pos, minutes, values } of side.players) {
         const existing = game.players[id];
         const position = existing?.position ?? slots.get(id) ?? pos;
         const { pts, reb, ast, tpm } = values;
@@ -42,6 +42,7 @@ export async function savePositionResults(games, snapshot) {
           name,
           team,
           position,
+          minutes: Number.isFinite(minutes) ? minutes : existing?.minutes,
           lines: existing?.lines ?? {},
           results: { pts, reb, ast, tpm, pra: pts + reb + ast },
         };

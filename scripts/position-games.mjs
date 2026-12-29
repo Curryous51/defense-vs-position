@@ -52,7 +52,10 @@ function merge(board) {
       const g = game(opp, time);
       g.final = true;
       const p = g.players[id];
-      if (p) p.results = { pts, reb, ast, tpm, pra: pts + reb + ast };
+      if (p) {
+        p.minutes ??= minutes;
+        p.results = { pts, reb, ast, tpm, pra: pts + reb + ast };
+      }
     }
   }
 }

@@ -97,7 +97,8 @@ export function compactGame(s, eligibility) {
         eligible.find((p) => p.endsWith(role)) ??
         eligible[0] ??
         (role === "C" ? "C" : null);
-      players.push({ id: a.id, name: a.displayName, pos, values });
+      const minutes = Number.parseFloat(val("minutes"));
+      players.push({ id: a.id, name: a.displayName, pos, minutes, values });
     }
     if (players.length < 5) return;
     if (
