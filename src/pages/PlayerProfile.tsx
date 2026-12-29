@@ -1,3 +1,4 @@
+import { SimilarPosition } from "@/components/SimilarPosition";
 import { AppShell } from "@/components/AppShell";
 import { PlayTypeBreakdown } from "@/components/PlayTypeBreakdown";
 import { ShootingZones, ShotTypeAnalysis } from "@/components/ShotProfile";
@@ -672,12 +673,15 @@ export default function PlayerProfile() {
                 opponentAbbr={opponentAbbr}
               />
             </div>
-            <ShotTypeAnalysis
-              playerId={starter.player.id}
-              playerName={starter.player.name}
-              teamAbbr={starter.team?.abbr ?? ""}
-              opponentAbbr={opponentAbbr}
-            />
+            <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
+              <ShotTypeAnalysis
+                playerId={starter.player.id}
+                playerName={starter.player.name}
+                teamAbbr={starter.team?.abbr ?? ""}
+                opponentAbbr={opponentAbbr}
+              />
+              <SimilarPosition position={position} opponent={opponentAbbr} stat={stat} />
+            </div>
           </div>
         ) : !row ? (
           <div className="mt-10 border-t border-border pt-8">
@@ -1004,12 +1008,15 @@ export default function PlayerProfile() {
                 opponentAbbr={row.opponentAbbr}
               />
             </div>
-            <ShotTypeAnalysis
-              playerId={row.playerId}
-              playerName={row.name}
-              teamAbbr={row.teamAbbr}
-              opponentAbbr={row.opponentAbbr}
-            />
+            <div className="grid gap-x-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
+              <ShotTypeAnalysis
+                playerId={row.playerId}
+                playerName={row.name}
+                teamAbbr={row.teamAbbr}
+                opponentAbbr={row.opponentAbbr}
+              />
+              <SimilarPosition position={position} opponent={opponentAbbr} stat={stat} />
+            </div>
 
           </>
         )}

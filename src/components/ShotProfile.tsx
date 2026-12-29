@@ -516,7 +516,7 @@ export function ShotTypeAnalysis({
             : "Shot types are pulled from stats.nba.com, which only answers a home connection. Run `bun run sync:shots` on your PC, commit public/shot-profile.json, and this panel fills in."}
         </Empty>
       ) : (
-        <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="mt-5 grid grid-cols-1 gap-2">
           {tiles.map((tile) => (
             <div key={tile.key} className="border border-border px-3 py-2.5">
               <div className="flex items-baseline justify-between gap-2">
