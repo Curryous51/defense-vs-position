@@ -22,7 +22,7 @@ export function filterTeammates(
   games: GameLineFields[],
   player: string,
   selected: string[],
-  side: Side,
+  sides: Record<string, Side>,
   boxes: Record<string, string[]> | undefined,
   dates: Dates,
 ) {
@@ -35,7 +35,7 @@ export function filterTeammates(
       const appeared = ids
         ? ids.includes(id)
         : dates[id]?.has(key + ":" + game.opponentId);
-      return appeared === (side === "With");
+      return appeared === (sides[id] === "With");
     });
   });
 }
@@ -50,12 +50,12 @@ export function useTeammateSplit(
   line: number | null,
   history?: Record<string, GameLine[]>,
 ) {
-  const initial = { player, side: "With" as Side, ids: [] as string[] };
+  const initial = { player, sides: {} as Record<string, Side> };
   const [choice, setChoice] = useState(initial);
   const roster = [...(dvp.lineups[team] ?? []), ...(dvp.bench?.[team] ?? [])];
   const options = roster.filter((p) => p.id !== player);
-  const { ids, side } = choice.player === player ? choice : initial;
-  const selected = options.filter((p) => ids.includes(p.id));
+  const { sides } = choice.player === player ? choice : initial;
+  const selected = options.filter((p) => sides[p.id]);
   const active = selected.length > 0;
   const boxes = dvp.appearances?.[team];
   const inSeason = (iso: string) => {
@@ -112,82 +112,80 @@ export function useTeammateSplit(
           played,
           player,
           selected.map((p) => p.id),
-          side,
+          sides,
           boxes,
           dates,
         )
       : [];
   const reset = () => setChoice(initial);
-  const select = (id: string) =>
-    setChoice({
-      player,
-      side,
-      ids: ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id],
-    });
+  const select = (id: string, mode: Side) => {
+    const next = { ...sides };
+    if (next[id] === mode) delete next[id];
+    else next[id] = mode;
+    setChoice({ player, sides: next });
+  };
   const controls = options.length ? (
-    <div className="flex flex-wrap items-center gap-2">
-      <div
-        role="group"
-        aria-label="Teammate availability"
-        className="inline-flex"
-      >
-        {(["With", "Without"] as const).map((mode) => (
-          <button
-            type="button"
-            key={mode}
-            aria-pressed={side === mode}
-            onClick={() => setChoice({ player, side: mode, ids })}
-            className="h-7 border border-border px-2 text-[9px] uppercase tracking-[0.12em] first:rounded-l-[3px] last:rounded-r-[3px] aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
-          >
-            {mode}
-          </button>
-        ))}
-      </div>
-      <Popover>
-        <PopoverTrigger
-          className="h-7 max-w-48 truncate rounded-[3px] border border-border px-2 text-[11px]"
-          title={selected.map((p) => p.name).join(", ")}
-        >
-          {selected.length === 1
-            ? selected[0].name
-            : active
-              ? selected.length + " teammates"
-              : "Select teammates"}{" "}
-          ▾
-        </PopoverTrigger>
-        <PopoverContent align="start" className="max-w-[90vw] p-3 text-xs">
-          <div className="mb-2 flex justify-between gap-2">
-            <span>
-              {side === "With"
-                ? "All selected players played"
-                : "None of the selected players played"}
-            </span>
-            <button
-              type="button"
-              onClick={() => setChoice({ player, side, ids: [] })}
-              className="underline"
+    <div
+      role="group"
+      aria-label="Teammate availability"
+      className="inline-flex gap-1.5"
+    >
+      {(["With", "Without"] as const).map((mode) => {
+        const picks = selected.filter((p) => sides[p.id] === mode);
+        return (
+          <Popover key={mode}>
+            <PopoverTrigger
+              data-active={picks.length > 0}
+              className="h-7 rounded-[3px] border border-border px-2 text-[9px] uppercase tracking-[0.12em] hover:border-foreground data-[active=true]:border-foreground data-[active=true]:bg-foreground data-[active=true]:text-background"
             >
-              Clear
-            </button>
-          </div>
-          {options.map((p) => (
-            <label
-              key={p.id}
-              className="flex cursor-pointer items-center gap-2 py-1.5"
-            >
-              <input
-                type="checkbox"
-                checked={ids.includes(p.id)}
-                onChange={() => select(p.id)}
-              />
-              {p.name}
-              <span className="ml-auto text-[10px] text-muted-foreground">
-                {p.injuryStatus}
-              </span>
-            </label>
-          ))}
-        </PopoverContent>
-      </Popover>
+              {mode}
+              {picks.length ? " (" + picks.length + ")" : ""}{" "}
+              <span aria-hidden="true">▾</span>
+            </PopoverTrigger>
+            <PopoverContent align="start" className="max-w-[90vw] p-3 text-xs">
+              <div className="mb-2 flex justify-between gap-2">
+                <span>
+                  {mode === "With"
+                    ? "All selected players played"
+                    : "None of the selected players played"}
+                </span>
+                <button
+                  type="button"
+                  disabled={!picks.length}
+                  className="underline disabled:opacity-40"
+                  onClick={() => {
+                    const next = { ...sides };
+                    for (const p of picks) delete next[p.id];
+                    setChoice({ player, sides: next });
+                  }}
+                >
+                  Clear
+                </button>
+              </div>
+              <div className="max-h-64 overflow-y-auto">
+                {options.map((p) => (
+                  <label
+                    key={p.id}
+                    className="flex cursor-pointer items-center gap-2 py-1.5"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={sides[p.id] === mode}
+                      onChange={() => select(p.id, mode)}
+                    />
+                    {p.name}
+                    <span className="ml-auto text-[10px] text-muted-foreground">
+                      {sides[p.id] && sides[p.id] !== mode
+                        ? "Move from " + sides[p.id]
+                        : p.injuryStatus}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </PopoverContent>
+          </Popover>
+        );
+      })}
     </div>
   ) : null;
   const decisions =
@@ -200,11 +198,11 @@ export function useTeammateSplit(
         <button
           key={p.id}
           type="button"
-          onClick={() => select(p.id)}
+          onClick={() => select(p.id, sides[p.id])}
           aria-label={"Remove " + p.name}
           className="rounded-sm bg-muted px-2 py-1"
         >
-          {p.name} ×
+          {sides[p.id]} {p.name} ×
         </button>
       ))}
       {missing
