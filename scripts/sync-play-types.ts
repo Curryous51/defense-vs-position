@@ -372,6 +372,18 @@ try {
   // The DvP snapshot is optional; the board alone still maps the slate.
 }
 
+// Include players outside today's rotation so later lineup changes retain splits.
+try {
+  const scoring = JSON.parse(await readFile("src/data/scoring-plays.json", "utf8"));
+  if (scoring.season === season) {
+    for (const [id, player] of Object.entries<{name: string}>(scoring.players)) {
+      remember(player.name, id, "");
+    }
+  }
+} catch {
+  // Older snapshots can still use the board and rotation lists.
+}
+
 /**
  * The shot sync writes every board player's league (NBA) id, and every Synergy
  * row carries PLAYER_ID, so a player the feed spells differently still lands on
@@ -576,11 +588,7 @@ console.log(
   `\nWrote public/play-types.json · ${Object.keys(players).length} players · ${Object.keys(defenses).length} defenses · ${size} KB`,
 );
 
-/**
- * Name the board players the feed left out. They were added to the board after
- * the previous sync, so the profile shows free throws only for them until a
- * run that includes them goes through.
- */
+// Report missing Synergy rows separately from ESPN scoring finishes.
 const uncovered = [...new Map(board.rows.map((row) => [row.playerId, row.name])).entries()]
   .filter(([playerId]) => !players[playerId])
   .map(([, name]) => name);

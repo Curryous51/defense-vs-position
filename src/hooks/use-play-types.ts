@@ -116,9 +116,10 @@ export function playTypeMatchup(
 let pending: Promise<PlayTypesFile | null> | null = null;
 
 function loadPlayTypes(): Promise<PlayTypesFile | null> {
-  pending ??= fetch(`${import.meta.env.BASE_URL}play-types.json`)
+  pending ??= fetch(`${import.meta.env.BASE_URL}play-types.json`, { cache: "no-cache" })
     .then((response) => (response.ok ? (response.json() as Promise<PlayTypesFile>) : null))
-    .catch(() => null);
+    .catch(() => null)
+    .finally(() => { pending = null; });
   return pending;
 }
 

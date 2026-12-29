@@ -1,8 +1,18 @@
+import scoring from "@/data/scoring-plays.json";
 import { defenseRank } from "@/lib/defense-rank";
-import { PLAY_TYPE_LABELS as LABELS, usePlayTypes } from "@/hooks/use-play-types";
+import {
+  PLAY_TYPE_LABELS as LABELS,
+  usePlayTypes,
+} from "@/hooks/use-play-types";
 import { ordinal, rankTone, type Position } from "@/lib/dvp";
 import { cn } from "@/lib/utils";
 import { useMemo } from "react";
+
+const finishes: Record<
+  string,
+  { games: number; points: Record<string, number> }
+> = scoring.players;
+const allowed: Record<string, Record<string, number>> = scoring.ranks;
 
 interface PlayTypeRow {
   key: string;
@@ -40,11 +50,39 @@ export function PlayTypeBreakdown({
 }) {
   const { data, loading } = usePlayTypes();
 
-  const hasSynergyRows = Boolean(data && Object.keys(data.players[playerId] ?? {}).length);
+  const hasSynergyRows = Boolean(
+    data && Object.keys(data.players[playerId] ?? {}).length,
+  );
+
+  const fallback =
+    !hasSynergyRows && (!data || data.meta.season === scoring.season)
+      ? finishes[playerId]
+      : undefined;
 
   const rows = useMemo<PlayTypeRow[]>(() => {
+    if (fallback) {
+      const entries = Object.entries(fallback.points);
+      const total = entries.reduce((sum, [, points]) => sum + points, 0);
+      return entries
+        .map(([key, points]) => ({
+          key,
+          label: LABELS[key] ?? key,
+          points: points / fallback.games,
+          share: total ? points / total : 0,
+          rank:
+            key === "FreeThrows"
+              ? defenseRank(opponentId, position, "fta")
+              : opponentId
+                ? (allowed[opponentId]?.[key] ?? null)
+                : null,
+        }))
+        .sort((a, b) => b.points - a.points);
+    }
     const bucket = data?.players[playerId] ?? {};
-    const tracked = Object.values(bucket).reduce((sum, line) => sum + line.points, 0);
+    const tracked = Object.values(bucket).reduce(
+      (sum, line) => sum + line.points,
+      0,
+    );
     const total = seasonPoints > 0 ? seasonPoints : tracked;
 
     const list: PlayTypeRow[] = Object.entries(bucket).map(([key, line]) => ({
@@ -66,7 +104,16 @@ export function PlayTypeBreakdown({
     }
 
     return list.sort((a, b) => b.points - a.points);
-  }, [data, freeThrowPoints, opponentAbbr, opponentId, position, playerId, seasonPoints]);
+  }, [
+    data,
+    fallback,
+    freeThrowPoints,
+    opponentAbbr,
+    opponentId,
+    position,
+    playerId,
+    seasonPoints,
+  ]);
 
   const season = data?.meta.season ?? "";
   const syncedAt = data?.meta.generatedAt
@@ -83,8 +130,12 @@ export function PlayTypeBreakdown({
           Play type analysis
         </p>
         <p className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
-          {season ? `${season} season` : "season splits"}
-          {syncedAt ? ` · synced ${syncedAt}` : ""}
+          {fallback
+            ? scoring.season + " · ESPN · " + fallback.games + " games"
+            : season
+              ? `${season} season`
+              : "season splits"}
+          {!fallback && syncedAt ? ` · synced ${syncedAt}` : ""}
         </p>
       </div>
 
@@ -94,9 +145,7 @@ export function PlayTypeBreakdown({
         </p>
       ) : !rows.length ? (
         <p className="mt-6 border border-dashed border-border px-4 py-8 text-center text-[12px] leading-5 text-muted-foreground">
-          {data
-            ? "No play-type splits for this player yet. The table fills in after the next play-type sync."
-            : "Play-type splits are pulled from stats.nba.com, which only answers a home connection. Run `bun run sync:play-types` on your PC, commit public/play-types.json, and this table fills in."}
+          No scoring breakdown available for this player yet.
         </p>
       ) : (
         <>
@@ -106,10 +155,10 @@ export function PlayTypeBreakdown({
             <span className="text-right">Opp def rank</span>
           </div>
 
-          {!hasSynergyRows && (
+          {fallback && (
             <p className="border-b border-border/60 py-2.5 text-[11px] leading-5 text-muted-foreground">
-              No Synergy play-type splits for this player in the {syncedAt || "last"}{" "}
-              sync. They arrive with the next play-type sync.
+              ESPN scoring plays · Opponent ranks by points allowed per game.
+              Free throws use FTA allowed by position.
             </p>
           )}
 
@@ -136,9 +185,13 @@ export function PlayTypeBreakdown({
                         rankTone(row.rank),
                         onDark ? "text-white" : "text-foreground",
                       )}
-                      title={row.key === "FreeThrows"
-                        ? `${opponentAbbr} ranks ${ordinal(row.rank)} in free throw attempts allowed to ${position}s`
-                        : `${opponentAbbr} is ${ordinal(row.rank)} in the league against ${row.label.toLowerCase()}`}
+                      title={
+                        row.key === "FreeThrows"
+                          ? `${opponentAbbr} ranks ${ordinal(row.rank)} in free throw attempts allowed to ${position}s`
+                          : fallback
+                            ? `${opponentAbbr} ranks ${ordinal(row.rank)} in points allowed per game on this finish`
+                            : `${opponentAbbr} is ${ordinal(row.rank)} in the league against ${row.label.toLowerCase()}`
+                      }
                     >
                       #{row.rank}
                     </span>
@@ -153,7 +206,6 @@ export function PlayTypeBreakdown({
           })}
         </>
       )}
-
     </section>
   );
 }
