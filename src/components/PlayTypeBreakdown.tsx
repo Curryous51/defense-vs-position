@@ -19,28 +19,10 @@ interface PlayTypeRow {
   label: string;
   /** Points per game created this way. */
   points: number;
+  /** Share of the player's total points, 0-1. */
+  share: number;
   /** Tonight's opponent's league rank against it; null when we have no data. */
   rank: number | null;
-}
-
-// Largest-remainder rounding keeps the displayed whole percentages at 100.
-function percentages(rows: PlayTypeRow[]) {
-  const total = rows.reduce((sum, row) => sum + row.points, 0);
-  const values = new Map<string, number>();
-  if (!total) return values;
-  let remaining = 100;
-  const fractions = rows.map(({ key, points }) => {
-    const exact = (100 * points) / total;
-    const whole = Math.floor(exact);
-    values.set(key, whole);
-    remaining -= whole;
-    return { key, fraction: exact - whole };
-  });
-  fractions.sort((a, b) => b.fraction - a.fraction);
-  for (const { key } of fractions.slice(0, remaining)) {
-    values.set(key, (values.get(key) ?? 0) + 1);
-  }
-  return values;
 }
 
 /**
@@ -54,13 +36,14 @@ export function PlayTypeBreakdown({
   opponentAbbr,
   opponentId,
   position,
+  seasonPoints,
   freeThrowPoints,
 }: {
   playerId: string;
   opponentAbbr: string;
   opponentId?: string;
   position: Position;
-  /** Season average supplied by the profile. */
+  /** Player's points per game this season, the denominator for the share. */
   seasonPoints: number;
   /** Player's made free throws per game this season. */
   freeThrowPoints: number;
@@ -79,11 +62,13 @@ export function PlayTypeBreakdown({
   const rows = useMemo<PlayTypeRow[]>(() => {
     if (fallback) {
       const entries = Object.entries(fallback.points);
+      const total = entries.reduce((sum, [, points]) => sum + points, 0);
       return entries
         .map(([key, points]) => ({
           key,
           label: LABELS[key] ?? key,
           points: points / fallback.games,
+          share: total ? points / total : 0,
           rank:
             key === "FreeThrows"
               ? defenseRank(opponentId, position, "fta")
@@ -94,20 +79,26 @@ export function PlayTypeBreakdown({
         .sort((a, b) => b.points - a.points);
     }
     const bucket = data?.players[playerId] ?? {};
-    const list: PlayTypeRow[] = Object.entries(bucket)
-      .filter(([key]) => key !== "FreeThrows")
-      .map(([key, line]) => ({
-        key,
-        label: LABELS[key] ?? key,
-        points: line.points,
-        rank: data?.defenses[opponentAbbr]?.[key]?.rank ?? null,
-      }));
+    const tracked = Object.values(bucket).reduce(
+      (sum, line) => sum + line.points,
+      0,
+    );
+    const total = seasonPoints > 0 ? seasonPoints : tracked;
+
+    const list: PlayTypeRow[] = Object.entries(bucket).map(([key, line]) => ({
+      key,
+      label: LABELS[key] ?? key,
+      points: line.points,
+      share: total > 0 ? line.points / total : line.share,
+      rank: data?.defenses[opponentAbbr]?.[key]?.rank ?? null,
+    }));
 
     if (freeThrowPoints > 0) {
       list.push({
         key: "FreeThrows",
         label: LABELS.FreeThrows,
         points: freeThrowPoints,
+        share: total > 0 ? freeThrowPoints / total : 0,
         rank: defenseRank(opponentId, position, "fta"),
       });
     }
@@ -121,12 +112,9 @@ export function PlayTypeBreakdown({
     opponentId,
     position,
     playerId,
+    seasonPoints,
   ]);
 
-  // Synergy credits foul shots to the originating play. ESPN counts them separately.
-  const plays = rows.filter((row) => row.key !== "FreeThrows");
-  const freeThrows = rows.filter((row) => row.key === "FreeThrows");
-  const shares = percentages(fallback ? rows : plays);
   const season = data?.meta.season ?? "";
   const syncedAt = data?.meta.generatedAt
     ? new Date(data.meta.generatedAt).toLocaleDateString("en-GB", {
@@ -174,33 +162,20 @@ export function PlayTypeBreakdown({
             </p>
           )}
 
-          {[...plays, ...freeThrows].map((row) => {
-            const isFreeThrow = row.key === "FreeThrows";
+          {rows.map((row) => {
             const onDark =
               row.rank !== null && (row.rank <= 6 || row.rank > 24);
             return (
               <div
                 key={row.key}
-                className={cn(
-                  "grid grid-cols-[1fr_auto_auto] items-center gap-x-4 border-b border-border/60 py-2.5 text-[12px] last:border-b-0 sm:grid-cols-[1fr_7rem_7rem]",
-                  isFreeThrow && "mt-1 border-t-2 border-foreground/30 pt-3",
-                )}
+                className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 border-b border-border/60 py-2.5 text-[12px] last:border-b-0 sm:grid-cols-[1fr_7rem_7rem]"
               >
-                <span className="min-w-0">
-                  {row.label}
-                  {isFreeThrow && !fallback && plays.length > 0 && (
-                    <span className="block text-[10px] text-muted-foreground">
-                      Included above
-                    </span>
-                  )}
-                </span>
+                <span className="truncate">{row.label}</span>
                 <span className="text-right tabular-nums">
                   {row.points.toFixed(1)}
-                  {shares.has(row.key) && (
-                    <span className="ml-1.5 text-[10px] text-muted-foreground">
-                      {shares.get(row.key)}%
-                    </span>
-                  )}
+                  <span className="ml-1.5 text-[10px] text-muted-foreground">
+                    {Math.round(row.share * 100)}%
+                  </span>
                 </span>
                 <span className="text-right">
                   {row.rank !== null ? (
