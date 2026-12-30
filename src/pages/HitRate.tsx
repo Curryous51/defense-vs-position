@@ -61,12 +61,12 @@ const COLUMNS: Array<{ key: SortKey; label: string; hint?: string }> = [
     label: "P.T.A",
     hint: "Play type analysis · good matchups / play types over 20% of scoring",
   },
+  { key: "h2h", label: "H2H" },
   {
     key: "spos",
     label: "S.Pos",
     hint: "Same position vs opponent · last 5 games · 18+ min · overs / graded lines",
   },
-  { key: "h2h", label: "H2H" },
   { key: "matchup", label: "Matchup" },
   { key: "dvp", label: "DvP" },
 ];
@@ -1065,6 +1065,11 @@ export default function HitRate() {
                           </div>
                         );
                       })()}
+                      <Sample
+                        value={entry.h2h}
+                        average={h2hAvg}
+                        line={entry.line}
+                      />
                       <div
                         className="flex flex-col tabular-nums"
                         title={`${row.position} vs ${row.opponentAbbr} · ${CATEGORY_LABELS[row.stat]} · last 5 games · 18+ min`}
@@ -1078,11 +1083,6 @@ export default function HitRate() {
                           </span>
                         )}
                       </div>
-                      <Sample
-                        value={entry.h2h}
-                        average={h2hAvg}
-                        line={entry.line}
-                      />
 
                       <span
                         className={cn(
