@@ -1,18 +1,5 @@
-import archive from "@/data/position-games.json";
 import { CATEGORY_LABELS, type StatKey } from "@/lib/dvp";
-
-const MIN_MINUTES = 18;
-
-type Player = {
-  minutes?: number;
-  name: string;
-  team: string;
-  position: string;
-  lines: Partial<Record<StatKey, number>>;
-  results?: Partial<Record<StatKey, number>>;
-};
-type Game = { final: boolean; players: Record<string, Player> };
-const teams = archive.teams as Record<string, Record<string, Game>>;
+import { MIN_MINUTES, similarRows } from "@/lib/similar-position";
 
 export function SimilarPosition({
   position,
@@ -23,20 +10,7 @@ export function SimilarPosition({
   opponent: string;
   stat: StatKey;
 }) {
-  const games = teams[opponent] ?? {};
-  const dates = Object.keys(games)
-    .filter((date) => games[date].final)
-    .sort()
-    .reverse()
-    .slice(0, 5);
-  const rows = dates.flatMap((date) =>
-    Object.entries(games[date].players).flatMap(([id, p]) => {
-      const line = p.lines[stat];
-      const result = p.results?.[stat];
-      if (p.position !== position || result == null || (p.minutes ?? 0) < MIN_MINUTES) return [];
-      return [{ date, id, p, line, result }];
-    }),
-  );
+  const rows = similarRows(position, opponent, stat);
   return (
     <section className="mt-6 min-w-0 border border-border p-4 sm:p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2 uppercase text-muted-foreground">

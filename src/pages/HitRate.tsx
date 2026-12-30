@@ -1,3 +1,4 @@
+import { positionRate } from "@/lib/similar-position";
 import { AppShell } from "@/components/AppShell";
 import { api } from "@/convex/_generated/api";
 import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
@@ -40,6 +41,7 @@ type SortKey =
   | "line"
   | "l5"
   | "sm"
+  | "spos"
   | "pta"
   | "h2h"
   | "matchup"
@@ -59,6 +61,11 @@ const COLUMNS: Array<{ key: SortKey; label: string; hint?: string }> = [
     label: "P.T.A",
     hint: "Play type analysis · good matchups / play types over 20% of scoring",
   },
+  {
+    key: "spos",
+    label: "S.Pos",
+    hint: "Same position vs opponent · last 5 games · 18+ min · overs / graded lines",
+  },
   { key: "h2h", label: "H2H" },
   { key: "matchup", label: "Matchup" },
   { key: "dvp", label: "DvP" },
@@ -71,6 +78,7 @@ const DEFAULT_DIRECTION: Record<SortKey, "asc" | "desc"> = {
   l5: "desc",
   sm: "desc",
   pta: "desc",
+  spos: "desc",
   h2h: "desc",
   matchup: "desc",
   dvp: "desc",
@@ -165,6 +173,7 @@ interface BoardEntry {
   l5: { hits: number; n: number };
   h2h: { hits: number; n: number };
   similar: { hits: number; n: number };
+  spos: { hits: number; n: number };
   pta: PlayTypeMatchup | null;
 }
 
@@ -183,6 +192,8 @@ function sortValue(entry: BoardEntry, key: SortKey): number | string {
       return entry.row.rank;
     case "sm":
       return sampleRate(entry.similar);
+    case "spos":
+      return sampleRate(entry.spos);
     case "pta":
       return entry.pta ? entry.pta.good / entry.pta.total : -1;
     case "l5":
@@ -591,6 +602,7 @@ export default function HitRate() {
             alt.side,
           ),
           pta: ptaOf(main),
+          spos: positionRate(main),
         });
       }
     } else {
@@ -605,6 +617,7 @@ export default function HitRate() {
           h2h: row.h2h,
           similar: similarOf(row),
           pta: ptaOf(row),
+          spos: positionRate(row),
         });
       }
     }
@@ -932,7 +945,7 @@ export default function HitRate() {
 
           <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
             <div className="min-w-[900px]">
-              <div className="grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 border-b border-border pb-2 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+              <div className="grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 border-b border-border pb-2 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
                 {COLUMNS.map((column) => (
                   <button
                     key={column.key}
@@ -944,7 +957,7 @@ export default function HitRate() {
                       sort === column.key && "text-foreground",
                     )}
                   >
-                    {column.label}
+                    <span className={column.key === "spos" ? "normal-case" : undefined}>{column.label}</span>
                     <span className="text-[8px] leading-none">
                       {sort === column.key
                         ? direction === "asc"
@@ -968,7 +981,7 @@ export default function HitRate() {
                       to={`/hit-rate/player/${row.playerId}?stat=${row.stat}`}
                       state={{ from: "/hit-rate" }}
                       title={`Open ${row.name}'s ${CATEGORY_LABELS[row.stat]} profile`}
-                      className="group grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 py-2.5 transition-colors hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none"
+                      className="group grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 py-2.5 transition-colors hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <span className="inline-flex h-6 w-9 shrink-0 items-center justify-center rounded-[3px] border border-border text-[9px] font-semibold tracking-[0.06em] text-muted-foreground">
@@ -1052,6 +1065,19 @@ export default function HitRate() {
                           </div>
                         );
                       })()}
+                      <div
+                        className="flex flex-col tabular-nums"
+                        title={`${row.position} vs ${row.opponentAbbr} · ${CATEGORY_LABELS[row.stat]} · last 5 games · 18+ min`}
+                      >
+                        <span className={cn("text-[12px]", hitRateTone(entry.spos))}>
+                          {entry.spos.n ? `${entry.spos.hits}/${entry.spos.n}` : "—"}
+                        </span>
+                        {entry.spos.n > 0 && (
+                          <span className="text-[9px] text-muted-foreground">
+                            {hitRateLabel(entry.spos)}
+                          </span>
+                        )}
+                      </div>
                       <Sample
                         value={entry.h2h}
                         average={h2hAvg}
