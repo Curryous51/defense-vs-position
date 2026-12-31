@@ -1,3 +1,4 @@
+import { TeamBadge } from "@/components/TeamBadge";
 import { AppShell } from "@/components/AppShell";
 import { MatchupBoard } from "@/components/MatchupBoard";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -15,6 +16,7 @@ import {
   gameTime,
   gameDay,
   matchupShort,
+  teamById,
   upcomingMatchups,
 } from "@/lib/dvp";
 import { useMemo, useState } from "react";
@@ -191,7 +193,7 @@ export default function Dashboard() {
                 {slate.games.length} {slate.games.length === 1 ? "game" : "games"}
               </span>
             </div>
-            <div role="group" aria-label={slate.day} className="grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-1.5">
+            <div role="group" aria-label={slate.day} className="grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] gap-1.5">
               {slate.games.map((option) => (
                 <button
                   key={option.id}
@@ -200,8 +202,10 @@ export default function Dashboard() {
                   onClick={() => selectGame(option.id)}
                   className="flex flex-col items-center gap-1 rounded-[3px] border border-border px-1 py-2 transition-colors hover:border-foreground/60 focus-visible:outline-offset-2 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
                 >
-                  <span className="whitespace-nowrap text-[12px] font-medium">
+                  <span className="flex items-center gap-1 whitespace-nowrap text-[12px] font-medium">
+                    <TeamBadge team={teamById(data, option.away)} className="size-5 border-0 text-[8px]" />
                     {matchupShort(data, option)}
+                    <TeamBadge team={teamById(data, option.home)} className="size-5 border-0 text-[8px]" />
                   </span>
                   <time dateTime={option.date} className="whitespace-nowrap text-[10px] tabular-nums opacity-75">
                     {gameDay(option.date) !== slate.day && (
