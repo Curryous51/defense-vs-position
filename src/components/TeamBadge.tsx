@@ -5,7 +5,7 @@ export function TeamBadge({
   team,
   className,
 }: {
-  team: Team | undefined;
+  team: Pick<Team, "abbr"> | undefined;
   className?: string;
 }) {
   if (!team) return null;
