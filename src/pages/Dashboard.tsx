@@ -13,12 +13,19 @@ import {
   dataThroughLabel,
   gameLongDate,
   gameTime,
-  groupedMatchups,
+  gameDay,
   matchupShort,
   upcomingMatchups,
 } from "@/lib/dvp";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
+
+// Move the board's day boundary to just after 20:30 IST.
+// Only date labels use this offset. Tipoff times and expiry stay unchanged.
+function boardDate(iso: string) {
+  const offset = 210 * 60_000 - 1;
+  return new Date(Date.parse(iso) + offset).toISOString();
+}
 
 const LEGEND = [
   { className: "bg-match-tough-strong", label: "Toughest" },
@@ -67,7 +74,16 @@ export default function Dashboard() {
   };
   const now = useNow();
   const matchups = useMemo(() => upcomingMatchups(data, now), [data, now]);
-  const groups = useMemo(() => groupedMatchups(matchups), [matchups]);
+  const groups = useMemo(() => {
+    const byDay = new Map<string, typeof matchups>();
+    for (const option of matchups) {
+      const day = gameDay(boardDate(option.date));
+      const games = byDay.get(day) ?? [];
+      games.push(option);
+      byDay.set(day, games);
+    }
+    return Array.from(byDay, ([day, games]) => ({ day, games }));
+  }, [matchups]);
   // The chosen game lives in the URL, so a profile opened from this board comes
   // back to the same matchup — from the back link or the browser's back button.
   const [searchParams, setSearchParams] = useSearchParams();
@@ -159,7 +175,7 @@ export default function Dashboard() {
                   <ChevronLeft size={14} />
                 </button>
                 <h2 aria-live="polite" className="text-xs font-medium sm:text-[13px]">
-                  {gameLongDate(game.date)}
+                  {gameLongDate(boardDate(game.date))}
                 </h2>
                 <button
                   type="button"
@@ -188,6 +204,9 @@ export default function Dashboard() {
                     {matchupShort(data, option)}
                   </span>
                   <time dateTime={option.date} className="whitespace-nowrap text-[10px] tabular-nums opacity-75">
+                    {gameDay(option.date) !== slate.day && (
+                      <span className="block">{gameDay(option.date)}</span>
+                    )}
                     {gameTime(option.date)}
                   </time>
                 </button>
