@@ -1,3 +1,4 @@
+import { TeamBadge } from "@/components/TeamBadge";
 import { positionRate } from "@/lib/similar-position";
 import { AppShell } from "@/components/AppShell";
 import { api } from "@/convex/_generated/api";
@@ -984,9 +985,7 @@ export default function HitRate() {
                       className="group grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 py-2.5 transition-colors hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
-                        <span className="inline-flex h-6 w-9 shrink-0 items-center justify-center rounded-[3px] border border-border text-[9px] font-semibold tracking-[0.06em] text-muted-foreground">
-                          {row.teamAbbr}
-                        </span>
+                        <TeamBadge team={{ abbr: row.teamAbbr }} className="size-7 border-0" />
                         <div className="min-w-0">
                           <p className="flex items-center gap-1.5 truncate text-[12px] font-medium leading-tight group-hover:underline group-hover:underline-offset-2">
                             {row.name}
