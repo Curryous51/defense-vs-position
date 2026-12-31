@@ -1,3 +1,4 @@
+import { TeamBadge } from "@/components/TeamBadge";
 import { KeyDefense } from "@/components/KeyDefense";
 import { useTeammateSplit } from "@/hooks/use-teammate-split";
 import { SimilarPosition } from "@/components/SimilarPosition";
@@ -495,7 +496,8 @@ export default function PlayerProfile() {
           <div className="mt-6">
             <div className="flex flex-col gap-6 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  <TeamBadge team={starter.team} className="border-0" />
                   {starter.player.slot}
                   {starter.team ? ` · ${starter.team.abbr}` : ""}
                 </p>
@@ -504,7 +506,7 @@ export default function PlayerProfile() {
                 </h1>
                 <p className="mt-2 text-[11px] text-muted-foreground">
                   {starter.team && starter.opponent && starter.game
-                    ? `${starter.team.abbr} vs ${starter.opponent.abbr} · ${tipoffLabel(starter.game.date)} · ${gameTime(starter.game.date)}`
+                    ? <>{starter.team.abbr} vs <TeamBadge team={starter.opponent} className="mr-1 size-5 border-0 align-middle text-[8px]" />{starter.opponent.abbr} · {tipoffLabel(starter.game.date)} · {gameTime(starter.game.date)}</>
                     : "No game left on the board"}
                 </p>
               </div>
@@ -719,7 +721,8 @@ export default function PlayerProfile() {
           <>
             <div className="mt-6 flex flex-col gap-6 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  <TeamBadge team={{ abbr: row.teamAbbr }} className="border-0" />
                   {row.position} · {row.teamAbbr}
                 </p>
                 <h1 className="mt-2 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">
@@ -727,7 +730,7 @@ export default function PlayerProfile() {
                 </h1>
                 <p className="mt-2 flex flex-wrap items-center gap-x-2 text-[11px] text-muted-foreground">
                   <span>
-                    {row.teamAbbr} vs {row.opponentAbbr} ·{" "}
+                    {row.teamAbbr} vs <TeamBadge team={{ abbr: row.opponentAbbr }} className="mr-1 size-5 border-0 align-middle text-[8px]" />{row.opponentAbbr} ·{" "}
                     {tipoffLabel(row.tipoff)} · {gameTime(row.tipoff)}
                   </span>
                   {row.injuryStatus ? (
