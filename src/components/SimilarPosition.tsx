@@ -1,3 +1,4 @@
+import { TeamBadge } from "@/components/TeamBadge";
 import { CATEGORY_LABELS, type StatKey } from "@/lib/dvp";
 import { MIN_MINUTES, similarRows } from "@/lib/similar-position";
 
@@ -44,6 +45,7 @@ export function SimilarPosition({
                   className="border-b border-border/60 last:border-0"
                 >
                   <td className="py-2.5">
+                    <TeamBadge team={{ abbr: p.team }} className="mr-1 size-5 border-0 align-middle text-[8px]" />
                     {p.name}{" "}
                     <span className="ml-1 text-[10px] text-muted-foreground">
                       {p.team}
