@@ -11,6 +11,8 @@ import {
 } from "@/hooks/use-play-types";
 import { CATEGORY_LABELS, STATS, gameTime, type StatKey } from "@/lib/dvp";
 import {
+  gameStat,
+  type GameLine,
   gradeTone,
   h2hAverage,
   hitRateLabel,
@@ -109,6 +111,7 @@ interface SavedFilters {
   h2hMax: string;
   minOdds: string;
   altLines: boolean;
+  wonTen: boolean;
   grades: string[];
 }
 
@@ -453,8 +456,36 @@ function RangeFilter({
   );
 }
 
+function wonByTen(game: GameLine) {
+  // ESPN lists the higher score first for both sides.
+  const score = /^W\s+(\d+)\s*-\s*(\d+)\b/.exec(game[14] ?? "");
+  return !!score && Number(score[1]) - Number(score[2]) >= 10;
+}
+
+function winningSamples(games: GameLine[], row: HitRateRow, year: number, line: number, side: PropSide) {
+  const count = (sample: GameLine[]) => {
+    let hits = 0;
+    let n = 0;
+    for (const game of sample) {
+      const value = gameStat(game, row.stat);
+      if (value === line) continue;
+      n++;
+      if (side === "under" ? value < line : value > line) hits++;
+    }
+    return { hits, n };
+  };
+  const season = games.filter(([date]) => {
+    const time = Date.parse(date);
+    return time >= Date.UTC(year, 6, 1) && time < Date.UTC(year + 1, 6, 1);
+  });
+  return {
+    l5: count(season.slice(0, 5)),
+    h2h: count(games.filter((game) => game[1] === row.opponentId)),
+  };
+}
+
 export default function HitRate() {
-  const { data: board, live, reload } = useHitRateBoard();
+  const { data: source, live, reload } = useHitRateBoard();
   // Read once, before the first paint, so the board comes back filtered.
   const [saved] = useState(loadFilters);
   const [stat, setStat] = useState<StatKey | "all">(() => {
@@ -482,6 +513,15 @@ export default function HitRate() {
     Array.isArray(saved?.grades) ? saved.grades : [],
   );
   const [minOdds, setMinOdds] = useState(saved?.minOdds ?? "");
+  const [wonTen, setWonTen] = useState(saved?.wonTen === true);
+  const board = useMemo(() => {
+    if (!wonTen) return source;
+    const history: Record<string, GameLine[]> = {};
+    for (const [id, games] of Object.entries(source.history ?? {})) {
+      history[id] = games.filter(wonByTen).sort((a, b) => Date.parse(b[0]) - Date.parse(a[0]));
+    }
+    return { ...source, history };
+  }, [source, wonTen]);
   const [altLines, setAltLines] = useState(saved?.altLines === true);
   // American odds are stored but the board displays decimal odds, so the
   // filter converts before comparing. An empty box means no bound at all.
@@ -505,6 +545,7 @@ export default function HitRate() {
       h2hMax,
       minOdds,
       altLines,
+      wonTen,
       grades,
     });
   }, [
@@ -519,6 +560,7 @@ export default function HitRate() {
     h2hMax,
     minOdds,
     altLines,
+    wonTen,
     grades,
   ]);
 
@@ -622,8 +664,16 @@ export default function HitRate() {
         });
       }
     }
+    if (wonTen) {
+      const year = Number(board.meta.season.slice(0, 4));
+      for (const entry of entries) {
+        const games = board.history?.[entry.row.playerId] ?? [];
+        Object.assign(entry, winningSamples(games, entry.row, year, entry.line, entry.side ?? "over"));
+      }
+    }
     const filtered = entries.filter((entry) => {
       const { row } = entry;
+      if (wonTen && !entry.l5.n && !entry.h2h.n && !entry.similar.n) return false;
       if (gameId !== "all" && row.gameId !== gameId) return false;
       if (stat !== "all" && row.stat !== stat) return false;
       if (row.injuryStatus === "Out") return false;
@@ -650,6 +700,7 @@ export default function HitRate() {
     });
   }, [
     altLines,
+    wonTen,
     board.alt,
     board.context,
     board.history,
@@ -680,6 +731,7 @@ export default function HitRate() {
     h2hMin.trim() !== "" ||
     h2hMax.trim() !== "" ||
     minOdds.trim() !== "" ||
+    wonTen ||
     altLines ||
     grades.length > 0;
 
@@ -692,6 +744,7 @@ export default function HitRate() {
     setH2hMin("");
     setH2hMax("");
     setMinOdds("");
+    setWonTen(false);
     setAltLines(false);
     setGrades([]);
     setSort("sm");
@@ -908,6 +961,20 @@ export default function HitRate() {
                 )}
               >
                 Alt lines
+              </button>
+              <button
+                type="button"
+                onClick={() => setWonTen((value) => !value)}
+                aria-pressed={wonTen}
+                title="L5, H2H and similar matchups use only games the player’s team won by 10 or more points"
+                className={cn(
+                  "h-8 rounded-[3px] border px-2.5 text-[10px] uppercase tracking-[0.12em] transition-colors",
+                  wonTen
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border text-muted-foreground hover:text-foreground",
+                )}
+              >
+                Won by 10+ pts
               </button>
 
               <div className="relative">
