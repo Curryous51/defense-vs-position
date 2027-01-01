@@ -18072,21 +18072,21 @@
       },
       {
         "slot": "PF",
-        "id": "6583",
-        "name": "Anthony Davis",
+        "id": "5104155",
+        "name": "Bilal Coulibaly",
         "positions": [
-          "C",
-          "PF"
+          "PF",
+          "SF"
         ],
-        "games": 27,
-        "starts": 27,
-        "mpg": 34.6,
-        "pts": 24.2,
-        "reb": 11.3,
-        "ast": 2.4,
+        "games": 33,
+        "starts": 9,
+        "mpg": 23.6,
+        "pts": 6.4,
+        "reb": 3.4,
+        "ast": 0.9,
         "tpm": 0.7,
-        "pra": 37.9,
-        "injuryStatus": "Day-To-Day"
+        "pra": 10.7,
+        "injuryStatus": null
       },
       {
         "slot": "C",
@@ -19183,6 +19183,24 @@
     ],
     "9": [
       {
+        "slot": "C",
+        "id": "6583",
+        "name": "Anthony Davis",
+        "positions": [
+          "C",
+          "PF"
+        ],
+        "games": 27,
+        "starts": 27,
+        "mpg": 34.6,
+        "pts": 24.2,
+        "reb": 11.3,
+        "ast": 2.4,
+        "tpm": 0.7,
+        "pra": 37.9,
+        "injuryStatus": "Day-To-Day"
+      },
+      {
         "slot": "PG",
         "id": "3975",
         "name": "Stephen Curry",
@@ -19198,24 +19216,6 @@
         "tpm": 4.8,
         "pra": 36.5,
         "injuryStatus": "Day-To-Day"
-      },
-      {
-        "slot": "C",
-        "id": "6589",
-        "name": "Draymond Green",
-        "positions": [
-          "C",
-          "PF"
-        ],
-        "games": 24,
-        "starts": 24,
-        "mpg": 25.9,
-        "pts": 4.3,
-        "reb": 4.5,
-        "ast": 5.7,
-        "tpm": 0.6,
-        "pra": 14.4,
-        "injuryStatus": "Out"
       },
       {
         "slot": "PG",
@@ -19858,6 +19858,23 @@
         "tpm": 1.5,
         "pra": 19.7,
         "injuryStatus": "Out"
+      },
+      {
+        "slot": "SG",
+        "id": "3934673",
+        "name": "Donte DiVincenzo",
+        "positions": [
+          "SG"
+        ],
+        "games": 3,
+        "starts": 0,
+        "mpg": 23,
+        "pts": 8,
+        "reb": 2,
+        "ast": 3.3,
+        "tpm": 2.3,
+        "pra": 13.3,
+        "injuryStatus": null
       },
       {
         "slot": "PF",
@@ -20799,22 +20816,22 @@
         "injuryStatus": "Out"
       },
       {
-        "slot": "PF",
-        "id": "5104155",
-        "name": "Bilal Coulibaly",
+        "slot": "C",
+        "id": "6589",
+        "name": "Draymond Green",
         "positions": [
-          "PF",
-          "SF"
+          "C",
+          "PF"
         ],
-        "games": 33,
-        "starts": 9,
-        "mpg": 23.6,
-        "pts": 6.4,
-        "reb": 3.4,
-        "ast": 0.9,
-        "tpm": 0.7,
-        "pra": 10.7,
-        "injuryStatus": null
+        "games": 24,
+        "starts": 24,
+        "mpg": 25.9,
+        "pts": 4.3,
+        "reb": 4.5,
+        "ast": 5.7,
+        "tpm": 0.6,
+        "pra": 14.4,
+        "injuryStatus": "Out"
       },
       {
         "slot": "PG",
