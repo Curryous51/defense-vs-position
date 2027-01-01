@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-27",
     "source": "FantasyPros defense vs position",
-    "generatedAt": "2027-01-01T05:02:00.110Z",
+    "generatedAt": "2027-01-01T06:50:34.611Z",
     "gamesSampled": 506,
     "throughDate": "2027-01-01T02:00Z"
   },
@@ -1533,7 +1533,7 @@
       "location": "New York",
       "nickname": "Knicks",
       "name": "New York Knicks",
-      "games": 33,
+      "games": 34,
       "season": {
         "PG": {
           "pts": 19.69,
@@ -1853,7 +1853,7 @@
       "location": "Phoenix",
       "nickname": "Suns",
       "name": "Phoenix Suns",
-      "games": 33,
+      "games": 34,
       "season": {
         "PG": {
           "pts": 28.37,
@@ -5733,6 +5733,17 @@
         "4700852",
         "5258459"
       ],
+      "2026-12-13": [
+        "3157465",
+        "3908845",
+        "4395702",
+        "4684742",
+        "5107199",
+        "4397882",
+        "4683771",
+        "4066372",
+        "5258459"
+      ],
       "2026-12-14": [
         "3157465",
         "3908845",
@@ -5744,17 +5755,6 @@
         "5107818",
         "4066372",
         "4700852",
-        "5258459"
-      ],
-      "2026-12-13": [
-        "3157465",
-        "3908845",
-        "4395702",
-        "4684742",
-        "5107199",
-        "4397882",
-        "4683771",
-        "4066372",
         "5258459"
       ],
       "2026-12-16": [
@@ -6850,14 +6850,6 @@
         "4592829",
         "5105854"
       ],
-      "2026-11-02": [
-        "4398207",
-        "5106060",
-        "4065731",
-        "4592829",
-        "5105854",
-        "4431752"
-      ],
       "2026-11-01": [
         "3149673",
         "4065731",
@@ -6870,6 +6862,14 @@
         "4431752",
         "4592829",
         "5105854"
+      ],
+      "2026-11-02": [
+        "4398207",
+        "5106060",
+        "4065731",
+        "4592829",
+        "5105854",
+        "4431752"
       ],
       "2026-11-04": [
         "3149673",
@@ -15866,7 +15866,7 @@
         "ast": 2.9,
         "tpm": 0.5,
         "pra": 30.4,
-        "injuryStatus": "Out"
+        "injuryStatus": "Day-To-Day"
       },
       {
         "slot": "C",
@@ -16235,7 +16235,7 @@
         "ast": 1,
         "tpm": 1.4,
         "pra": 16,
-        "injuryStatus": "Out"
+        "injuryStatus": "Day-To-Day"
       },
       {
         "slot": "C",
@@ -16849,20 +16849,20 @@
       },
       {
         "slot": "SF",
-        "id": "4601025",
-        "name": "Pelle Larsson",
+        "id": "4431772",
+        "name": "Myron Gardner",
         "positions": [
-          "SF",
-          "SG"
+          "PF",
+          "SF"
         ],
-        "games": 30,
-        "starts": 20,
-        "mpg": 27.1,
-        "pts": 10.9,
-        "reb": 3.1,
-        "ast": 2.8,
-        "tpm": 1.2,
-        "pra": 16.8,
+        "games": 24,
+        "starts": 5,
+        "mpg": 12.1,
+        "pts": 4.2,
+        "reb": 2.5,
+        "ast": 0.7,
+        "tpm": 0.9,
+        "pra": 7.4,
         "injuryStatus": null
       },
       {
@@ -17251,7 +17251,7 @@
         "ast": 2.2,
         "tpm": 2.1,
         "pra": 23.7,
-        "injuryStatus": "Out"
+        "injuryStatus": "Day-To-Day"
       },
       {
         "slot": "C",
@@ -17694,7 +17694,7 @@
         "ast": 2,
         "tpm": 2,
         "pra": 20.7,
-        "injuryStatus": "Out"
+        "injuryStatus": "Day-To-Day"
       },
       {
         "slot": "PF",
@@ -18588,7 +18588,7 @@
         "ast": 1.9,
         "tpm": 3,
         "pra": 27.9,
-        "injuryStatus": "Out"
+        "injuryStatus": "Day-To-Day"
       },
       {
         "slot": "PF",
@@ -18624,7 +18624,7 @@
         "ast": 1.4,
         "tpm": 0.8,
         "pra": 9.3,
-        "injuryStatus": "Out"
+        "injuryStatus": "Day-To-Day"
       },
       {
         "slot": "C",
@@ -19618,6 +19618,24 @@
     ],
     "14": [
       {
+        "slot": "SG",
+        "id": "4601025",
+        "name": "Pelle Larsson",
+        "positions": [
+          "SF",
+          "SG"
+        ],
+        "games": 30,
+        "starts": 20,
+        "mpg": 27.1,
+        "pts": 10.9,
+        "reb": 3.1,
+        "ast": 2.8,
+        "tpm": 1.2,
+        "pra": 16.8,
+        "injuryStatus": null
+      },
+      {
         "slot": "PF",
         "id": "3059319",
         "name": "Andrew Wiggins",
@@ -20021,7 +20039,7 @@
         "ast": 1.8,
         "tpm": 2.4,
         "pra": 15.4,
-        "injuryStatus": "Out"
+        "injuryStatus": "Day-To-Day"
       },
       {
         "slot": "PG",
@@ -20227,7 +20245,7 @@
         "ast": 3.7,
         "tpm": 0.9,
         "pra": 19.6,
-        "injuryStatus": "Out"
+        "injuryStatus": "Day-To-Day"
       },
       {
         "slot": "C",
