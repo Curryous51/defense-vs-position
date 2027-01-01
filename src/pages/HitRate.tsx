@@ -60,7 +60,7 @@ const COLUMNS: Array<{ key: SortKey; label: string; hint?: string }> = [
   {
     key: "pta",
     label: "P.T.A",
-    hint: "Play type analysis · good matchups / play types over 20% of scoring",
+    hint: "Play type analysis · good matchups / play types over 17% of scoring",
   },
   { key: "h2h", label: "H2H" },
   {
@@ -558,7 +558,7 @@ export default function HitRate() {
     similarSamples.get(`${row.playerId}|${row.stat}`) ?? { hits: 0, n: 0 };
 
   // P.T.A reads the Synergy splits the player profiles use: the actions over
-  // 20% of a player's scoring, graded by tonight's opponent rank against them.
+  // 17% of a player's scoring, graded by tonight's opponent rank against them.
   const { data: playTypes } = usePlayTypes();
   const playTypeSamples = useMemo(() => {
     const map = new Map<string, PlayTypeMatchup | null>();
