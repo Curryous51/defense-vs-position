@@ -53,6 +53,7 @@ interface ChartFilters {
   rankMax: string;
   /** Only games against defenses ranked within three of tonight's opponent. */
   similar: boolean;
+  wonTen: boolean;
 }
 
 const NO_FILTERS: ChartFilters = {
@@ -65,6 +66,7 @@ const NO_FILTERS: ChartFilters = {
   rankMin: "",
   rankMax: "",
   similar: false,
+  wonTen: false,
 };
 
 function bound(value: string, fallback: number): number {
@@ -82,7 +84,7 @@ function inRange(value: number | null, min: string, max: string): boolean {
 
 function filtersActive(filters: ChartFilters): boolean {
   return Object.entries(filters).some(([key, value]) =>
-    key === "similar" ? value === true : String(value).trim() !== "",
+    key === "similar" || key === "wonTen" ? value === true : String(value).trim() !== "",
   );
 }
 
@@ -367,9 +369,18 @@ export default function PlayerProfile() {
     teamId ? (board.context?.ranks[teamId]?.[position]?.[stat] ?? null) : null;
   const tonightRank = quote?.rank ?? rankFor(opponentId);
 
+  // ESPN shows the higher score first, including for losses.
+  const chartGames = useMemo(() => {
+    if (!filters.wonTen) return games;
+    return games.filter((game) => {
+      const score = /^W\s+(\d+)\s*-\s*(\d+)\b/i.exec(game.score?.trim() ?? "");
+      return !!score && Number(score[1]) - Number(score[2]) >= 10;
+    });
+  }, [games, filters.wonTen]);
+
   const { controls, active, filtered, summary, reset } = useTeammateSplit(
     dvp, row?.teamId ?? starter?.team?.id ?? "", playerId ?? "",
-    games, currentSeason, stat, line, board.history,
+    chartGames, currentSeason, stat, line, board.history,
   );
 
   const windowed = useMemo(() => {
@@ -446,7 +457,7 @@ export default function PlayerProfile() {
       ),
     };
   }, [currentSeason, filtered, line, opponentId, stat]);
-  const shownSamples = active || !quote ? samples : null;
+  const shownSamples = active || filters.wonTen || !quote ? samples : null;
   const sample = (
     key: "l5" | "l10" | "season" | "h2h",
     fallback: { hits: number; n: number },
@@ -881,6 +892,20 @@ export default function PlayerProfile() {
               >
                 Similar matchups ±{SIMILAR_RANK_SPAN}
               </button>
+                <button
+                  type="button"
+                  aria-pressed={filters.wonTen}
+                  onClick={() => setFilters((current) => ({ ...current, wonTen: !current.wonTen }))}
+                  title="Only games the player’s team won by at least 10 points"
+                  className={cn(
+                    "h-7 rounded-[3px] border px-2 text-[9px] uppercase tracking-[0.12em] transition-colors",
+                    filters.wonTen
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-border text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  Won by 10+ pts
+                </button>
                 {controls}
               </div>
               {filtersActive(filters) || active ? (
