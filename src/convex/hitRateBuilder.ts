@@ -401,6 +401,7 @@ interface EspnGamelog {
       /** "vs" at home, "@" on the road. */
       atVs?: string;
       score?: string;
+      gameResult?: string;
     }
   >;
   seasonTypes?: Array<{
@@ -474,7 +475,9 @@ function parseGamelog(json: EspnGamelog, season: number): GameLog[] {
           tpa: threes[1],
           ftm: free[0],
           fta: free[1],
-          score: meta.score ?? null,
+          score: meta.score && (meta.gameResult === "W" || meta.gameResult === "L")
+            ? `${meta.gameResult} ${meta.score}`
+            : meta.score ?? null,
         });
       }
     }
