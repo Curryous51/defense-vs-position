@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2027-01-01T16:02:27.579Z",
+    "generatedAt": "2027-01-01T16:03:10.026Z",
     "season": "2026-27",
     "slateDate": "2027-01-01",
     "games": 6,
@@ -1192,7 +1192,7 @@
       "position": "PF",
       "stat": "pra",
       "line": 29.5,
-      "overPrice": 102,
+      "overPrice": 100,
       "underPrice": 100,
       "gameId": "1054281",
       "tipoff": "2027-01-02T01:00:00Z",
@@ -2467,7 +2467,7 @@
       "position": "C",
       "stat": "reb",
       "line": 8.5,
-      "overPrice": 104,
+      "overPrice": 102,
       "underPrice": 127,
       "gameId": "1054282",
       "tipoff": "2027-01-02T01:30:00Z",
@@ -2876,7 +2876,7 @@
       "stat": "pts",
       "line": 4.5,
       "overPrice": 100,
-      "underPrice": 102,
+      "underPrice": 104,
       "gameId": "1054281",
       "tipoff": "2027-01-02T01:00:00Z",
       "l5": {
@@ -11648,7 +11648,7 @@
       "stat": "reb",
       "line": 3.5,
       "overPrice": 119,
-      "underPrice": 108,
+      "underPrice": 110,
       "gameId": "1054281",
       "tipoff": "2027-01-02T01:00:00Z",
       "l5": {
@@ -15829,7 +15829,7 @@
       "position": "PG",
       "stat": "pts",
       "line": 18.5,
-      "overPrice": 120,
+      "overPrice": 117,
       "underPrice": 100,
       "gameId": "1054279",
       "tipoff": "2027-01-01T22:00:00Z",
@@ -16645,7 +16645,7 @@
       "position": "SF",
       "stat": "reb",
       "line": 7.5,
-      "overPrice": 111,
+      "overPrice": 115,
       "underPrice": 100,
       "gameId": "1054283",
       "tipoff": "2027-01-02T02:30:00Z",
@@ -18889,7 +18889,7 @@
       "position": "SG",
       "stat": "reb",
       "line": 5.5,
-      "overPrice": 130,
+      "overPrice": 127,
       "underPrice": 100,
       "gameId": "1054281",
       "tipoff": "2027-01-02T01:00:00Z",
@@ -23529,7 +23529,7 @@
       "stat": "pts",
       "line": 14.5,
       "side": "over",
-      "price": 239,
+      "price": 257,
       "l5": {
         "hits": 1,
         "n": 5
@@ -23667,7 +23667,7 @@
       "stat": "pra",
       "line": 39.5,
       "side": "over",
-      "price": 646,
+      "price": 641,
       "l5": {
         "hits": 0,
         "n": 5
@@ -23759,7 +23759,7 @@
       "stat": "pra",
       "line": 24.5,
       "side": "under",
-      "price": 178,
+      "price": 186,
       "l5": {
         "hits": 1,
         "n": 5
@@ -23874,7 +23874,7 @@
       "stat": "pra",
       "line": 29.5,
       "side": "over",
-      "price": 335,
+      "price": 355,
       "l5": {
         "hits": 1,
         "n": 5
@@ -27301,7 +27301,7 @@
       "stat": "tpm",
       "line": 4.5,
       "side": "over",
-      "price": 344,
+      "price": 365,
       "l5": {
         "hits": 0,
         "n": 5
@@ -27669,7 +27669,7 @@
       "stat": "tpm",
       "line": 5.5,
       "side": "over",
-      "price": 1233,
+      "price": 1329,
       "l5": {
         "hits": 0,
         "n": 5
@@ -28221,7 +28221,7 @@
       "stat": "tpm",
       "line": 5.5,
       "side": "over",
-      "price": 1076,
+      "price": 1150,
       "l5": {
         "hits": 0,
         "n": 5
@@ -28911,7 +28911,7 @@
       "stat": "tpm",
       "line": 4.5,
       "side": "under",
-      "price": -1718,
+      "price": -1900,
       "l5": {
         "hits": 5,
         "n": 5
@@ -29256,7 +29256,7 @@
       "stat": "pra",
       "line": 17.5,
       "side": "under",
-      "price": 117,
+      "price": 110,
       "l5": {
         "hits": 1,
         "n": 5
@@ -29854,7 +29854,7 @@
       "stat": "reb",
       "line": 5.5,
       "side": "over",
-      "price": 1567,
+      "price": 1329,
       "l5": {
         "hits": 0,
         "n": 5
@@ -34017,7 +34017,7 @@
       "stat": "pra",
       "line": 19.5,
       "side": "under",
-      "price": 300,
+      "price": 317,
       "l5": {
         "hits": 1,
         "n": 5
@@ -37375,7 +37375,7 @@
       "stat": "tpm",
       "line": 3.5,
       "side": "under",
-      "price": -2400,
+      "price": -2074,
       "l5": {
         "hits": 5,
         "n": 5
@@ -50876,7 +50876,7 @@
       "stat": "reb",
       "line": 9.5,
       "side": "over",
-      "price": 852,
+      "price": 953,
       "l5": {
         "hits": 0,
         "n": 5
@@ -52601,7 +52601,7 @@
       "stat": "ast",
       "line": 2.5,
       "side": "under",
-      "price": 210,
+      "price": 220,
       "l5": {
         "hits": 1,
         "n": 5
@@ -53176,7 +53176,7 @@
       "stat": "pts",
       "line": 14.5,
       "side": "under",
-      "price": 133,
+      "price": 138,
       "l5": {
         "hits": 1,
         "n": 5
@@ -56258,7 +56258,7 @@
       "stat": "reb",
       "line": 3.5,
       "side": "under",
-      "price": 270,
+      "price": 300,
       "l5": {
         "hits": 1,
         "n": 5
@@ -56718,7 +56718,7 @@
       "stat": "tpm",
       "line": 7.5,
       "side": "over",
-      "price": 1076,
+      "price": 852,
       "l5": {
         "hits": 0,
         "n": 5
@@ -57224,7 +57224,7 @@
       "stat": "tpm",
       "line": 4.5,
       "side": "under",
-      "price": -4900,
+      "price": -3233,
       "l5": {
         "hits": 5,
         "n": 5
@@ -58466,7 +58466,7 @@
       "stat": "pts",
       "line": 14.5,
       "side": "under",
-      "price": -130,
+      "price": -125,
       "l5": {
         "hits": 1,
         "n": 5
@@ -59064,7 +59064,7 @@
       "stat": "pra",
       "line": 23.5,
       "side": "under",
-      "price": -120,
+      "price": -115,
       "l5": {
         "hits": 1,
         "n": 5
@@ -63020,7 +63020,7 @@
       "stat": "reb",
       "line": 11.5,
       "side": "over",
-      "price": 376,
+      "price": 335,
       "l5": {
         "hits": 1,
         "n": 5
@@ -63342,7 +63342,7 @@
       "stat": "reb",
       "line": 9.5,
       "side": "over",
-      "price": 809,
+      "price": 900,
       "l5": {
         "hits": 0,
         "n": 5
@@ -66056,7 +66056,7 @@
       "stat": "pra",
       "line": 29.5,
       "side": "under",
-      "price": 283,
+      "price": 292,
       "l5": {
         "hits": 0,
         "n": 5
@@ -72726,7 +72726,7 @@
       "stat": "pts",
       "line": 9.5,
       "side": "under",
-      "price": 619,
+      "price": 669,
       "l5": {
         "hits": 0,
         "n": 5
@@ -80638,7 +80638,7 @@
       "stat": "pra",
       "line": 19.5,
       "side": "under",
-      "price": -127,
+      "price": -122,
       "l5": {
         "hits": 4,
         "n": 5
@@ -82915,7 +82915,7 @@
       "stat": "reb",
       "line": 3.5,
       "side": "over",
-      "price": 194,
+      "price": 186,
       "l5": {
         "hits": 1,
         "n": 5
