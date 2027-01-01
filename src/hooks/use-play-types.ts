@@ -48,7 +48,7 @@ export const PLAY_TYPE_LABELS: Record<string, string> = {
 };
 
 /** A play type must be more than this share of a player's scoring to count. */
-export const PTA_MIN_SHARE = 0.2;
+export const PTA_MIN_SHARE = 0.17;
 
 /** Rank 1 allows the least, so any rank above this is a good matchup. */
 export const PTA_GOOD_RANK = 15;
@@ -64,11 +64,11 @@ export interface PlayTypeMatchup {
 }
 
 /**
- * P.T.A looks at the actions that make up more than 20% of a player's scoring,
+ * P.T.A looks at the actions that make up more than 17% of a player's scoring,
  * free throws aside, and asks how good tonight's defense is against each one: a
  * rank above #15 is a good matchup, #15 or better is a tough one. Some players
- * spread their scoring so evenly that no action clears the 20% cut (Sengun's
- * top action is 19.4%); then the top action(s) count instead of a dash.
+ * spread their scoring so evenly that no action clears the 17% cut.
+ * In that case, count the top action(s) instead of showing a dash.
  */
 export function playTypeMatchup(
   data: PlayTypesFile | null,
