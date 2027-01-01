@@ -32,10 +32,23 @@ export const LIVE_WINDOW_MS = 3.5 * 60 * 60 * 1000;
 export const BENCH_MIN_MPG = 15;
 // ESPN box scores keep a traded player on his old club until he plays for the
 // new one, so the daily refresh used to move him back. Name → ESPN team id.
-const TRADED_TO: Record<string, string> = {
-  "michael porter jr.": "3", // Pelicans
-  "trey murphy iii": "17", // Nets
-  "jordan poole": "17", // Nets
+const TRADED_TO: Record<string, [string, string]> = {
+  // Keys match normalizeName. Only bridge the gap until the next appearance.
+  jalengreen: ["3", "2026-12-03"],
+  dejountemurray: ["21", "2026-12-03"],
+  michaelporter: ["3", "2026-12-11"],
+  terancemann: ["3", "2026-12-11"],
+  treymurphy: ["17", "2026-12-11"],
+  jordanpoole: ["17", "2026-12-11"],
+  ruihachimura: ["7", "2026-12-16"],
+  derrickjones: ["7", "2026-12-16"],
+  krisdunn: ["7", "2026-12-16"],
+  aarongordon: ["12", "2026-12-16"],
+  zekennaji: ["12", "2026-12-16"],
+  anthonydavis: ["9", "2026-12-31"],
+  draymondgreen: ["27", "2026-12-31"],
+  kristapsporzingis: ["27", "2026-12-31"],
+  mosesmoody: ["27", "2026-12-31"],
 };
 
 export interface BuiltTeam {
@@ -482,6 +495,7 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
   const completedGames = games.filter((g) => g.completed);
   log(`Schedule: ${games.length} games, ${completedGames.length} completed`);
 
+  const lastPlayed = new Map<string, number>();
   const players = new Map<string, PlayerAggregate>();
 
   let processed = 0;
@@ -536,7 +550,12 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
           };
           players.set(id, entry);
         }
-        entry.teamId = teamId;
+        // Concurrent box scores can finish out of order.
+        const tip = Date.parse(game.date);
+        if (tip > (lastPlayed.get(id) ?? 0)) {
+          lastPlayed.set(id, tip);
+          entry.teamId = teamId;
+        }
         const eligibility = eligibilityByName.get(normalizeName(entry.name)) ?? [];
         if (eligibility.length) entry.eligibility = eligibility;
         entry.games += 1;
@@ -566,8 +585,11 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
   log(`Players with minutes: ${players.size}`);
 
   for (const player of players.values()) {
-    const teamId = TRADED_TO[normalizeName(player.name)];
-    if (teamId) player.teamId = teamId;
+    const trade = TRADED_TO[normalizeName(player.name)];
+    const last = lastPlayed.get(player.id);
+    if (season === 2027 && trade && last && day.format(new Date(last)) <= trade[1]) {
+      player.teamId = trade[0];
+    }
   }
 
   // Player season averages for the starters.
@@ -700,12 +722,14 @@ export async function buildSnapshot(options: BuildOptions = {}): Promise<BuiltSn
     lineups[team.id] = starters;
     const starterIds = new Set(starters.map((player) => player.id));
     // The rest of the rotation, most minutes first, at each player's own slot.
-    // Five games keeps a two-game cameo from reading as a rotation role.
+    // Include early returns with three appearances in the last five games.
+    const dates = appearances[team.id] ?? {};
+    const recent = Object.keys(dates).sort().slice(-5).map((date) => dates[date]);
     bench[team.id] = roster
       .filter(
         (player) =>
           !starterIds.has(player.id) &&
-          player.games >= 5 &&
+          (player.games >= 5 || recent.filter((ids) => ids.includes(player.id)).length >= 3) &&
           player.mpg > BENCH_MIN_MPG,
       )
       .sort((a, b) => b.mpg - a.mpg)
