@@ -50,7 +50,7 @@ const MARKET_STAT: Record<string, StatKey> = {
   player_points_rebounds_assists: "pra",
 };
 const PROP_MARKETS =
-  "player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists";
+  "player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists,spreads";
 
 /** Identifies a game whatever order the books list its teams in. */
 function gamePair(a: string, b: string): string {
@@ -198,6 +198,23 @@ interface PropEvent {
   away_team?: string;
   commence_time?: string;
   bookmakers?: PropBook[];
+}
+
+// Use the most widely quoted home line. Never average two posted lines.
+export function homeSpread(event: PropEvent): number | undefined {
+  const votes = new Map<number, number>();
+  for (const book of event.bookmakers ?? []) {
+    const outcomes = book.markets?.find(m => m.key === "spreads")?.outcomes;
+    const home = outcomes?.find(o => o.name && teamKey(o.name) === teamKey(event.home_team ?? ""));
+    const away = outcomes?.find(o => o.name && teamKey(o.name) === teamKey(event.away_team ?? ""));
+    const point = home?.point ?? (away?.point != null ? -away.point : undefined);
+    if (typeof point === "number" && Number.isFinite(point)) {
+      votes.set(point, (votes.get(point) ?? 0) + 1);
+    }
+  }
+  return [...votes.keys()].sort((a, b) =>
+    votes.get(b)! - votes.get(a)! || Math.abs(a) - Math.abs(b) || a - b
+  )[0];
 }
 
 interface PropLine {
@@ -899,7 +916,7 @@ export async function buildHitRateBoard(
       const key = gamePair(home, away);
       const books = map.get(key) ?? new Set<string>();
       for (const book of event.bookmakers ?? []) {
-        if (book.key && (book.markets?.length ?? 0) > 0) books.add(book.key);
+        if (book.key && book.markets?.some(m => m.key && MARKET_STAT[m.key])) books.add(book.key);
       }
       map.set(key, books);
     }
@@ -909,6 +926,7 @@ export async function buildHitRateBoard(
   const gamesQuoted = (map: Map<string, Set<string>>) =>
     games.filter((game) => map.get(gamePair(game.home, game.away))?.size).length;
 
+  const spreads: Record<string, number> = {};
   let slateEvents: PropEvent[] = [];
   let coverage = new Map<string, Set<string>>();
   let quotedGames = 0;
@@ -925,6 +943,14 @@ export async function buildHitRateBoard(
     const propEvents = await getJson<PropEvent[] | { data?: PropEvent[] }>(propsUrl);
     const events = Array.isArray(propEvents) ? propEvents : propEvents.data ?? [];
     const passEvents = events.filter(onSlate);
+    for (const event of passEvents) {
+      const { home, away } = eventTeams(event);
+      const point = homeSpread(event);
+      if (home && away && point !== undefined) {
+        spreads[home] = point;
+        spreads[away] = -point;
+      }
+    }
     const passCoverage = booksFor(passEvents);
 
     const quoted = gamesQuoted(passCoverage);
@@ -1353,6 +1379,7 @@ export async function buildHitRateBoard(
       throughDate: snapshot.meta.throughDate,
     },
     rows,
+    spreads,
     alt: altRows,
     history: packHistory(rows, logsByPlayer, currentSeason),
     context: packContext(snapshot),
