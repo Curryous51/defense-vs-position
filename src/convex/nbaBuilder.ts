@@ -30,26 +30,7 @@ const FP_TABLE =
 export const LIVE_WINDOW_MS = 3.5 * 60 * 60 * 1000;
 // Bench players earn a row on the matchup board at this many minutes a game.
 export const BENCH_MIN_MPG = 15;
-// ESPN box scores keep a traded player on his old club until he plays for the
-// new one, so the daily refresh used to move him back. Name → ESPN team id.
-const TRADED_TO: Record<string, [string, string]> = {
-  // Keys match normalizeName. Only bridge the gap until the next appearance.
-  jalengreen: ["3", "2026-12-03"],
-  dejountemurray: ["21", "2026-12-03"],
-  michaelporter: ["3", "2026-12-11"],
-  terancemann: ["3", "2026-12-11"],
-  treymurphy: ["17", "2026-12-11"],
-  jordanpoole: ["17", "2026-12-11"],
-  ruihachimura: ["7", "2026-12-16"],
-  derrickjones: ["7", "2026-12-16"],
-  krisdunn: ["7", "2026-12-16"],
-  aarongordon: ["12", "2026-12-16"],
-  zekennaji: ["12", "2026-12-16"],
-  anthonydavis: ["9", "2026-12-31"],
-  draymondgreen: ["27", "2026-12-31"],
-  kristapsporzingis: ["27", "2026-12-31"],
-  mosesmoody: ["27", "2026-12-31"],
-};
+import { TRADED_TO, normalizeName } from "../lib/trades";
 
 export interface BuiltTeam {
   id: string;
@@ -181,13 +162,7 @@ async function mapLimit<T, R>(
   return out;
 }
 
-const normalizeName = (name: string) =>
-  name
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\b(jr|sr|ii|iii|iv)\b/g, "")
-    .replace(/[^a-z]/g, "");
+
 
 const num = (value: unknown): number => {
   if (typeof value === "number") return value;
