@@ -50,7 +50,7 @@ const MARKET_STAT: Record<string, StatKey> = {
   player_points_rebounds_assists: "pra",
 };
 const PROP_MARKETS =
-  "player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists,spreads";
+  "player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists";
 
 /** Identifies a game whatever order the books list its teams in. */
 function gamePair(a: string, b: string): string {
@@ -943,14 +943,6 @@ export async function buildHitRateBoard(
     const propEvents = await getJson<PropEvent[] | { data?: PropEvent[] }>(propsUrl);
     const events = Array.isArray(propEvents) ? propEvents : propEvents.data ?? [];
     const passEvents = events.filter(onSlate);
-    for (const event of passEvents) {
-      const { home, away } = eventTeams(event);
-      const point = homeSpread(event);
-      if (home && away && point !== undefined) {
-        spreads[home] = point;
-        spreads[away] = -point;
-      }
-    }
     const passCoverage = booksFor(passEvents);
 
     const quoted = gamesQuoted(passCoverage);
@@ -976,6 +968,26 @@ export async function buildHitRateBoard(
     log(
       `Only ${quotedGames} of ${games.length} games are quoted by the feed. Books post player props through the day, so a later refresh fills the rest — nothing in the code can force a game the books have not priced.`,
     );
+  }
+
+  // Request game odds independently so a player-only response or an
+  // unsupported combination of markets cannot suppress the spreads.
+  try {
+    const response = await getJson<PropEvent[] | { data?: PropEvent[] }>(
+      `${PROPS}?markets=spreads&apiKey=${apiKey}`,
+    );
+    const passEvents = (Array.isArray(response) ? response : response.data ?? []).filter(onSlate);
+    for (const event of passEvents) {
+      const { home, away } = eventTeams(event);
+      const point = homeSpread(event);
+      if (home && away && point !== undefined) {
+        spreads[home] = point;
+        spreads[away] = -point;
+      }
+    }
+    log(`PropLine spreads: ${Object.keys(spreads).length / 2}/${games.length} games`);
+  } catch {
+    log("PropLine spreads unavailable. Keeping player props.");
   }
 
   // Says, per game, which books actually had lines — so an empty game is
