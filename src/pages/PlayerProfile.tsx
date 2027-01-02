@@ -6,7 +6,8 @@ import { AppShell } from "@/components/AppShell";
 import { PlayTypeBreakdown } from "@/components/PlayTypeBreakdown";
 import { ShootingZones, ShotTypeAnalysis } from "@/components/ShotProfile";
 import { PlayerHistoryChart } from "@/components/PlayerHistoryChart";
-import { REST_OPTIONS, nbaDate, restCalendar } from "@/lib/rest-calendar";
+import { useSpread, signedSpread } from "@/hooks/use-spread";
+import { REST_OPTIONS, restCalendar } from "@/lib/rest-calendar";
 import { useDvpSnapshot } from "@/hooks/use-dvp-snapshot";
 import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
 import { usePlayerGamelog } from "@/hooks/use-player-gamelog";
@@ -377,18 +378,19 @@ export default function PlayerProfile() {
   const team = row?.teamId ?? starter?.team?.id ?? "";
   const tip = row?.tipoff ?? starter?.game?.date;
   const nextRest = tip ? schedule(tip, team).join(" · ") : "";
-  const spread = tip && nbaDate(tip) === board.meta.slateDate ? board.spreads?.[team] : undefined;
+  const spread = useSpread(board, tip, team, opponentId);
   const matchupInfo = (
     <>
       <div>
         <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Rest</p>
         <p className="mt-1 text-sm font-medium">{nextRest || "—"}</p>
       </div>
-      <div title="PropLine team spread">
+      <div title={spread?.source}>
         <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Spread</p>
         <p className="mt-1 text-lg font-medium tabular-nums">
-          {spread == null ? "—" : spread > 0 ? "+" + spread : spread}
+          {spread ? signedSpread(spread.points) : "—"}
         </p>
+        {spread && <p className="text-[9px] text-muted-foreground">{spread.source}</p>}
       </div>
     </>
   );
