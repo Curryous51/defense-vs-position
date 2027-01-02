@@ -898,7 +898,7 @@ export default function HitRate() {
           <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
             {injBoost && (
               <p className="mb-3 text-[11px] text-muted-foreground">
-                I.B. compares games with all named teammates playing to games without them. Minimum 5 games each.
+                I.B. compares games with all named teammates playing to games without them.
                 The over rate uses today’s line in games without them.
               </p>
             )}
@@ -974,7 +974,7 @@ export default function HitRate() {
                       <Sample value={entry.similar} />
                       {entry.boost && (
                         <div className="flex flex-col gap-0.5 text-[10px] tabular-nums"
-                          title={`With: ${entry.boost.withAvg.toFixed(1)} (${entry.boost.withCount} games) · Without: ${entry.boost.withoutAvg.toFixed(1)} (${entry.boost.withoutCount} games)`}>
+                          title={`With: ${entry.boost.withAvg.toFixed(1)} (${entry.boost.withCount} ${entry.boost.withCount === 1 ? "game" : "games"}) · Without: ${entry.boost.withoutAvg.toFixed(1)} (${entry.boost.withoutCount} ${entry.boost.withoutCount === 1 ? "game" : "games"})`}>
                           <span>
                             <strong className={entry.boost.delta > 0 ? "text-match-favorable-strong" : entry.boost.delta < 0 ? "text-match-tough-strong" : ""}>
                               {entry.boost.delta > 0 ? "+" : ""}{entry.boost.delta.toFixed(1)} {row.stat === "tpm" ? "3PM" : row.stat.toUpperCase()}
@@ -1029,7 +1029,7 @@ export default function HitRate() {
               {!rows.length ? (
                 <p className="py-16 text-center text-[12px] text-muted-foreground">
                   {injBoost
-                    ? "No eligible props match. Check confirmed absences and the five-game minimum."
+                    ? "No matching props have games both with and without the teammates ruled out."
                     : "No props match those filters."}
                 </p>
               ) : null}
