@@ -419,7 +419,7 @@ export default function PlayerProfile() {
 
   const { controls, active, filtered, summary, reset } = useTeammateSplit(
     dvp, row?.teamId ?? starter?.team?.id ?? "", playerId ?? "",
-    chartGames, currentSeason, stat, line, board.history,
+    chartGames, currentSeason, stat, line, board.history, injuries?.statuses,
   );
 
   const windowed = useMemo(() => {
