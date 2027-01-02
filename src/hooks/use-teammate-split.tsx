@@ -1,3 +1,4 @@
+import { eligibleFrom } from "@/lib/trades";
 import { InjuryBadge } from "@/components/InjuryBadge";
 import { useState, useEffect } from "react";
 import {
@@ -26,10 +27,12 @@ export function filterTeammates(
   sides: Record<string, Side>,
   boxes: Record<string, string[]> | undefined,
   dates: Dates,
+  withoutFrom = "",
 ) {
   if (!selected.length) return games;
   return games.filter((game) => {
     const key = day(game.date);
+    if (key < withoutFrom) return false;
     const ids = boxes?.[key];
     if (boxes && !ids?.includes(player)) return false;
     return selected.every((id) => {
@@ -59,6 +62,11 @@ export function useTeammateSplit(
   const { sides } = choice.player === player ? choice : initial;
   const selected = options.filter((p) => sides[p.id]);
   const active = selected.length > 0;
+  // Every absent teammate must already have joined this team.
+  const withoutFrom = selected
+    .filter(p => sides[p.id] === "Without")
+    .map(p => eligibleFrom(team, p, dvp.appearances))
+    .sort().pop() ?? "";
   const boxes = dvp.appearances?.[team];
   const inSeason = (iso: string) => {
     const d = new Date(iso);
@@ -117,6 +125,7 @@ export function useTeammateSplit(
           sides,
           boxes,
           dates,
+          withoutFrom,
         )
       : [];
   const reset = () => setChoice(initial);
