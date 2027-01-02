@@ -6,9 +6,8 @@ import { useDvpSnapshot, useNow } from "@/hooks/use-dvp-snapshot";
 import {
   applyInjuryReport,
   fetchInjuryReport,
-  loadInjuryReport,
+  useInjuryReport,
   saveInjuryReport,
-  type InjuryReport,
 } from "@/lib/espn-injuries";
 import {
   dataThroughLabel,
@@ -50,9 +49,7 @@ function injuryTimeLabel(iso: string): string {
 export default function Dashboard() {
   // Injury tags come from the snapshot; the button pulls the live report straight
   // from ESPN in the browser, so tags change without waiting for the daily sync.
-  const [injuryReport, setInjuryReport] = useState<InjuryReport | null>(() =>
-    loadInjuryReport(),
-  );
+  const [injuryReport, setInjuryReport] = useInjuryReport();
   const [updatingInjuries, setUpdatingInjuries] = useState(false);
   const [injuryError, setInjuryError] = useState<string | null>(null);
   const { data: snapshot } = useDvpSnapshot();
