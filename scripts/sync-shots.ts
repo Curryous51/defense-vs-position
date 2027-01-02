@@ -55,13 +55,13 @@ const OUT_FILE = path.resolve("public/shot-profile.json");
 const BOARD_FILE = path.resolve("src/data/hit-rate.json");
 const DVP_FILE = path.resolve("src/data/dvp.json");
 
-/** stats.nba.com's basic zones, folded onto the five the panel shows. */
+/** stats.nba.com's basic zones, mapped to the six the panel shows. */
 const ZONE_OF: Record<string, string> = {
   "Restricted Area": "rim",
   "In The Paint (Non-RA)": "paint",
   "Mid-Range": "mid",
-  "Left Corner 3": "corner3",
-  "Right Corner 3": "corner3",
+  "Left Corner 3": "leftCorner3",
+  "Right Corner 3": "rightCorner3",
   "Above the Break 3": "arc3",
 };
 
@@ -243,9 +243,9 @@ function columnNames(headers: unknown): string[] {
 }
 
 function firstSet(body: unknown, via: string): ResultSet {
-  const set = (
-    body as { resultSets?: Array<{ headers?: unknown; rowSet?: unknown }> }
-  ).resultSets?.[0];
+  type Table = { headers?: unknown; rowSet?: unknown };
+  const tables = (body as { resultSets?: Table | Table[] }).resultSets;
+  const set = Array.isArray(tables) ? tables[0] : tables;
   const headers = columnNames(set?.headers);
   if (!headers.length || !Array.isArray(set?.rowSet)) {
     // The answer is quoted whole: a refusal is a small JSON note, and only its
@@ -464,7 +464,7 @@ function layoutParams(
 
 /** Folds the zone blocks of a league-wide table onto the five panel zones. */
 function layoutRows(set: ResultSet): LayoutRow[] {
-  const start = set.headers.indexOf("FGM");
+  const start = column(set, "FGM", "OPP_FGM");
   if (start < 0) {
     throw new Error(
       `shot locations are missing the zone columns · headers: ${set.headers.join(", ")}`,
@@ -544,7 +544,7 @@ function clubChart(season: string, teamId: string): Promise<ResultSet> {
   return pending;
 }
 
-/** A shooter's season shots, folded onto the five zones the panel draws. */
+/** A shooter's season shots, split across the six zones the panel draws. */
 interface Shooter {
   name: string;
   teamAbbr: string;
@@ -737,7 +737,7 @@ for (let attempt = 1; attempt <= 2 && !layout; attempt += 1) {
 if (layout) {
   for (const row of layout) {
     const zones = withShares(row.counts);
-    if (!zones.rim && !zones.arc3 && !zones.mid) continue;
+    if (!Object.keys(zones).length) continue;
     players[row.id] = {
       name: row.name,
       teamAbbr: appAbbr(row.teamAbbr),
@@ -1330,7 +1330,7 @@ const output: ShotProfileFile = {
   meta: {
     generatedAt: new Date().toISOString(),
     season,
-    zones: ["rim", "paint", "mid", "corner3", "arc3"],
+    zones: ["rim", "paint", "mid", "leftCorner3", "rightCorner3", "arc3"],
     source:
       "stats.nba.com leaguedashplayershotlocations (Base) + leaguedashteamshotlocations (Opponent) + leaguedashoppptshot (Catch and Shoot, Pullups) + leaguedashptstats or leaguedashplayerptshot (CatchShoot, PullUpShot), falling back to shotchartdetail (FGA) per club, whose HTM/VTM name the defense",
     boardIds,
