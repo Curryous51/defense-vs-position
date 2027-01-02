@@ -13,7 +13,8 @@ const ZONES: Array<{ key: string; label: string; short: string }> = [
   { key: "rim", label: "Restricted area", short: "RA" },
   { key: "paint", label: "Paint (non-RA)", short: "Paint" },
   { key: "mid", label: "Mid-range", short: "Mid" },
-  { key: "corner3", label: "Corner 3", short: "C3" },
+  { key: "leftCorner3", label: "Left Corner 3", short: "LC3" },
+  { key: "rightCorner3", label: "Right Corner 3", short: "RC3" },
   { key: "arc3", label: "Above the break 3", short: "ATB" },
 ];
 
@@ -115,13 +116,18 @@ const COURT_ZONES: CourtZone[] = [
     labels: [{ x: 250, y: 132, size: 11 }],
     roomy: true,
   },
+  // The SVG rotates 180 degrees, so higher x appears on the left.
   {
-    key: "corner3",
-    paths: [`M0 ${CORNER_Y}H30V470H0Z`, `M470 ${CORNER_Y}H500V470H470Z`],
-    labels: [
-      { x: 15, y: 400, size: 9 },
-      { x: 485, y: 400, size: 9 },
-    ],
+    key: "leftCorner3",
+    paths: [`M470 ${CORNER_Y}H500V470H470Z`],
+    labels: [{ x: 485, y: 400, size: 9 }],
+    roomy: true,
+  },
+  {
+    key: "rightCorner3",
+    paths: [`M0 ${CORNER_Y}H30V470H0Z`],
+    labels: [{ x: 15, y: 400, size: 9 }],
+    roomy: true,
   },
   {
     key: "mid",
@@ -257,7 +263,7 @@ export function ShootingZones({
     ? rows
         .map((zone) => {
           const line = zones[zone.key];
-          return `${zone.label} ${pct(line.fgPct)} on ${line.fgm}/${line.fga}`;
+          return `${zone.label} ${pct(line.fgm / line.fga)} on ${line.fgm}/${line.fga}`;
         })
         .join(", ")
     : "no shot locations yet";
@@ -315,7 +321,7 @@ export function ShootingZones({
                     zone.key;
                   const title = [
                     line
-                      ? `${name} · ${pct(line.fgPct)} (${line.fgm}/${line.fga}) · ${pct(line.share)} of his shots`
+                      ? `${name} · ${pct(line.fgm / line.fga)} (${line.fgm}/${line.fga}) · ${pct(line.share)} of his shots`
                       : `${name} · no attempts`,
                     rank !== null
                       ? `${opponentAbbr} ranks ${ordinal(rank)} against shots from here`
@@ -347,14 +353,14 @@ export function ShootingZones({
                             fontSize={spot.size}
                             className={`font-medium ${tone.text}`}
                           >
-                            {line ? pct(line.fgPct) : "—"}
+                            {line ? pct(line.fgm / line.fga) : "—"}
                           </text>
                           {zone.roomy && line ? (
                             <text
                               x={spot.x}
                               y={spot.y + 13}
                               textAnchor="middle"
-                              fontSize={8}
+                              fontSize={spot.size === 9 ? 7 : 8}
                               className={tone.text}
                             >
                               {line.fgm}/{line.fga}
