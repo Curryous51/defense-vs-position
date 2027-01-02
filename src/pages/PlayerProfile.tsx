@@ -6,6 +6,7 @@ import { AppShell } from "@/components/AppShell";
 import { PlayTypeBreakdown } from "@/components/PlayTypeBreakdown";
 import { ShootingZones, ShotTypeAnalysis } from "@/components/ShotProfile";
 import { PlayerHistoryChart } from "@/components/PlayerHistoryChart";
+import { REST_OPTIONS, nbaDate, restCalendar } from "@/lib/rest-calendar";
 import { useDvpSnapshot } from "@/hooks/use-dvp-snapshot";
 import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
 import { usePlayerGamelog } from "@/hooks/use-player-gamelog";
@@ -53,6 +54,7 @@ interface ChartFilters {
   rankMax: string;
   /** Only games against defenses ranked within three of tonight's opponent. */
   similar: boolean;
+  rest: string;
   wonTen: boolean;
 }
 
@@ -66,6 +68,7 @@ const NO_FILTERS: ChartFilters = {
   rankMin: "",
   rankMax: "",
   similar: false,
+  rest: "",
   wonTen: false,
 };
 
@@ -370,13 +373,45 @@ export default function PlayerProfile() {
   const tonightRank = quote?.rank ?? rankFor(opponentId);
 
   // ESPN shows the higher score first, including for losses.
+  const schedule = useMemo(() => restCalendar(dvp), [dvp]);
+  const team = row?.teamId ?? starter?.team?.id ?? "";
+  const tip = row?.tipoff ?? starter?.game?.date;
+  const nextRest = tip ? schedule(tip, team).join(" · ") : "";
+  const spread = tip && nbaDate(tip) === board.meta.slateDate ? board.spreads?.[team] : undefined;
+  const matchupInfo = (
+    <>
+      <div>
+        <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Rest</p>
+        <p className="mt-1 text-sm font-medium">{nextRest || "—"}</p>
+      </div>
+      <div title="PropLine team spread">
+        <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Spread</p>
+        <p className="mt-1 text-lg font-medium tabular-nums">
+          {spread == null ? "—" : spread > 0 ? "+" + spread : spread}
+        </p>
+      </div>
+    </>
+  );
+  const restMenu = (
+    <select
+      aria-label="Team rest"
+      value={filters.rest}
+      onChange={event => setFilters(current => ({ ...current, rest: event.target.value }))}
+      className="h-7 rounded-[3px] border border-border bg-background px-2 text-[10px] uppercase tracking-wide"
+    >
+      <option value="">All rest</option>
+      {REST_OPTIONS.map(label => <option key={label} value={label}>{label}</option>)}
+    </select>
+  );
   const chartGames = useMemo(() => {
-    if (!filters.wonTen) return games;
+    if (!filters.wonTen && !filters.rest) return games;
     return games.filter((game) => {
+      if (filters.rest && !schedule(game.date, team, game.opponentId, playerId).includes(filters.rest)) return false;
+      if (!filters.wonTen) return true;
       const score = /^W\s+(\d+)\s*-\s*(\d+)\b/i.exec(game.score?.trim() ?? "");
       return !!score && Number(score[1]) - Number(score[2]) >= 10;
     });
-  }, [games, filters.wonTen]);
+  }, [games, filters.wonTen, filters.rest, schedule, team, playerId]);
 
   const { controls, active, filtered, summary, reset } = useTeammateSplit(
     dvp, row?.teamId ?? starter?.team?.id ?? "", playerId ?? "",
@@ -457,7 +492,7 @@ export default function PlayerProfile() {
       ),
     };
   }, [currentSeason, filtered, line, opponentId, stat]);
-  const shownSamples = active || filters.wonTen || !quote ? samples : null;
+  const shownSamples = active || filters.rest || filters.wonTen || !quote ? samples : null;
   const sample = (
     key: "l5" | "l10" | "season" | "h2h",
     fallback: { hits: number; n: number },
@@ -522,7 +557,8 @@ export default function PlayerProfile() {
                 </p>
               </div>
 
-              <div className="flex items-end gap-5">
+              <div className="flex flex-wrap items-start gap-5">
+                {matchupInfo}
                 <div>
                   <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
                     Starts
@@ -589,7 +625,10 @@ export default function PlayerProfile() {
               />
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-2">{controls}{summary}</div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {restMenu}{controls}{summary}
+              {filters.rest && <button onClick={() => setFilters(NO_FILTERS)}>Clear</button>}
+            </div>
             {line === null ? (
               <>
                 <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -761,7 +800,7 @@ export default function PlayerProfile() {
                 </p>
               </div>
 
-              <div className="flex items-end gap-5">
+              <div className="flex flex-wrap items-start gap-5">
                 <div>
                   <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
                     Line
@@ -773,6 +812,7 @@ export default function PlayerProfile() {
                     {quote ? priceLabel(quote.overPrice) : "Manual"}
                   </p>
                 </div>
+                {matchupInfo}
                 {tonightRank !== null && <div>
                   <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
                     Matchup
@@ -906,6 +946,7 @@ export default function PlayerProfile() {
                 >
                   Won by 10+ pts
                 </button>
+                {restMenu}
                 {controls}
               </div>
               {filtersActive(filters) || active ? (
