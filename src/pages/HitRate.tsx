@@ -6,11 +6,8 @@ import { AppShell } from "@/components/AppShell";
 import { api } from "@/convex/_generated/api";
 import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
 import { useLiveAction } from "@/hooks/use-live-query";
-import {
-  playTypeMatchup,
-  usePlayTypes,
-  type PlayTypeMatchup,
-} from "@/hooks/use-play-types";
+import { useDvpSnapshot } from "@/hooks/use-dvp-snapshot";
+import { injuryBoosts, type InjuryBoost } from "@/lib/injury-boost";
 import { CATEGORY_LABELS, STATS, gameTime, type StatKey } from "@/lib/dvp";
 import {
   gradeTone,
@@ -23,7 +20,6 @@ import {
   priceLabel,
   similarMatchups,
   type HitRateRow,
-  type PropSide,
 } from "@/lib/hit-rate";
 import { LIVE_MODE } from "@/lib/live-mode";
 import {
@@ -45,7 +41,7 @@ type SortKey =
   | "l5"
   | "sm"
   | "spos"
-  | "pta"
+  | "boost"
   | "h2h"
   | "matchup"
   | "dvp";
@@ -59,11 +55,7 @@ const COLUMNS: Array<{ key: SortKey; label: string; hint?: string }> = [
     label: "S.M.",
     hint: "Sort by similar matchups",
   },
-  {
-    key: "pta",
-    label: "P.T.A",
-    hint: "Play type analysis · good matchups / play types over 17% of scoring",
-  },
+  { key: "boost", label: "I.B.", hint: "Change in average without the listed teammates. Sort by change." },
   { key: "h2h", label: "H2H" },
   {
     key: "spos",
@@ -80,7 +72,7 @@ const DEFAULT_DIRECTION: Record<SortKey, "asc" | "desc"> = {
   line: "desc",
   l5: "desc",
   sm: "desc",
-  pta: "desc",
+  boost: "desc",
   spos: "desc",
   h2h: "desc",
   matchup: "desc",
@@ -89,8 +81,6 @@ const DEFAULT_DIRECTION: Record<SortKey, "asc" | "desc"> = {
 
 const GRADES = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "D", "F"] as const;
 
-/** Alt lines mode shows rungs priced below this decimal price. */
-const ALT_LINES_MAX_DECIMAL = 1.6;
 
 /**
  * Filter state outlives the page: opening a player's profile and coming back
@@ -110,7 +100,7 @@ interface SavedFilters {
   h2hMin: string;
   h2hMax: string;
   minOdds: string;
-  altLines: boolean;
+  injBoost: boolean;
   grades: string[];
 }
 
@@ -165,19 +155,16 @@ function throughLabel(iso: string | null): string {
   }).format(new Date(iso));
 }
 
-/** One table row: a main prop or an alt rung joined to its main prop. */
 interface BoardEntry {
   key: string;
   row: HitRateRow;
   line: number;
-  /** Null on a main-line row; "over" or "under" on an alt rung. */
-  side: PropSide | null;
   price: number;
   l5: { hits: number; n: number };
   h2h: { hits: number; n: number };
   similar: { hits: number; n: number };
   spos: { hits: number; n: number };
-  pta: PlayTypeMatchup | null;
+  boost?: InjuryBoost;
 }
 
 function sampleRate(sample: { hits: number; n: number }): number {
@@ -197,8 +184,8 @@ function sortValue(entry: BoardEntry, key: SortKey): number | string {
       return sampleRate(entry.similar);
     case "spos":
       return sampleRate(entry.spos);
-    case "pta":
-      return entry.pta ? entry.pta.good / entry.pta.total : -1;
+    case "boost":
+      return entry.boost?.delta ?? 0;
     case "l5":
       return sampleRate(entry.l5);
     case "h2h":
@@ -458,6 +445,7 @@ function RangeFilter({
 export default function HitRate() {
   const { data: board, live, reload } = useHitRateBoard();
   const [injuries] = useInjuryReport();
+  const { data: snapshot } = useDvpSnapshot();
   // Read once, before the first paint, so the board comes back filtered.
   const [saved] = useState(loadFilters);
   const [stat, setStat] = useState<StatKey | "all">(() => {
@@ -468,7 +456,7 @@ export default function HitRate() {
   const [query, setQuery] = useState(saved?.query ?? "");
   const [sort, setSort] = useState<SortKey>(() => {
     const found = COLUMNS.find((column) => column.key === saved?.sort);
-    return found ? found.key : "sm";
+    return found && (found.key !== "boost" || saved?.injBoost) ? found.key : "sm";
   });
   const [direction, setDirection] = useState<"asc" | "desc">(
     saved?.direction === "asc" ? "asc" : "desc",
@@ -485,7 +473,7 @@ export default function HitRate() {
     Array.isArray(saved?.grades) ? saved.grades : [],
   );
   const [minOdds, setMinOdds] = useState(saved?.minOdds ?? "");
-  const [altLines, setAltLines] = useState(saved?.altLines === true);
+  const [injBoost, setInjBoost] = useState(saved?.injBoost === true);
   // American odds are stored but the board displays decimal odds, so the
   // filter converts before comparing. An empty box means no bound at all.
   const minOddsNumeric = useMemo(() => {
@@ -507,7 +495,7 @@ export default function HitRate() {
       h2hMin,
       h2hMax,
       minOdds,
-      altLines,
+      injBoost,
       grades,
     });
   }, [
@@ -521,7 +509,7 @@ export default function HitRate() {
     h2hMin,
     h2hMax,
     minOdds,
-    altLines,
+    injBoost,
     grades,
   ]);
 
@@ -560,70 +548,23 @@ export default function HitRate() {
   const similarOf = (row: HitRateRow) =>
     similarSamples.get(`${row.playerId}|${row.stat}`) ?? { hits: 0, n: 0 };
 
-  // P.T.A reads the Synergy splits the player profiles use: the actions over
-  // 17% of a player's scoring, graded by tonight's opponent rank against them.
-  const { data: playTypes } = usePlayTypes();
-  const playTypeSamples = useMemo(() => {
-    const map = new Map<string, PlayTypeMatchup | null>();
-    for (const row of board.rows) {
-      const key = `${row.playerId}|${row.opponentAbbr}`;
-      if (!map.has(key)) {
-        map.set(key, playTypeMatchup(playTypes, row.playerId, row.opponentAbbr));
-      }
-    }
-    return map;
-  }, [board.rows, playTypes]);
-
-  const ptaOf = (row: HitRateRow) =>
-    playTypeSamples.get(`${row.playerId}|${row.opponentAbbr}`) ?? null;
-
+  const boosts = useMemo(() => injBoost
+    ? injuryBoosts(board, snapshot, injuries?.statuses)
+    : null, [injBoost, board, snapshot, injuries]);
+  const gridTemplateColumns = injBoost
+    ? "minmax(0,1fr) 7.5rem 3.5rem 3.5rem 13rem 3.5rem 3.5rem 4.5rem 3.5rem"
+    : "minmax(0,1fr) 7.5rem 3.5rem 3.5rem 3.5rem 3.5rem 4.5rem 3.5rem";
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const entries: BoardEntry[] = [];
-    if (altLines) {
-      const mainByProp = new Map<string, HitRateRow>();
-      for (const row of board.rows) {
-        mainByProp.set(`${row.playerId}|${row.stat}`, row);
-      }
-      for (const alt of board.alt ?? []) {
-        const main = mainByProp.get(`${alt.playerId}|${alt.stat}`);
-        if (!main) continue;
-        const price = priceDecimal(alt.price);
-        if (price === null || price >= ALT_LINES_MAX_DECIMAL) continue;
-        entries.push({
-          key: `alt|${alt.playerId}|${alt.stat}|${alt.line}|${alt.side}`,
-          row: main,
-          line: alt.line,
-          side: alt.side,
-          price: alt.price,
-          l5: alt.l5,
-          h2h: alt.h2h,
-          similar: similarMatchups(
-            { ...main, line: alt.line },
-            board.history?.[main.playerId],
-            board.context,
-            board.meta.season,
-            alt.side,
-          ),
-          pta: ptaOf(main),
-          spos: positionRate(main),
-        });
-      }
-    } else {
-      for (const row of board.rows) {
-        entries.push({
-          key: `${row.playerId}|${row.stat}`,
-          row,
-          line: row.line,
-          side: null,
-          price: row.overPrice,
-          l5: row.l5,
-          h2h: row.h2h,
-          similar: similarOf(row),
-          pta: ptaOf(row),
-          spos: positionRate(row),
-        });
-      }
+    for (const row of board.rows) {
+      const key = row.playerId + "|" + row.stat;
+      const boost = boosts?.get(key);
+      if (injBoost && !boost) continue;
+      entries.push({
+        key, row, boost, line: row.line, price: row.overPrice,
+        l5: row.l5, h2h: row.h2h, similar: similarOf(row), spos: positionRate(row),
+      });
     }
     const filtered = entries.filter((entry) => {
       const { row } = entry;
@@ -652,9 +593,9 @@ export default function HitRate() {
       return factor * (left - right) || a.row.name.localeCompare(b.row.name);
     });
   }, [
-    altLines,
+    injBoost,
     injuries,
-    board.alt,
+    boosts,
     board.context,
     board.history,
     board.meta.season,
@@ -667,7 +608,6 @@ export default function HitRate() {
     l5Max,
     l5Min,
     minOddsNumeric,
-    ptaOf,
     query,
     similarOf,
     sort,
@@ -684,7 +624,7 @@ export default function HitRate() {
     h2hMin.trim() !== "" ||
     h2hMax.trim() !== "" ||
     minOdds.trim() !== "" ||
-    altLines ||
+    injBoost ||
     grades.length > 0;
 
   const reset = () => {
@@ -696,7 +636,7 @@ export default function HitRate() {
     setH2hMin("");
     setH2hMax("");
     setMinOdds("");
-    setAltLines(false);
+    setInjBoost(false);
     setGrades([]);
     setSort("sm");
     setDirection("desc");
@@ -902,16 +842,23 @@ export default function HitRate() {
 
               <button
                 type="button"
-                onClick={() => setAltLines((value) => !value)}
-                title="Show alt lines priced below 1.60 decimal odds"
+                aria-pressed={injBoost}
+                onClick={() => {
+                  if (injBoost && sort === "boost") {
+                    setSort("sm");
+                    setDirection("desc");
+                  }
+                  setInjBoost(!injBoost);
+                }}
+                title="Compare games with and without teammates ruled out"
                 className={cn(
                   "h-8 rounded-[3px] border px-2.5 text-[10px] uppercase tracking-[0.12em] transition-colors",
-                  altLines
+                  injBoost
                     ? "border-foreground bg-foreground text-background"
                     : "border-border text-muted-foreground hover:text-foreground",
                 )}
               >
-                Alt lines
+                INJ BOOST
               </button>
 
               <div className="relative">
@@ -949,9 +896,15 @@ export default function HitRate() {
           </div>
 
           <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-            <div className="min-w-[900px]">
-              <div className="grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 border-b border-border pb-2 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
-                {COLUMNS.map((column) => (
+            {injBoost && (
+              <p className="mb-3 text-[11px] text-muted-foreground">
+                I.B. compares games with all named teammates playing to games without them. Minimum 5 games each.
+                The over rate uses today’s line in games without them.
+              </p>
+            )}
+            <div className={injBoost ? "min-w-[1100px]" : "min-w-[900px]"}>
+              <div style={{ gridTemplateColumns }} className="grid items-center gap-3 border-b border-border pb-2 text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                {COLUMNS.filter(column => injBoost || column.key !== "boost").map((column) => (
                   <button
                     key={column.key}
                     type="button"
@@ -986,7 +939,7 @@ export default function HitRate() {
                       to={`/hit-rate/player/${row.playerId}?stat=${row.stat}`}
                       state={{ from: "/hit-rate" }}
                       title={`Open ${row.name}'s ${CATEGORY_LABELS[row.stat]} profile`}
-                      className="group grid grid-cols-[minmax(0,1fr)_7.5rem_3.5rem_3.5rem_3.5rem_3.5rem_3.5rem_4.5rem_3.5rem] items-center gap-3 py-2.5 transition-colors hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none"
+                      style={{ gridTemplateColumns }} className="group grid items-center gap-3 py-2.5 transition-colors hover:bg-accent/40 focus-visible:bg-accent/40 focus-visible:outline-none"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <TeamBadge team={{ abbr: row.teamAbbr }} className="size-7 border-0" />
@@ -1005,9 +958,7 @@ export default function HitRate() {
 
                       <div className="flex flex-col">
                         <span className="text-[12px] font-medium tabular-nums">
-                          {entry.side
-                            ? `${entry.side === "over" ? "Over" : "Under"} ${entry.line}`
-                            : row.line}
+                          {row.line}
                         </span>
                         <span className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
                           {CATEGORY_LABELS[row.stat].slice(0, 3)} ·{" "}
@@ -1021,40 +972,18 @@ export default function HitRate() {
                         line={entry.line}
                       />
                       <Sample value={entry.similar} />
-                      {(() => {
-                        const pta = entry.pta;
-                        if (!pta) {
-                          return (
-                            <span
-                              title="No Synergy play-type rows for this player yet"
-                              className="text-[12px] tabular-nums text-muted-foreground"
-                            >
-                              —
-                            </span>
-                          );
-                        }
-                        const mostlyGood = pta.good * 2 > pta.total;
-                        const mostlyTough = pta.good * 2 < pta.total;
-                        return (
-                          <div className="flex flex-col" title={pta.detail}>
-                            <span
-                              className={cn(
-                                "text-[12px] tabular-nums",
-                                mostlyGood
-                                  ? "text-match-favorable-strong"
-                                  : mostlyTough
-                                    ? "text-match-tough-strong"
-                                    : "text-foreground",
-                              )}
-                            >
-                              {pta.good}/{pta.total}
-                            </span>
-                            <span className="text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
-                              good
-                            </span>
-                          </div>
-                        );
-                      })()}
+                      {entry.boost && (
+                        <div className="flex flex-col gap-0.5 text-[10px] tabular-nums"
+                          title={`With: ${entry.boost.withAvg.toFixed(1)} (${entry.boost.withCount} games) · Without: ${entry.boost.withoutAvg.toFixed(1)} (${entry.boost.withoutCount} games)`}>
+                          <span>
+                            <strong className={entry.boost.delta > 0 ? "text-match-favorable-strong" : entry.boost.delta < 0 ? "text-match-tough-strong" : ""}>
+                              {entry.boost.delta > 0 ? "+" : ""}{entry.boost.delta.toFixed(1)} {row.stat === "tpm" ? "3PM" : row.stat.toUpperCase()}
+                            </strong>
+                            {" · "}{entry.boost.n ? `${entry.boost.hits}/${entry.boost.n} (${hitRateLabel(entry.boost)})` : "No graded games"}
+                          </span>
+                          <span className="text-muted-foreground">Without {entry.boost.names}</span>
+                        </div>
+                      )}
                       <Sample
                         value={entry.h2h}
                         average={h2hAvg}
@@ -1099,8 +1028,8 @@ export default function HitRate() {
 
               {!rows.length ? (
                 <p className="py-16 text-center text-[12px] text-muted-foreground">
-                  {altLines
-                    ? "No alt lines below 1.60 odds match those filters."
+                  {injBoost
+                    ? "No eligible props match. Check confirmed absences and the five-game minimum."
                     : "No props match those filters."}
                 </p>
               ) : null}
