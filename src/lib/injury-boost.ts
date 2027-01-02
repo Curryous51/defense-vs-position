@@ -43,7 +43,7 @@ export function injuryBoosts(board: HitRateBoard, data: Snapshot, statuses?: Rec
         samples.set(row.playerId, sample);
       }
       const { withTeam, without } = sample;
-      if (withTeam.length < 5 || without.length < 5) continue;
+      if (!withTeam.length || !without.length) continue;
       const average = (games: GameLine[]) => games.reduce((sum, g) => sum + gameStat(g, row.stat), 0) / games.length;
       const withAvg = average(withTeam);
       const withoutAvg = average(without);
