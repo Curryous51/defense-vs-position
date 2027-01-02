@@ -1,3 +1,4 @@
+import { InjuryBadge } from "@/components/InjuryBadge";
 import { useState, useEffect } from "react";
 import {
   Popover,
@@ -49,6 +50,7 @@ export function useTeammateSplit(
   stat: StatKey,
   line: number | null,
   history?: Record<string, GameLine[]>,
+  statuses?: Record<string, string>,
 ) {
   const initial = { player, sides: {} as Record<string, Side> };
   const [choice, setChoice] = useState(initial);
@@ -173,11 +175,12 @@ export function useTeammateSplit(
                       checked={sides[p.id] === mode}
                       onChange={() => select(p.id, mode)}
                     />
-                    {p.name}
-                    <span className="ml-auto text-[10px] text-muted-foreground">
-                      {sides[p.id] && sides[p.id] !== mode
-                        ? "Move from " + sides[p.id]
-                        : p.injuryStatus}
+                    <span className="min-w-0">{p.name}</span>
+                    <span className="ml-auto flex shrink-0 flex-col items-end text-[10px] text-muted-foreground">
+                      <InjuryBadge status={statuses ? statuses[p.id] : p.injuryStatus} />
+                      {sides[p.id] && sides[p.id] !== mode && (
+                        <span>Move from {sides[p.id]}</span>
+                      )}
                     </span>
                   </label>
                 ))}
