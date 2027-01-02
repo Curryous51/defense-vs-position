@@ -1,3 +1,5 @@
+import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
+import { useSpread } from "@/hooks/use-spread";
 import { MatchupPanel } from "@/components/MatchupPanel";
 import {
   benchFor,
@@ -18,6 +20,8 @@ export function MatchupBoard({
   data: Snapshot;
   className?: string;
 }) {
+  const { data: board } = useHitRateBoard();
+  const quote = useSpread(board, game.date, game.home, game.away);
   const away = teamById(data, game.away);
   const home = teamById(data, game.home);
 
@@ -38,12 +42,14 @@ export function MatchupBoard({
     >
       <MatchupPanel
         offense={away}
+        spread={quote && { ...quote, points: -quote.points }}
         defense={home}
         starters={startersFor(data, away.id)}
         bench={benchFor(data, away.id)}
       />
       <MatchupPanel
         offense={home}
+        spread={quote}
         defense={away}
         starters={startersFor(data, home.id)}
         bench={benchFor(data, home.id)}
