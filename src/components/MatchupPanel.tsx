@@ -13,24 +13,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Link, useLocation } from "react-router";
 
-/**
- * Injury tag under the player name. A ruled-out player gets a solid red tag
- * with white text; a player listed as questionable, doubtful or day-to-day
- * gets plain red text with no background.
- */
-function injuryTag(
-  status: string | null | undefined,
-): { label: string; className: string } | null {
-  if (!status) return null;
-  const key = status.toLowerCase();
-  if (key === "out") {
-    return { label: "OUT", className: "rounded-[2px] bg-match-tough-strong text-white" };
-  }
-  if (key === "questionable" || key === "doubtful" || key === "day-to-day") {
-    return { label: status, className: "text-match-tough-strong" };
-  }
-  return null;
-}
+import { InjuryBadge } from "@/components/InjuryBadge";
 
 /**
  * One half of the board: a team's rotation on the left, the opposing defense's
@@ -63,7 +46,6 @@ export function MatchupPanel({
 
   const playerRow = (player: Starter) => {
     const defenseRow = defense.season[player.slot];
-    const injury = injuryTag(player.injuryStatus);
     return (
       <tr key={`${player.slot}-${player.id}`}>
         <td className="border-t border-border/80 py-2 align-middle text-[10px] font-medium tracking-[0.08em] text-muted-foreground">
@@ -78,16 +60,7 @@ export function MatchupPanel({
           >
             {player.name}
           </Link>
-          {injury ? (
-            <span
-              className={cn(
-                "mt-1 inline-block px-1 py-px text-[8px] font-semibold uppercase tracking-[0.08em] leading-none",
-                injury.className,
-              )}
-            >
-              {injury.label}
-            </span>
-          ) : null}
+          {player.injuryStatus && <div className="mt-1"><InjuryBadge status={player.injuryStatus} /></div>}
         </td>
         {STATS.map((stat) => {
           const rank = defenseRow.ranks[stat];
