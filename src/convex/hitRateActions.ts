@@ -71,6 +71,7 @@ export const sync = action({
     // History and context ride along in the payload, so their presence is part
     // of the fingerprint: the first snapshot that carries them must rewrite.
     const signature = fingerprint({
+      spreads: board.spreads ?? {},
       rows: board.rows,
       alt: board.alt ?? [],
       logPlayers: Object.keys(board.history ?? {}).length,
