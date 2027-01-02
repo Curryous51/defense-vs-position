@@ -380,7 +380,7 @@ export default function PlayerProfile() {
   const schedule = useMemo(() => restCalendar(dvp), [dvp]);
   const team = row?.teamId ?? starter?.team?.id ?? "";
   const tip = row?.tipoff ?? starter?.game?.date;
-  const nextRest = tip ? schedule(tip, team).join(" · ") : "";
+  const nextRest = tip ? schedule(tip, team).map(label => label.replace(/ rest$/, "")).join(" · ") : "";
   const spread = useSpread(board, tip, team, opponentId);
   const matchupInfo = (
     <>
@@ -388,12 +388,11 @@ export default function PlayerProfile() {
         <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Rest</p>
         <p className="mt-1 text-sm font-medium">{nextRest || "—"}</p>
       </div>
-      <div title={spread?.source}>
+      <div>
         <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Spread</p>
         <p className="mt-1 text-lg font-medium tabular-nums">
           {spread ? signedSpread(spread.points) : "—"}
         </p>
-        {spread && <p className="text-[9px] text-muted-foreground">{spread.source}</p>}
       </div>
     </>
   );
