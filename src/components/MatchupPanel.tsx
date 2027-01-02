@@ -46,12 +46,14 @@ export function MatchupPanel({
   starters,
   bench,
   spread,
+  badges = [],
   className,
 }: {
   offense: Team;
   defense: Team;
   starters: Starter[];
   bench: Starter[];
+  badges?: ("F B2B" | "B B2B")[];
   spread?: { points: number; source: string };
   className?: string;
 }) {
@@ -142,6 +144,18 @@ export function MatchupPanel({
         </div>
         <div className="text-right text-[13px] font-medium tabular-nums">
           Spread {spread ? signedSpread(spread.points) : "—"}
+          {badges.map(label => (
+            <span
+              key={label}
+              title={label === "F B2B" ? "First night of a back-to-back" : "Second night of a back-to-back"}
+              className={cn(
+                "mt-1 ml-auto block w-fit rounded-[3px] px-1.5 py-0.5 text-[10px] font-semibold tracking-wide",
+                label === "F B2B" ? "bg-sky-100 text-sky-900" : "bg-amber-100 text-amber-900",
+              )}
+            >
+              {label}
+            </span>
+          ))}
         </div>
       </header>
 
