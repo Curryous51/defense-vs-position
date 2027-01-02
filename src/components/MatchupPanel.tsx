@@ -1,3 +1,4 @@
+import { signedSpread } from "@/hooks/use-spread";
 import { TeamBadge } from "@/components/TeamBadge";
 import {
   STATS,
@@ -44,12 +45,14 @@ export function MatchupPanel({
   defense,
   starters,
   bench,
+  spread,
   className,
 }: {
   offense: Team;
   defense: Team;
   starters: Starter[];
   bench: Starter[];
+  spread?: { points: number; source: string };
   className?: string;
 }) {
   // Handed to the profile so its back link returns to this exact board.
@@ -137,9 +140,13 @@ export function MatchupPanel({
             </p>
           </div>
         </div>
-        <span className="pt-0.5 text-[10px] tabular-nums tracking-[0.1em] text-muted-foreground">
-          {offense.games} G
-        </span>
+        <div className="flex items-start gap-4 text-right tabular-nums">
+          <div title={spread?.source}>
+            <div className="text-[13px] font-medium">Spread {spread ? signedSpread(spread.points) : "—"}</div>
+            {spread && <div className="text-[9px] text-muted-foreground">{spread.source}</div>}
+          </div>
+          <span className="pt-0.5 text-[10px] tracking-[0.1em] text-muted-foreground">{offense.games} G</span>
+        </div>
       </header>
 
       <div className="mt-6 overflow-x-auto">
