@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { restCalendar } from "@/lib/rest-calendar";
 import { useHitRateBoard } from "@/hooks/use-hit-rate-board";
 import { useSpread } from "@/hooks/use-spread";
 import { MatchupPanel } from "@/components/MatchupPanel";
@@ -22,6 +24,10 @@ export function MatchupBoard({
 }) {
   const { data: board } = useHitRateBoard();
   const quote = useSpread(board, game.date, game.home, game.away);
+  const schedule = useMemo(() => restCalendar(data), [data]);
+  const badges = (id: string) => schedule(game.date, id).filter(
+    (label): label is "F B2B" | "B B2B" => label === "F B2B" || label === "B B2B",
+  );
   const away = teamById(data, game.away);
   const home = teamById(data, game.home);
 
@@ -42,6 +48,7 @@ export function MatchupBoard({
     >
       <MatchupPanel
         offense={away}
+        badges={badges(away.id)}
         spread={quote && { ...quote, points: -quote.points }}
         defense={home}
         starters={startersFor(data, away.id)}
@@ -49,6 +56,7 @@ export function MatchupBoard({
       />
       <MatchupPanel
         offense={home}
+        badges={badges(home.id)}
         spread={quote}
         defense={away}
         starters={startersFor(data, home.id)}
