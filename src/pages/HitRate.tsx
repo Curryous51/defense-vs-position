@@ -1,3 +1,5 @@
+import { InjuryBadge } from "@/components/InjuryBadge";
+import { useInjuryReport } from "@/lib/espn-injuries";
 import { TeamBadge } from "@/components/TeamBadge";
 import { positionRate } from "@/lib/similar-position";
 import { AppShell } from "@/components/AppShell";
@@ -455,6 +457,7 @@ function RangeFilter({
 
 export default function HitRate() {
   const { data: board, live, reload } = useHitRateBoard();
+  const [injuries] = useInjuryReport();
   // Read once, before the first paint, so the board comes back filtered.
   const [saved] = useState(loadFilters);
   const [stat, setStat] = useState<StatKey | "all">(() => {
@@ -626,7 +629,7 @@ export default function HitRate() {
       const { row } = entry;
       if (gameId !== "all" && row.gameId !== gameId) return false;
       if (stat !== "all" && row.stat !== stat) return false;
-      if (row.injuryStatus === "Out") return false;
+      if ((injuries ? injuries.statuses[row.playerId] : row.injuryStatus) === "Out") return false;
       if (!inRange(pct(entry.l5), l5Min, l5Max)) return false;
       if (!inRange(pct(entry.h2h), h2hMin, h2hMax)) return false;
       if (grades.length && !grades.includes(matchupGrade(row.rank))) return false;
@@ -650,6 +653,7 @@ export default function HitRate() {
     });
   }, [
     altLines,
+    injuries,
     board.alt,
     board.context,
     board.history,
@@ -989,20 +993,7 @@ export default function HitRate() {
                         <div className="min-w-0">
                           <p className="flex items-center gap-1.5 truncate text-[12px] font-medium leading-tight group-hover:underline group-hover:underline-offset-2">
                             {row.name}
-                            {row.injuryStatus ? (
-                              <span
-                                className={cn(
-                                  "rounded-[2px] px-1 py-px text-[8px] uppercase tracking-[0.08em]",
-                                  row.injuryStatus === "Out"
-                                    ? "bg-match-tough-strong text-white"
-                                    : "bg-match-tough/30 text-foreground",
-                                )}
-                              >
-                                {row.injuryStatus === "Day-To-Day"
-                                  ? "DTD"
-                                  : row.injuryStatus}
-                              </span>
-                            ) : null}
+                            <InjuryBadge status={injuries ? injuries.statuses[row.playerId] : row.injuryStatus} />
                           </p>
                           <p className="mt-0.5 truncate text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
                             {row.teamAbbr} vs {row.opponentAbbr} ·{" "}
