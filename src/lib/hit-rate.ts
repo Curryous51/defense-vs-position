@@ -152,6 +152,8 @@ export interface AltLineRow {
 }
 
 export interface HitRateBoard {
+  /** Signed PropLine points by ESPN team id for meta.slateDate. */
+  spreads?: Record<string, number>;
   meta: {
     generatedAt: string;
     season: string;
