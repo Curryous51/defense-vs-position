@@ -140,12 +140,8 @@ export function MatchupPanel({
             </p>
           </div>
         </div>
-        <div className="flex items-start gap-4 text-right tabular-nums">
-          <div title={spread?.source}>
-            <div className="text-[13px] font-medium">Spread {spread ? signedSpread(spread.points) : "—"}</div>
-            {spread && <div className="text-[9px] text-muted-foreground">{spread.source}</div>}
-          </div>
-          <span className="pt-0.5 text-[10px] tracking-[0.1em] text-muted-foreground">{offense.games} G</span>
+        <div className="text-right text-[13px] font-medium tabular-nums">
+          Spread {spread ? signedSpread(spread.points) : "—"}
         </div>
       </header>
 
