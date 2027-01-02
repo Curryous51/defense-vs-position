@@ -1,3 +1,5 @@
+import { InjuryBadge } from "@/components/InjuryBadge";
+import { useInjuryReport } from "@/lib/espn-injuries";
 import { TeamBadge } from "@/components/TeamBadge";
 import { KeyDefense } from "@/components/KeyDefense";
 import { useTeammateSplit } from "@/hooks/use-teammate-split";
@@ -279,6 +281,7 @@ export default function PlayerProfile() {
   const location = useLocation();
   const back = backTarget((location.state as { from?: string } | null)?.from);
   const { data: board } = useHitRateBoard();
+  const [injuries] = useInjuryReport();
   const { data: dvp } = useDvpSnapshot();
   const [searchParams, setSearchParams] = useSearchParams();
   // The dashboard links straight to the prop that was clicked, so the assists
@@ -785,20 +788,7 @@ export default function PlayerProfile() {
                     {row.teamAbbr} vs <TeamBadge team={{ abbr: row.opponentAbbr }} className="mr-1 size-5 border-0 align-middle text-[8px]" />{row.opponentAbbr} ·{" "}
                     {tipoffLabel(row.tipoff)} · {gameTime(row.tipoff)}
                   </span>
-                  {row.injuryStatus ? (
-                    <span
-                      className={cn(
-                        "rounded-[2px] px-1 py-px text-[8px] uppercase tracking-[0.08em]",
-                        row.injuryStatus === "Out"
-                          ? "bg-match-tough-strong text-white"
-                          : "bg-match-tough/30 text-foreground",
-                      )}
-                    >
-                      {row.injuryStatus === "Day-To-Day"
-                        ? "DTD"
-                        : row.injuryStatus}
-                    </span>
-                  ) : null}
+                  <InjuryBadge status={injuries ? injuries.statuses[row.playerId] : row.injuryStatus} />
                 </p>
               </div>
 
